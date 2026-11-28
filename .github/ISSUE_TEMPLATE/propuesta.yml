@@ -1,0 +1,19 @@
+name: Propuesta
+description: Una pieza, un token o una frase de la guía.
+title: "Propuesta: "
+labels: []
+body:
+  - type: textarea
+    id: necesidad
+    attributes:
+      label: Qué hace falta
+      description: La pantalla o la frase que hoy no cabe en la guía.
+    validations:
+      required: true
+  - type: textarea
+    id: pieza
+    attributes:
+      label: Pieza o token
+      description: El nombre que usarías, y qué no debe cubrir.
+    validations:
+      required: true

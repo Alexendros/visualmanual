@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instrumento</title>
+  <meta name="description" content="Tokens, piezas y reglas de Instrumento, el sistema de diseño de la flota.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var choice = localStorage.getItem("instrumento-theme") || "system";
+        var dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.themeChoice = choice;
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.themeChoice = "system";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="ds-header">
+    <a class="mark" href="#empieza">Instrumento</a>
+    <div class="segment" role="group" aria-label="Tema">
+      <button type="button" data-choice="light" aria-pressed="false">Claro</button>
+      <button type="button" data-choice="dark" aria-pressed="false">Oscuro</button>
+      <button type="button" data-choice="system" aria-pressed="false">Sistema</button>
+    </div>
+  </header>
+  <p id="tema-aviso" class="vh" aria-live="polite"></p>
+
+    <div class="shell">
+      <nav class="rail" aria-label="Secciones">
+        <a href="#empieza">Empieza</a>
+        <a href="#principios">Principios</a>
+        <a href="#color">Color</a>
+        <a href="#tipo">Tipo</a>
+        <a href="#medida">Medida</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#patrones">Patrones</a>
+        <a href="#escribir">Escribir</a>
+        <a href="#aplicar">Aplicar</a>
+        <a href="#accesibilidad">Accesibilidad</a>
+        <a href="#glosario">Glosario</a>
+      </nav>
+
+      <main class="column" id="contenido">
+        <section id="empieza">
+          <h1>Instrumento</h1>
+          <p class="lede">Tokens, piezas, patrones y reglas para que las interfaces de la flota se vean de la misma familia. La misma CSS vale en el navegador y en un visor local.</p>
+          <p>Para usarla, los dos enlaces están en <a href="#aplicar">Aplicar</a>.</p>
+          <p>Fuera de esta página quedan el logotipo, el color de acento, las pantallas actuales de iLutex, Zedazo, loghub y machineroom, y los widgets de GTK o de la terminal. Esos, si llegan, traducen estos nombres en otro sitio.</p>
+          <p><strong>Recorrido.</strong></p>
+          <ol>
+            <li><a href="#principios">Principios</a>, el criterio cuando haya que elegir.</li>
+            <li><a href="#color">Color</a>, <a href="#tipo">tipo</a> y <a href="#medida">medida</a>.</li>
+            <li><a href="#componentes">Componentes</a>, cuándo sí y cuándo no.</li>
+            <li><a href="#patrones">Patrones</a> y <a href="#escribir">cómo escribir</a>.</li>
+            <li><a href="#aplicar">Aplicar</a> la CSS y <a href="#accesibilidad">la barra de contraste</a>.</li>
+            <li><a href="#glosario">Glosario</a> de los términos de esta página.</li>
+          </ol>
+          <article class="specimen" aria-label="Tabla de ingesta de ejemplo">
+            <header>
+              <span class="ds-status"><span class="dot" aria-hidden="true"></span> Canal abierto</span>
+              <span class="ds-badge ds-badge--info">ejemplo</span>
+            </header>
+            <div class="scroll" role="region" tabindex="0" aria-label="Ingesta de ejemplo, se desplaza de lado">
+              <table class="ds-table">
+                <caption>Ejemplo de ingesta, con filas inventadas.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Hora</th>
+                    <th scope="col">Origen</th>
+                    <th scope="col">Nivel</th>
+                    <th scope="col">Mensaje</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="time">09:14:02</td>
+                    <td>teclado</td>
+                    <td><span class="ds-status"><span class="dot" aria-hidden="true"></span> éxito</span></td>
+                    <td>Canal abierto</td>
+                  </tr>
+                  <tr>
+                    <td class="time">09:14:11</td>
+                    <td>ingesta</td>
+                    <td><span class="ds-status"><span class="dot dot--warning" aria-hidden="true"></span> aviso</span></td>
+                    <td>Fuente tardía</td>
+                  </tr>
+                  <tr>
+                    <td class="time">09:14:20</td>
+                    <td>reglas</td>
+                    <td><span class="ds-status"><span class="dot dot--danger" aria-hidden="true"></span> peligro</span></td>
+                    <td>Firma no coincide</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <p class="note">Ejemplo sintético. Es la tabla de ingesta. El formulario corto está en Campo.</p>
+        </section>
+
+        <section id="principios">
+          <h2>Principios</h2>
+          <ul>
+            <li>El botón principal es tinta invertida. El oscuro es la referencia. El cromo se queda en neutro. Consecuencia: el botón y el marco siguen en tinta y en neutro.</li>
+            <li>El color nombra el estado: éxito, aviso, peligro e info, y la acción de borrar. La palabra va siempre con el color. Consecuencia: el color sale junto con su palabra.</li>
+            <li>El control nativo manda. Lo que se dibuja encima conserva el rol. Consecuencia: la acción sigue siendo un botón, un campo o un diálogo.</li>
+            <li>La misma CSS pinta el navegador y un visor embebido. Hay una sola densidad. Consecuencia: el escritorio usa esta hoja y esta densidad.</li>
+          </ul>
+          <p>Si dos principios chocan, ganan el control nativo y el contraste, luego la tinta invertida sobre el neutro, luego una sola CSS y una sola densidad.</p>
+        </section>
+
+        <section id="color">
+          <h2>Color</h2>
+          <p>Cada tarjeta muestra el par en claro y en oscuro. Aa es el texto sobre ese fondo. El hex y el ratio salen del color ya pintado, medido en sRGB. La fuente es OKLCH. La barra está en Accesibilidad.</p>
+          <p>El lienzo es <code>--ds-background</code>. El filete entre regiones es <code>--ds-separator</code> y puede quedar por debajo de 3:1. El borde del control es <code>--ds-border</code>. <code>--ds-input</code> vale lo mismo que ese borde. El fondo suave de un aviso es <code>--ds-success-soft</code>, <code>--ds-warning-soft</code>, <code>--ds-danger-soft</code> o <code>--ds-info-soft</code>. <code>--ds-destructive</code> es el relleno del botón de borrar. <code>--ds-danger</code> es el texto del error. Cada uno nombra su papel.</p>
+          <p>El puntero del principal usa <code>--ds-primary-hover</code> y el del destructivo <code>--ds-destructive-hover</code>. El pulsado repite ese valor. La tinta del principal es <code>--ds-primary-foreground</code> y la del destructivo <code>--ds-destructive-foreground</code>. El diálogo usa <code>--ds-popover</code> y <code>--ds-popover-foreground</code>. El secundario usa <code>--ds-secondary</code> y <code>--ds-secondary-foreground</code>. El relleno apagado es <code>--ds-muted</code>. El lavado del puntero es <code>--ds-accent</code> con <code>--ds-accent-foreground</code>. La tinta de la tarjeta es <code>--ds-card-foreground</code>.</p>
+          <h3>Dos capas</h3>
+          <p>Las decisiones fijas son las mismas en claro y en oscuro: tipo, interlineado, espacio, radio, sombra, foco y tiempos. Están en tipo y en medida.</p>
+          <p>El color es semántico. Un nombre, dos valores. <code>--ds-primary</code>, <code>--ds-foreground</code> y <code>--ds-success</code> cambian de claro a oscuro. La clase de la pieza usa ese nombre: el botón principal usa <code>--ds-primary</code>.</p>
+          <div class="token-sheet">
+            <article class="token-card">
+              <h3>Texto</h3>
+              <p><code>--ds-foreground</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-foreground)">Aa</span>
+                <span class="mono">oklch(0.141 0 0)</span>
+                <span data-hex="--ds-foreground"></span>
+                <span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-foreground)">Aa</span>
+                <span class="mono">oklch(0.985 0 0)</span>
+                <span data-hex="--ds-foreground"></span>
+                <span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Texto suave</h3>
+              <p><code>--ds-muted-foreground</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-muted-foreground)">Aa</span>
+                <span class="mono">oklch(0.442 0 0)</span>
+                <span data-hex="--ds-muted-foreground"></span>
+                <span data-ratio data-fg="--ds-muted-foreground" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-muted-foreground)">Aa</span>
+                <span class="mono">oklch(0.712 0 0)</span>
+                <span data-hex="--ds-muted-foreground"></span>
+                <span data-ratio data-fg="--ds-muted-foreground" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Tarjeta</h3>
+              <p><code>--ds-card</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-card);color:var(--ds-foreground)">Aa</span>
+                <span class="mono">oklch(0.985 0 0)</span>
+                <span data-hex="--ds-card"></span>
+                <span data-ratio data-fg="--ds-foreground" data-bg="--ds-card" data-min="4.5"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-card);color:var(--ds-foreground)">Aa</span>
+                <span class="mono">oklch(0.21 0 0)</span>
+                <span data-hex="--ds-card"></span>
+                <span data-ratio data-fg="--ds-foreground" data-bg="--ds-card" data-min="4.5"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Botón principal</h3>
+              <p><code>--ds-primary</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-primary);color:var(--ds-primary-foreground)">Aa</span>
+                <span class="mono">oklch(0.141 0 0)</span>
+                <span data-hex="--ds-primary"></span>
+                <span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-primary);color:var(--ds-primary-foreground)">Aa</span>
+                <span class="mono">oklch(0.985 0 0)</span>
+                <span data-hex="--ds-primary"></span>
+                <span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Peligro, botón</h3>
+              <p><code>--ds-destructive</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-destructive);color:var(--ds-destructive-foreground)">Aa</span>
+                <span class="mono">oklch(0.577 0.215 27)</span>
+                <span data-hex="--ds-destructive"></span>
+                <span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-destructive);color:var(--ds-destructive-foreground)">Aa</span>
+                <span class="mono">oklch(0.577 0.215 27)</span>
+                <span data-hex="--ds-destructive"></span>
+                <span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Éxito</h3>
+              <p><code>--ds-success</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-success)">Aa</span>
+                <span class="mono">oklch(0.45 0.1 164)</span>
+                <span data-hex="--ds-success"></span>
+                <span data-ratio data-fg="--ds-success" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-success)">Aa</span>
+                <span class="mono">oklch(0.787 0.104 158)</span>
+                <span data-hex="--ds-success"></span>
+                <span data-ratio data-fg="--ds-success" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Aviso</h3>
+              <p><code>--ds-warning</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-warning)">Aa</span>
+                <span class="mono">oklch(0.47 0.1 76)</span>
+                <span data-hex="--ds-warning"></span>
+                <span data-ratio data-fg="--ds-warning" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-warning)">Aa</span>
+                <span class="mono">oklch(0.781 0.156 72)</span>
+                <span data-hex="--ds-warning"></span>
+                <span data-ratio data-fg="--ds-warning" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Peligro, texto</h3>
+              <p><code>--ds-danger</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-danger)">Aa</span>
+                <span class="mono">oklch(0.505 0.19 27.5)</span>
+                <span data-hex="--ds-danger"></span>
+                <span data-ratio data-fg="--ds-danger" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-danger)">Aa</span>
+                <span class="mono">oklch(0.757 0.146 31)</span>
+                <span data-hex="--ds-danger"></span>
+                <span data-ratio data-fg="--ds-danger" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Info</h3>
+              <p><code>--ds-info</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-info)">Aa</span>
+                <span class="mono">oklch(0.423 0.111 255)</span>
+                <span data-hex="--ds-info"></span>
+                <span data-ratio data-fg="--ds-info" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-info)">Aa</span>
+                <span class="mono">oklch(0.809 0.096 252)</span>
+                <span data-hex="--ds-info"></span>
+                <span data-ratio data-fg="--ds-info" data-bg="--ds-background" data-min="4.5"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Borde de control</h3>
+              <p><code>--ds-border</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-border);color:var(--ds-background)">borde</span>
+                <span class="mono">oklch(0.552 0 0)</span>
+                <span data-hex="--ds-border"></span>
+                <span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-border);color:var(--ds-background)">borde</span>
+                <span class="mono">oklch(0.712 0 0)</span>
+                <span data-hex="--ds-border"></span>
+                <span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3"></span>
+              </div>
+            </article>
+            <article class="token-card">
+              <h3>Foco</h3>
+              <p><code>--ds-ring</code></p>
+              <div class="token-sample" data-theme="light">
+                <p>Claro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-ring)">Aa</span>
+                <span class="mono">oklch(0.141 0 0)</span>
+                <span data-hex="--ds-ring"></span>
+                <span data-ratio data-fg="--ds-ring" data-bg="--ds-background" data-min="3"></span>
+              </div>
+              <div class="token-sample" data-theme="dark">
+                <p>Oscuro</p>
+                <span class="swatch" style="background:var(--ds-background);color:var(--ds-ring)">Aa</span>
+                <span class="mono">oklch(0.985 0 0)</span>
+                <span data-hex="--ds-ring"></span>
+                <span data-ratio data-fg="--ds-ring" data-bg="--ds-background" data-min="3"></span>
+              </div>
+            </article>
+          </div>
+          <h3>Nombres</h3>
+          <p>Cada nombre de la hoja, con su papel. El hex de las tarjetas se calcula al vuelo.</p>
+          <pre class="ds-code"><code>--ds-font-sans            interfaz
+--ds-font-mono            datos y código
+--ds-text-xs              escala, sin papel en esta página
+--ds-text-sm              texto secundario
+--ds-text-base            cuerpo
+--ds-text-md              título de campo y hora de la tabla
+--ds-text-lg              escala, sin papel en esta página
+--ds-text-xl              título de sección
+--ds-text-2xl             título de página en el ejemplo de tipo
+--ds-text-3xl             escala, sin papel en esta página
+--ds-leading-body         interlineado de cuerpo
+--ds-leading-heading      interlineado de título
+--ds-leading-mono         interlineado mono
+--ds-weight-regular       400
+--ds-weight-medium        500
+--ds-weight-semibold      600
+--ds-space-1              0.25 rem
+--ds-space-2              0.5 rem
+--ds-space-3              0.75 rem
+--ds-space-4              1 rem
+--ds-space-5              1.5 rem
+--ds-space-6              2 rem
+--ds-space-8              3 rem
+--ds-space-10             4.5 rem
+--ds-radius               8 px
+--ds-radius-sm            6 px
+--ds-radius-pill          píldora
+--ds-control-height       botón normal, 36 px
+--ds-control-height-sm    botón pequeño, 32 px
+--ds-control-height-lg    botón grande, 44 px
+--ds-target-min           diana mínima, 24 px
+--ds-focus-width          grosor del anillo
+--ds-focus-offset         separación del anillo
+--ds-duration-fast        puntero
+--ds-duration-base        tema y asentamiento
+--ds-duration-slow        declarado, esta página no lo usa
+--ds-ease-out             curva de salida
+--ds-shadow               sombra corta
+--ds-scrim                velo del diálogo
+--ds-measure              medida del párrafo
+--ds-background           lienzo
+--ds-foreground           tinta
+--ds-card                 tarjeta
+--ds-card-foreground      tinta de la tarjeta
+--ds-popover              superficie del diálogo
+--ds-popover-foreground   tinta del diálogo
+--ds-primary              relleno del botón principal
+--ds-primary-hover        puntero y pulsado del principal
+--ds-primary-foreground   tinta del principal
+--ds-secondary            relleno secundario
+--ds-secondary-foreground tinta secundaria
+--ds-muted                relleno apagado
+--ds-muted-foreground     texto suave
+--ds-accent               lavado del puntero
+--ds-accent-foreground    tinta de ese lavado
+--ds-destructive          relleno de borrar
+--ds-destructive-hover    puntero y pulsado de borrar
+--ds-destructive-foreground tinta de borrar
+--ds-border               borde de control
+--ds-input                borde del campo, igual que el de control
+--ds-separator            filete entre regiones
+--ds-ring                 anillo de foco
+--ds-success              texto de éxito
+--ds-success-soft         fondo suave de éxito
+--ds-warning              texto de aviso
+--ds-warning-soft         fondo suave de aviso
+--ds-danger               texto de peligro
+--ds-danger-soft          fondo suave de peligro
+--ds-info                 texto de info
+--ds-info-soft            fondo suave de info</code></pre>
+        </section>
+
+        <section id="tipo">
+          <h2>Tipo</h2>
+          <p>Geist (<code>--ds-font-sans</code>) para la interfaz. Geist Mono (<code>--ds-font-mono</code>) para datos y código. Los pesos en uso son <code>--ds-weight-regular</code>, <code>--ds-weight-medium</code> y <code>--ds-weight-semibold</code>. Escala 1.25. Interlineado de cuerpo 1.5, de título 1.25, de mono 1.45. <code>--ds-text-xs</code>, <code>--ds-text-lg</code> y <code>--ds-text-3xl</code> están en la escala y no tienen papel en esta página.</p>
+          <div class="type-row">
+            <small>--ds-text-2xl<br>LH 1.25</small>
+            <p style="font-size:var(--ds-text-2xl);line-height:var(--ds-leading-heading);font-weight:600;letter-spacing:-0.02em;margin:0">Registro de la ingesta</p>
+          </div>
+          <div class="type-row">
+            <small>--ds-text-xl<br>LH 1.25</small>
+            <p style="font-size:var(--ds-text-xl);line-height:var(--ds-leading-heading);font-weight:600;margin:0">Canal y origen</p>
+          </div>
+          <div class="type-row">
+            <small>--ds-text-md<br>LH 1.25</small>
+            <p style="font-size:var(--ds-text-md);line-height:var(--ds-leading-heading);font-weight:600;margin:0">Nombre del campo</p>
+          </div>
+          <div class="type-row">
+            <small>--ds-text-base<br>LH 1.5</small>
+            <p style="margin:0;max-width:var(--ds-measure)">El cuerpo se lee a 16 px y a línea y media. La medida de un párrafo se queda cerca de 68 caracteres.</p>
+          </div>
+          <div class="type-row">
+            <small>--ds-text-sm<br>LH 1.5</small>
+            <p style="font-size:var(--ds-text-sm);margin:0">Texto secundario, pies y ayudas, en el color suave que ya pasa 4.5:1.</p>
+          </div>
+          <div class="type-row">
+            <small>--ds-font-mono<br>LH 1.45</small>
+            <p class="mono" style="margin:0">ingesta-2026-11-26 · 09:14:02</p>
+          </div>
+          <pre class="ds-code"><code>--ds-leading-body: 1.5;
+--ds-leading-heading: 1.25;
+--ds-leading-mono: 1.45;</code></pre>
+        </section>
+
+        <section id="medida">
+          <h2>Medida</h2>
+          <p>Espacio, radio, sombra y tiempos son los mismos en claro y en oscuro. Hay una sola densidad. Las herramientas densas, como un visor de logs o una terminal, quedan fuera de este catálogo.</p>
+          <h3>Espacio</h3>
+          <p>La escala es 0.25, 0.5, 0.75, 1, 1.5, 2, 3 y 4.5 rem. El relleno de un control puede quedar entre dos pasos de esta misma escala.</p>
+          <ul class="scale">
+            <li><span style="width:var(--ds-space-1)"></span><code>--ds-space-1</code></li>
+            <li><span style="width:var(--ds-space-2)"></span><code>--ds-space-2</code></li>
+            <li><span style="width:var(--ds-space-3)"></span><code>--ds-space-3</code></li>
+            <li><span style="width:var(--ds-space-4)"></span><code>--ds-space-4</code></li>
+            <li><span style="width:var(--ds-space-5)"></span><code>--ds-space-5</code></li>
+            <li><span style="width:var(--ds-space-6)"></span><code>--ds-space-6</code></li>
+            <li><span style="width:var(--ds-space-8)"></span><code>--ds-space-8</code></li>
+            <li><span style="width:var(--ds-space-10)"></span><code>--ds-space-10</code></li>
+          </ul>
+          <h3>Radio</h3>
+          <p>El canto compartido es 8 px (<code>--ds-radius</code>) en botones, campos, fichas, avisos, diálogos y tablas. El de 6 px (<code>--ds-radius-sm</code>) es el enlace de la banda, la tecla y la muestra de color. La píldora (<code>--ds-radius-pill</code>) es la insignia, el selector de tema, el interruptor y los extremos del esqueleto. Botones, campos, fichas y diálogos usan los 8 px.</p>
+          <div class="cluster">
+            <span class="radius-sample">8 px</span>
+            <span class="radius-sample radius-sample--sm">6 px</span>
+            <span class="ds-badge">píldora</span>
+          </div>
+          <h3>Sombra y foco</h3>
+          <p>La ficha se separa del fondo con un borde de 1 px y una sombra corta, <code>--ds-shadow</code>. El diálogo añade el velo <code>--ds-scrim</code> y conserva esa sombra. El anillo de foco mide <code>--ds-focus-width</code> y queda a <code>--ds-focus-offset</code>.</p>
+          <div class="lift">Ficha sobre el lienzo</div>
+          <h3>Tiempo</h3>
+          <p>El puntero usa <code>--ds-duration-fast</code>. El cambio de tema y el asentamiento de un valor usan <code>--ds-duration-base</code> con <code>--ds-ease-out</code>. <code>--ds-duration-slow</code> está declarado y esta página no lo usa. Con movimiento reducido, esas duraciones bajan a 0,01 ms y el giro se para.</p>
+        </section>
+
+        <section id="componentes">
+          <h2>Componentes</h2>
+          <p>Piezas con nombre. El control nativo manda: botón, campo, casilla, lista, diálogo.</p>
+
+          <article class="piece">
+            <h3>Botón</h3>
+            <p>Lanza la acción de la pantalla. El principal va en tinta invertida y borrar lleva el rojo.</p>
+            <ul>
+              <li><strong>Cuándo.</strong> Hay una acción que la pantalla pide ahora. El principal es una. El resto baja de tono.</li>
+              <li><strong>Cuándo no.</strong> Ir a otra vista es un enlace.</li>
+              <li><strong>Alternativa.</strong> Cancelar va en contorno. Una acción secundaria va en secundario o fantasma. Borrar va en el destructivo y, si no se puede deshacer, abre el diálogo.</li>
+            </ul>
+            <div class="cluster">
+              <button type="button" class="ds-button">Principal</button>
+              <button type="button" class="ds-button ds-button--secondary">Secundario</button>
+              <button type="button" class="ds-button ds-button--outline">Contorno</button>
+              <button type="button" class="ds-button ds-button--ghost">Fantasma</button>
+              <button type="button" class="ds-button ds-button--link">Enlace</button>
+              <button type="button" class="ds-button ds-button--destructive">Eliminar</button>
+            </div>
+            <div class="cluster">
+              <button type="button" class="ds-button ds-button--sm">Pequeño</button>
+              <button type="button" class="ds-button">Normal</button>
+              <button type="button" class="ds-button ds-button--lg">Grande</button>
+              <button type="button" class="ds-button ds-button--icon" aria-label="Cerrar">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg>
+              </button>
+            </div>
+            <h4>Estados</h4>
+            <div class="cluster">
+              <button type="button" class="ds-button" tabindex="-1">Reposo</button>
+              <button type="button" class="ds-button is-hover" tabindex="-1">Puntero</button>
+              <button type="button" class="ds-button is-focus" tabindex="-1">Foco</button>
+              <button type="button" class="ds-button" disabled>Desactivado</button>
+              <button type="button" class="ds-button" id="guardando" aria-disabled="true" aria-busy="true">
+                <svg class="spin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" opacity="0.35"></circle><path d="M12 4a8 8 0 0 1 8 8"></path></svg>
+                Guardando…
+              </button>
+            </div>
+            <pre class="ds-code"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
+&lt;button type="button" class="ds-button ds-button--outline"&gt;Cancelar&lt;/button&gt;
+&lt;button type="button" class="ds-button ds-button--destructive"&gt;Eliminar&lt;/button&gt;</code></pre>
+            <p class="keys">Enter y Espacio lo activan. El desactivado sale del tabulador. Guardando… se queda, con aria-disabled y aria-busy, y el clic no hace nada. El pequeño mide 32 px (<code>--ds-control-height-sm</code>), el normal 36 px (<code>--ds-control-height</code>) y el grande 44 px (<code>--ds-control-height-lg</code>).</p>
+          </article>
+
+          <article class="piece">
+            <h3>Campo</h3>
+            <p>Pide un dato en una línea, en un párrafo o en una lista corta.</p>
+            <ul>
+              <li><strong>Cuándo.</strong> El dato es texto corto, un párrafo o una opción de una lista cerrada.</li>
+              <li><strong>Cuándo no.</strong> La confirmación de un borrado va en el diálogo.</li>
+              <li><strong>Alternativa.</strong> Una casilla, un radio o un interruptor, si la respuesta es sí o no. El deslizador, si el dato es un rango.</li>
+            </ul>
+            <div class="stack">
+              <label class="ds-field">
+                <span>Origen</span>
+                <input class="ds-input" type="text" placeholder="Nombre del archivo">
+              </label>
+              <label class="ds-field">
+                <span id="nota-label">Nota</span>
+                <textarea class="ds-textarea" aria-labelledby="nota-label">Una línea de contexto, en mono si es un dato.</textarea>
+              </label>
+              <label class="ds-field">
+                <span>Origen del ejemplo</span>
+                <select class="ds-select">
+                  <option>Archivo local</option>
+                  <option>Red</option>
+                  <option>Terminal</option>
+                </select>
+              </label>
+            </div>
+            <h4>Estados</h4>
+            <div class="stack">
+              <label class="ds-field">
+                <span>Con foco</span>
+                <input class="ds-input is-focus" type="text" value="ingesta" tabindex="-1" autocomplete="off">
+              </label>
+              <label class="ds-field">
+                <span>Origen cerrado</span>
+                <input class="ds-input" type="text" value="teclado" disabled>
+              </label>
+              <form id="ejemplo-nombre" class="stack" novalidate>
+                <div class="ds-field">
+                  <label for="nombre-vacio">Nombre. Obligatorio.</label>
+                  <input id="nombre-vacio" class="ds-input" type="text" value="" aria-invalid="true" aria-describedby="nombre-error" autocomplete="off">
+                  <p id="nombre-error" class="ds-error">El nombre no puede quedar vacío. Escribe uno y vuelve a guardar.</p>
+                </div>
+                <button type="submit" class="ds-button ds-button--sm">Guardar ejemplo</button>
+              </form>
+            </div>
+            <pre class="ds-code"><code>&lt;label class="ds-field"&gt;
+  &lt;span&gt;Origen&lt;/span&gt;
+  &lt;input class="ds-input" type="text"&gt;
+&lt;/label&gt;</code></pre>
+            <p class="keys">Se escribe con el teclado. En la lista, las flechas eligen cuando está abierta. Obligatorio se escribe en la etiqueta. El error se dice con texto, el borde lo repite, y van unidos con aria-describedby y aria-invalid. Si el envío falla, el foco va al primer campo inválido.</p>
+          </article>
+
+          <article class="piece">
+            <h3>Elección</h3>
+            <p>Marca una opción, elige una dentro del grupo, sigue un ajuste o mueve un valor.</p>
+            <ul>
+              <li><strong>Cuándo.</strong> La respuesta ya está en la pantalla y no hace falta escribirla.</li>
+              <li><strong>Cuándo no.</strong> Un dato libre va en un campo. Una sola opción es una casilla.</li>
+              <li><strong>Alternativa.</strong> El desplegable, si la lista es larga y cerrada. El campo, si hay que escribir el dato.</li>
+            </ul>
+            <div class="stack">
+              <label class="ds-check"><input type="checkbox" checked> Conservar el original</label>
+              <label class="ds-radio"><input type="radio" name="vista" checked> Lista</label>
+              <label class="ds-radio"><input type="radio" name="vista"> Detalle</label>
+              <label class="ds-switch"><input type="checkbox" role="switch"> Seguir al sistema</label>
+              <label class="ds-slider">
+                <span>Brillo <output id="brillo">60%</output></span>
+                <input id="brillo-rango" type="range" min="0" max="100" value="60">
+              </label>
+            </div>
+            <h4>Estados</h4>
+            <div class="stack">
+              <label class="ds-check"><input class="is-focus" type="checkbox" checked tabindex="-1"> Casilla con foco</label>
+              <label class="ds-check"><input type="checkbox" disabled> Casilla desactivada</label>
+              <label class="ds-radio"><input type="radio" name="vista-fija" disabled> Radio desactivado</label>
+              <label class="ds-switch"><input type="checkbox" role="switch" disabled> Interruptor desactivado</label>
+              <label class="ds-slider">
+                <span>Brillo desactivado <output>60%</output></span>
+                <input type="range" min="0" max="100" value="60" disabled>
+              </label>
+            </div>
+            <pre class="ds-code"><code>&lt;label class="ds-check"&gt;&lt;input type="checkbox"&gt; Conservar el original&lt;/label&gt;</code></pre>
+            <p class="keys">Espacio marca la casilla y el interruptor. Las flechas mueven el grupo de radios y el deslizador.</p>
+          </article>
+
+          <article class="piece">
+            <h3>Insignia y aviso</h3>
+            <p>Resume un estado con una palabra. El aviso lo explica en una frase.</p>
+            <ul>
+              <li><strong>Cuándo.</strong> La insignia cabe en una palabra. El aviso se lee en el sitio y cabe en una frase.</li>
+              <li><strong>Cuándo no.</strong> Pulsar es un botón. Confirmar un gesto que ya terminó es el aviso breve.</li>
+              <li><strong>Alternativa.</strong> El punto con palabra, en una fila de tabla. El aviso breve, si el mensaje puede salir de la vista.</li>
+            </ul>
+            <div class="cluster">
+              <span class="ds-badge">neutro</span>
+              <span class="ds-badge ds-badge--success">éxito</span>
+              <span class="ds-badge ds-badge--warning">aviso</span>
+              <span class="ds-badge ds-badge--danger">peligro</span>
+              <span class="ds-badge ds-badge--info">info</span>
+            </div>
+            <h4>Estados</h4>
+            <div class="stack">
+              <div class="ds-alert ds-alert--success" role="status"><strong>Guardado.</strong><p>El registro ya está en la lista.</p></div>
+              <div class="ds-alert ds-alert--warning"><strong>Fuente tardía.</strong><p>Llegó fuera de la ventana prevista.</p></div>
+              <div class="ds-alert ds-alert--danger" role="alert"><strong>Firma no coincide.</strong><p>La firma del ejemplo no cuadra con el registro.</p></div>
+              <div class="ds-alert ds-alert--info"><strong>Ejemplo.</strong><p>Estos avisos son un ejemplo de esta página.</p></div>
+            </div>
+            <pre class="ds-code"><code>&lt;span class="ds-badge ds-badge--success"&gt;éxito&lt;/span&gt;
+&lt;div class="ds-alert ds-alert--danger" role="alert"&gt;
+  &lt;strong&gt;Firma no coincide.&lt;/strong&gt;
+  &lt;p&gt;La firma del ejemplo no cuadra con el registro.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p class="keys">Se leen en el sitio. El tabulador sigue hacia el siguiente control. El color va con la palabra. El aviso de peligro usa role alert. El de éxito usa role status.</p>
+          </article>
+
+          <article class="piece">
+            <h3>Ficha, tabla y pestañas</h3>
+            <p>La ficha resume un registro, la tabla compara filas y las pestañas cambian la vista en la misma página.</p>
+            <ul>
+              <li><strong>Cuándo.</strong> La ficha resume un registro. La tabla compara filas del mismo tipo. Las pestañas cambian la vista sin dejar la página.</li>
+              <li><strong>Cuándo no.</strong> Un detalle que cabe en la columna se queda aquí. Con una sola vista, la página sigue sin pestañas.</li>
+              <li><strong>Alternativa.</strong> El cajón, si el detalle es largo y se lee al borde. El vacío, si la tabla no tiene filas.</li>
+            </ul>
+          <article class="ds-card">
+            <h3>ingesta-2026-11-26</h3>
+            <p>Tres líneas, un origen, sin red. Ejemplo de ficha.</p>
+            <button type="button" class="ds-button ds-button--sm">Abrir</button>
+          </article>
+          <div class="scroll" role="region" tabindex="0" aria-label="Tabla de ejemplo, se desplaza de lado">
+            <table class="ds-table">
+              <caption>Ejemplo de tabla, con filas inventadas.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Hora</th>
+                  <th scope="col">Origen</th>
+                  <th scope="col">Nivel</th>
+                  <th scope="col">Mensaje</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">09:14:02</td>
+                  <td>teclado</td>
+                  <td><span class="ds-status"><span class="dot" aria-hidden="true"></span> éxito</span></td>
+                  <td>Canal abierto</td>
+                </tr>
+                <tr>
+                  <td class="mono">09:14:11</td>
+                  <td>ingesta</td>
+                  <td><span class="ds-status"><span class="dot dot--warning" aria-hidden="true"></span> aviso</span></td>
+                  <td>Fuente tardía</td>
+                </tr>
+                <tr>
+                  <td class="mono">09:14:20</td>
+                  <td>reglas</td>
+                  <td><span class="ds-status"><span class="dot dot--danger" aria-hidden="true"></span> peligro</span></td>
+                  <td>Firma no coincide</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ds-tabs">
+            <div role="tablist" aria-label="Vista del ejemplo">
+              <button type="button" role="tab" id="tab-lista" aria-controls="panel-lista" aria-selected="true">Lista</button>
+              <button type="button" role="tab" id="tab-detalle" aria-controls="panel-detalle" aria-selected="false" tabindex="-1">Detalle</button>
+            </div>
+            <div role="tabpanel" id="panel-lista" aria-labelledby="tab-lista">
+              <p>Tres filas. La lista es el sitio de partida.</p>
+            </div>
+            <div role="tabpanel" id="panel-detalle" aria-labelledby="tab-detalle" hidden>
+              <p>El detalle cabe en una columna de 68 caracteres y sigue en esta misma página.</p>
+            </div>
+          </div>
+            <h4>Estados</h4>
+            <p>La pestaña elegida lleva un borde inferior de 2 px. La otra queda en el texto suave.</p>
+            <pre class="ds-code"><code>&lt;article class="ds-card"&gt;
+  &lt;h3&gt;ingesta-2026-11-26&lt;/h3&gt;
+  &lt;p&gt;Ejemplo de ficha.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+            <p class="keys">En las pestañas, flecha izquierda, flecha derecha, Inicio y Fin abren el panel al momento, porque Lista y Detalle ya están aquí. Si el panel tuviera que cargar datos, la flecha solo movería el foco y Enter lo abriría. La tabla está en una región con foco y se desplaza de lado si no cabe. La pestaña elegida lleva aria-selected.</p>
+          </article>
+
+          <article class="piece">
+            <h3>Diálogo, cajón y aviso breve</h3>
+            <p>El diálogo pide confirmación, el cajón muestra un detalle al borde y el aviso breve confirma lo que acaba de pasar.</p>
+            <ul>
+              <li><strong>Cuándo.</strong> El diálogo confirma o pide un dato corto. El cajón enseña un detalle largo al borde. El aviso breve confirma un gesto que ya terminó.</li>
+              <li><strong>Cuándo no.</strong> Un texto largo va en el cajón o en la página. El borrado va en el diálogo. Un error para corregir en el sitio va en el aviso de la página.</li>
+              <li><strong>Alternativa.</strong> El aviso en la página, si hay que leerlo ahí. El campo, si el dato no cabe en el diálogo.</li>
+            </ul>
+            <div class="cluster">
+              <button type="button" class="ds-button ds-button--outline" id="abrir-dialogo">Abrir diálogo</button>
+              <button type="button" class="ds-button ds-button--outline" id="abrir-cajon">Abrir cajón</button>
+              <button type="button" class="ds-button ds-button--secondary" id="mostrar-aviso">Mostrar aviso</button>
+            </div>
+            <h4>Estados</h4>
+            <p>Cerrado, el disparador espera. Abierto, el diálogo tapa la página y el cajón se pega al borde derecho.</p>
+            <pre class="ds-code"><code>&lt;dialog&gt;
+  &lt;h2&gt;Eliminar registro&lt;/h2&gt;
+  &lt;p&gt;Se quita el ejemplo «ingesta-2026-11-26».&lt;/p&gt;
+  &lt;button type="button" class="ds-button ds-button--destructive"&gt;Eliminar&lt;/button&gt;
+  &lt;button type="button" class="ds-button ds-button--outline"&gt;Cancelar&lt;/button&gt;
+&lt;/dialog&gt;</code></pre>
+            <p class="keys">Escape cierra el diálogo y el cajón, y el foco se queda dentro hasta entonces. Al cerrar, el foco vuelve al disparador. El aviso de éxito se cierra solo a los 6 s, se pausa si el puntero o el foco están encima, y también se cierra con su botón. Un error se queda hasta cerrarlo. Dentro solo cabe un aviso que se pueda perder. El aviso usa role status.</p>
+            <dialog id="dialogo" aria-labelledby="dialogo-titulo">
+              <h2 id="dialogo-titulo">Eliminar registro</h2>
+              <p>Se quita el ejemplo «ingesta-2026-11-26», que solo vive en esta página.</p>
+              <div class="cluster">
+                <button type="button" class="ds-button ds-button--destructive" id="confirmar-dialogo">Eliminar</button>
+                <button type="button" class="ds-button ds-button--outline" id="cerrar-dialogo">Cancelar</button>
+              </div>
+            </dialog>
+            <dialog id="cajon" class="sheet" aria-labelledby="cajon-titulo">
+              <h2 id="cajon-titulo">Detalle</h2>
+              <p>El cajón usa el mismo diálogo nativo, pegado al borde. Escape lo cierra.</p>
+              <button type="button" class="ds-button" id="cerrar-cajon">Cerrar</button>
+            </dialog>
+          </article>
+
+          <article class="piece">
+            <h3>Vacío, carga, código y tecla</h3>
+            <p>El vacío dice que la lista espera la primera fila. La carga tiene un nombre. El código y la tecla enseñan un dato o un atajo.</p>
+            <ul>
+              <li><strong>Cuándo.</strong> La lista no tiene filas, el listado todavía no llega, o hay que enseñar un dato o un atajo.</li>
+              <li><strong>Cuándo no.</strong> Un fallo va en el aviso de peligro. La carga es el esqueleto con su nombre. La tecla se muestra.</li>
+              <li><strong>Alternativa.</strong> El aviso de peligro, si algo falló. El esqueleto, solo mientras el listado no ha llegado.</li>
+            </ul>
+            <div class="ds-empty">
+              <h3>No hay registros en este origen</h3>
+              <p>Cuando llegue el primero, aparecerá en la lista. Hasta entonces el filtro espera la primera fila.</p>
+              <button type="button" class="ds-button">Crear registro</button>
+            </div>
+            <div id="esqueleto" aria-busy="true" aria-describedby="cargando">
+              <span class="ds-skeleton"></span>
+              <span class="ds-skeleton"></span>
+              <span class="ds-skeleton"></span>
+              <span id="cargando" class="vh">Cargando el listado</span>
+            </div>
+            <p class="keyline"><kbd class="ds-kbd">Ctrl</kbd> <kbd class="ds-kbd">K</kbd> <span class="note">Ejemplo de tecla, mostrado como componente.</span></p>
+            <h4>Estados</h4>
+            <p>Vacío es la lista sin filas. La carga es el listado que aún no llega.</p>
+            <pre class="ds-code"><code>&lt;div class="ds-empty"&gt;
+  &lt;h3&gt;No hay registros en este origen&lt;/h3&gt;
+  &lt;p&gt;Cuando llegue el primero, aparecerá en la lista.&lt;/p&gt;
+  &lt;button type="button" class="ds-button"&gt;Crear registro&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            <p class="keys">La tecla se muestra en mono, como el atajo que representa. La carga lleva aria-busy y un nombre que el lector anuncia.</p>
+          </article>
+        </section>
+
+        <section id="patrones">
+          <h2>Patrones</h2>
+          <p>Cada patrón junta piezas de Componentes. El ejemplar de Empieza es la tabla de ingesta. El formulario corto está en Campo.</p>
+          <ul>
+            <li><strong>Formulario corto.</strong> Un campo, un principal y cancelar en contorno. El principal es uno.</li>
+            <li><strong>Confirmar un borrado.</strong> El diálogo nombra el registro. Eliminar va en destructivo. Cancelar cierra. El diálogo vivo está en Componentes.</li>
+            <li><strong>Lista.</strong> Sin filas, el vacío. Mientras llega, la carga. Con filas, cada estado lleva su palabra. La tabla de Componentes es el ejemplo.</li>
+            <li><strong>Resultado.</strong> El aviso se queda en el sitio si hay que leerlo ahí. El aviso breve confirma un gesto que ya terminó. Sale con «Mostrar aviso».</li>
+          </ul>
+        </section>
+
+        <section id="escribir">
+          <h2>Escribir</h2>
+          <p>El texto es parte de la pieza. Se escribe en español, en frase corta, con la mayúscula de una frase.</p>
+          <ul>
+            <li><strong>Botón.</strong> Un verbo: Guardar, Cancelar, Eliminar. El icono es el trazo de esa pieza. El de icono lleva nombre accesible.</li>
+            <li><strong>Campo.</strong> La etiqueta nombra el dato. El error dice qué falla y qué hacer. El color de peligro repite el texto.</li>
+            <li><strong>Elección.</strong> La etiqueta es la opción. Los radios de un grupo comparten nombre.</li>
+            <li><strong>Estado.</strong> Una palabra: éxito, aviso, peligro, info. Si hace falta una frase, el aviso abre con el hecho.</li>
+            <li><strong>Ficha.</strong> Lleva el nombre del registro. La tabla nombra cada columna. La pestaña nombra la vista.</li>
+            <li><strong>Vacío.</strong> Dice qué falta y ofrece el siguiente paso. La carga nombra el listado.</li>
+            <li><strong>Borrar.</strong> El diálogo nombra el objeto. El botón dice Eliminar. Cancelar cierra y deja el registro como está.</li>
+          </ul>
+        </section>
+
+        <section id="aplicar">
+          <h2>Aplicar</h2>
+          <p>Esta carpeta publica la CSS. Un navegador y un visor embebido la usan tal cual. Enlaza las dos hojas, en este orden.</p>
+          <pre class="ds-code"><code>&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="catalog.css"&gt;</code></pre>
+          <p>Los motores mínimos son color OKLCH y <code>&lt;dialog&gt;</code>. Si el visor no pinta el color o no abre el diálogo, esta hoja no le vale. El hex de reserva queda para ese caso. Zen y Chromium, en esta máquina, pintan el color y abren el diálogo.</p>
+          <p><code>data-theme</code> vale <code>light</code> o <code>dark</code>. Sistema se resuelve a uno de esos dos al cargar, sin destello, con un script en línea previo al primer frame. La elección queda guardada como instrumento-theme. <code>make check</code> vigila que el hash de ese script siga en <code>vercel.json</code>.</p>
+          <pre class="ds-code"><code>.panel {
+  background: var(--ds-card);
+  color: var(--ds-card-foreground);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+}</code></pre>
+          <p>Ese borde es el de control, <code>--ds-border</code>. El filete entre regiones es <code>--ds-separator</code> y no sustituye al borde de una ficha.</p>
+          <h3>Madurez</h3>
+          <p>Esta carpeta es el catálogo. La versión se publica cuando una app consuma estas hojas. La mantiene una persona. Una pieza nueva entra cuando una pantalla de la flota la necesita.</p>
+          <p>Si una pieza se retira, esta página nombra la sustituta antes de quitar la clase. Las piezas de hoy siguen todas vigentes.</p>
+        </section>
+
+        <section id="accesibilidad">
+          <h2>Accesibilidad</h2>
+          <p>La barra es WCAG 2.2 AA, la misma de EN 301 549 que ya usa iLutex.</p>
+          <ul>
+            <li>Texto normal 4.5:1. Texto grande 3:1. Borde de control y foco 3:1.</li>
+            <li>El ratio se calcula en sRGB aunque el token esté en OKLCH.</li>
+            <li>Diana mínima 24 px (<code>--ds-target-min</code>). El anillo de foco mide 2 px y queda separado 2 px. Es un outline, y en alto contraste forzado pasa a Highlight.</li>
+            <li>Idioma de la página: español.</li>
+            <li>Los tiempos y el movimiento reducido están en Medida.</li>
+            <li>El tema del sistema se actualiza en caliente si la elección es sistema.</li>
+          </ul>
+          <p class="note">Comprueba los pares con <code>node scripts/contrast.mjs</code>. Si un par no llega, el script sale con error.</p>
+        </section>
+
+        <section id="glosario">
+          <h2>Glosario</h2>
+          <p>Los nombres que usa esta página.</p>
+          <dl class="glossary">
+            <dt>Token</dt>
+            <dd>Decisión con nombre. <code>--ds-foreground</code> es la tinta. El tema cambia el valor y el nombre se queda.</dd>
+            <dt>Tema</dt>
+            <dd>Claro, oscuro o sistema. El sistema se resuelve a uno de los dos al cargar, y la página pinta ese desde el primer frame.</dd>
+            <dt>Pieza</dt>
+            <dd>Botón, campo, diálogo y el resto. Cada una trae variantes, estados y teclado.</dd>
+            <dt>Variante</dt>
+            <dd>Una forma prevista de la pieza: principal, secundario, contorno, fantasma, enlace o destructivo. También el tamaño.</dd>
+            <dt>Estado</dt>
+            <dd>Reposo, puntero, foco, desactivado, cargando o error.</dd>
+            <dt>Patrón</dt>
+            <dd>Varias piezas juntas para un caso: formulario corto, borrado, lista o resultado.</dd>
+            <dt>Tinta invertida</dt>
+            <dd>El botón principal pinta el fondo con la tinta y la etiqueta con el lienzo.</dd>
+            <dt>Lienzo</dt>
+            <dd>El fondo de la página, <code>--ds-background</code>. La tarjeta se sienta un paso por encima.</dd>
+            <dt>Filete</dt>
+            <dd>La línea que separa regiones, <code>--ds-separator</code>. Puede quedar por debajo de 3:1. El borde de un control es otro token.</dd>
+            <dt>Velo</dt>
+            <dd>La capa oscura detrás del diálogo, <code>--ds-scrim</code>. La sombra de la ficha sigue siendo la misma.</dd>
+            <dt>Banda</dt>
+            <dd>La fila de destinos que queda bajo la cabecera: Empieza, Principios y el resto.</dd>
+            <dt>Cajón</dt>
+            <dd>El diálogo pegado al borde, para un detalle largo.</dd>
+            <dt>Ficha</dt>
+            <dd>La tarjeta que resume un registro. Lleva el borde de control. El filete separa regiones.</dd>
+            <dt>Cromo</dt>
+            <dd>El marco neutro de la interfaz: cabecera, banda y bordes. En color, croma es la intensidad OKLCH.</dd>
+          </dl>
+        </section>
+      </main>
+    </div>
+
+  <div id="aviso" class="ds-toast" role="status" aria-live="polite" hidden>
+    <span>Registro guardado. Es un ejemplo de esta página.</span>
+    <button type="button" id="cerrar-aviso">Cerrar</button>
+  </div>
+  <script src="catalog.js"></script>
+</body>
+</html>

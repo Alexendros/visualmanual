@@ -1,0 +1,505 @@
+---
+name: Instrumento
+description: "Night instrument. Chroma-0 neutrals, inverted ink, shadcn grammar."
+colors:
+  # Unprefixed keys are the night field, the reference. light-* keys are the day field.
+  # Destructive is the same OKLCH in both themes and is listed once.
+  background: "oklch(0.141 0 0)"
+  foreground: "oklch(0.985 0 0)"
+  card: "oklch(0.21 0 0)"
+  card-foreground: "oklch(0.985 0 0)"
+  popover: "oklch(0.21 0 0)"
+  popover-foreground: "oklch(0.985 0 0)"
+  primary: "oklch(0.985 0 0)"
+  primary-hover: "oklch(0.85 0 0)"
+  primary-foreground: "oklch(0.141 0 0)"
+  secondary: "oklch(0.274 0 0)"
+  secondary-foreground: "oklch(0.985 0 0)"
+  muted: "oklch(0.274 0 0)"
+  muted-foreground: "oklch(0.712 0 0)"
+  accent: "oklch(0.32 0 0)"
+  accent-foreground: "oklch(0.985 0 0)"
+  border: "oklch(0.712 0 0)"
+  input: "oklch(0.712 0 0)"
+  separator: "oklch(0.32 0 0)"
+  ring: "oklch(0.985 0 0)"
+  destructive: "oklch(0.577 0.215 27)"
+  destructive-hover: "oklch(0.48 0.18 27)"
+  destructive-foreground: "oklch(0.985 0 0)"
+  success: "oklch(0.787 0.104 158)"
+  success-soft: "oklch(0.28 0.04 158)"
+  warning: "oklch(0.781 0.156 72)"
+  warning-soft: "oklch(0.3 0.05 72)"
+  danger: "oklch(0.757 0.146 31)"
+  danger-soft: "oklch(0.3 0.05 31)"
+  info: "oklch(0.809 0.096 252)"
+  info-soft: "oklch(0.28 0.04 252)"
+  light-background: "oklch(1 0 0)"
+  light-foreground: "oklch(0.141 0 0)"
+  light-card: "oklch(0.985 0 0)"
+  light-card-foreground: "oklch(0.141 0 0)"
+  light-popover: "oklch(1 0 0)"
+  light-popover-foreground: "oklch(0.141 0 0)"
+  light-primary: "oklch(0.141 0 0)"
+  light-primary-hover: "oklch(0.28 0 0)"
+  light-primary-foreground: "oklch(0.985 0 0)"
+  light-secondary: "oklch(0.967 0 0)"
+  light-secondary-foreground: "oklch(0.141 0 0)"
+  light-muted: "oklch(0.967 0 0)"
+  light-muted-foreground: "oklch(0.442 0 0)"
+  light-accent: "oklch(0.94 0 0)"
+  light-accent-foreground: "oklch(0.141 0 0)"
+  light-border: "oklch(0.552 0 0)"
+  light-input: "oklch(0.552 0 0)"
+  light-separator: "oklch(0.92 0 0)"
+  light-ring: "oklch(0.141 0 0)"
+  light-success: "oklch(0.45 0.1 164)"
+  light-success-soft: "oklch(0.96 0.02 164)"
+  light-warning: "oklch(0.47 0.1 76)"
+  light-warning-soft: "oklch(0.96 0.03 76)"
+  light-danger: "oklch(0.505 0.19 27.5)"
+  light-danger-soft: "oklch(0.96 0.02 27)"
+  light-info: "oklch(0.423 0.111 255)"
+  light-info-soft: "oklch(0.96 0.02 255)"
+typography:
+  xs:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "0.64rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  sm:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  body:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    fontFeature: "tabular-nums"
+  label:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 500
+    lineHeight: 1.5
+  control:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1
+  title:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  lg:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "1.563rem"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "1.953rem"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  display:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "2.441rem"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  display-xl:
+    fontFamily: "Geist, system-ui, sans-serif"
+    fontSize: "3.052rem"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  mono:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "0.92em"
+    fontWeight: 400
+    lineHeight: 1.45
+rounded:
+  sm: "0.375rem"
+  md: "0.5rem"
+  pill: "999px"
+spacing:
+  space-1: "0.25rem"
+  space-2: "0.5rem"
+  space-3: "0.75rem"
+  space-4: "1rem"
+  space-5: "1.5rem"
+  space-6: "2rem"
+  space-8: "3rem"
+  space-10: "4.5rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+    textColor: "{colors.primary-foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-secondary:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.secondary-foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-secondary-hover:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.secondary-foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-outline-hover:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-ghost-hover:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-link:
+    backgroundColor: "transparent"
+    textColor: "{colors.foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0"
+    height: "1.5rem"
+  button-link-hover:
+    backgroundColor: "transparent"
+    textColor: "{colors.foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0"
+    height: "1.5rem"
+  button-destructive:
+    backgroundColor: "{colors.destructive}"
+    textColor: "{colors.destructive-foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-destructive-hover:
+    backgroundColor: "{colors.destructive-hover}"
+    textColor: "{colors.destructive-foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 0.9rem"
+    height: "2.25rem"
+  button-sm:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    padding: "0 0.7rem"
+    height: "2rem"
+  button-lg:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0 1.15rem"
+    height: "2.75rem"
+  button-icon:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    typography: "{typography.control}"
+    rounded: "{rounded.md}"
+    padding: "0"
+    height: "2.25rem"
+    width: "2.25rem"
+  input:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: "0 0.75rem"
+    height: "2.25rem"
+  badge:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.secondary-foreground}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 0.6rem"
+    height: "1.5rem"
+  badge-success:
+    backgroundColor: "{colors.success-soft}"
+    textColor: "{colors.success}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 0.6rem"
+    height: "1.5rem"
+  badge-warning:
+    backgroundColor: "{colors.warning-soft}"
+    textColor: "{colors.warning}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 0.6rem"
+    height: "1.5rem"
+  badge-danger:
+    backgroundColor: "{colors.danger-soft}"
+    textColor: "{colors.danger}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 0.6rem"
+    height: "1.5rem"
+  badge-info:
+    backgroundColor: "{colors.info-soft}"
+    textColor: "{colors.info}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0 0.6rem"
+    height: "1.5rem"
+  card:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.md}"
+    padding: "1.5rem"
+---
+
+# Design System: Instrumento
+
+## Overview
+
+**Creative North Star: "Instrumento"**
+
+Instrumento is a night tool for building interfaces, not a brand campaign. The pinned line is «Instrumento, con el oficio de los productos de SpaceXAI y la gramática de shadcn.» The craft is the working surface of those products. The grammar is the component set: a primary action, a quiet secondary, an outline, a ghost, a link, and a destructive action, with fields, badges, and cards that behave the same way in every theme.
+
+The field is neutral and chroma 0. Primary is inverted ink, not a hue, and there is no brand accent. Dark is the reference field. The default follows the operating system, and claro, oscuro, or sistema can be forced. The first paint uses the resolved theme. Chromatic color is reserved for éxito, aviso, peligro, and info, and for the destructive action. Depth is the card sitting on the canvas, plus one short shadow. The same CSS paints a browser and an embedded webview. Labels are Spanish.
+
+Rejected, and not available as alternatives: cream paper, the hard print shadow, Adwaita as the target look, and a SpaceX marketing costume (photography, billboard uppercase, a pure #000 canvas). GTK and the terminal are later translations. They are not components of this sheet.
+
+**Key Characteristics:**
+
+- Night tool. Dark is the reference field. The default follows the OS.
+- Neutrals are chroma 0. Primary is inverted ink, not a hue. No brand accent.
+- Chromatic color only for éxito, aviso, peligro, and info, plus the destructive action.
+- Self-hosted Geist and Geist Mono. One modular 1.25 scale. One density. Measure 68ch.
+- Radius 8px on controls and cards. One shadow, 0 1px 2px. Depth is the card on the canvas.
+- WCAG 2.2 AA, measured in sRGB. OKLCH stays the color source.
+
+## Colors
+
+The palette is a chroma-0 instrument. Unprefixed keys are the night field. `light-` keys are the day field. The live sheet uses one name per role and swaps the value with the theme. Without a theme attribute, `:root` holds the day field. The page resolves system, claro, or oscuro before first paint. Dark remains the reference. Hex figures below are measured sRGB beside the source, not a second source. APCA does not decide.
+
+### Primary
+
+- **Inverted ink** (`oklch(0.985 0 0)` at night, `oklch(0.141 0 0)` by day): the primary action. Night ink on that button is `oklch(0.141 0 0)`; day label ink is `oklch(0.985 0 0)`. Hover is `oklch(0.85 0 0)` at night and `oklch(0.28 0 0)` by day. Not a hue.
+- Measured sRGB for the ink pair: `#090909` on `#ffffff` is 19.89:1. `#fafafa` on `#090909` is 19.05:1.
+
+### Neutral
+
+- **Night canvas** (`oklch(0.141 0 0)`): the reference ground. Day canvas is `oklch(1 0 0)`.
+- **Near-white ink** (`oklch(0.985 0 0)`): text and icons on the night field. Day ink is `oklch(0.141 0 0)`.
+- **Raised panel** (`oklch(0.21 0 0)`): cards, popovers, and the dialog on the night field. Day card is `oklch(0.985 0 0)`. Day popover is `oklch(1 0 0)`. Card text uses the foreground ink. `card-foreground` matches that ink and the card does not paint a second color.
+- **Night fill** (`oklch(0.274 0 0)`): secondary button and muted surface at night. Day fill is `oklch(0.967 0 0)`.
+- **Quiet ink** (`oklch(0.712 0 0)` at night, `oklch(0.442 0 0)` by day): secondary text, placeholders, captions. It is not a lighter fashion gray.
+- **Hover wash** (`oklch(0.32 0 0)` at night, `oklch(0.94 0 0)` by day): the hover surface on secondary, outline, and ghost. It is not a brand accent. `accent-foreground` matches the field ink and hover does not reassign the label to it.
+- **Control edge** (`oklch(0.712 0 0)` at night, `oklch(0.552 0 0)` by day): borders of controls, inputs, outline buttons, and the secondary button. The input token equals the border token. Measured sRGB: `#727272` on white is 4.81:1. `#a2a2a2` on `#090909` is 7.78:1.
+- **Quiet hairline** (`oklch(0.32 0 0)` at night, `oklch(0.92 0 0)` by day): the separator between regions and table rows. It may sit under 3:1. It must not be the only edge of a control.
+- **Focus ink** (`oklch(0.985 0 0)` at night, `oklch(0.141 0 0)` by day): the focus ring. It is the current ink, not a colored glow.
+- Selection swaps ink and canvas.
+
+### Status
+
+Chroma lives here and nowhere else.
+
+- **Destructive** (`oklch(0.577 0.215 27)`, hover `oklch(0.48 0.18 27)`, label `oklch(0.985 0 0)`): the destructive button, both themes. Measured sRGB: `#fafafa` on `#dc2627` is 4.63:1. This is the button fill, not the status text.
+- **Éxito** (night `oklch(0.787 0.104 158)`, day `oklch(0.45 0.1 164)`): success text and the status dot. The soft wash is night `oklch(0.28 0.04 158)`, day `oklch(0.96 0.02 164)`.
+- **Aviso** (night `oklch(0.781 0.156 72)`, day `oklch(0.47 0.1 76)`): warning. Soft wash night `oklch(0.3 0.05 72)`, day `oklch(0.96 0.03 76)`.
+- **Peligro** (night `oklch(0.757 0.146 31)`, day `oklch(0.505 0.19 27.5)`): danger text, the invalid field edge, and the error message. Not the same token as the destructive button. Soft wash night `oklch(0.3 0.05 31)`, day `oklch(0.96 0.02 27)`.
+- **Info** (night `oklch(0.809 0.096 252)`, day `oklch(0.423 0.111 255)`): information. Soft wash night `oklch(0.28 0.04 252)`, day `oklch(0.96 0.02 255)`.
+
+### Named Rules
+
+**The Inverted Ink Rule.** Primary is not a hue. On the night field it is near-white ink, oklch(0.985 0 0), on night ink. On the day field it is night ink, oklch(0.141 0 0), on near-white. No brand accent sits beside it.
+
+**The State Color Rule.** Neutrals stay at chroma 0. Chroma is allowed only for éxito, aviso, peligro, and info, and for the destructive action. The color is never the only signal. The word is always there.
+
+**The Three-to-One Edge Rule.** A control border meets 3:1 against its ground. The separator may be quieter and must not be the only edge of a control. The secondary button uses the border token as its edge. Skeleton bars are block boxes painted with that same border token.
+
+## Typography
+
+**Display Font:** Geist (with system-ui, sans-serif)
+**Body Font:** Geist (with system-ui, sans-serif)
+**Label/Mono Font:** Geist Mono (with ui-monospace, monospace)
+
+**Character:** One working sans and one mono, both self-hosted variable files (weight axis 100–900, `font-display: swap`). The weights in use are 400, 500, and 600. Headings are semibold and slightly tight. They are never billboard uppercase. Mono is for data, code, and keys. Tabular figures are on for the sans.
+
+The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. Body line-height is 1.5. Heading line-height is 1.25. Mono line-height is 1.45.
+
+### Hierarchy
+
+- **Display** (600, 2.441rem, line-height 1.25, letter-spacing -0.02em): the page title.
+- **Headline** (600, 1.953rem, 1.25, -0.02em): the section title.
+- **Title** (600, 1.25rem, 1.25, -0.02em): the subsection and the card title.
+- **Body** (400, 1rem, 1.5): running text, held to 68ch.
+- **Label** (500, 0.8rem, 1.5): field labels, badges, secondary copy, and captions. A table header at this size is semibold (600).
+- **Mono** (400, 0.92em, 1.45): data, code, and keys, in Geist Mono.
+- **Unassigned ramp steps:** 0.64rem, 1.563rem, and 3.052rem are on the scale and have no role on the catalog page. They stay on the ramp. They do not invent a display poster size.
+
+### Named Rules
+
+**The One Face Rule.** UI text is self-hosted Geist, with system-ui, sans-serif as the fallback. Data, code, and keys are self-hosted Geist Mono, with ui-monospace, monospace as the fallback. Do not swap either face. Weights in use are 400, 500, and 600.
+
+**The Measure Rule.** Body copy stays within 68ch, at 1rem and line-height 1.5. Headings use line-height 1.25 and letter-spacing -0.02em. Mono uses line-height 1.45. There is one density.
+
+## Layout
+
+The page is a sticky header (4rem) and, under it, a sticky band of destinations, then one reading column capped at 76rem. The band stays under the header at every width. The heading gap and the component blocks use the 4.5rem, 3rem, and 2rem steps divided by 0.6, so the page sits more open than the base scale. At 800px the column padding tightens.
+
+The destinations are Empieza, Principios, Color, Tipo, Medida, Componentes, Patrones, Escribir, Aplicar, Accesibilidad, and Glosario. Each component carries its states and the keys that operate it. There is no separate states section. Color tokens are cards in three columns. Each card shows the day sample and the night sample. At 800px each card is full width.
+
+The spacing scale is 0.25, 0.5, 0.75, 1, 1.5, 2, 3, and 4.5 rem. Component padding may sit between those steps. It does not add new scale tokens. Clusters wrap on a 0.5rem gap. There is one density. No compact mode.
+
+The first paint uses the theme already resolved from the stored choice or the operating system, so the canvas does not flash from one field to the other.
+
+### Named Rules
+
+**The One Sheet Rule.** The same CSS paints a browser and an embedded webview. There is no second grid and no second density. GTK and the terminal are later translations, not components here.
+
+## Elevation & Depth
+
+Depth is tonal. The card, the specimen, and the dialog sit one step off the canvas, with a 1px edge and one short shadow. The shadow does not lift the control on hover. Flat regions, the header, and the rail stay on the canvas. A dialog adds a scrim, not a second shadow. The toast is inverted ink, the foreground color used as its ground, and it carries the same short shadow.
+
+### Shadow Vocabulary
+
+- **Day hairline** (`box-shadow: 0 1px 2px oklch(0.141 0 0 / 0.06)`): cards, specimens, and dialogs on the day field.
+- **Night hairline** (`box-shadow: 0 1px 2px oklch(0 0 0 / 0.4)`): the same shadow on the night field.
+- **Scrim** (`--ds-scrim`, `oklch(0 0 0 / 0.55)`): the dialog backdrop only. Not a drop shadow.
+
+### Named Rules
+
+**The Card Step Rule.** Depth is tonal: the card sits one step off the canvas, with a hairline edge and one shadow, 0 1px 2px. Day shadow is oklch(0.141 0 0 / 0.06). Night shadow is oklch(0 0 0 / 0.4). There is no hard offset and no second elevation.
+
+## Shapes
+
+Corners are lightly rounded and consistent. The shared radius is 8px (0.5rem). A 6px step (0.375rem) is used only by the rail link, the key, and the color swatch. The pill (999px) is used by the badge, the theme segment, the switch track, and the skeleton caps. The drawer sheet is square on its outer edge (radius 0). Buttons, fields, cards, alerts, dialogs, tables, and toasts take the 8px radius, not the pill.
+
+Controls draw a 1px solid edge in the border token. Region dividers and table row rules use the separator. A code block may use the separator as its edge because it is not a control.
+
+### Named Rules
+
+**The Eight Pixel Rule.** The shared corner is 8px (0.5rem) on buttons, fields, cards, alerts, dialogs, tables, toasts, and empty states. The 6px step (0.375rem) is only the rail link, the key, and the swatch. The pill is the badge, the theme segment, the switch track, and the skeleton caps. Buttons, fields, cards, and dialogs do not take a pill. The drawer sheet is square on its outer edge.
+
+## Components
+
+Native controls first. What is drawn on top does not change the role. The interface language is Spanish. Hover moves in 150ms with cubic-bezier(0.16, 1, 0.3, 1). A theme change crossfades ground, ink, and borders in 250ms with the same curve. The sheet also declares 400ms. No transition uses it. `prefers-reduced-motion` collapses the durations to 0.01ms and stops the spinner. Keyboard focus is a 2px ring, offset 2px, in the current ink. Pointer focus does not keep a second outline.
+
+### Buttons
+
+Restrained and immediate. Five ways to act, plus a destructive action. Radius 8px (0.5rem). Weight 500. Default height 36px (2.25rem), padding 0 0.9rem. Small is 32px (2rem), padding 0 0.7rem, at 0.8rem. Large is 44px (2.75rem), padding 0 1.15rem. The icon button is a 36px square with padding 0. Disabled is opacity 0.45, not clickable, and not in the tab order. A loading button stays in the tab order with aria-disabled and aria-busy, keeps the visible label «Guardando…», and a click does nothing. Its cursor is progress. It does not use pointer-events: none. The spinner turns in 700ms, linear, and stops when motion is reduced.
+
+- **Primary:** inverted ink on the primary-foreground ink. Hover uses the primary hover ink. Border is transparent.
+- **Secondary:** the fill token, foreground ink, and the border token as its edge. Hover washes with the accent surface. The border stays.
+- **Outline:** transparent ground, foreground ink, border token. Hover washes with the accent surface.
+- **Ghost:** transparent ground, no visible edge, foreground ink. Hover washes with the accent surface.
+- **Link:** transparent, underlined, underline offset 0.18em, minimum height 24px (1.5rem), padding 0. Hover does not add a fill.
+- **Destructive:** the destructive fill and its near-white label. Hover uses the deeper destructive ink. It is the only chromatic button.
+
+### Badges
+
+A status chip, not a button. Pill, minimum height 24px (1.5rem), padding 0 0.6rem, 0.8rem medium. The neutral badge uses the secondary fill and its ink. Éxito, aviso, peligro, and info use the soft wash and the status ink. The word is the signal. The color repeats it.
+
+### Cards
+
+The card is the raised panel: 8px radius, 1px border token, the short shadow, padding 1.5rem. Text is the foreground ink. A card title is the title size. The card does not lift further on hover.
+
+### Inputs
+
+A field is a native input, textarea, or select. Height 36px (2.25rem), padding 0 0.75rem, 8px radius, 1px input edge (the border token), canvas ground, foreground ink. Placeholder is the quiet ink at full opacity. The label above is 0.8rem medium. Invalid sets `aria-invalid`, turns the edge to peligro, and shows an error in that same ink at 0.8rem. The error is text, not color alone. A textarea starts at 6.5rem and can grow vertically.
+
+Checkbox and radio are native, 24px (1.5rem), accented with the foreground ink. The switch is a 2.75rem by 1.5rem pill, edged with the border token, thumb in the foreground ink. Checked, it takes primary ink. The slider is native, 24px tall, accented with the foreground ink.
+
+### Navigation
+
+The header holds the name, semibold, tracking -0.02em, and the theme segment on the right. The segment is a pill edged with the border token. Its options are claro, oscuro, and sistema. The pressed option is inverted ink. Each option is at least 32px tall.
+
+The destination band is quiet ink at rest, foreground and semibold when current, with a 6px corner. It is not a filled button. It sits under the header and scrolls sideways when the links do not fit. Its links are Empieza, Principios, Color, Tipo, Medida, Componentes, Patrones, Escribir, Aplicar, Accesibilidad, and Glosario. A skip link uses the primary pair and appears on focus.
+
+Tabs are text buttons. The current tab is foreground ink with a 2px bottom edge in that ink. The row's hairline is the separator, not the tab's only edge.
+
+### Alerts, status, and feedback
+
+An alert is an 8px panel with a 1px edge. The neutral alert uses the card. Éxito, aviso, peligro, and info use the soft wash, the status color as the edge, and that same color for the words. A status line pairs an 8px dot with a word. The dot is never alone.
+
+The toast sits bottom-right, inverted (foreground ground, canvas ink), 8px radius, the short shadow. Its dismiss control is at least 24px tall and underlined.
+
+A dialog is the popover surface, 8px radius, the border token, the short shadow, and the scrim. The drawer sheet drops the radius on its outer edge and spans the viewport height. Empty states are bordered, 8px, padding 1.5rem, and flat. Skeleton bars are block boxes, 0.75rem tall, pill caps, painted with the border token. They are not text and not a flex row of anonymous spans.
+
+A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. A code block is mono at line-height 1.45, card ground, 8px radius, and the separator as its edge.
+
+### Named Rules
+
+**The Target Rule.** Nothing clickable is under 24px (1.5rem). The default button is 36px (2.25rem), the small button is 32px (2rem), the large button is 44px (2.75rem), and the icon button is a 36px square. The link action and the toast dismiss use the 24px floor as their minimum height.
+
+**The Focus Rule.** The keyboard focus ring is 2px, offset 2px, in the current ink. Hover changes color in 150ms. A theme change crossfades ground, ink, and borders in 250ms with cubic-bezier(0.16, 1, 0.3, 1). prefers-reduced-motion collapses those durations to 0.01ms and stops the spinner.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** keep every neutral at chroma 0, in both themes.
+- **Do** paint the primary action with inverted ink, and keep dark as the reference field.
+- **Do** follow the OS unless claro or oscuro is forced, and paint the resolved theme on first paint.
+- **Do** measure WCAG 2.2 AA in sRGB. Text at least 4.5:1. Large text, control borders, and the focus ring at least 3:1. Leave OKLCH as the source.
+- **Do** give the secondary button the border token as its edge, and paint skeleton bars as block boxes in that token.
+- **Do** use the self-hosted Geist and Geist Mono files. system-ui and ui-monospace are fallbacks only. Write the labels in Spanish.
+
+### Don't:
+
+- **Don't** use cream paper, a hard offset print shadow, or Adwaita as the target look.
+- **Don't** costume the interface as SpaceX marketing: no photography, no billboard uppercase, no pure #000 canvas.
+- **Don't** add a brand accent hue. Chroma is for éxito, aviso, peligro, and info, and for the destructive action.
+- **Don't** let the separator be the only edge of a control.
+- **Don't** put a pill radius on a button, a field, a card, or a dialog.
+- **Don't** draw a clickable control under 24px, and don't swap the typefaces.
+- **Don't** specify GTK widgets or a terminal theme as components of this system. They are later translations.
+- **Don't** treat this sheet as already in use on an application. It is the CSS for a browser or an embedded webview.
+
+## Documentation
+
+The catalog page is the usage document. It stays one page, in Spanish. The specimens stay synthetic.
+
+Each fact has one home. Empieza names what stays outside the page, gives the route, and keeps the opening specimen. That specimen is the ingest table. The short form lives in Componentes, and Patrones points there. Principios holds the four decision rules.
+
+Color shows the pairs and the token shape. Fixed decisions do not change with theme: type, spacing, radius, shadow, focus, and time. Color is one semantic name with two values. The component class consumes that name. There is no third per-component token and no hue ramp. Medida shows the fixed spacing, radius, shadow, and timing tokens. It adds none. The contrast bar lives under Accesibilidad.
+
+Each component piece follows one order: what it does, when to use it, when not to, the alternative on this page, the live sample and its states, a copyable HTML snippet, and the keys for that control. Wording lives only in Escribir. The shared focus ring and 24px target live only in Accesibilidad. A piece may still state a size that is its own, such as the button heights.
+
+Patrones names four compositions and points at the live pieces. It does not draw them a second time: a short form, a destructive confirm, a list, and a result. Aplicar links the two stylesheets and states the governance: one maintainer, no published version, no consuming app yet, and a piece is not removed until this page names its replacement. Glosario defines only the terms this page uses.
