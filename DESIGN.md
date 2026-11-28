@@ -423,7 +423,7 @@ Native controls first. What is drawn on top does not change the role. The interf
 
 ### Buttons
 
-Restrained and immediate. Five ways to act, plus a destructive action. Radius 8px (0.5rem). Weight 500. Default height 36px (2.25rem), padding 0 0.9rem. Small is 32px (2rem), padding 0 0.7rem, at 0.8rem. Large is 44px (2.75rem), padding 0 1.15rem. The icon button is a 36px square with padding 0. Disabled is opacity 0.45, not clickable, and not in the tab order. A loading button stays in the tab order with aria-disabled and aria-busy, keeps the visible label «Guardando…», and a click does nothing. Its cursor is progress. It does not use pointer-events: none. The spinner turns in 700ms, linear, and stops when motion is reduced.
+Restrained and immediate. Five ways to act, plus a destructive action. Radius 8px (0.5rem). Weight 500. Default height 36px (2.25rem), padding 0 0.9rem. Small is 32px (2rem), padding 0 0.7rem, at 0.8rem. Large is 44px (2.75rem), padding 0 1.15rem. The icon button is a 36px square with padding 0. Disabled is opacity 0.45, not clickable, and not in the tab order. A loading button stays in the tab order with aria-disabled and aria-busy, keeps the visible label «Guardando…» at full opacity on its fill, and a click does nothing. Its progress cursor is tied to aria-busy. It does not use pointer-events: none. The spinner turns in 700ms, linear, and stops when motion is reduced.
 
 - **Primary:** inverted ink on the primary-foreground ink. Hover uses the primary hover ink. Border is transparent.
 - **Secondary:** the fill token, foreground ink, and the border token as its edge. Hover washes with the accent surface. The border stays.
