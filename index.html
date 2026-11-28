@@ -520,8 +520,8 @@
                 <input class="ds-input" type="text" placeholder="Nombre del archivo">
               </label>
               <label class="ds-field">
-                <span id="nota-label">Nota</span>
-                <textarea class="ds-textarea" aria-labelledby="nota-label">Una línea de contexto, en mono si es un dato.</textarea>
+                <span>Nota</span>
+                <textarea class="ds-textarea">Una línea de contexto, en mono si es un dato.</textarea>
               </label>
               <label class="ds-field">
                 <span>Origen del ejemplo</span>
@@ -673,7 +673,7 @@
               <button type="button" role="tab" id="tab-lista" aria-controls="panel-lista" aria-selected="true">Lista</button>
               <button type="button" role="tab" id="tab-detalle" aria-controls="panel-detalle" aria-selected="false" tabindex="-1">Detalle</button>
             </div>
-            <div role="tabpanel" id="panel-lista" aria-labelledby="tab-lista">
+            <div role="tabpanel" id="panel-lista" aria-labelledby="tab-lista" tabindex="0">
               <p>Tres filas. La lista es el sitio de partida.</p>
             </div>
             <div role="tabpanel" id="panel-detalle" aria-labelledby="tab-detalle" hidden>
@@ -739,10 +739,10 @@
               <p>Cuando llegue el primero, aparecerá en la lista. Hasta entonces el filtro espera la primera fila.</p>
               <button type="button" class="ds-button">Crear registro</button>
             </div>
-            <div id="esqueleto" aria-busy="true" aria-describedby="cargando">
-              <span class="ds-skeleton"></span>
-              <span class="ds-skeleton"></span>
-              <span class="ds-skeleton"></span>
+            <div id="esqueleto" role="group" aria-busy="true" aria-labelledby="cargando">
+              <span class="ds-skeleton" aria-hidden="true"></span>
+              <span class="ds-skeleton" aria-hidden="true"></span>
+              <span class="ds-skeleton" aria-hidden="true"></span>
               <span id="cargando" class="vh">Cargando el listado</span>
             </div>
             <p class="keyline"><kbd class="ds-kbd">Ctrl</kbd> <kbd class="ds-kbd">K</kbd> <span class="note">Ejemplo de tecla, mostrado como componente.</span></p>
@@ -852,7 +852,8 @@
       </main>
     </div>
 
-  <div id="aviso" class="ds-toast" role="status" aria-live="polite" hidden>
+  <div id="aviso-zona" role="status" aria-live="polite"></div>
+  <div id="aviso" class="ds-toast" hidden>
     <span>Registro guardado. Es un ejemplo de esta página.</span>
     <button type="button" id="cerrar-aviso">Cerrar</button>
   </div>

@@ -288,8 +288,7 @@ a {
   cursor: not-allowed;
 }
 
-.ds-button[aria-disabled="true"] {
-  opacity: 0.45;
+.ds-button[aria-busy="true"]:not(:disabled) {
   cursor: progress;
 }
 

@@ -160,12 +160,22 @@
     });
   });
 
+  function panelFocusable(panel) {
+    return Array.from(panel.querySelectorAll("a[href], button, input, select, textarea, [tabindex]")).some((node) => {
+      if (node.hasAttribute("disabled")) return false;
+      return node.getAttribute("tabindex") !== "-1";
+    });
+  }
+
   function selectTab(index) {
     tabs.forEach((tab, i) => {
       const on = i === index;
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
       tab.setAttribute("aria-selected", on ? "true" : "false");
       tab.tabIndex = on ? 0 : -1;
-      document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
+      panel.hidden = !on;
+      if (on && !panelFocusable(panel)) panel.tabIndex = 0;
+      else panel.removeAttribute("tabindex");
       if (on) tab.focus();
     });
   }
@@ -183,16 +193,23 @@
   wireDialog("abrir-cajon", "cajon", ["cerrar-cajon"]);
 
   const toast = document.getElementById("aviso");
+  const toastZone = document.getElementById("aviso-zona");
   const toastMs = 6000;
   let toastTimer = 0;
   let toastLeft = toastMs;
   let toastMark = 0;
   let toastHolds = 0;
 
+  function parkToast() {
+    toast.hidden = true;
+    if (toast.parentNode === toastZone) toastZone.removeChild(toast);
+    document.body.appendChild(toast);
+  }
+
   function hideToast() {
     window.clearTimeout(toastTimer);
     toastHolds = 0;
-    toast.hidden = true;
+    parkToast();
   }
 
   function armToast() {
@@ -205,7 +222,9 @@
     window.clearTimeout(toastTimer);
     toastHolds = 0;
     toastLeft = toastMs;
+    if (toast.parentNode === toastZone) toastZone.removeChild(toast);
     toast.hidden = false;
+    toastZone.appendChild(toast);
     armToast();
   }
 
