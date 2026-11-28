@@ -37,7 +37,7 @@ Se abre el `index.html` en local. El tema sigue al escritorio (claro, oscuro o s
 
 ## Brand Commitments
 
-El nombre del sistema es Instrumento. El oficio pedido es el de los productos de SpaceXAI y la gramática de componentes de shadcn. Adwaita no es el aspecto de destino. El papel crema anterior tampoco. «NOKE, LH» del encargo se leyó como OKLCH y como interlineado, y el plan aprobado lo dejó así.
+El nombre del sistema es VisualManual. El oficio pedido es el de los productos de SpaceXAI y la gramática de componentes de shadcn. Adwaita no es el aspecto de destino. El papel crema anterior tampoco. «NOKE, LH» del encargo se leyó como OKLCH y como interlineado, y el plan aprobado lo dejó así.
 
 ## Evidence on Hand
 

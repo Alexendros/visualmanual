@@ -1,6 +1,6 @@
 ---
-name: Instrumento
-description: "Night instrument. Chroma-0 neutrals, inverted ink, shadcn grammar."
+name: VisualManual
+description: "VisualManual. Chroma-0 neutrals, inverted ink, shadcn grammar."
 colors:
   # Unprefixed keys are the night field, the reference. light-* keys are the day field.
   # Destructive is the same OKLCH in both themes and is listed once.
@@ -292,13 +292,13 @@ components:
     padding: "1.5rem"
 ---
 
-# Design System: Instrumento
+# Design System: VisualManual
 
 ## Overview
 
-**Creative North Star: "Instrumento"**
+**Creative North Star: "VisualManual"**
 
-Instrumento is a night tool for building interfaces, not a brand campaign. The pinned line is «Instrumento, con el oficio de los productos de SpaceXAI y la gramática de shadcn.» The craft is the working surface of those products. The grammar is the component set: a primary action, a quiet secondary, an outline, a ghost, a link, and a destructive action, with fields, badges, and cards that behave the same way in every theme.
+VisualManual is a night tool for building interfaces, not a brand campaign. The pinned line is «VisualManual, con el oficio de los productos de SpaceXAI y la gramática de shadcn.» The craft is the working surface of those products. The grammar is the component set: a primary action, a quiet secondary, an outline, a ghost, a link, and a destructive action, with fields, badges, and cards that behave the same way in every theme.
 
 The field is neutral and chroma 0. Primary is inverted ink, not a hue, and there is no brand accent. Dark is the reference field. The default follows the operating system, and claro, oscuro, or sistema can be forced. The first paint uses the resolved theme. Chromatic color is reserved for éxito, aviso, peligro, and info, and for the destructive action. Depth is the card sitting on the canvas, plus one short shadow. The same CSS paints a browser and an embedded webview. Labels are Spanish.
 
