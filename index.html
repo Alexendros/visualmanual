@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Instrumento</title>
-  <meta name="description" content="Tokens, piezas y reglas de Instrumento, el sistema de diseño de la flota.">
+  <title>VisualManual</title>
+  <meta name="description" content="Tokens, piezas y reglas de VisualManual, el sistema de diseño de la flota.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
     (function () {
       try {
-        var choice = localStorage.getItem("instrumento-theme") || "system";
+        var choice = localStorage.getItem("visualmanual-theme") || "system";
         var dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         document.documentElement.dataset.themeChoice = choice;
@@ -26,7 +26,7 @@
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="ds-header">
-    <a class="mark" href="#empieza">Instrumento</a>
+    <a class="mark" href="#empieza">VisualManual</a>
     <div class="segment" role="group" aria-label="Tema">
       <button type="button" data-choice="light" aria-pressed="false">Claro</button>
       <button type="button" data-choice="dark" aria-pressed="false">Oscuro</button>
@@ -52,7 +52,7 @@
 
       <main class="column" id="contenido">
         <section id="empieza">
-          <h1>Instrumento</h1>
+          <h1>VisualManual</h1>
           <p class="lede">Tokens, piezas, patrones y reglas para que las interfaces de la flota se vean de la misma familia. La misma CSS vale en el navegador y en un visor local.</p>
           <p>Para usarla, los dos enlaces están en <a href="#aplicar">Aplicar</a>.</p>
           <p>Fuera de esta página quedan el logotipo, el color de acento, las pantallas actuales de iLutex, Zedazo, loghub y machineroom, y los widgets de GTK o de la terminal. Esos, si llegan, traducen estos nombres en otro sitio.</p>
@@ -788,7 +788,7 @@
           <pre class="ds-code"><code>&lt;link rel="stylesheet" href="tokens.css"&gt;
 &lt;link rel="stylesheet" href="catalog.css"&gt;</code></pre>
           <p>Los motores mínimos son color OKLCH y <code>&lt;dialog&gt;</code>. Si el visor no pinta el color o no abre el diálogo, esta hoja no le vale. El hex de reserva queda para ese caso. Zen y Chromium, en esta máquina, pintan el color y abren el diálogo.</p>
-          <p><code>data-theme</code> vale <code>light</code> o <code>dark</code>. Sistema se resuelve a uno de esos dos al cargar, sin destello, con un script en línea previo al primer frame. La elección queda guardada como instrumento-theme. <code>make check</code> vigila que el hash de ese script siga en <code>vercel.json</code>.</p>
+          <p><code>data-theme</code> vale <code>light</code> o <code>dark</code>. Sistema se resuelve a uno de esos dos al cargar, sin destello, con un script en línea previo al primer frame. La elección queda guardada como visualmanual-theme. <code>make check</code> vigila que el hash de ese script siga en <code>vercel.json</code>.</p>
           <pre class="ds-code"><code>.panel {
   background: var(--ds-card);
   color: var(--ds-card-foreground);

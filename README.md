@@ -1,8 +1,8 @@
-# visualmanual
+# VisualManual
 
 Guía de diseño de Alexendros. Cubre estilos, formatos, lenguaje, color, tipografía y componentes.
 
-El sistema se llama Instrumento. La guía es una página estática: ábrela en `index.html` o en [designsystems.alexendros.dev](https://designsystems.alexendros.dev/). La misma CSS vale en el navegador y en un visor local. La página dice cuándo usar cada pieza, cómo juntarla, cómo escribir el texto y qué términos usa.
+La guía es una página estática: ábrela en `index.html` o en [visualmanual.alexendros.dev](https://visualmanual.alexendros.dev/). La misma CSS vale en el navegador y en un visor local. La página dice cuándo usar cada pieza, cómo juntarla, cómo escribir el texto y qué términos usa.
 
 ```bash
 make check

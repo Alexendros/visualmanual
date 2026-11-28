@@ -14,7 +14,7 @@
     root.classList.add("is-theming");
     root.dataset.theme = next;
     root.dataset.themeChoice = choice;
-    try { localStorage.setItem("instrumento-theme", choice); } catch (e) {}
+    try { localStorage.setItem("visualmanual-theme", choice); } catch (e) {}
     buttons.forEach((button) => {
       button.setAttribute("aria-pressed", button.dataset.choice === choice ? "true" : "false");
     });
