@@ -741,14 +741,100 @@
           <h2>Tipo</h2>
           <p>Geist para la interfaz. Geist Mono para datos y código. Los pesos en uso son 400, 500 y 600.</p>
           <p>El título de página usa <code>--ds-text-3xl</code>. El subtítulo usa <code>--ds-text-lg</code>. <code>--ds-text-xs</code> está reservado hasta el 2027-05-30.</p>
-          <div class="type-row"><small>3xl</small><p class="muestra-text-3xl">Registro de la ingesta</p></div>
-          <div class="type-row"><small>lg</small><p class="muestra-text-lg">Registro de la ingesta</p></div>
-          <div class="type-row"><small>2xl</small><p class="muestra-text-2xl">Registro de la ingesta</p></div>
-          <div class="type-row"><small>xl</small><p class="muestra-text-xl">Canal y origen</p></div>
-          <div class="type-row"><small>md</small><p class="muestra-text-md">Nombre del campo</p></div>
-          <div class="type-row"><small>base</small><p class="muestra-measure">El cuerpo se lee a 16 px y a línea y media. La medida se queda cerca de 68 caracteres.</p></div>
-          <div class="type-row"><small>sm</small><p class="muestra-text-sm">Texto secundario, pies y ayudas.</p></div>
-          <div class="type-row"><small>mono</small><p class="mono muestra-base">ingesta-2026-11-26 · 09:14:02</p></div>
+          <div class="type-row" data-type-token="--ds-text-3xl" data-leading="--ds-leading-heading">
+            <div class="type-meta">
+              <small>3xl</small>
+              <code data-type-rem></code>
+              <span><span data-type-px></span> · interlineado <span data-type-leading></span></span>
+            </div>
+            <div class="type-sample">
+              <p class="muestra-text-3xl">Registro de la ingesta</p>
+              <p class="mono type-mono">Registro de la ingesta</p>
+            </div>
+          </div>
+          <div class="type-row" data-type-token="--ds-text-2xl" data-leading="--ds-leading-heading">
+            <div class="type-meta">
+              <small>2xl</small>
+              <code data-type-rem></code>
+              <span><span data-type-px></span> · interlineado <span data-type-leading></span></span>
+            </div>
+            <div class="type-sample">
+              <p class="muestra-text-2xl">Registro de la ingesta</p>
+              <p class="mono type-mono">Registro de la ingesta</p>
+            </div>
+          </div>
+          <div class="type-row" data-type-token="--ds-text-xl" data-leading="--ds-leading-heading">
+            <div class="type-meta">
+              <small>xl</small>
+              <code data-type-rem></code>
+              <span><span data-type-px></span> · interlineado <span data-type-leading></span></span>
+            </div>
+            <div class="type-sample">
+              <p class="muestra-text-xl">Canal y origen</p>
+              <p class="mono type-mono">Canal y origen</p>
+            </div>
+          </div>
+          <div class="type-row" data-type-token="--ds-text-lg" data-leading="--ds-leading-heading">
+            <div class="type-meta">
+              <small>lg</small>
+              <code data-type-rem></code>
+              <span><span data-type-px></span> · interlineado <span data-type-leading></span></span>
+            </div>
+            <div class="type-sample">
+              <p class="muestra-text-lg">Registro de la ingesta</p>
+              <p class="mono type-mono">Registro de la ingesta</p>
+            </div>
+          </div>
+          <div class="type-row" data-type-token="--ds-text-md" data-leading="--ds-leading-heading">
+            <div class="type-meta">
+              <small>md</small>
+              <code data-type-rem></code>
+              <span><span data-type-px></span> · interlineado <span data-type-leading></span></span>
+            </div>
+            <div class="type-sample">
+              <p class="muestra-text-md">Nombre del campo</p>
+              <p class="mono type-mono">Nombre del campo</p>
+            </div>
+          </div>
+          <div class="type-row" data-type-token="--ds-text-base" data-leading="--ds-leading-body">
+            <div class="type-meta">
+              <small>base</small>
+              <code data-type-rem></code>
+              <span><span data-type-px></span> · interlineado <span data-type-leading></span></span>
+            </div>
+            <div class="type-sample">
+              <p class="muestra-base" id="muestra-medida">El cuerpo se lee a 16 px y a línea y media. La medida se queda cerca de 68 caracteres.</p>
+              <p class="mono type-mono">El cuerpo se lee a 16 px y a línea y media. La medida se queda cerca de 68 caracteres.</p>
+            </div>
+          </div>
+          <div class="type-row" data-type-token="--ds-text-sm" data-leading="--ds-leading-body">
+            <div class="type-meta">
+              <small>sm</small>
+              <code data-type-rem></code>
+              <span><span data-type-px></span> · interlineado <span data-type-leading></span></span>
+            </div>
+            <div class="type-sample">
+              <p class="muestra-text-sm">Texto secundario, pies y ayudas.</p>
+              <p class="mono type-mono">Texto secundario, pies y ayudas.</p>
+            </div>
+          </div>
+          <div class="type-row" data-type-token="--ds-text-xs" data-leading="--ds-leading-body">
+            <div class="type-meta">
+              <small>xs</small>
+              <code data-type-rem></code>
+              <span><span data-type-px></span> · interlineado <span data-type-leading></span></span>
+              <span>Reservado. Revisión 2027-05-30.</span>
+            </div>
+            <div class="type-sample">
+              <p class="muestra-text-xs">Reservado. Revisión 2027-05-30.</p>
+              <p class="mono type-mono">Reservado. Revisión 2027-05-30.</p>
+            </div>
+          </div>
+          <div class="ds-slider" data-unit="ch" data-target="muestra-medida">
+            <label for="medida-cuerpo">Medida del cuerpo</label>
+            <output for="medida-cuerpo" aria-live="off">68 caracteres</output>
+            <input id="medida-cuerpo" type="range" min="40" max="80" value="68" step="1">
+          </div>
           <p class="next"><a href="#color">Anterior: Color</a> · <a href="#medida">Siguiente: Medida</a></p>
         </section>
         <section id="medida">
@@ -756,17 +842,22 @@
           <p>Espacio, radio, sombra y tiempos son los mismos en claro y en oscuro. Hay una sola densidad.</p>
           <h3>Espacio</h3>
           <ul class="scale">
-            <li><span class="muestra-space-1"></span><code>--ds-space-1</code></li>
-            <li><span class="muestra-space-2"></span><code>--ds-space-2</code></li>
-            <li><span class="muestra-space-3"></span><code>--ds-space-3</code></li>
-            <li><span class="muestra-space-4"></span><code>--ds-space-4</code></li>
-            <li><span class="muestra-space-5"></span><code>--ds-space-5</code></li>
-            <li><span class="muestra-space-6"></span><code>--ds-space-6</code></li>
-            <li><span class="muestra-space-8"></span><code>--ds-space-8</code></li>
-            <li><span class="muestra-space-10"></span><code>--ds-space-10</code></li>
+            <li><span class="muestra-space-1"></span><code>--ds-space-1</code> <span class="scale-value">0.25 rem</span></li>
+            <li><span class="muestra-space-2"></span><code>--ds-space-2</code> <span class="scale-value">0.5 rem</span></li>
+            <li><span class="muestra-space-3"></span><code>--ds-space-3</code> <span class="scale-value">0.75 rem</span></li>
+            <li><span class="muestra-space-4"></span><code>--ds-space-4</code> <span class="scale-value">1 rem</span></li>
+            <li><span class="muestra-space-5"></span><code>--ds-space-5</code> <span class="scale-value">1.5 rem</span></li>
+            <li><span class="muestra-space-6"></span><code>--ds-space-6</code> <span class="scale-value">2 rem</span></li>
+            <li><span class="muestra-space-8"></span><code>--ds-space-8</code> <span class="scale-value">3 rem</span></li>
+            <li><span class="muestra-space-10"></span><code>--ds-space-10</code> <span class="scale-value">4.5 rem</span></li>
           </ul>
           <h3>Radio</h3>
           <p>Tres cantos. Cada pieza usa uno.</p>
+          <div class="cluster radius-samples" aria-hidden="true">
+            <div class="radius-sample">8 px</div>
+            <div class="radius-sample radius-sample--sm">6 px</div>
+            <div class="radius-sample radius-sample--pill">Píldora</div>
+          </div>
           <table class="docs-table">
             <caption>Cantos</caption>
             <thead><tr><th scope="col">Canto</th><th scope="col">Token</th><th scope="col">Piezas</th></tr></thead>
@@ -821,10 +912,10 @@
           <p>Se anima el color del puntero, el cambio de tema y el asentamiento de un valor. No se anima la maqueta ni la sombra al pasar el puntero.</p>
           <p><code>--ds-duration-fast</code> dura 150 ms. <code>--ds-duration-base</code> dura 250 ms. Las dos usan <code>--ds-ease-out</code>.</p>
           <p>Si el sistema pide menos movimiento, esas duraciones bajan a 0,01 ms y el giro se para.</p>
-          <button type="button" class="ds-button ds-button--outline" id="reproducir-movimiento">Reproducir</button>
-          <p>Rápida</p>
+          <button type="button" class="ds-button ds-button--outline" id="reproducir-movimiento">Repetir</button>
+          <p>Rápida · 150 ms</p>
           <div class="motion-track"><span class="motion-dot motion-fast"></span></div>
-          <p>Base</p>
+          <p>Base · 250 ms</p>
           <div class="motion-track"><span class="motion-dot motion-base"></span></div>
           <p class="next"><a href="#rejilla">Anterior: Rejilla</a> · <a href="componentes.html#boton">Siguiente: Botón</a></p>
         </section>

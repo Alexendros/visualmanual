@@ -130,28 +130,60 @@
           <h2>Principios</h2>
           <p>El oscuro es la referencia de diseño. El valor por defecto sigue al sistema.</p>
           <h3>Un principal</h3>
-          <p>El botón principal es tinta invertida. En una pantalla hay uno. Si hay dos acciones principales, la segunda baja a secundario.</p>
+          <p>En una pantalla hay un botón principal; el resto baja de rango.</p>
           <div class="pair">
-            <figure><div aria-hidden="true"><button type="button" class="ds-button" tabindex="-1">Guardar</button></div><figcaption>Bien. Un principal.</figcaption></figure>
-            <figure><div aria-hidden="true" class="cluster"><button type="button" class="ds-button" tabindex="-1">Guardar</button><button type="button" class="ds-button" tabindex="-1">Publicar</button></div><figcaption>Mal. Dos principales.</figcaption></figure>
+            <figure>
+              <p class="pair-label">Así</p>
+              <div aria-hidden="true"><button type="button" class="ds-button" tabindex="-1">Guardar</button></div>
+              <figcaption>Un principal.</figcaption>
+            </figure>
+            <figure>
+              <p class="pair-label">Así no</p>
+              <div aria-hidden="true" class="cluster"><button type="button" class="ds-button" tabindex="-1">Guardar</button><button type="button" class="ds-button" tabindex="-1">Publicar</button></div>
+              <figcaption>Dos principales.</figcaption>
+            </figure>
           </div>
           <h3>La palabra va con el color</h3>
-          <p>El color nombra éxito, aviso, peligro, info y la acción de borrar. La palabra va siempre con el color.</p>
+          <p>El color nombra el estado; la palabra va siempre con él.</p>
           <div class="pair">
-            <figure><div aria-hidden="true"><span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</span></div><figcaption>Bien. El punto repite la palabra.</figcaption></figure>
-            <figure><div aria-hidden="true"><span class="ds-dot" aria-hidden="true"></span></div><figcaption>Mal. El color va solo.</figcaption></figure>
+            <figure>
+              <p class="pair-label">Así</p>
+              <div aria-hidden="true"><span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</span></div>
+              <figcaption>El punto repite la palabra.</figcaption>
+            </figure>
+            <figure>
+              <p class="pair-label">Así no</p>
+              <div aria-hidden="true"><span class="ds-dot" aria-hidden="true"></span></div>
+              <figcaption>El color va solo.</figcaption>
+            </figure>
           </div>
           <h3>El control nativo manda</h3>
-          <p>Lo que se dibuja encima conserva el rol. La acción sigue siendo un botón, un campo o un diálogo.</p>
+          <p>Lo que se dibuja encima conserva el rol del control nativo.</p>
           <div class="pair">
-            <figure><div aria-hidden="true"><button type="button" class="ds-button ds-button--outline" tabindex="-1">Cancelar</button></div><figcaption>Bien. Cancelar es un botón.</figcaption></figure>
-            <figure><div aria-hidden="true"><span class="ds-badge">Cancelar</span></div><figcaption>Mal. Una insignia no se pulsa.</figcaption></figure>
+            <figure>
+              <p class="pair-label">Así</p>
+              <div aria-hidden="true"><button type="button" class="ds-button ds-button--outline" tabindex="-1">Cancelar</button></div>
+              <figcaption>Cancelar es un botón.</figcaption>
+            </figure>
+            <figure>
+              <p class="pair-label">Así no</p>
+              <div aria-hidden="true"><span class="ds-badge">Cancelar</span></div>
+              <figcaption>Una insignia no se pulsa.</figcaption>
+            </figure>
           </div>
           <h3>Una densidad</h3>
-          <p>Las piezas comparten una sola densidad, un solo canto y una sola sombra.</p>
+          <p>Una sola densidad, un solo canto y una sola sombra.</p>
           <div class="pair">
-            <figure><div aria-hidden="true"><button type="button" class="ds-button" tabindex="-1">Guardar</button></div><figcaption>Bien. El tamaño normal.</figcaption></figure>
-            <figure><div aria-hidden="true"><button type="button" class="ds-button ds-button--sm" tabindex="-1">Guardar</button><button type="button" class="ds-button ds-button--lg" tabindex="-1">Guardar</button></div><figcaption>Mal. Mezclar tamaños sin motivo.</figcaption></figure>
+            <figure>
+              <p class="pair-label">Así</p>
+              <div aria-hidden="true"><button type="button" class="ds-button" tabindex="-1">Guardar</button></div>
+              <figcaption>El tamaño normal.</figcaption>
+            </figure>
+            <figure>
+              <p class="pair-label">Así no</p>
+              <div aria-hidden="true"><button type="button" class="ds-button ds-button--sm" tabindex="-1">Guardar</button><button type="button" class="ds-button ds-button--lg" tabindex="-1">Guardar</button></div>
+              <figcaption>Mezclar tamaños sin motivo.</figcaption>
+            </figure>
           </div>
           <p>Si dos reglas chocan, ganan el control nativo y el contraste.</p>
           <p class="next"><a href="#empieza">Anterior: Empieza</a> · <a href="fundamentos.html#color">Siguiente: Color</a></p>

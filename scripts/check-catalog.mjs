@@ -93,8 +93,9 @@ assert(html.includes("Alias de --ds-border"), "Falta el alias documentado de --d
 
 const piezas = [...read("componentes.html").matchAll(/<article class="piece" id="([^"]+)">([\s\S]*?)<\/article>/g)];
 assert.equal(piezas.length, 9, "El catálogo debe tener 9 piezas");
-const huecos = ["Cuándo.", "Cuándo no.", "Alternativa.", "<h3>Estados</h3>", "-panel-html", "<h3>Teclado</h3>", "<h3>Accesibilidad</h3>"];
+const huecos = ['class="decide"', "Cuándo", "Cuándo no", "Alternativa", "<h3>Estados</h3>", "-panel-html", "<h3>Teclado</h3>", "<h3>Accesibilidad</h3>"];
 for (const [, id, body] of piezas) {
+  assert(body.includes('class="decide"'), id + " sin .decide");
   let at = -1;
   for (const slot of huecos) {
     const next = body.indexOf(slot, at + 1);
