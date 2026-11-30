@@ -51,8 +51,9 @@
       const bg = style.getPropertyValue(node.dataset.bg);
       const value = VisualManualColor.contrast(fg, bg);
       const min = Number(node.dataset.min || 0);
-      const shown = value.toFixed(2) + ":1";
-      node.textContent = min && !VisualManualColor.passes(value, min) ? shown + " no llega" : shown;
+      node.textContent = value.toFixed(2) + ":1";
+      const mark = node.parentElement?.querySelector("[data-pass]");
+      if (mark) mark.textContent = min ? (VisualManualColor.passes(value, min) ? "pasa" : "no llega") : "";
     });
   }
 
@@ -192,15 +193,241 @@
     });
   });
 
-  const links = Array.from(document.querySelectorAll(".rail a"));
-  const sections = links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
-  if ("IntersectionObserver" in window) {
+  const tokenIndex = [
+/* tokens-index:start */
+    { title: "--ds-font-sans", href: "fundamentos.html#tokens", kind: "Interfaz" },
+    { title: "--ds-font-mono", href: "fundamentos.html#tokens", kind: "Datos y código" },
+    { title: "--ds-text-xs", href: "fundamentos.html#tokens", kind: "Reservado. Revisión 2027-05-30." },
+    { title: "--ds-text-sm", href: "fundamentos.html#tokens", kind: "Texto secundario" },
+    { title: "--ds-text-base", href: "fundamentos.html#tokens", kind: "Cuerpo" },
+    { title: "--ds-text-md", href: "fundamentos.html#tokens", kind: "Título de bloque" },
+    { title: "--ds-text-lg", href: "fundamentos.html#tokens", kind: "Subtítulo" },
+    { title: "--ds-text-xl", href: "fundamentos.html#tokens", kind: "Título de sección" },
+    { title: "--ds-text-2xl", href: "fundamentos.html#tokens", kind: "Paso grande de la escala" },
+    { title: "--ds-text-3xl", href: "fundamentos.html#tokens", kind: "Título de página" },
+    { title: "--ds-leading-body", href: "fundamentos.html#tokens", kind: "Interlineado de cuerpo" },
+    { title: "--ds-leading-heading", href: "fundamentos.html#tokens", kind: "Interlineado de título" },
+    { title: "--ds-leading-mono", href: "fundamentos.html#tokens", kind: "Interlineado mono" },
+    { title: "--ds-weight-regular", href: "fundamentos.html#tokens", kind: "Peso 400" },
+    { title: "--ds-weight-medium", href: "fundamentos.html#tokens", kind: "Peso 500" },
+    { title: "--ds-weight-semibold", href: "fundamentos.html#tokens", kind: "Peso 600" },
+    { title: "--ds-space-1", href: "fundamentos.html#tokens", kind: "0,25 rem" },
+    { title: "--ds-space-2", href: "fundamentos.html#tokens", kind: "0,5 rem" },
+    { title: "--ds-space-3", href: "fundamentos.html#tokens", kind: "0,75 rem" },
+    { title: "--ds-space-4", href: "fundamentos.html#tokens", kind: "1 rem" },
+    { title: "--ds-space-5", href: "fundamentos.html#tokens", kind: "1,5 rem" },
+    { title: "--ds-space-6", href: "fundamentos.html#tokens", kind: "2 rem" },
+    { title: "--ds-space-8", href: "fundamentos.html#tokens", kind: "3 rem" },
+    { title: "--ds-space-10", href: "fundamentos.html#tokens", kind: "4,5 rem" },
+    { title: "--ds-radius", href: "fundamentos.html#tokens", kind: "Canto de 8 px" },
+    { title: "--ds-radius-sm", href: "fundamentos.html#tokens", kind: "Canto de 6 px" },
+    { title: "--ds-radius-pill", href: "fundamentos.html#tokens", kind: "Píldora" },
+    { title: "--ds-control-height", href: "fundamentos.html#tokens", kind: "Control normal, 36 px" },
+    { title: "--ds-control-height-sm", href: "fundamentos.html#tokens", kind: "Control pequeño, 32 px" },
+    { title: "--ds-control-height-lg", href: "fundamentos.html#tokens", kind: "Control grande, 44 px" },
+    { title: "--ds-target-min", href: "fundamentos.html#tokens", kind: "Diana mínima, 24 px" },
+    { title: "--ds-focus-width", href: "fundamentos.html#tokens", kind: "Grosor del anillo" },
+    { title: "--ds-focus-offset", href: "fundamentos.html#tokens", kind: "Separación del anillo" },
+    { title: "--ds-duration-fast", href: "fundamentos.html#tokens", kind: "Puntero" },
+    { title: "--ds-duration-base", href: "fundamentos.html#tokens", kind: "Cambio de tema" },
+    { title: "--ds-ease-out", href: "fundamentos.html#tokens", kind: "Curva de salida" },
+    { title: "--ds-shadow", href: "fundamentos.html#tokens", kind: "Sombra corta" },
+    { title: "--ds-scrim", href: "fundamentos.html#tokens", kind: "Velo del diálogo" },
+    { title: "--ds-measure", href: "fundamentos.html#tokens", kind: "Medida del párrafo" },
+    { title: "--ds-background", href: "fundamentos.html#tokens", kind: "Lienzo" },
+    { title: "--ds-foreground", href: "fundamentos.html#tokens", kind: "Tinta" },
+    { title: "--ds-card", href: "fundamentos.html#tokens", kind: "Tarjeta" },
+    { title: "--ds-card-foreground", href: "fundamentos.html#tokens", kind: "Tinta de la tarjeta" },
+    { title: "--ds-popover", href: "fundamentos.html#tokens", kind: "Superficie del diálogo" },
+    { title: "--ds-popover-foreground", href: "fundamentos.html#tokens", kind: "Tinta del diálogo" },
+    { title: "--ds-primary", href: "fundamentos.html#tokens", kind: "Relleno del principal" },
+    { title: "--ds-primary-hover", href: "fundamentos.html#tokens", kind: "Puntero del principal" },
+    { title: "--ds-primary-foreground", href: "fundamentos.html#tokens", kind: "Tinta del principal" },
+    { title: "--ds-secondary", href: "fundamentos.html#tokens", kind: "Relleno secundario" },
+    { title: "--ds-secondary-foreground", href: "fundamentos.html#tokens", kind: "Tinta secundaria" },
+    { title: "--ds-muted", href: "fundamentos.html#tokens", kind: "Relleno apagado" },
+    { title: "--ds-muted-foreground", href: "fundamentos.html#tokens", kind: "Texto suave" },
+    { title: "--ds-wash", href: "fundamentos.html#tokens", kind: "Lavado del puntero" },
+    { title: "--ds-destructive", href: "fundamentos.html#tokens", kind: "Relleno de borrar" },
+    { title: "--ds-destructive-hover", href: "fundamentos.html#tokens", kind: "Puntero de borrar" },
+    { title: "--ds-destructive-foreground", href: "fundamentos.html#tokens", kind: "Tinta de borrar" },
+    { title: "--ds-border", href: "fundamentos.html#tokens", kind: "Borde de control" },
+    { title: "--ds-input", href: "fundamentos.html#tokens", kind: "Alias de --ds-border" },
+    { title: "--ds-separator", href: "fundamentos.html#tokens", kind: "Filete entre regiones. Puede quedar bajo 3:1." },
+    { title: "--ds-ring", href: "fundamentos.html#tokens", kind: "Anillo de foco" },
+    { title: "--ds-success", href: "fundamentos.html#tokens", kind: "Texto de éxito" },
+    { title: "--ds-success-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de éxito" },
+    { title: "--ds-warning", href: "fundamentos.html#tokens", kind: "Texto de aviso" },
+    { title: "--ds-warning-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de aviso" },
+    { title: "--ds-danger", href: "fundamentos.html#tokens", kind: "Texto de peligro" },
+    { title: "--ds-danger-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de peligro" },
+    { title: "--ds-info", href: "fundamentos.html#tokens", kind: "Texto de info" },
+    { title: "--ds-info-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de info" },
+/* tokens-index:end */
+  ];
+
+  const brief = document.getElementById("aviso-breve");
+  let briefTimer = 0;
+  function say(text) {
+    if (!brief) return;
+    brief.hidden = false;
+    brief.textContent = text;
+    window.clearTimeout(briefTimer);
+    briefTimer = window.setTimeout(() => { brief.hidden = true; }, 2000);
+  }
+
+  document.querySelectorAll(".code-block").forEach((wrap) => {
+    const code = wrap.querySelector("code");
+    const button = wrap.querySelector('[aria-label="Copiar código"]');
+    if (!code || !button) return;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        say("Copiado");
+      } catch {
+        say("No se pudo copiar");
+      }
+    });
+  });
+
+  document.querySelectorAll("form[data-check]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      let first = null;
+      form.querySelectorAll("input, textarea, select").forEach((field) => {
+        const empty = field.required && !field.value.trim();
+        const error = field.closest(".ds-field")?.querySelector(".ds-error");
+        if (empty) {
+          field.setAttribute("aria-invalid", "true");
+          if (error) error.hidden = false;
+          first ??= field;
+        } else if (field.required) {
+          field.removeAttribute("aria-invalid");
+          if (error) error.hidden = true;
+        }
+      });
+      if (first) first.focus();
+    });
+  });
+
+  document.getElementById("reproducir-movimiento")?.addEventListener("click", () => {
+    document.querySelectorAll(".motion-track").forEach((track) => {
+      track.classList.remove("is-end");
+      void track.offsetWidth;
+      track.classList.add("is-end");
+    });
+  });
+
+  const tokenFilter = document.getElementById("filtro-tokens");
+  tokenFilter?.addEventListener("input", () => {
+    const query = tokenFilter.value.trim().toLowerCase();
+    const rows = [...document.querySelectorAll("#tokens tbody tr")];
+    rows.forEach((row) => {
+      if (row.classList.contains("token-group")) return;
+      const hay = ((row.dataset.token || "") + " " + (row.dataset.role || "") + " " + row.textContent).toLowerCase();
+      row.hidden = Boolean(query) && !hay.includes(query);
+    });
+    rows.forEach((row) => {
+      if (!row.classList.contains("token-group")) return;
+      let next = row.nextElementSibling;
+      let visible = false;
+      while (next && !next.classList.contains("token-group")) {
+        if (!next.hidden) visible = true;
+        next = next.nextElementSibling;
+      }
+      row.hidden = Boolean(query) && !visible;
+    });
+  });
+
+  const searchDialog = document.getElementById("busqueda");
+  const searchInput = document.getElementById("buscar");
+  const searchList = document.getElementById("buscar-resultados");
+  const searchOpener = document.getElementById("abrir-busqueda");
+  const searchItems = () => {
+    const items = [];
+    document.querySelectorAll(".rail a").forEach((link) => {
+      items.push({ title: link.textContent.trim(), href: link.getAttribute("href"), kind: "Sección" });
+    });
+    tokenIndex.forEach((item) => items.push(item));
+    return items;
+  };
+  function renderSearch(query) {
+    if (!searchList) return;
+    const needle = query.trim().toLowerCase();
+    const found = searchItems().filter((item) => !needle || (item.title + " " + item.kind).toLowerCase().includes(needle)).slice(0, 12);
+    searchList.replaceChildren();
+    if (!found.length) {
+      const empty = document.createElement("li");
+      empty.textContent = "Sin resultados";
+      searchList.append(empty);
+      return;
+    }
+    found.forEach((item) => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = item.href;
+      link.textContent = item.title + " · " + item.kind;
+      link.addEventListener("click", () => searchDialog.close());
+      li.append(link);
+      searchList.append(li);
+    });
+  }
+  function openSearch() {
+    if (!searchDialog?.showModal) return;
+    renderSearch("");
+    if (searchInput) searchInput.value = "";
+    if (!searchDialog.open) {
+      searchOpener?.focus();
+      searchDialog.showModal();
+    }
+    searchInput?.focus();
+  }
+  searchOpener?.addEventListener("click", () => {
+    renderSearch("");
+    searchInput?.focus();
+  });
+  searchInput?.addEventListener("input", () => renderSearch(searchInput.value));
+  document.addEventListener("keydown", (event) => {
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable) return;
+    event.preventDefault();
+    openSearch();
+  });
+
+  document.querySelectorAll(".column > section[id], article.piece[id]").forEach((section) => {
+    const heading = section.querySelector("h1, h2");
+    if (!heading || heading.querySelector(".anchor")) return;
+    const link = document.createElement("a");
+    link.className = "anchor";
+    link.href = "#" + section.id;
+    link.setAttribute("aria-label", "Enlace a esta sección");
+    link.textContent = "#";
+    heading.append(link);
+  });
+  document.querySelectorAll(".column h3[id]").forEach((heading) => {
+    if (heading.closest("dialog") || heading.querySelector(".anchor")) return;
+    const link = document.createElement("a");
+    link.className = "anchor";
+    link.href = "#" + heading.id;
+    link.setAttribute("aria-label", "Enlace a esta sección");
+    link.textContent = "#";
+    heading.append(link);
+  });
+
+  const sectionLinks = Array.from(document.querySelectorAll(".rail a[href^='#'], .local a[href^='#']"));
+  const sections = [...new Set(sectionLinks.map((link) => link.getAttribute("href").slice(1)))]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
     const seen = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        links.forEach((link) => link.removeAttribute("aria-current"));
-        const current = links.find((link) => link.getAttribute("href") === "#" + entry.target.id);
-        if (current) current.setAttribute("aria-current", "location");
+        const id = "#" + entry.target.id;
+        sectionLinks.forEach((link) => {
+          if (link.getAttribute("href") === id) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
     sections.forEach((section) => seen.observe(section));

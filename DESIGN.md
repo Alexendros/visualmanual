@@ -363,13 +363,15 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 
 ### Hierarchy
 
-- **Display** (600, 2.441rem, line-height 1.25, letter-spacing -0.02em): the page title.
+- **Page title** (600, 3.052rem, line-height 1.25, letter-spacing -0.02em): `--ds-text-3xl`, the page title.
+- **Subtitle** (600, 1.563rem, 1.25, -0.02em): `--ds-text-lg`, the lede under that title.
 - **Headline** (600, 1.953rem, 1.25, -0.02em): the section title.
 - **Title** (600, 1.25rem, 1.25, -0.02em): the subsection and the card title.
 - **Body** (400, 1rem, 1.5): running text, held to 68ch.
 - **Label** (500, 0.8rem, 1.5): field labels, badges, secondary copy, and captions. A table header at this size is semibold (600).
 - **Mono** (400, 0.92em, 1.45): data, code, and keys, in Geist Mono.
-- **Unassigned ramp steps:** The type specimen displays 0.64rem, 1.563rem, and 3.052rem alongside the assigned sizes.
+- **Ramp step still shown, not a role:** 2.441rem (`--ds-text-2xl`) stays on the type specimen.
+- **Reserved:** 0.64rem (`--ds-text-xs`) has no role until the review on 2027-05-30. It is not used in the UI.
 
 ### Named Rules
 
@@ -379,9 +381,9 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 
 ## Layout
 
-The page is a sticky header (4rem) and, under it, a sticky band of destinations, then one reading column capped at 76rem. The band stays under the header at every width. Section spacing uses the upper steps of the shared scale. At 800px the column padding tightens.
+The shell is a sticky header (4rem) with the name and the theme segment. From 960px the body is a grid: a sticky rail about 14rem wide, then one column capped at 64rem. Below 960px the section list is a native disclosure, and it is not sticky. Section spacing uses the upper steps of the shared scale. At 800px the column padding tightens and the state samples stack. From 1100px a component piece places the copy beside the live sample. Below 1100px the sample stays under the copy.
 
-The destinations are Empieza, Principios, Color, Tipo, Medida, Componentes, Patrones, Escribir, Aplicar, Accesibilidad, and Glosario. Each component carries its states and the keys that operate it. There is no separate states section. Color tokens are cards in three columns. Each card shows the day sample and the night sample. At 800px each card is full width.
+The pages are Empieza, Fundamentos, Componentes, and Uso. Empieza holds the opening specimen and Principios. Fundamentos holds Color, Tipo, and Medida. Componentes holds each piece with its states and its keys. There is no separate states section. Uso holds Patrones, Escribir, Aplicar, Accesibilidad, and Glosario. Color is one generated table. Prose stays within the measure. Specimens stay within the column.
 
 The spacing scale is 0.25, 0.5, 0.75, 1, 1.5, 2, 3, and 4.5 rem. Component padding uses these steps. Clusters wrap on a 0.5rem gap. There is one density. No compact mode.
 
@@ -448,7 +450,7 @@ Checkbox and radio are native, 24px (1.5rem), accented with the foreground ink. 
 
 The header holds the name, semibold, tracking -0.02em, and the theme segment on the right. The segment is a pill edged with the border token. Its options are claro, oscuro, and sistema. The pressed option is inverted ink. Each option is at least 32px tall.
 
-The destination band is quiet ink at rest, foreground and semibold when current, with a 6px corner. It is not a filled button. It sits under the header and scrolls sideways when the links do not fit. Its links are Empieza, Principios, Color, Tipo, Medida, Componentes, Patrones, Escribir, Aplicar, Accesibilidad, and Glosario. A skip link uses the primary pair and appears on focus.
+From 960px the rail lists the four pages and, under each, its sections. Quiet ink at rest, foreground and semibold when current, with a 6px corner. It is not a filled button. Below 960px that same list is a native disclosure. A skip link uses the primary pair and appears on focus.
 
 Tabs are text buttons. The current tab is foreground ink with a 2px bottom edge in that ink. The row's hairline is the separator, not the tab's only edge.
 
@@ -492,12 +494,14 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 
 ## Documentation
 
-The catalog page is the usage document. It stays one page, in Spanish. The specimens stay synthetic.
+The catalog is four static pages, in Spanish. It opens from disk. The specimens stay synthetic.
 
-Each fact has one home. Empieza names what stays outside the page, gives the route, and keeps the opening specimen. That specimen is the ingest table. The short form lives in Componentes, and Patrones points there. Principios holds the four decision rules.
+Each fact has one home. Empieza states what the system is, who it is for, the counts, five adoption steps, and the downloads. The scope box names what stays outside. The ingest table lives in Ficha and, as a full screen, in En conjunto. Principios holds four testable rules. Dark is the design reference. The default still follows the system.
 
-Color shows the pairs and the token shape. Fixed decisions do not change with theme: type, spacing, radius, shadow, focus, and time. Color is one semantic name with two values. The component class consumes that name. There is no third per-component token and no hue ramp. Medida shows the fixed spacing, radius, shadow, and timing tokens. It adds none. The contrast bar lives under Accesibilidad.
+Color and the token list are one generated table. Fixed decisions do not change with theme: type, spacing, radius, shadow, focus, and time. Color is one semantic name with two values. The component class consumes that name. There is no third per-component token and no hue ramp. Medida shows the fixed spacing, radius, shadow, and timing tokens. It adds none. The contrast bar lives under Accesibilidad.
 
-Each component piece follows one order: what it does, when to use it, when not to, the alternative on this page, the live sample and its states, a copyable HTML snippet, and the keys for that control. Wording lives only in Escribir. The shared focus ring and 24px target live only in Accesibilidad. A piece may still state a size that is its own, such as the button heights.
+Below 960px the section list is a native disclosure. From 960px it is a sticky rail. The same links appear on every page.
 
-Patrones names four compositions and points at the live pieces. It does not draw them a second time: a short form, a destructive confirm, a list, and a result. Aplicar links the two stylesheets and states the governance: one maintainer, no published version, no consuming app yet, and a piece is not removed until this page names its replacement. Glosario defines only the terms this page uses.
+Each component piece follows one order: title and maturity, what it does, when to use it, when not to, the alternative, then Vista previa (the live sample and a state grid), HTML, and Notas (anatomy, variants, keys, accessibility). Wording lives only in Escribir. The shared focus ring and 24px target live only in Accesibilidad. A piece may still state a size that is its own, such as the button heights.
+
+Patrones names four compositions and points at the live pieces. It does not draw them a second time. The full screen is only En conjunto. Aplicar links the two stylesheets. v0.1.0 is published: that URL does not change, and renaming a token or a class bumps the version. The fleet apps still do not consume the sheets. A piece is not removed until this catalog names its replacement. Glosario defines only the terms these pages use. Cromo is the frame. Croma is OKLCH intensity.

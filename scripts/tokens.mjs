@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import postcss from "postcss";
 import color from "../color.js";
 
@@ -32,5 +33,6 @@ const fallback = [
 ].join("\n\n");
 const generated = source + "\n\n" + marker + "\n" + system(block(":root:not([data-theme])", dark, false)) +
   "\n\n@supports not (color: oklch(0 0 0)) {\n" + indent(fallback) + "\n}\n";
-if (process.argv.includes("--write")) writeFileSync(file, generated);
-else if (full !== generated) throw Error("Reserva sRGB o tema del sistema desactualizado. Ejecuta make tokens.");
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain && process.argv.includes("--write")) writeFileSync(file, generated);
+else if (isMain && full !== generated) throw Error("Reserva sRGB o tema del sistema desactualizado. Ejecuta make tokens.");

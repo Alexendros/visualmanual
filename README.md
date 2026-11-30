@@ -2,7 +2,7 @@
 
 Guía estática de diseño de Alexendros. Abre `index.html` desde disco o visita [VisualManual](https://visualmanual.alexendros.dev/).
 
-Para usar las piezas, copia `tokens.css`, `components.css` y el directorio `fonts/` con su licencia. Enlaza las hojas en ese orden. La cabecera, la navegación, las muestras y los estilos globales del documento viven en `docs.css`. El ejemplo de «Aplicar» funciona desde disco.
+Para usar las piezas, enlaza `v0.1.0/tokens.css` y `v0.1.0/components.css`, o copia esas hojas y `fonts/` con su licencia. `starter.html` es la página mínima. La cabecera, la navegación y las muestras de la guía viven en `docs.css`. La URL de una versión no cambia.
 
 ## Verificación
 
@@ -15,7 +15,9 @@ npx playwright install --with-deps chromium
 make check-browser
 ```
 
-`make check` valida el HTML, el hash CSP, la paridad con la paleta de DESIGN.md, los selectores públicos, el espaciado y la cobertura de pares de color en ambos temas. Los mínimos son 4,5:1 para texto y 3:1 para bordes de control y foco. El contraste de tarjeta contra lienzo se informa por separado.
+`make check` valida el HTML, el hash CSP (también en `starter.html`), la paridad con la paleta de DESIGN.md, los selectores públicos, el espaciado y la cobertura de pares de color en ambos temas. También exige la ficha de cada pieza, la tabla de tokens, el botón de copiar, `tokens.json`, las descargas en local y el título de cada diálogo. Los mínimos son 4,5:1 para texto y 3:1 para bordes de control y foco. El contraste de tarjeta contra lienzo se informa por separado.
+
+`make assets` regenera la tabla de tokens, `tokens.json`, el snippet de Tailwind y la copia inmutable en `v0.1.0/`.
 
 Edita los valores de origen al principio de `tokens.css` y ejecuta `make tokens` para actualizar las reglas de tema del sistema y la reserva sRGB, incluidas sus transparencias. La página y el CI comparten la conversión y el umbral en `color.js`.
 

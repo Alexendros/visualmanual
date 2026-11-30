@@ -1,20 +1,32 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { serve } from "./serve.mjs";
 import postcss from "postcss";
 import parseSelectors from "postcss-selector-parser";
 import { themes } from "./tokens.mjs";
 import { pairs } from "./pairs.mjs";
 
 const read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
-const html = read("index.html");
+const pages = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
+const html = pages.map(read).join("\n");
 const csp = JSON.parse(read("vercel.json")).headers[0].headers.find(h => h.key === "Content-Security-Policy").value;
-const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
-assert(scripts.length > 0, "Falta el arranque de tema");
-for (const [, script] of scripts) {
-  const hash = createHash("sha256").update(script).digest("base64");
-  assert(csp.split(";").find(d => d.trim().startsWith("script-src ")).split(" ").includes("'sha256-" + hash + "'"), "Hash CSP desactualizado");
+function assertThemeScript(name) {
+  const page = read(name);
+  const scripts = [...page.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1, name + " debe tener un solo script en línea");
+  for (const [, script] of scripts) {
+    const hash = createHash("sha256").update(script).digest("base64");
+    assert(csp.split(";").find(d => d.trim().startsWith("script-src ")).split(" ").includes("'sha256-" + hash + "'"), "Hash CSP desactualizado en " + name);
+  }
 }
+for (const name of pages) {
+  assertThemeScript(name);
+  const page = read(name);
+  for (const href of pages) assert(page.includes(`href="${href}"`), name + " sin enlace a " + href);
+}
+assertThemeScript("starter.html");
 assert.match(csp, /(?:^|;)\s*style-src 'self'\s*(?:;|$)/);
 const documented = new Set(html.match(/--ds-[\w-]+/g));
 const defined = new Set(read("tokens.css").match(/--ds-[\w-]+/g));
@@ -73,4 +85,82 @@ for (const file of ["components.css", "docs.css"]) {
     if (props.color && bg) assert(textPairs.has(props.color + "/" + bg), "Par de texto sin prueba: " + rule.selector);
   });
 }
+assert(!html.includes("Consecuencia:"), "Queda una frase «Consecuencia:»");
+assert(!html.includes("en esta máquina"), "Queda «en esta máquina»");
+assert(!html.includes("sin papel"), "Queda un token sin papel");
+assert(html.includes("Reservado. Revisión 2027-05-30."), "Falta la fecha de revisión de --ds-text-xs");
+assert(html.includes("Alias de --ds-border"), "Falta el alias documentado de --ds-input");
+
+const piezas = [...read("componentes.html").matchAll(/<article class="piece" id="([^"]+)">([\s\S]*?)<\/article>/g)];
+assert.equal(piezas.length, 9, "El catálogo debe tener 9 piezas");
+const huecos = ["Cuándo.", "Cuándo no.", "Alternativa.", "<h3>Estados</h3>", "-panel-html", "<h3>Teclado</h3>", "<h3>Accesibilidad</h3>"];
+for (const [, id, body] of piezas) {
+  let at = -1;
+  for (const slot of huecos) {
+    const next = body.indexOf(slot, at + 1);
+    assert(next > at, id + " no trae " + slot + " en orden");
+    at = next;
+  }
+  assert(/<span class="ds-badge(?: ds-badge--(?:info|warning))?">(estable|beta|retirada)<\/span>/.test(body), id + " sin estado de madurez");
+  assert(body.includes('aria-label="Copiar código"'), id + " sin botón de copiar");
+}
+const pres = [...html.matchAll(/<pre class="ds-code" tabindex="0">[\s\S]*?<\/pre>/g)];
+assert(pres.length >= 12, "Faltan bloques de código");
+for (const match of pres) {
+  const after = html.slice(match.index + match[0].length, match.index + match[0].length + 180);
+  assert(after.includes('aria-label="Copiar código"'), "Bloque sin botón de copiar");
+}
+
+const tableNames = new Set([...read("fundamentos.html").matchAll(/data-token="(--ds-[\w-]+)"/g)].map(m => m[1]));
+assert.deepEqual([...tableNames].sort(), [...defined].sort(), "La tabla de tokens no coincide con tokens.css");
+
+const tokenJson = JSON.parse(read("tokens.json"));
+const jsonNames = new Set(Object.values(tokenJson.ds).map(token => token.$extensions["com.visualmanual.token"]));
+assert.deepEqual([...jsonNames].sort(), [...defined].sort(), "tokens.json no coincide con tokens.css");
+
+const dialogs = [...html.matchAll(/<dialog\b([^>]*)>([\s\S]*?)<\/dialog>/g)];
+assert(dialogs.length >= 1, "No hay diálogos");
+for (const [, attrs, body] of dialogs) {
+  const id = attrs.match(/\sid="([^"]+)"/)?.[1];
+  const label = attrs.match(/aria-labelledby="([^"]+)"/)?.[1];
+  assert(id && label, "Diálogo sin id o sin aria-labelledby");
+  assert(body.includes(`id="${label}"`), id + " no contiene su título");
+  assert(html.includes(`data-open-dialog="${id}"`), id + " no tiene disparador");
+}
+for (const [, tag] of html.matchAll(/<img\b[^>]*>/g)) assert(/\balt=/.test(tag), "Imagen sin alt");
+
+function railOf(name) {
+  const nav = read(name).match(/<nav class="rail"[\s\S]*?<\/nav>/)[0];
+  return nav.replaceAll(' aria-current="page"', "").replaceAll('href="#', `href="${name}#`);
+}
+const rails = pages.map(railOf);
+for (const rail of rails) assert.equal(rail, rails[0], "Las barras de secciones no coinciden");
+
+const cifras = read("index.html").match(/id="cifras" data-tokens="(\d+)" data-piezas="(\d+)"/);
+assert.equal(Number(cifras[1]), defined.size, "La cifra de tokens no coincide");
+assert.equal(Number(cifras[2]), piezas.length, "La cifra de piezas no coincide");
+assert(read("index.html").includes(`Incluye ${cifras[1]} tokens, ${cifras[2]} piezas`), "El texto de cifras no coincide");
+
+const site = await serve(fileURLToPath(new URL("..", import.meta.url)));
+try {
+  const paths = [
+    "/v0.1.0/tokens.css",
+    "/v0.1.0/components.css",
+    "/v0.1.0/starter.html",
+    "/starter.html",
+    "/lista-comprobacion.md",
+    "/tokens.json",
+    "/tailwind.snippet.js",
+    "/og.png",
+    ...readdirSync(new URL("../fonts", import.meta.url)).filter(name => name.endsWith(".woff2")).map(name => "/v0.1.0/fonts/" + name),
+  ];
+  for (const path of paths) {
+    const response = await fetch(site.url + path);
+    assert.equal(response.status, 200, path + " no responde 200");
+    await response.arrayBuffer();
+  }
+} finally {
+  await site.close();
+}
+
 console.log("Catálogo OK · " + defined.size + " tokens documentados, paridad de color, CSP, componentes y espaciado.");
