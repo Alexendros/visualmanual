@@ -83,51 +83,56 @@
       </details>
     </nav>
     <main class="column" id="contenido">
-        <section id="empieza">
-          <div class="hero">
-            <div>
-              <h1>VisualManual</h1>
-              <p class="lede">Tokens, piezas y reglas para que las interfaces de la flota se vean de la misma familia.</p>
-              <p>Para quien construye o retoca una interfaz y busca el token, la pieza y la regla.</p>
-              <p id="cifras" data-tokens="68" data-piezas="9">Incluye 68 tokens, 9 piezas, 2 temas y el contraste WCAG 2.2 AA.</p>
-              <h2>En cinco pasos</h2>
-              <ol>
-                <li>Enlaza <code>tokens.css</code> y <code>components.css</code>.</li>
-                <li>Fija <code>data-theme</code> en <code>light</code> o <code>dark</code>. Sistema se resuelve al cargar.</li>
-                <li>Usa las clases <code>ds-*</code>.</li>
-                <li>Ejecuta <code>node scripts/contrast.mjs</code>.</li>
-                <li>Recorre la <a href="lista-comprobacion.md" download>lista de comprobación</a>.</li>
-              </ol>
-              <div class="cluster">
-            <a class="ds-button" href="v0.1.0/tokens.css" download>Descargar tokens.css</a>
-            <a class="ds-button ds-button--outline" href="v0.1.0/components.css" download>Descargar components.css</a>
-          </div>
-          <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.1.0/tokens.css" integrity="sha384-fBtQebYXpWWpmXikHnEOXo4NyJ3fOsVbzV/2yA3JAtpSVdLcix+bC3+Z6TWdq/sD" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.1.0/components.css" integrity="sha384-jHQW5tkC3olVpCtr8CYkrNqSsSfaNHRsfPCn8iXPxsNjTnZRF8O/TDikJX8mma4G" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+        <section id="empieza" class="chapter">
+          <div class="hero hero--lead">
+            <p class="hero-kicker">Manual de la flota</p>
+            <h1 class="hero-brand">VisualManual</h1>
+            <p class="lede">Tokens, piezas y reglas para que las interfaces se vean de la misma familia.</p>
+            <div class="cluster hero-cta">
+              <a class="ds-button" href="v0.1.0/tokens.css" download>Descargar tokens.css</a>
+              <a class="ds-button ds-button--outline" href="v0.1.0/components.css" download>Descargar components.css</a>
+              <a class="ds-button ds-button--ghost" href="https://github.com/Alexendros/visualmanual">GitHub</a>
             </div>
-            <article class="ds-card" aria-label="Ficha de ejemplo">
-              <h3>ingesta-2026-11-26</h3>
-              <p>Tres líneas, un origen. Ejemplo.</p>
-              <p class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</p>
-              <button type="button" class="ds-button ds-button--outline ds-button--sm">Abrir</button>
-            </article>
           </div>
-          <aside class="scope">
-            <h2>Alcance</h2>
-            <p>Fuera quedan el logotipo, el color de acento y las pantallas actuales de iLutex, Zedazo, loghub y machineroom.</p>
-            <p>GTK y la terminal, si llegan, traducen estos nombres en otro sitio.</p>
-          </aside>
-          <nav class="route" aria-label="Recorrido">
-            <a href="index.html" aria-current="page"><strong>Empieza</strong><span>Qué es, los cinco pasos y el criterio.</span></a>
-            <a href="fundamentos.html"><strong>Fundamentos</strong><span>Color, tipo, medida, iconos, rejilla y movimiento.</span></a>
-            <a href="componentes.html"><strong>Componentes</strong><span>Cuándo sí, cuándo no, y la pieza viva.</span></a>
-            <a href="uso.html"><strong>Uso</strong><span>Patrones, la pantalla completa y la CSS.</span></a>
-          </nav>
+          <div class="below-fold">
+            <h2>En cinco pasos</h2>
+            <ol>
+              <li>Enlaza <code>tokens.css</code> y <code>components.css</code>.</li>
+              <li>Fija <code>data-theme</code> en <code>light</code> o <code>dark</code>. Sistema se resuelve al cargar.</li>
+              <li>Usa las clases <code>ds-*</code>.</li>
+              <li>Ejecuta <code>node scripts/contrast.mjs</code>.</li>
+              <li>Recorre la <a href="lista-comprobacion.md" download>lista de comprobación</a>.</li>
+            </ol>
+            <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.1.0/tokens.css" integrity="sha384-fBtQebYXpWWpmXikHnEOXo4NyJ3fOsVbzV/2yA3JAtpSVdLcix+bC3+Z6TWdq/sD" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.1.0/components.css" integrity="sha384-jHQW5tkC3olVpCtr8CYkrNqSsSfaNHRsfPCn8iXPxsNjTnZRF8O/TDikJX8mma4G" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+            <div class="hero-meta">
+              <p id="cifras" data-tokens="68" data-piezas="9">Incluye 68 tokens, 9 piezas, 2 temas y el contraste WCAG 2.2 AA.</p>
+              <p>Para quien construye o retoca una interfaz y busca el token, la pieza y la regla.</p>
+              <article class="ds-card specimen" aria-label="Ficha de ejemplo">
+                <header>
+                  <h3>ingesta-2026-11-26</h3>
+                  <p class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</p>
+                </header>
+                <p>Tres líneas, un origen. Ejemplo.</p>
+                <button type="button" class="ds-button ds-button--outline ds-button--sm">Abrir</button>
+              </article>
+            </div>
+            <aside class="scope">
+              <h2>Alcance</h2>
+              <p>Fuera quedan el logotipo, el color de acento y las pantallas actuales de iLutex, Zedazo, loghub y machineroom.</p>
+              <p>GTK y la terminal, si llegan, traducen estos nombres en otro sitio.</p>
+            </aside>
+            <nav class="route" aria-label="Recorrido">
+              <a href="index.html" aria-current="page"><strong>Empieza</strong><span>Qué es, los cinco pasos y el criterio.</span></a>
+              <a href="fundamentos.html"><strong>Fundamentos</strong><span>Color, tipo, medida, iconos, rejilla y movimiento.</span></a>
+              <a href="componentes.html"><strong>Componentes</strong><span>Cuándo sí, cuándo no, y la pieza viva.</span></a>
+              <a href="uso.html"><strong>Uso</strong><span>Patrones, la pantalla completa y la CSS.</span></a>
+            </nav>
+          </div>
           <p class="next"><a href="#principios">Siguiente: Principios</a></p>
         </section>
-        <section id="principios">
-          <h2>Principios</h2>
+        <section id="principios" class="chapter">
+          <h2 class="chapter-title">Principios</h2>
           <p>El oscuro es la referencia de diseño. El valor por defecto sigue al sistema.</p>
           <h3>Un principal</h3>
           <p>En una pantalla hay un botón principal; el resto baja de rango.</p>

@@ -308,11 +308,16 @@
     const code = wrap.querySelector("code");
     const button = wrap.querySelector('[aria-label="Copiar código"]');
     if (!code || !button) return;
+    let copiedTimer = 0;
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(code.textContent);
+        button.classList.add("is-copied");
+        window.clearTimeout(copiedTimer);
+        copiedTimer = window.setTimeout(() => button.classList.remove("is-copied"), 1200);
         say("Copiado");
       } catch {
+        button.classList.remove("is-copied");
         say("No se pudo copiar");
       }
     });
@@ -423,6 +428,15 @@
     event.preventDefault();
     openSearch();
   });
+
+  const railMenu = document.querySelector(".rail-menu");
+  const railMq = matchMedia("(min-width: 960px)");
+  function syncRailMenu() {
+    if (!railMenu) return;
+    railMenu.open = railMq.matches;
+  }
+  railMq.addEventListener("change", syncRailMenu);
+  syncRailMenu();
 
   document.querySelectorAll(".column > section[id], article.piece[id]").forEach((section) => {
     const heading = section.querySelector("h1, h2");
