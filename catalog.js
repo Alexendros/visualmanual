@@ -55,6 +55,24 @@
       const mark = node.parentElement?.querySelector("[data-pass]");
       if (mark) mark.textContent = min ? (VisualManualColor.passes(value, min) ? "pasa" : "no llega") : "";
     });
+    const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16;
+    document.querySelectorAll("[data-type-token]").forEach((row) => {
+      const style = getComputedStyle(root);
+      const rem = style.getPropertyValue(row.dataset.typeToken).trim();
+      const leading = style.getPropertyValue(row.dataset.leading).trim();
+      const remNode = row.querySelector("[data-type-rem]");
+      const pxNode = row.querySelector("[data-type-px]");
+      const leadingNode = row.querySelector("[data-type-leading]");
+      if (remNode) remNode.textContent = rem;
+      if (leadingNode) leadingNode.textContent = leading;
+      if (pxNode) {
+        const remValue = parseFloat(rem);
+        pxNode.textContent = Number.isFinite(remValue) ? Math.round(remValue * rootSize) + " px" : "";
+      }
+      const mono = row.querySelector(".type-mono");
+      const sample = row.querySelector(".type-sample > p:not(.type-mono)");
+      if (mono && sample) mono.style.fontSize = getComputedStyle(sample).fontSize;
+    });
   }
 
   document.querySelectorAll('[role="tablist"]').forEach((list) => {
@@ -185,12 +203,22 @@
     const range = slider.querySelector('input[type="range"]');
     const output = slider.querySelector("output");
     if (!range || !output) return;
-    range.addEventListener("input", () => {
-      output.value = range.value + "%";
+    const unit = slider.dataset.unit || "%";
+    const target = slider.dataset.target ? document.getElementById(slider.dataset.target) : null;
+    const paint = (settle) => {
+      if (unit === "ch") {
+        output.value = range.value + " caracteres";
+        if (target) target.style.width = range.value + "ch";
+      } else {
+        output.value = range.value + "%";
+      }
+      if (!settle) return;
       output.classList.remove("is-settling");
       void output.offsetWidth;
       output.classList.add("is-settling");
-    });
+    };
+    range.addEventListener("input", () => paint(true));
+    if (unit === "ch") paint(false);
   });
 
   const tokenIndex = [
@@ -280,11 +308,16 @@
     const code = wrap.querySelector("code");
     const button = wrap.querySelector('[aria-label="Copiar código"]');
     if (!code || !button) return;
+    let copiedTimer = 0;
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(code.textContent);
+        button.classList.add("is-copied");
+        window.clearTimeout(copiedTimer);
+        copiedTimer = window.setTimeout(() => button.classList.remove("is-copied"), 1200);
         say("Copiado");
       } catch {
+        button.classList.remove("is-copied");
         say("No se pudo copiar");
       }
     });
@@ -311,6 +344,7 @@
   });
 
   document.getElementById("reproducir-movimiento")?.addEventListener("click", () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.querySelectorAll(".motion-track").forEach((track) => {
       track.classList.remove("is-end");
       void track.offsetWidth;
@@ -394,6 +428,15 @@
     event.preventDefault();
     openSearch();
   });
+
+  const railMenu = document.querySelector(".rail-menu");
+  const railMq = matchMedia("(min-width: 960px)");
+  function syncRailMenu() {
+    if (!railMenu) return;
+    railMenu.open = railMq.matches;
+  }
+  railMq.addEventListener("change", syncRailMenu);
+  syncRailMenu();
 
   document.querySelectorAll(".column > section[id], article.piece[id]").forEach((section) => {
     const heading = section.querySelector("h1, h2");
