@@ -20,7 +20,7 @@ Un sistema de diseño único para las interfaces de la flota, visible en una pá
 
 ## Positioning
 
-La misma hoja de tokens pinta el navegador y un visor embebido. No hay una piel para la web y otra para el escritorio. GTK y la terminal se nombran como traducciones posteriores, no como una segunda marca.
+La hoja de tokens se distribuye para navegador. El catálogo también se ha probado desde disco en WebKitGTK 2.54.3. La mesa de luz de iLutex 3.1.1 utiliza controles nativos de GTK4 y libadwaita. No hay una piel para la web y otra para el escritorio. GTK y la terminal se nombran como traducciones posteriores, no como una segunda marca.
 
 ## Operating Context
 
@@ -28,7 +28,7 @@ Se abre el `index.html` en local. El tema sigue al escritorio (claro, oscuro o s
 
 ## Capabilities and Constraints
 
-- Tokens `--ds-*` en OKLCH, con hex de respaldo publicado al lado.
+- Tokens `--ds-*` en OKLCH, con hex de respaldo publicado al lado. La versión publicada es v0.1.0. Las apps de la flota aún no consumen las hojas.
 - Claro, oscuro y sistema, sin destello al cargar.
 - WCAG 2.2 AA medido en sRGB. EN 301 549 es la misma barra que ya usa iLutex.
 - UI en español.
@@ -45,7 +45,7 @@ No hay clientes, precios ni métricas que inventar. Los ejemplos de la página (
 
 ## Product Principles
 
-- Un nombre de token, tres salidas como máximo, y esta página solo publica la de CSS.
+- Un nombre de token. La fuente es `tokens.css`. De ella salen la hoja, `tokens.json` y el snippet de Tailwind.
 - El color dice estado. El cromo no lleva un acento de más.
 - Lo que no pasa 4.5:1 no entra, aunque el gris quede más claro de lo que dicta la moda.
 - HTML nativo antes que un widget inventado.

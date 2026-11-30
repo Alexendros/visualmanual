@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fundamentos · VisualManual</title>
+  <meta name="description" content="Color, tipo, medida, iconos, rejilla y movimiento de VisualManual.">
+  <link rel="canonical" href="https://visualmanual.alexendros.dev/fundamentos.html">
+  <meta property="og:title" content="Fundamentos · VisualManual">
+  <meta property="og:description" content="Color, tipo, medida, iconos, rejilla y movimiento de VisualManual.">
+  <meta property="og:image" content="https://visualmanual.alexendros.dev/og.png">
+  <meta property="og:url" content="https://visualmanual.alexendros.dev/fundamentos.html">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var choice = localStorage.getItem("visualmanual-theme") || "system";
+        var dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.themeChoice = choice;
+      } catch (e) {
+        delete document.documentElement.dataset.theme;
+        document.documentElement.dataset.themeChoice = "system";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="docs-header">
+    <a class="mark" href="index.html">VisualManual</a>
+    <a class="ds-badge" href="uso.html#cambios">v0.1.0</a>
+    <div class="header-tools">
+      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda">Buscar</button>
+      <div class="segment" role="group" aria-label="Tema">
+        <button type="button" data-choice="light" aria-pressed="false">Claro</button>
+        <button type="button" data-choice="dark" aria-pressed="false">Oscuro</button>
+        <button type="button" data-choice="system" aria-pressed="false">Sistema</button>
+      </div>
+    </div>
+  </header>
+  <p id="tema-aviso" class="ds-vh" aria-live="polite"></p>
+  <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
+  <div class="shell">
+    <nav class="rail" aria-label="Secciones">
+      <details class="rail-menu">
+        <summary>Secciones</summary>
+        <div class="rail-links">
+        <a href="index.html">Empieza</a>
+        <a class="rail-sub" href="index.html#principios">Principios</a>
+        <a href="fundamentos.html" aria-current="page">Fundamentos</a>
+        <a class="rail-sub" href="#color">Color</a>
+        <a class="rail-sub" href="#tipo">Tipo</a>
+        <a class="rail-sub" href="#medida">Medida</a>
+        <a class="rail-sub" href="#iconos">Iconos</a>
+        <a class="rail-sub" href="#rejilla">Rejilla</a>
+        <a class="rail-sub" href="#movimiento">Movimiento</a>
+        <a href="componentes.html">Componentes</a>
+        <a class="rail-sub" href="componentes.html#boton">Botón</a>
+        <a class="rail-sub" href="componentes.html#campo">Campo</a>
+        <a class="rail-sub" href="componentes.html#eleccion">Elección</a>
+        <a class="rail-sub" href="componentes.html#insignia">Insignia y aviso</a>
+        <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
+        <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
+        <a class="rail-sub" href="componentes.html#vacio">Vacío</a>
+        <a class="rail-sub" href="componentes.html#migas">Migas</a>
+        <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
+        <a href="uso.html">Uso</a>
+        <a class="rail-sub" href="uso.html#patrones">Patrones</a>
+        <a class="rail-sub" href="uso.html#formulario">Formulario</a>
+        <a class="rail-sub" href="uso.html#paginas">Páginas</a>
+        <a class="rail-sub" href="uso.html#conjunto">En conjunto</a>
+        <a class="rail-sub" href="uso.html#escribir">Escribir</a>
+        <a class="rail-sub" href="uso.html#aplicar">Aplicar</a>
+        <a class="rail-sub" href="uso.html#cambios">Cambios</a>
+        <a class="rail-sub" href="uso.html#accesibilidad">Accesibilidad</a>
+        <a class="rail-sub" href="uso.html#glosario">Glosario</a>
+        </div>
+      </details>
+    </nav>
+    <main class="column" id="contenido">
+        <h1>Fundamentos</h1>
+        <p class="lede">Color, tipo, medida, iconos, rejilla y movimiento. Un nombre, y el mismo nombre en claro y en oscuro.</p>
+        <section id="color">
+          <h2>Color</h2>
+          <p>Un nombre, dos valores. La fuente es OKLCH. El ratio se mide en sRGB.</p>
+          <p>El neutro va a croma 0. El color nombra éxito, aviso, peligro, info y la acción de borrar.</p>
+          <h3>Tokens</h3>
+          <label class="ds-field">
+            <span>Filtrar por nombre, papel o valor</span>
+            <input id="filtro-tokens" class="ds-input" type="search" autocomplete="off">
+          </label>
+          <div class="ds-scroll" id="tokens" tabindex="0" aria-label="Tabla de tokens, se desplaza de lado">
+<!-- tokens:start -->
+<table class="docs-table">
+        <caption>Tokens de VisualManual. El hex y el ratio se calculan al vuelo.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Muestra</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Papel</th>
+            <th scope="col">Claro</th>
+            <th scope="col">Oscuro</th>
+            <th scope="col">Hex</th>
+            <th scope="col">Ratio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="token-group"><th colspan="7" scope="col">Tipo</th></tr>
+          <tr data-token="--ds-font-sans" data-role="Interfaz">
+            <td>—</td>
+            <td><code>--ds-font-sans</code></td>
+            <td class="prose">Interfaz</td>
+            <td><code>"Geist", system-ui, sans-serif</code></td>
+            <td><code>"Geist", system-ui, sans-serif</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-font-mono" data-role="Datos y código">
+            <td>—</td>
+            <td><code>--ds-font-mono</code></td>
+            <td class="prose">Datos y código</td>
+            <td><code>"Geist Mono", ui-monospace, monospace</code></td>
+            <td><code>"Geist Mono", ui-monospace, monospace</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-text-xs" data-role="Reservado. Revisión 2027-05-30.">
+            <td>—</td>
+            <td><code>--ds-text-xs</code></td>
+            <td class="prose">Reservado. Revisión 2027-05-30.</td>
+            <td><code>0.64rem</code></td>
+            <td><code>0.64rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-text-sm" data-role="Texto secundario">
+            <td>—</td>
+            <td><code>--ds-text-sm</code></td>
+            <td class="prose">Texto secundario</td>
+            <td><code>0.8rem</code></td>
+            <td><code>0.8rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-text-base" data-role="Cuerpo">
+            <td>—</td>
+            <td><code>--ds-text-base</code></td>
+            <td class="prose">Cuerpo</td>
+            <td><code>1rem</code></td>
+            <td><code>1rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-text-md" data-role="Título de bloque">
+            <td>—</td>
+            <td><code>--ds-text-md</code></td>
+            <td class="prose">Título de bloque</td>
+            <td><code>1.25rem</code></td>
+            <td><code>1.25rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-text-lg" data-role="Subtítulo">
+            <td>—</td>
+            <td><code>--ds-text-lg</code></td>
+            <td class="prose">Subtítulo</td>
+            <td><code>1.563rem</code></td>
+            <td><code>1.563rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-text-xl" data-role="Título de sección">
+            <td>—</td>
+            <td><code>--ds-text-xl</code></td>
+            <td class="prose">Título de sección</td>
+            <td><code>1.953rem</code></td>
+            <td><code>1.953rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-text-2xl" data-role="Paso grande de la escala">
+            <td>—</td>
+            <td><code>--ds-text-2xl</code></td>
+            <td class="prose">Paso grande de la escala</td>
+            <td><code>2.441rem</code></td>
+            <td><code>2.441rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-text-3xl" data-role="Título de página">
+            <td>—</td>
+            <td><code>--ds-text-3xl</code></td>
+            <td class="prose">Título de página</td>
+            <td><code>3.052rem</code></td>
+            <td><code>3.052rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-leading-body" data-role="Interlineado de cuerpo">
+            <td>—</td>
+            <td><code>--ds-leading-body</code></td>
+            <td class="prose">Interlineado de cuerpo</td>
+            <td><code>1.5</code></td>
+            <td><code>1.5</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-leading-heading" data-role="Interlineado de título">
+            <td>—</td>
+            <td><code>--ds-leading-heading</code></td>
+            <td class="prose">Interlineado de título</td>
+            <td><code>1.25</code></td>
+            <td><code>1.25</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-leading-mono" data-role="Interlineado mono">
+            <td>—</td>
+            <td><code>--ds-leading-mono</code></td>
+            <td class="prose">Interlineado mono</td>
+            <td><code>1.45</code></td>
+            <td><code>1.45</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-weight-regular" data-role="Peso 400">
+            <td>—</td>
+            <td><code>--ds-weight-regular</code></td>
+            <td class="prose">Peso 400</td>
+            <td><code>400</code></td>
+            <td><code>400</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-weight-medium" data-role="Peso 500">
+            <td>—</td>
+            <td><code>--ds-weight-medium</code></td>
+            <td class="prose">Peso 500</td>
+            <td><code>500</code></td>
+            <td><code>500</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-weight-semibold" data-role="Peso 600">
+            <td>—</td>
+            <td><code>--ds-weight-semibold</code></td>
+            <td class="prose">Peso 600</td>
+            <td><code>600</code></td>
+            <td><code>600</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-measure" data-role="Medida del párrafo">
+            <td>—</td>
+            <td><code>--ds-measure</code></td>
+            <td class="prose">Medida del párrafo</td>
+            <td><code>68ch</code></td>
+            <td><code>68ch</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr class="token-group"><th colspan="7" scope="col">Espacio</th></tr>
+          <tr data-token="--ds-space-1" data-role="0,25 rem">
+            <td>—</td>
+            <td><code>--ds-space-1</code></td>
+            <td class="prose">0,25 rem</td>
+            <td><code>0.25rem</code></td>
+            <td><code>0.25rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-space-2" data-role="0,5 rem">
+            <td>—</td>
+            <td><code>--ds-space-2</code></td>
+            <td class="prose">0,5 rem</td>
+            <td><code>0.5rem</code></td>
+            <td><code>0.5rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-space-3" data-role="0,75 rem">
+            <td>—</td>
+            <td><code>--ds-space-3</code></td>
+            <td class="prose">0,75 rem</td>
+            <td><code>0.75rem</code></td>
+            <td><code>0.75rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-space-4" data-role="1 rem">
+            <td>—</td>
+            <td><code>--ds-space-4</code></td>
+            <td class="prose">1 rem</td>
+            <td><code>1rem</code></td>
+            <td><code>1rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-space-5" data-role="1,5 rem">
+            <td>—</td>
+            <td><code>--ds-space-5</code></td>
+            <td class="prose">1,5 rem</td>
+            <td><code>1.5rem</code></td>
+            <td><code>1.5rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-space-6" data-role="2 rem">
+            <td>—</td>
+            <td><code>--ds-space-6</code></td>
+            <td class="prose">2 rem</td>
+            <td><code>2rem</code></td>
+            <td><code>2rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-space-8" data-role="3 rem">
+            <td>—</td>
+            <td><code>--ds-space-8</code></td>
+            <td class="prose">3 rem</td>
+            <td><code>3rem</code></td>
+            <td><code>3rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-space-10" data-role="4,5 rem">
+            <td>—</td>
+            <td><code>--ds-space-10</code></td>
+            <td class="prose">4,5 rem</td>
+            <td><code>4.5rem</code></td>
+            <td><code>4.5rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr class="token-group"><th colspan="7" scope="col">Forma</th></tr>
+          <tr data-token="--ds-radius" data-role="Canto de 8 px">
+            <td>—</td>
+            <td><code>--ds-radius</code></td>
+            <td class="prose">Canto de 8 px</td>
+            <td><code>0.5rem</code></td>
+            <td><code>0.5rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-radius-sm" data-role="Canto de 6 px">
+            <td>—</td>
+            <td><code>--ds-radius-sm</code></td>
+            <td class="prose">Canto de 6 px</td>
+            <td><code>0.375rem</code></td>
+            <td><code>0.375rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-radius-pill" data-role="Píldora">
+            <td>—</td>
+            <td><code>--ds-radius-pill</code></td>
+            <td class="prose">Píldora</td>
+            <td><code>999px</code></td>
+            <td><code>999px</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-control-height" data-role="Control normal, 36 px">
+            <td>—</td>
+            <td><code>--ds-control-height</code></td>
+            <td class="prose">Control normal, 36 px</td>
+            <td><code>2.25rem</code></td>
+            <td><code>2.25rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-control-height-sm" data-role="Control pequeño, 32 px">
+            <td>—</td>
+            <td><code>--ds-control-height-sm</code></td>
+            <td class="prose">Control pequeño, 32 px</td>
+            <td><code>2rem</code></td>
+            <td><code>2rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-control-height-lg" data-role="Control grande, 44 px">
+            <td>—</td>
+            <td><code>--ds-control-height-lg</code></td>
+            <td class="prose">Control grande, 44 px</td>
+            <td><code>2.75rem</code></td>
+            <td><code>2.75rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-target-min" data-role="Diana mínima, 24 px">
+            <td>—</td>
+            <td><code>--ds-target-min</code></td>
+            <td class="prose">Diana mínima, 24 px</td>
+            <td><code>1.5rem</code></td>
+            <td><code>1.5rem</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-focus-width" data-role="Grosor del anillo">
+            <td>—</td>
+            <td><code>--ds-focus-width</code></td>
+            <td class="prose">Grosor del anillo</td>
+            <td><code>2px</code></td>
+            <td><code>2px</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-focus-offset" data-role="Separación del anillo">
+            <td>—</td>
+            <td><code>--ds-focus-offset</code></td>
+            <td class="prose">Separación del anillo</td>
+            <td><code>2px</code></td>
+            <td><code>2px</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-shadow" data-role="Sombra corta">
+            <td>—</td>
+            <td><code>--ds-shadow</code></td>
+            <td class="prose">Sombra corta</td>
+            <td><code>0 1px 2px oklch(0.141 0 0 / 0.06)</code></td>
+            <td><code>0 1px 2px oklch(0 0 0 / 0.4)</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr class="token-group"><th colspan="7" scope="col">Tiempo</th></tr>
+          <tr data-token="--ds-duration-fast" data-role="Puntero">
+            <td>—</td>
+            <td><code>--ds-duration-fast</code></td>
+            <td class="prose">Puntero</td>
+            <td><code>150ms</code></td>
+            <td><code>150ms</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-duration-base" data-role="Cambio de tema">
+            <td>—</td>
+            <td><code>--ds-duration-base</code></td>
+            <td class="prose">Cambio de tema</td>
+            <td><code>250ms</code></td>
+            <td><code>250ms</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-ease-out" data-role="Curva de salida">
+            <td>—</td>
+            <td><code>--ds-ease-out</code></td>
+            <td class="prose">Curva de salida</td>
+            <td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td>
+            <td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr class="token-group"><th colspan="7" scope="col">Superficies</th></tr>
+          <tr data-token="--ds-scrim" data-role="Velo del diálogo">
+            <td><span class="chip chip-scrim"></span></td>
+            <td><code>--ds-scrim</code></td>
+            <td class="prose">Velo del diálogo</td>
+            <td><code>oklch(0 0 0 / 0.55)</code></td>
+            <td><code>oklch(0 0 0 / 0.55)</code></td>
+            <td class="mono">—</td>
+            <td>—</td>
+          </tr>
+          <tr data-token="--ds-background" data-role="Lienzo">
+            <td><span class="chip chip-background"></span></td>
+            <td><code>--ds-background</code></td>
+            <td class="prose">Lienzo</td>
+            <td><code>oklch(1 0 0)</code></td>
+            <td><code>oklch(0.141 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-background" data-theme="light"></span><br><span data-hex="--ds-background" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-card" data-role="Tarjeta">
+            <td><span class="chip chip-card"></span></td>
+            <td><code>--ds-card</code></td>
+            <td class="prose">Tarjeta</td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td><code>oklch(0.21 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-card" data-theme="light"></span><br><span data-hex="--ds-card" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-card" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-popover" data-role="Superficie del diálogo">
+            <td><span class="chip chip-popover"></span></td>
+            <td><code>--ds-popover</code></td>
+            <td class="prose">Superficie del diálogo</td>
+            <td><code>oklch(1 0 0)</code></td>
+            <td><code>oklch(0.21 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-popover" data-theme="light"></span><br><span data-hex="--ds-popover" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-popover-foreground" data-bg="--ds-popover" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-secondary" data-role="Relleno secundario">
+            <td><span class="chip chip-secondary"></span></td>
+            <td><code>--ds-secondary</code></td>
+            <td class="prose">Relleno secundario</td>
+            <td><code>oklch(0.967 0 0)</code></td>
+            <td><code>oklch(0.274 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-secondary" data-theme="light"></span><br><span data-hex="--ds-secondary" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-secondary-foreground" data-bg="--ds-secondary" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-muted" data-role="Relleno apagado">
+            <td><span class="chip chip-muted"></span></td>
+            <td><code>--ds-muted</code></td>
+            <td class="prose">Relleno apagado</td>
+            <td><code>oklch(0.967 0 0)</code></td>
+            <td><code>oklch(0.274 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-muted" data-theme="light"></span><br><span data-hex="--ds-muted" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-muted" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-wash" data-role="Lavado del puntero">
+            <td><span class="chip chip-wash"></span></td>
+            <td><code>--ds-wash</code></td>
+            <td class="prose">Lavado del puntero</td>
+            <td><code>oklch(0.94 0 0)</code></td>
+            <td><code>oklch(0.32 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-wash" data-theme="light"></span><br><span data-hex="--ds-wash" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-wash" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-success-soft" data-role="Fondo suave de éxito">
+            <td><span class="chip chip-success-soft"></span></td>
+            <td><code>--ds-success-soft</code></td>
+            <td class="prose">Fondo suave de éxito</td>
+            <td><code>oklch(0.96 0.02 164)</code></td>
+            <td><code>oklch(0.28 0.04 158)</code></td>
+            <td class="mono"><span data-hex="--ds-success-soft" data-theme="light"></span><br><span data-hex="--ds-success-soft" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-success" data-bg="--ds-success-soft" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-warning-soft" data-role="Fondo suave de aviso">
+            <td><span class="chip chip-warning-soft"></span></td>
+            <td><code>--ds-warning-soft</code></td>
+            <td class="prose">Fondo suave de aviso</td>
+            <td><code>oklch(0.96 0.03 76)</code></td>
+            <td><code>oklch(0.3 0.05 72)</code></td>
+            <td class="mono"><span data-hex="--ds-warning-soft" data-theme="light"></span><br><span data-hex="--ds-warning-soft" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-warning" data-bg="--ds-warning-soft" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-danger-soft" data-role="Fondo suave de peligro">
+            <td><span class="chip chip-danger-soft"></span></td>
+            <td><code>--ds-danger-soft</code></td>
+            <td class="prose">Fondo suave de peligro</td>
+            <td><code>oklch(0.96 0.02 27)</code></td>
+            <td><code>oklch(0.3 0.05 31)</code></td>
+            <td class="mono"><span data-hex="--ds-danger-soft" data-theme="light"></span><br><span data-hex="--ds-danger-soft" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-danger" data-bg="--ds-danger-soft" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-info-soft" data-role="Fondo suave de info">
+            <td><span class="chip chip-info-soft"></span></td>
+            <td><code>--ds-info-soft</code></td>
+            <td class="prose">Fondo suave de info</td>
+            <td><code>oklch(0.96 0.02 255)</code></td>
+            <td><code>oklch(0.28 0.04 252)</code></td>
+            <td class="mono"><span data-hex="--ds-info-soft" data-theme="light"></span><br><span data-hex="--ds-info-soft" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-info" data-bg="--ds-info-soft" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr class="token-group"><th colspan="7" scope="col">Texto</th></tr>
+          <tr data-token="--ds-foreground" data-role="Tinta">
+            <td><span class="chip chip-foreground"></span></td>
+            <td><code>--ds-foreground</code></td>
+            <td class="prose">Tinta</td>
+            <td><code>oklch(0.141 0 0)</code></td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-foreground" data-theme="light"></span><br><span data-hex="--ds-foreground" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-card-foreground" data-role="Tinta de la tarjeta">
+            <td><span class="chip chip-card-foreground"></span></td>
+            <td><code>--ds-card-foreground</code></td>
+            <td class="prose">Tinta de la tarjeta</td>
+            <td><code>oklch(0.141 0 0)</code></td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-card-foreground" data-theme="light"></span><br><span data-hex="--ds-card-foreground" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-card-foreground" data-bg="--ds-card" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-popover-foreground" data-role="Tinta del diálogo">
+            <td><span class="chip chip-popover-foreground"></span></td>
+            <td><code>--ds-popover-foreground</code></td>
+            <td class="prose">Tinta del diálogo</td>
+            <td><code>oklch(0.141 0 0)</code></td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-popover-foreground" data-theme="light"></span><br><span data-hex="--ds-popover-foreground" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-popover-foreground" data-bg="--ds-popover" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-primary-foreground" data-role="Tinta del principal">
+            <td><span class="chip chip-primary-foreground"></span></td>
+            <td><code>--ds-primary-foreground</code></td>
+            <td class="prose">Tinta del principal</td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td><code>oklch(0.141 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-primary-foreground" data-theme="light"></span><br><span data-hex="--ds-primary-foreground" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-secondary-foreground" data-role="Tinta secundaria">
+            <td><span class="chip chip-secondary-foreground"></span></td>
+            <td><code>--ds-secondary-foreground</code></td>
+            <td class="prose">Tinta secundaria</td>
+            <td><code>oklch(0.141 0 0)</code></td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-secondary-foreground" data-theme="light"></span><br><span data-hex="--ds-secondary-foreground" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-secondary-foreground" data-bg="--ds-secondary" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-muted-foreground" data-role="Texto suave">
+            <td><span class="chip chip-muted-foreground"></span></td>
+            <td><code>--ds-muted-foreground</code></td>
+            <td class="prose">Texto suave</td>
+            <td><code>oklch(0.442 0 0)</code></td>
+            <td><code>oklch(0.712 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-muted-foreground" data-theme="light"></span><br><span data-hex="--ds-muted-foreground" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-muted-foreground" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-destructive-foreground" data-role="Tinta de borrar">
+            <td><span class="chip chip-destructive-foreground"></span></td>
+            <td><code>--ds-destructive-foreground</code></td>
+            <td class="prose">Tinta de borrar</td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-destructive-foreground" data-theme="light"></span><br><span data-hex="--ds-destructive-foreground" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr class="token-group"><th colspan="7" scope="col">Acciones</th></tr>
+          <tr data-token="--ds-primary" data-role="Relleno del principal">
+            <td><span class="chip chip-primary"></span></td>
+            <td><code>--ds-primary</code></td>
+            <td class="prose">Relleno del principal</td>
+            <td><code>oklch(0.141 0 0)</code></td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-primary" data-theme="light"></span><br><span data-hex="--ds-primary" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-primary-hover" data-role="Puntero del principal">
+            <td><span class="chip chip-primary-hover"></span></td>
+            <td><code>--ds-primary-hover</code></td>
+            <td class="prose">Puntero del principal</td>
+            <td><code>oklch(0.28 0 0)</code></td>
+            <td><code>oklch(0.85 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-primary-hover" data-theme="light"></span><br><span data-hex="--ds-primary-hover" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary-hover" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-destructive" data-role="Relleno de borrar">
+            <td><span class="chip chip-destructive"></span></td>
+            <td><code>--ds-destructive</code></td>
+            <td class="prose">Relleno de borrar</td>
+            <td><code>oklch(0.577 0.215 27)</code></td>
+            <td><code>oklch(0.577 0.215 27)</code></td>
+            <td class="mono"><span data-hex="--ds-destructive" data-theme="light"></span><br><span data-hex="--ds-destructive" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-destructive-hover" data-role="Puntero de borrar">
+            <td><span class="chip chip-destructive-hover"></span></td>
+            <td><code>--ds-destructive-hover</code></td>
+            <td class="prose">Puntero de borrar</td>
+            <td><code>oklch(0.48 0.18 27)</code></td>
+            <td><code>oklch(0.48 0.18 27)</code></td>
+            <td class="mono"><span data-hex="--ds-destructive-hover" data-theme="light"></span><br><span data-hex="--ds-destructive-hover" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive-hover" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr class="token-group"><th colspan="7" scope="col">Estados</th></tr>
+          <tr data-token="--ds-success" data-role="Texto de éxito">
+            <td><span class="chip chip-success"></span></td>
+            <td><code>--ds-success</code></td>
+            <td class="prose">Texto de éxito</td>
+            <td><code>oklch(0.45 0.1 164)</code></td>
+            <td><code>oklch(0.787 0.104 158)</code></td>
+            <td class="mono"><span data-hex="--ds-success" data-theme="light"></span><br><span data-hex="--ds-success" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-success" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-warning" data-role="Texto de aviso">
+            <td><span class="chip chip-warning"></span></td>
+            <td><code>--ds-warning</code></td>
+            <td class="prose">Texto de aviso</td>
+            <td><code>oklch(0.47 0.1 76)</code></td>
+            <td><code>oklch(0.781 0.156 72)</code></td>
+            <td class="mono"><span data-hex="--ds-warning" data-theme="light"></span><br><span data-hex="--ds-warning" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-warning" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-danger" data-role="Texto de peligro">
+            <td><span class="chip chip-danger"></span></td>
+            <td><code>--ds-danger</code></td>
+            <td class="prose">Texto de peligro</td>
+            <td><code>oklch(0.505 0.19 27.5)</code></td>
+            <td><code>oklch(0.757 0.146 31)</code></td>
+            <td class="mono"><span data-hex="--ds-danger" data-theme="light"></span><br><span data-hex="--ds-danger" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-danger" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-info" data-role="Texto de info">
+            <td><span class="chip chip-info"></span></td>
+            <td><code>--ds-info</code></td>
+            <td class="prose">Texto de info</td>
+            <td><code>oklch(0.423 0.111 255)</code></td>
+            <td><code>oklch(0.809 0.096 252)</code></td>
+            <td class="mono"><span data-hex="--ds-info" data-theme="light"></span><br><span data-hex="--ds-info" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-info" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+          </tr>
+          <tr class="token-group"><th colspan="7" scope="col">Bordes y foco</th></tr>
+          <tr data-token="--ds-border" data-role="Borde de control">
+            <td><span class="chip chip-border"></span></td>
+            <td><code>--ds-border</code></td>
+            <td class="prose">Borde de control</td>
+            <td><code>oklch(0.552 0 0)</code></td>
+            <td><code>oklch(0.712 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-border" data-theme="light"></span><br><span data-hex="--ds-border" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-input" data-role="Alias de --ds-border">
+            <td><span class="chip chip-input"></span></td>
+            <td><code>--ds-input</code></td>
+            <td class="prose">Alias de --ds-border</td>
+            <td><code>var(--ds-border)</code></td>
+            <td><code>var(--ds-border)</code></td>
+            <td class="mono"><span data-hex="--ds-input" data-theme="light"></span><br><span data-hex="--ds-input" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-separator" data-role="Filete entre regiones. Puede quedar bajo 3:1.">
+            <td><span class="chip chip-separator"></span></td>
+            <td><code>--ds-separator</code></td>
+            <td class="prose">Filete entre regiones. Puede quedar bajo 3:1.</td>
+            <td><code>oklch(0.92 0 0)</code></td>
+            <td><code>oklch(0.32 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-separator" data-theme="light"></span><br><span data-hex="--ds-separator" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-separator" data-bg="--ds-background"></span> <span data-pass></span></td>
+          </tr>
+          <tr data-token="--ds-ring" data-role="Anillo de foco">
+            <td><span class="chip chip-ring"></span></td>
+            <td><code>--ds-ring</code></td>
+            <td class="prose">Anillo de foco</td>
+            <td><code>oklch(0.141 0 0)</code></td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-ring" data-theme="light"></span><br><span data-hex="--ds-ring" data-theme="dark"></span></td>
+            <td><span data-ratio data-fg="--ds-ring" data-bg="--ds-background" data-min="3"></span> <span data-pass></span></td>
+          </tr>
+        </tbody>
+      </table>
+<!-- tokens:end -->
+          </div>
+          <p class="next"><a href="index.html#principios">Anterior: Principios</a> · <a href="#tipo">Siguiente: Tipo</a></p>
+        </section>
+        <section id="tipo">
+          <h2>Tipo</h2>
+          <p>Geist para la interfaz. Geist Mono para datos y código. Los pesos en uso son 400, 500 y 600.</p>
+          <p>El título de página usa <code>--ds-text-3xl</code>. El subtítulo usa <code>--ds-text-lg</code>. <code>--ds-text-xs</code> está reservado hasta el 2027-05-30.</p>
+          <div class="type-row"><small>3xl</small><p class="muestra-text-3xl">Registro de la ingesta</p></div>
+          <div class="type-row"><small>lg</small><p class="muestra-text-lg">Registro de la ingesta</p></div>
+          <div class="type-row"><small>2xl</small><p class="muestra-text-2xl">Registro de la ingesta</p></div>
+          <div class="type-row"><small>xl</small><p class="muestra-text-xl">Canal y origen</p></div>
+          <div class="type-row"><small>md</small><p class="muestra-text-md">Nombre del campo</p></div>
+          <div class="type-row"><small>base</small><p class="muestra-measure">El cuerpo se lee a 16 px y a línea y media. La medida se queda cerca de 68 caracteres.</p></div>
+          <div class="type-row"><small>sm</small><p class="muestra-text-sm">Texto secundario, pies y ayudas.</p></div>
+          <div class="type-row"><small>mono</small><p class="mono muestra-base">ingesta-2026-11-26 · 09:14:02</p></div>
+          <p class="next"><a href="#color">Anterior: Color</a> · <a href="#medida">Siguiente: Medida</a></p>
+        </section>
+        <section id="medida">
+          <h2>Medida</h2>
+          <p>Espacio, radio, sombra y tiempos son los mismos en claro y en oscuro. Hay una sola densidad.</p>
+          <h3>Espacio</h3>
+          <ul class="scale">
+            <li><span class="muestra-space-1"></span><code>--ds-space-1</code></li>
+            <li><span class="muestra-space-2"></span><code>--ds-space-2</code></li>
+            <li><span class="muestra-space-3"></span><code>--ds-space-3</code></li>
+            <li><span class="muestra-space-4"></span><code>--ds-space-4</code></li>
+            <li><span class="muestra-space-5"></span><code>--ds-space-5</code></li>
+            <li><span class="muestra-space-6"></span><code>--ds-space-6</code></li>
+            <li><span class="muestra-space-8"></span><code>--ds-space-8</code></li>
+            <li><span class="muestra-space-10"></span><code>--ds-space-10</code></li>
+          </ul>
+          <h3>Radio</h3>
+          <p>Tres cantos. Cada pieza usa uno.</p>
+          <table class="docs-table">
+            <caption>Cantos</caption>
+            <thead><tr><th scope="col">Canto</th><th scope="col">Token</th><th scope="col">Piezas</th></tr></thead>
+            <tbody>
+              <tr><td>8 px</td><td><code>--ds-radius</code></td><td class="prose">Botones, campos, fichas, avisos, diálogos, tablas y avisos breves.</td></tr>
+              <tr><td>6 px</td><td><code>--ds-radius-sm</code></td><td class="prose">Enlace de la banda, tecla y muestra de color.</td></tr>
+              <tr><td>Píldora</td><td><code>--ds-radius-pill</code></td><td class="prose">Insignia, selector de tema, interruptor y extremos del esqueleto.</td></tr>
+            </tbody>
+          </table>
+          <h3>Sombra y foco</h3>
+          <p>La ficha se separa con un borde de 1 px y <code>--ds-shadow</code>. El diálogo añade <code>--ds-scrim</code> y conserva esa sombra.</p>
+          <div class="lift">Ficha sobre el lienzo</div>
+          <p>El anillo mide <code>--ds-focus-width</code> y queda a <code>--ds-focus-offset</code>.</p>
+          <p class="next"><a href="#tipo">Anterior: Tipo</a> · <a href="#iconos">Siguiente: Iconos</a></p>
+        </section>
+        <section id="iconos">
+          <h2>Iconos</h2>
+          <p>El icono es el trazo de la pieza. Hoy el conjunto es cerrar y el giro de «Guardando…».</p>
+          <table class="docs-table">
+            <caption>Reglas del trazo</caption>
+            <thead><tr><th scope="col">Regla</th><th scope="col">Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Grosor</td><td>1,5</td></tr>
+              <tr><td>Puntas</td><td>Redondas</td></tr>
+              <tr><td>Tamaño</td><td><code>--ds-text-base</code>, 1 rem, dentro del botón de 36 px</td></tr>
+              <tr><td>Nombre</td><td class="prose">En el botón. El svg lleva <code>aria-hidden="true"</code>.</td></tr>
+            </tbody>
+          </table>
+          <div class="cluster" aria-hidden="true">
+            <button type="button" class="ds-button ds-button--icon" tabindex="-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+            <button type="button" class="ds-button" tabindex="-1"><svg class="ds-spin" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" opacity="0.35"></circle><path d="M12 4a8 8 0 0 1 8 8"></path></svg> Guardando…</button>
+          </div>
+          <p class="next"><a href="#medida">Anterior: Medida</a> · <a href="#rejilla">Siguiente: Rejilla</a></p>
+        </section>
+        <section id="rejilla">
+          <h2>Rejilla</h2>
+          <p>No hay una rejilla de doce columnas. La página usa la columna de lectura y estos anchos.</p>
+          <table class="docs-table">
+            <caption>Anchos</caption>
+            <thead><tr><th scope="col">Ancho</th><th scope="col">Qué hace</th></tr></thead>
+            <tbody>
+              <tr><td>Hasta 800 px</td><td class="prose">La columna aprieta el relleno. Los estados de ejemplo se apilan.</td></tr>
+              <tr><td>Desde 960 px</td><td class="prose">La barra lateral queda fija, de unos 14 rem. Por debajo, las secciones viven en el menú.</td></tr>
+              <tr><td>Desde 1100 px</td><td class="prose">El texto de la pieza queda al lado de la muestra.</td></tr>
+              <tr><td>Columna</td><td class="prose">Tope de 64 rem. El párrafo respeta <code>--ds-measure</code>, unos 68 caracteres.</td></tr>
+            </tbody>
+          </table>
+          <p class="next"><a href="#iconos">Anterior: Iconos</a> · <a href="#movimiento">Siguiente: Movimiento</a></p>
+        </section>
+        <section id="movimiento">
+          <h2>Movimiento</h2>
+          <p>Se anima el color del puntero, el cambio de tema y el asentamiento de un valor. No se anima la maqueta ni la sombra al pasar el puntero.</p>
+          <p><code>--ds-duration-fast</code> dura 150 ms. <code>--ds-duration-base</code> dura 250 ms. Las dos usan <code>--ds-ease-out</code>.</p>
+          <p>Si el sistema pide menos movimiento, esas duraciones bajan a 0,01 ms y el giro se para.</p>
+          <button type="button" class="ds-button ds-button--outline" id="reproducir-movimiento">Reproducir</button>
+          <p>Rápida</p>
+          <div class="motion-track"><span class="motion-dot motion-fast"></span></div>
+          <p>Base</p>
+          <div class="motion-track"><span class="motion-dot motion-base"></span></div>
+          <p class="next"><a href="#rejilla">Anterior: Rejilla</a> · <a href="componentes.html#boton">Siguiente: Botón</a></p>
+        </section>
+    </main>
+  </div>
+  <dialog class="ds-dialog" id="busqueda" aria-labelledby="busqueda-titulo">
+    <h2 id="busqueda-titulo">Buscar</h2>
+    <label class="ds-field">
+      <span>Texto</span>
+      <input class="ds-input" id="buscar" type="search" autocomplete="off">
+    </label>
+    <ul id="buscar-resultados"></ul>
+    <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cerrar</button>
+  </dialog>
+  <script src="color.js"></script>
+  <script src="catalog.js"></script>
+</body>
+</html>
