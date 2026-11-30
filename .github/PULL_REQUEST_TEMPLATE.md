@@ -3,3 +3,4 @@
 ## Comprobación
 
 - [ ] `make check`
+- [ ] `make check-browser`

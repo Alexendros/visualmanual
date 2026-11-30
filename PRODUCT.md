@@ -20,7 +20,7 @@ Un sistema de diseño único para las interfaces de la flota, visible en una pá
 
 ## Positioning
 
-La misma hoja de tokens pinta el navegador y un visor embebido. No hay una piel para la web y otra para el escritorio. GTK y la terminal se nombran como traducciones posteriores, no como una segunda marca.
+La hoja de tokens se distribuye para navegador. El catálogo también se ha probado desde disco en WebKitGTK 2.54.3. La mesa de luz de iLutex 3.1.1 utiliza controles nativos de GTK4 y libadwaita. No hay una piel para la web y otra para el escritorio. GTK y la terminal se nombran como traducciones posteriores, no como una segunda marca.
 
 ## Operating Context
 

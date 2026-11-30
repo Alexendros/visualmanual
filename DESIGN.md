@@ -17,8 +17,7 @@ colors:
   secondary-foreground: "oklch(0.985 0 0)"
   muted: "oklch(0.274 0 0)"
   muted-foreground: "oklch(0.712 0 0)"
-  accent: "oklch(0.32 0 0)"
-  accent-foreground: "oklch(0.985 0 0)"
+  wash: "oklch(0.32 0 0)"
   border: "oklch(0.712 0 0)"
   input: "oklch(0.712 0 0)"
   separator: "oklch(0.32 0 0)"
@@ -47,8 +46,7 @@ colors:
   light-secondary-foreground: "oklch(0.141 0 0)"
   light-muted: "oklch(0.967 0 0)"
   light-muted-foreground: "oklch(0.442 0 0)"
-  light-accent: "oklch(0.94 0 0)"
-  light-accent-foreground: "oklch(0.141 0 0)"
+  light-wash: "oklch(0.94 0 0)"
   light-border: "oklch(0.552 0 0)"
   light-input: "oklch(0.552 0 0)"
   light-separator: "oklch(0.92 0 0)"
@@ -142,56 +140,56 @@ components:
     textColor: "{colors.primary-foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-primary-hover:
     backgroundColor: "{colors.primary-hover}"
     textColor: "{colors.primary-foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-secondary:
     backgroundColor: "{colors.secondary}"
     textColor: "{colors.secondary-foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-secondary-hover:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.wash}"
     textColor: "{colors.secondary-foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-outline:
     backgroundColor: "transparent"
     textColor: "{colors.foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-outline-hover:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.wash}"
     textColor: "{colors.foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-ghost-hover:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.wash}"
     textColor: "{colors.foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-link:
     backgroundColor: "transparent"
@@ -212,28 +210,28 @@ components:
     textColor: "{colors.destructive-foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-destructive-hover:
     backgroundColor: "{colors.destructive-hover}"
     textColor: "{colors.destructive-foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 0.9rem"
+    padding: "0 1rem"
     height: "2.25rem"
   button-sm:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-foreground}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
-    padding: "0 0.7rem"
+    padding: "0 0.75rem"
     height: "2rem"
   button-lg:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-foreground}"
     typography: "{typography.control}"
     rounded: "{rounded.md}"
-    padding: "0 1.15rem"
+    padding: "0 1rem"
     height: "2.75rem"
   button-icon:
     backgroundColor: "{colors.primary}"
@@ -255,35 +253,35 @@ components:
     textColor: "{colors.secondary-foreground}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
-    padding: "0 0.6rem"
+    padding: "0 0.5rem"
     height: "1.5rem"
   badge-success:
     backgroundColor: "{colors.success-soft}"
     textColor: "{colors.success}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
-    padding: "0 0.6rem"
+    padding: "0 0.5rem"
     height: "1.5rem"
   badge-warning:
     backgroundColor: "{colors.warning-soft}"
     textColor: "{colors.warning}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
-    padding: "0 0.6rem"
+    padding: "0 0.5rem"
     height: "1.5rem"
   badge-danger:
     backgroundColor: "{colors.danger-soft}"
     textColor: "{colors.danger}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
-    padding: "0 0.6rem"
+    padding: "0 0.5rem"
     height: "1.5rem"
   badge-info:
     backgroundColor: "{colors.info-soft}"
     textColor: "{colors.info}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
-    padding: "0 0.6rem"
+    padding: "0 0.5rem"
     height: "1.5rem"
   card:
     backgroundColor: "{colors.card}"
@@ -300,7 +298,7 @@ components:
 
 VisualManual is a night tool for building interfaces, not a brand campaign. The pinned line is «VisualManual, con el oficio de los productos de SpaceXAI y la gramática de shadcn.» The craft is the working surface of those products. The grammar is the component set: a primary action, a quiet secondary, an outline, a ghost, a link, and a destructive action, with fields, badges, and cards that behave the same way in every theme.
 
-The field is neutral and chroma 0. Primary is inverted ink, not a hue, and there is no brand accent. Dark is the reference field. The default follows the operating system, and claro, oscuro, or sistema can be forced. The first paint uses the resolved theme. Chromatic color is reserved for éxito, aviso, peligro, and info, and for the destructive action. Depth is the card sitting on the canvas, plus one short shadow. The same CSS paints a browser and an embedded webview. Labels are Spanish.
+The field is neutral and chroma 0. Primary is inverted ink, not a hue, and there is no brand accent. Dark is the reference field. The default follows the operating system, and claro, oscuro, or sistema can be forced. The first paint uses the resolved theme. Chromatic color is reserved for éxito, aviso, peligro, and info, and for the destructive action. Depth is the card sitting on the canvas, plus one short shadow. The catalog was exercised from disk in WebKitGTK 2.54.3. Labels are Spanish.
 
 Rejected, and not available as alternatives: cream paper, the hard print shadow, Adwaita as the target look, and a SpaceX marketing costume (photography, billboard uppercase, a pure #000 canvas). GTK and the terminal are later translations. They are not components of this sheet.
 
@@ -329,7 +327,7 @@ The palette is a chroma-0 instrument. Unprefixed keys are the night field. `ligh
 - **Raised panel** (`oklch(0.21 0 0)`): cards, popovers, and the dialog on the night field. Day card is `oklch(0.985 0 0)`. Day popover is `oklch(1 0 0)`. Card text uses the foreground ink. `card-foreground` matches that ink and the card does not paint a second color.
 - **Night fill** (`oklch(0.274 0 0)`): secondary button and muted surface at night. Day fill is `oklch(0.967 0 0)`.
 - **Quiet ink** (`oklch(0.712 0 0)` at night, `oklch(0.442 0 0)` by day): secondary text, placeholders, captions. It is not a lighter fashion gray.
-- **Hover wash** (`oklch(0.32 0 0)` at night, `oklch(0.94 0 0)` by day): the hover surface on secondary, outline, and ghost. It is not a brand accent. `accent-foreground` matches the field ink and hover does not reassign the label to it.
+- **Hover wash** (`oklch(0.32 0 0)` at night, `oklch(0.94 0 0)` by day): the hover surface on secondary, outline, and ghost. It is not a brand accent.
 - **Control edge** (`oklch(0.712 0 0)` at night, `oklch(0.552 0 0)` by day): borders of controls, inputs, outline buttons, and the secondary button. The input token equals the border token. Measured sRGB: `#727272` on white is 4.81:1. `#a2a2a2` on `#090909` is 7.78:1.
 - **Quiet hairline** (`oklch(0.32 0 0)` at night, `oklch(0.92 0 0)` by day): the separator between regions and table rows. It may sit under 3:1. It must not be the only edge of a control.
 - **Focus ink** (`oklch(0.985 0 0)` at night, `oklch(0.141 0 0)` by day): the focus ring. It is the current ink, not a colored glow.
@@ -371,7 +369,7 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 - **Body** (400, 1rem, 1.5): running text, held to 68ch.
 - **Label** (500, 0.8rem, 1.5): field labels, badges, secondary copy, and captions. A table header at this size is semibold (600).
 - **Mono** (400, 0.92em, 1.45): data, code, and keys, in Geist Mono.
-- **Unassigned ramp steps:** 0.64rem, 1.563rem, and 3.052rem are on the scale and have no role on the catalog page. They stay on the ramp. They do not invent a display poster size.
+- **Unassigned ramp steps:** The type specimen displays 0.64rem, 1.563rem, and 3.052rem alongside the assigned sizes.
 
 ### Named Rules
 
@@ -381,17 +379,17 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 
 ## Layout
 
-The page is a sticky header (4rem) and, under it, a sticky band of destinations, then one reading column capped at 76rem. The band stays under the header at every width. The heading gap and the component blocks use the 4.5rem, 3rem, and 2rem steps divided by 0.6, so the page sits more open than the base scale. At 800px the column padding tightens.
+The page is a sticky header (4rem) and, under it, a sticky band of destinations, then one reading column capped at 76rem. The band stays under the header at every width. Section spacing uses the upper steps of the shared scale. At 800px the column padding tightens.
 
 The destinations are Empieza, Principios, Color, Tipo, Medida, Componentes, Patrones, Escribir, Aplicar, Accesibilidad, and Glosario. Each component carries its states and the keys that operate it. There is no separate states section. Color tokens are cards in three columns. Each card shows the day sample and the night sample. At 800px each card is full width.
 
-The spacing scale is 0.25, 0.5, 0.75, 1, 1.5, 2, 3, and 4.5 rem. Component padding may sit between those steps. It does not add new scale tokens. Clusters wrap on a 0.5rem gap. There is one density. No compact mode.
+The spacing scale is 0.25, 0.5, 0.75, 1, 1.5, 2, 3, and 4.5 rem. Component padding uses these steps. Clusters wrap on a 0.5rem gap. There is one density. No compact mode.
 
 The first paint uses the theme already resolved from the stored choice or the operating system, so the canvas does not flash from one field to the other.
 
 ### Named Rules
 
-**The One Sheet Rule.** The same CSS paints a browser and an embedded webview. There is no second grid and no second density. GTK and the terminal are later translations, not components here.
+**The One Sheet Rule.** The catalog was exercised from disk in WebKitGTK 2.54.3. There is no second grid and no second density. GTK and the terminal are later translations, not components here.
 
 ## Elevation & Depth
 
@@ -419,22 +417,22 @@ Controls draw a 1px solid edge in the border token. Region dividers and table ro
 
 ## Components
 
-Native controls first. What is drawn on top does not change the role. The interface language is Spanish. Hover moves in 150ms with cubic-bezier(0.16, 1, 0.3, 1). A theme change crossfades ground, ink, and borders in 250ms with the same curve. The sheet also declares 400ms. No transition uses it. `prefers-reduced-motion` collapses the durations to 0.01ms and stops the spinner. Keyboard focus is a 2px ring, offset 2px, in the current ink. Pointer focus does not keep a second outline.
+Native controls first. What is drawn on top does not change the role. The interface language is Spanish. Hover moves in 150ms with cubic-bezier(0.16, 1, 0.3, 1). A theme change crossfades ground, ink, and borders in 250ms with the same curve. `prefers-reduced-motion` collapses the durations to 0.01ms and stops the spinner. Keyboard focus is a 2px ring, offset 2px, in the current ink. Pointer focus does not keep a second outline.
 
 ### Buttons
 
-Restrained and immediate. Five ways to act, plus a destructive action. Radius 8px (0.5rem). Weight 500. Default height 36px (2.25rem), padding 0 0.9rem. Small is 32px (2rem), padding 0 0.7rem, at 0.8rem. Large is 44px (2.75rem), padding 0 1.15rem. The icon button is a 36px square with padding 0. Disabled is opacity 0.45, not clickable, and not in the tab order. A loading button stays in the tab order with aria-disabled and aria-busy, keeps the visible label «Guardando…» at full opacity on its fill, and a click does nothing. Its progress cursor is tied to aria-busy. It does not use pointer-events: none. The spinner turns in 700ms, linear, and stops when motion is reduced.
+Restrained and immediate. Five ways to act, plus a destructive action. Radius 8px (0.5rem). Weight 500. Default height 36px (2.25rem), padding 0 1rem. Small is 32px (2rem), padding 0 0.75rem, at 0.8rem. Large is 44px (2.75rem), padding 0 1rem. The icon button is a 36px square with padding 0. Disabled is opacity 0.45, not clickable, and not in the tab order. A loading button stays in the tab order with aria-disabled and aria-busy, keeps the visible label «Guardando…» at full opacity on its fill, and a click does nothing. Its progress cursor is tied to aria-busy. It does not use pointer-events: none. The spinner turns in 700ms, linear, and stops when motion is reduced.
 
 - **Primary:** inverted ink on the primary-foreground ink. Hover uses the primary hover ink. Border is transparent.
-- **Secondary:** the fill token, foreground ink, and the border token as its edge. Hover washes with the accent surface. The border stays.
-- **Outline:** transparent ground, foreground ink, border token. Hover washes with the accent surface.
-- **Ghost:** transparent ground, no visible edge, foreground ink. Hover washes with the accent surface.
+- **Secondary:** the fill token, foreground ink, and the border token as its edge. Hover washes with the wash surface. The border stays.
+- **Outline:** transparent ground, foreground ink, border token. Hover washes with the wash surface.
+- **Ghost:** transparent ground, no visible edge, foreground ink. Hover washes with the wash surface.
 - **Link:** transparent, underlined, underline offset 0.18em, minimum height 24px (1.5rem), padding 0. Hover does not add a fill.
 - **Destructive:** the destructive fill and its near-white label. Hover uses the deeper destructive ink. It is the only chromatic button.
 
 ### Badges
 
-A status chip, not a button. Pill, minimum height 24px (1.5rem), padding 0 0.6rem, 0.8rem medium. The neutral badge uses the secondary fill and its ink. Éxito, aviso, peligro, and info use the soft wash and the status ink. The word is the signal. The color repeats it.
+A status chip, not a button. Pill, minimum height 24px (1.5rem), padding 0 0.5rem, 0.8rem medium. The neutral badge uses the secondary fill and its ink. Éxito, aviso, peligro, and info use the soft wash and the status ink. The word is the signal. The color repeats it.
 
 ### Cards
 
@@ -458,7 +456,7 @@ Tabs are text buttons. The current tab is foreground ink with a 2px bottom edge 
 
 An alert is an 8px panel with a 1px edge. The neutral alert uses the card. Éxito, aviso, peligro, and info use the soft wash, the status color as the edge, and that same color for the words. A status line pairs an 8px dot with a word. The dot is never alone.
 
-The toast sits bottom-right, inverted (foreground ground, canvas ink), 8px radius, the short shadow. Its dismiss control is at least 24px tall and underlined.
+The toast sits bottom-right, inverted (foreground ground, canvas ink), 8px radius, the short shadow. Its dismiss control is at least 24px tall and underlined. Its focus ring uses canvas ink. Closing a focused toast returns focus to its opener.
 
 A dialog is the popover surface, 8px radius, the border token, the short shadow, and the scrim. The drawer sheet drops the radius on its outer edge and spans the viewport height. Empty states are bordered, 8px, padding 1.5rem, and flat. Skeleton bars are block boxes, 0.75rem tall, pill caps, painted with the border token. They are not text and not a flex row of anonymous spans.
 
@@ -490,7 +488,7 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 - **Don't** put a pill radius on a button, a field, a card, or a dialog.
 - **Don't** draw a clickable control under 24px, and don't swap the typefaces.
 - **Don't** specify GTK widgets or a terminal theme as components of this system. They are later translations.
-- **Don't** treat this sheet as already in use on an application. It is the CSS for a browser or an embedded webview.
+- **Don't** treat this sheet as already in use on an application. iLutex 3.1.1 uses native GTK4 and libadwaita controls.
 
 ## Documentation
 
