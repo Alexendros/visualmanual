@@ -83,18 +83,29 @@
       </details>
     </nav>
     <main class="column" id="contenido">
-        <h1>Componentes</h1>
-        <p class="lede">Piezas con nombre. El control nativo manda: botón, campo, casilla, lista, diálogo.</p>
+        <header class="page-lead">
+          <h1>Componentes</h1>
+          <p class="lede">Piezas con nombre. El control nativo manda: botón, campo, casilla, lista, diálogo.</p>
+        </header>
         <article class="piece" id="boton">
           <div class="piece-copy">
             <h2>Botón</h2>
             <p><span class="ds-badge">estable</span></p>
             <p>Lanza la acción de la pantalla. El principal va en tinta invertida y borrar lleva el rojo.</p>
-            <ul>
-              <li><strong>Cuándo.</strong> Hay una acción que la pantalla pide ahora. El principal es uno.</li>
-              <li><strong>Cuándo no.</strong> Ir a otra vista es un enlace.</li>
-              <li><strong>Alternativa.</strong> Cancelar va en contorno. Una acción secundaria va en secundario o fantasma. Borrar abre el diálogo si no se puede deshacer.</li>
-            </ul>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>Hay una acción que la pantalla pide ahora. El principal es uno.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>Ir a otra vista es un enlace.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>Cancelar va en contorno. Una acción secundaria va en secundario o fantasma. Borrar abre el diálogo si no se puede deshacer.</p>
+            </div>
           </div>
           <div class="ds-tabs">
             <div role="tablist" aria-label="Botón">
@@ -128,11 +139,20 @@
             <h2>Campo</h2>
             <p><span class="ds-badge">estable</span></p>
             <p>Pide un dato en una línea, en un párrafo o en una lista corta.</p>
-            <ul>
-              <li><strong>Cuándo.</strong> El dato es texto corto, un párrafo o una opción de una lista cerrada.</li>
-              <li><strong>Cuándo no.</strong> La confirmación de un borrado va en el diálogo.</li>
-              <li><strong>Alternativa.</strong> Una casilla, un radio o un interruptor, si la respuesta es sí o no. El deslizador, si el dato es un rango.</li>
-            </ul>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>El dato es texto corto, un párrafo o una opción de una lista cerrada.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>La confirmación de un borrado va en el diálogo.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>Una casilla, un radio o un interruptor, si la respuesta es sí o no. El deslizador, si el dato es un rango.</p>
+            </div>
           </div>
           <div class="ds-tabs">
             <div role="tablist" aria-label="Campo">
@@ -167,11 +187,20 @@
             <h2>Elección</h2>
             <p><span class="ds-badge">estable</span></p>
             <p>Marca una opción, elige una dentro del grupo, sigue un ajuste o mueve un valor.</p>
-            <ul>
-              <li><strong>Cuándo.</strong> La respuesta ya está en la pantalla y no hace falta escribirla.</li>
-              <li><strong>Cuándo no.</strong> Un dato libre va en un campo. Una sola opción es una casilla.</li>
-              <li><strong>Alternativa.</strong> El desplegable, si la lista es larga y cerrada.</li>
-            </ul>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>La respuesta ya está en la pantalla y no hace falta escribirla.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>Un dato libre va en un campo. Una sola opción es una casilla.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>El desplegable, si la lista es larga y cerrada.</p>
+            </div>
           </div>
           <div class="ds-tabs">
             <div role="tablist" aria-label="Elección">
@@ -203,11 +232,20 @@
             <h2>Insignia y aviso</h2>
             <p><span class="ds-badge">estable</span></p>
             <p>La insignia resume un estado con una palabra. El aviso lo explica en una frase.</p>
-            <ul>
-              <li><strong>Cuándo.</strong> La insignia cabe en una palabra. El aviso se lee en el sitio.</li>
-              <li><strong>Cuándo no.</strong> Pulsar es un botón. Confirmar un gesto que ya terminó es el aviso breve.</li>
-              <li><strong>Alternativa.</strong> El punto con palabra, en una fila. El aviso breve, si el mensaje puede salir de la vista.</li>
-            </ul>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>La insignia cabe en una palabra. El aviso se lee en el sitio.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>Pulsar es un botón. Confirmar un gesto que ya terminó es el aviso breve.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>El punto con palabra, en una fila. El aviso breve, si el mensaje puede salir de la vista.</p>
+            </div>
           </div>
           <div class="ds-tabs">
             <div role="tablist" aria-label="Insignia y aviso">
@@ -243,11 +281,20 @@
             <h2>Ficha, tabla y pestañas</h2>
             <p><span class="ds-badge">estable</span></p>
             <p>La ficha resume un registro, la tabla compara filas y las pestañas cambian la vista en la misma página.</p>
-            <ul>
-              <li><strong>Cuándo.</strong> La ficha resume un registro. La tabla compara filas del mismo tipo. Las pestañas cambian la vista sin dejar la página.</li>
-              <li><strong>Cuándo no.</strong> Con una sola vista, la página sigue sin pestañas.</li>
-              <li><strong>Alternativa.</strong> El cajón, si el detalle es largo. El vacío, si la tabla no tiene filas.</li>
-            </ul>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>La ficha resume un registro. La tabla compara filas del mismo tipo. Las pestañas cambian la vista sin dejar la página.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>Con una sola vista, la página sigue sin pestañas.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>El cajón, si el detalle es largo. El vacío, si la tabla no tiene filas.</p>
+            </div>
           </div>
           <div class="ds-tabs">
             <div role="tablist" aria-label="Ficha, tabla y pestañas">
@@ -282,11 +329,20 @@
             <h2>Diálogo, cajón y aviso breve</h2>
             <p><span class="ds-badge">estable</span></p>
             <p>El diálogo pide confirmación, el cajón muestra un detalle al borde y el aviso breve confirma lo que acaba de pasar.</p>
-            <ul>
-              <li><strong>Cuándo.</strong> El diálogo confirma o pide un dato corto. El cajón enseña un detalle largo al borde.</li>
-              <li><strong>Cuándo no.</strong> Un error para corregir en el sitio va en el aviso de la página.</li>
-              <li><strong>Alternativa.</strong> El aviso en la página, si hay que leerlo ahí.</li>
-            </ul>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>El diálogo confirma o pide un dato corto. El cajón enseña un detalle largo al borde.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>Un error para corregir en el sitio va en el aviso de la página.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>El aviso en la página, si hay que leerlo ahí.</p>
+            </div>
           </div>
           <div class="ds-tabs">
             <div role="tablist" aria-label="Diálogo, cajón y aviso breve">
@@ -325,11 +381,20 @@
             <h2>Vacío, carga, código y tecla</h2>
             <p><span class="ds-badge">estable</span></p>
             <p>El vacío dice que la lista espera la primera fila. La carga tiene un nombre. El código y la tecla enseñan un dato o un atajo.</p>
-            <ul>
-              <li><strong>Cuándo.</strong> La lista no tiene filas, el listado todavía no llega, o hay que enseñar un dato o un atajo.</li>
-              <li><strong>Cuándo no.</strong> Un fallo va en el aviso de peligro.</li>
-              <li><strong>Alternativa.</strong> El aviso de peligro, si algo falló. El esqueleto, solo mientras el listado no ha llegado.</li>
-            </ul>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>La lista no tiene filas, el listado todavía no llega, o hay que enseñar un dato o un atajo.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>Un fallo va en el aviso de peligro.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>El aviso de peligro, si algo falló. El esqueleto, solo mientras el listado no ha llegado.</p>
+            </div>
           </div>
           <div class="ds-tabs">
             <div role="tablist" aria-label="Vacío, carga, código y tecla">
@@ -365,11 +430,20 @@
             <h2>Migas</h2>
             <p><span class="ds-badge ds-badge--info">beta</span></p>
             <p>Dicen dónde está la página dentro de un recorrido corto.</p>
-            <ul>
-              <li><strong>Cuándo.</strong> La pantalla cuelga de otra y el camino cabe en una línea.</li>
-              <li><strong>Cuándo no.</strong> La guía ya tiene la barra de secciones. No hace falta repetirla.</li>
-              <li><strong>Alternativa.</strong> La barra de secciones, si el destino es una parte de esta guía.</li>
-            </ul>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>La pantalla cuelga de otra y el camino cabe en una línea.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>La guía ya tiene la barra de secciones. No hace falta repetirla.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>La barra de secciones, si el destino es una parte de esta guía.</p>
+            </div>
           </div>
           <div class="ds-tabs">
             <div role="tablist" aria-label="Migas">
@@ -404,11 +478,20 @@
             <h2>Paginación</h2>
             <p><span class="ds-badge ds-badge--info">beta</span></p>
             <p>Pasa de una página de resultados a otra.</p>
-            <ul>
-              <li><strong>Cuándo.</strong> La lista no cabe en una vista y el orden es estable.</li>
-              <li><strong>Cuándo no.</strong> Una lista corta no se parte.</li>
-              <li><strong>Alternativa.</strong> El vacío, si la página no tiene filas.</li>
-            </ul>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>La lista no cabe en una vista y el orden es estable.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>Una lista corta no se parte.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>El vacío, si la página no tiene filas.</p>
+            </div>
           </div>
           <div class="ds-tabs">
             <div role="tablist" aria-label="Paginación">
