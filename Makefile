@@ -17,6 +17,7 @@ check: contrast
 	node scripts/tokens-json.mjs
 	node scripts/assets.mjs
 	node scripts/check-catalog.mjs
+	node scripts/check-behavior.mjs
 	./node_modules/.bin/html-validate index.html fundamentos.html componentes.html uso.html starter.html
 
 check-browser:
