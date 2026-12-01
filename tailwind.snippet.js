@@ -1,4 +1,4 @@
-/** VisualManual 0.1.0. Generado desde tokens.css. No editar. */
+/** VisualManual 0.2.0. Generado desde tokens.css. No editar. */
 export const theme = {
   colors: {
     "background": "var(--ds-background)",
@@ -23,6 +23,9 @@ export const theme = {
     "primary-hover": "var(--ds-primary-hover)",
     "destructive": "var(--ds-destructive)",
     "destructive-hover": "var(--ds-destructive-hover)",
+    "accent": "var(--ds-accent)",
+    "accent-foreground": "var(--ds-accent-foreground)",
+    "accent-soft": "var(--ds-accent-soft)",
     "success": "var(--ds-success)",
     "warning": "var(--ds-warning)",
     "danger": "var(--ds-danger)",

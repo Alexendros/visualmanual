@@ -28,12 +28,12 @@ Se abre el `index.html` en local. El tema sigue al escritorio (claro, oscuro o s
 
 ## Capabilities and Constraints
 
-- Tokens `--ds-*` en OKLCH, con hex de respaldo publicado al lado. La versión publicada es v0.1.0. Las apps de la flota aún no consumen las hojas.
+- Tokens `--ds-*` en OKLCH, con hex de respaldo publicado al lado. La versión publicada es v0.2.0. Las apps de la flota aún no consumen las hojas.
 - Claro, oscuro y sistema, sin destello al cargar.
 - WCAG 2.2 AA medido en sRGB. EN 301 549 es la misma barra que ya usa iLutex.
 - UI en español.
 - No se tocan iLutex, Zedazo, loghub ni machineroom en este paso.
-- Abierto: si iLutex pasa a visor web o se mapea sobre GTK. Abierto: el tema de la terminal de loghub, cuando exista pantalla. Abierto: un acento de marca, si algún día hace falta. Hoy el cromo es neutro.
+- Acento opcional apagado por defecto: `data-accent="violet"` solo define `--ds-accent*`. Sin atributo, el cromo calculado no cambia.
 
 ## Brand Commitments
 

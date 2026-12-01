@@ -33,6 +33,9 @@ colors:
   danger-soft: "oklch(0.3 0.05 31)"
   info: "oklch(0.809 0.096 252)"
   info-soft: "oklch(0.28 0.04 252)"
+  accent: "oklch(0.82 0.12 300)"
+  accent-foreground: "oklch(0.141 0 0)"
+  accent-soft: "oklch(0.28 0.06 300)"
   light-background: "oklch(1 0 0)"
   light-foreground: "oklch(0.141 0 0)"
   light-card: "oklch(0.985 0 0)"
@@ -59,6 +62,9 @@ colors:
   light-danger-soft: "oklch(0.96 0.02 27)"
   light-info: "oklch(0.423 0.111 255)"
   light-info-soft: "oklch(0.96 0.02 255)"
+  light-accent: "oklch(0.42 0.18 300)"
+  light-accent-foreground: "oklch(0.985 0 0)"
+  light-accent-soft: "oklch(0.96 0.03 300)"
 typography:
   xs:
     fontFamily: "Geist, system-ui, sans-serif"
@@ -298,14 +304,14 @@ components:
 
 VisualManual is a night tool for building interfaces, not a brand campaign. The pinned line is «VisualManual, con el oficio de los productos de SpaceXAI y la gramática de shadcn.» The craft is the working surface of those products. The grammar is the component set: a primary action, a quiet secondary, an outline, a ghost, a link, and a destructive action, with fields, badges, and cards that behave the same way in every theme.
 
-The field is neutral and chroma 0. Primary is inverted ink, not a hue, and there is no brand accent. Dark is the reference field. The default follows the operating system, and claro, oscuro, or sistema can be forced. The first paint uses the resolved theme. Chromatic color is reserved for éxito, aviso, peligro, and info, and for the destructive action. Depth is the card sitting on the canvas, plus one short shadow. The catalog was exercised from disk in WebKitGTK 2.54.3. Labels are Spanish.
+The field is neutral and chroma 0. Primary is inverted ink, not a hue. Brand accent is an optional `data-accent` layer that only sets `--ds-accent*`; default is none. Dark is the reference field. The default follows the operating system, and claro, oscuro, or sistema can be forced. The first paint uses the resolved theme. Chromatic color is reserved for éxito, aviso, peligro, and info, and for the destructive action. Depth is the card sitting on the canvas, plus one short shadow. The catalog was exercised from disk in WebKitGTK 2.54.3. Labels are Spanish.
 
 Rejected, and not available as alternatives: cream paper, the hard print shadow, Adwaita as the target look, and a SpaceX marketing costume (photography, billboard uppercase, a pure #000 canvas). GTK and the terminal are later translations. They are not components of this sheet.
 
 **Key Characteristics:**
 
 - Night tool. Dark is the reference field. The default follows the OS.
-- Neutrals are chroma 0. Primary is inverted ink, not a hue. No brand accent.
+- Neutrals are chroma 0. Primary is inverted ink, not a hue. Optional accent via `data-accent` only.
 - Chromatic color only for éxito, aviso, peligro, and info, plus the destructive action.
 - Self-hosted Geist and Geist Mono. One modular 1.25 scale. One density. Measure 68ch.
 - Radius 8px on controls and cards. One shadow, 0 1px 2px. Depth is the card on the canvas.
@@ -485,7 +491,7 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 
 - **Don't** use cream paper, a hard offset print shadow, or Adwaita as the target look.
 - **Don't** costume the interface as SpaceX marketing: no photography, no billboard uppercase, no pure #000 canvas.
-- **Don't** add a brand accent hue. Chroma is for éxito, aviso, peligro, and info, and for the destructive action.
+- **Don't** paint chrome with a brand accent by default. Optional accent is `data-accent` on `--ds-accent*` only. Chroma in the base field stays for éxito, aviso, peligro, info, and destructive.
 - **Don't** let the separator be the only edge of a control.
 - **Don't** put a pill radius on a button, a field, a card, or a dialog.
 - **Don't** draw a clickable control under 24px, and don't swap the typefaces.

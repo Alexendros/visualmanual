@@ -25,7 +25,7 @@ await writeFile(join(fixture, "consumer.html"), consumer.replace("<title>", '<li
 await writeFile(join(fixture, "control.html"), consumer);
 // Activa la rama sRGB en un motor moderno para probar el archivo distribuido.
 const tokenCSS = await readFile("tokens.css", "utf8");
-await writeFile(join(fixture, "reserva.css"), tokenCSS.replace("@supports not (color: oklch(0 0 0))", "@media all"));
+await writeFile(join(fixture, "reserva.css"), tokenCSS.replaceAll("@supports not (color: oklch(0 0 0))", "@media all"));
 await writeFile(join(fixture, "reserva.html"), fundamentos.replace('href="tokens.css"', 'href="reserva.css"'));
 const site = await serve(fixture);
 const browser = await chromium.launch();
@@ -229,6 +229,37 @@ try {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     assert.equal(overflow, false, "Desborde horizontal en " + path);
   }
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/uso.html"]) {
+    await page.goto(site.url + path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    assert.equal(overflow, false, "Reflow 320 px con desborde en " + path);
+  }
+
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await page.goto(site.url + "/componentes.html");
+  const smallTargets = await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll("a[href], button, input, select, textarea, summary, [role='button']")];
+    return nodes
+      .filter((node) => {
+        if (node.closest("[inert], [aria-hidden='true'], [hidden]")) return false;
+        if (node.closest(".ds-vh")) return false;
+        if (node.classList.contains("anchor")) return false;
+        // WCAG 2.5.8: inline links constrained by surrounding text are exempt.
+        if (node.matches("a") && !node.classList.contains("ds-button") && node.closest("p, li, dd, dt, td, th, .prose, .lede, .note, .anatomy, figcaption")) {
+          return false;
+        }
+        const style = getComputedStyle(node);
+        if (style.display === "none" || style.visibility === "hidden") return false;
+        const box = node.getBoundingClientRect();
+        if (box.width === 0 || box.height === 0) return false;
+        return box.width < 24 || box.height < 24;
+      })
+      .map((node) => node.outerHTML.slice(0, 120));
+  });
+  assert.equal(smallTargets.length, 0, "Diana bajo 24 px: " + smallTargets.slice(0, 5).join(" · "));
+
   await axeClean();
   console.log("Chromium", browser.version(), "OK · HTTP con CSP, archivo local y consumo aislado.");
 } finally {

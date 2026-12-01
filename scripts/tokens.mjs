@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import postcss from "postcss";
 import color from "../color.js";
+import { accent } from "./accent.mjs";
 
 const file = new URL("../tokens.css", import.meta.url);
 const marker = "/* Reserva generada por make tokens. */";
@@ -16,7 +17,10 @@ const palette = selector => {
 const shared = palette(":root");
 const light = palette('[data-theme="light"]');
 const dark = palette('[data-theme="dark"]');
-export const themes = { light: { ...shared, ...light }, dark: { ...shared, ...dark } };
+export const themes = {
+  light: { ...shared, ...light, ...accent.light },
+  dark: { ...shared, ...dark, ...accent.dark },
+};
 
 function block(selector, props, hex) {
   const lines = Object.entries(props).map(([key, value]) =>

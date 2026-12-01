@@ -34,26 +34,71 @@
   buttons.forEach((button) => {
     button.addEventListener("click", () => paint(button.dataset.choice, true));
   });
+
+  const lens = document.getElementById("lente");
+  function applyLens() {
+    const value = lens?.value || "normal";
+    if (value === "normal") delete root.dataset.lens;
+    else root.dataset.lens = value;
+  }
+  lens?.addEventListener("change", applyLens);
+  applyLens();
+
+  const accent = document.getElementById("acento");
+  function applyAccent() {
+    const value = accent?.value || "";
+    if (!value) delete root.dataset.accent;
+    else root.dataset.accent = value;
+  }
+  accent?.addEventListener("change", applyAccent);
+  applyAccent();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
     if (root.dataset.themeChoice === "system") paint("system", false);
   });
   paint(root.dataset.themeChoice || "system", false);
 
+  function themeProbe(themeName) {
+    let probe = document.getElementById("theme-probe");
+    if (!probe) {
+      probe = document.createElement("div");
+      probe.id = "theme-probe";
+      probe.hidden = true;
+      document.body.appendChild(probe);
+    }
+    probe.dataset.theme = themeName;
+    if (root.dataset.accent) probe.dataset.accent = root.dataset.accent;
+    else delete probe.dataset.accent;
+    return probe;
+  }
+
   function measure() {
     document.querySelectorAll("[data-hex]").forEach((node) => {
-      const scope = node.closest("[data-theme]") || root;
-      node.textContent = VisualManualColor.hex(getComputedStyle(scope).getPropertyValue(node.dataset.hex));
+      const themeName = node.dataset.theme;
+      const scope = themeName ? themeProbe(themeName) : (node.closest("[data-theme]") || root);
+      const raw = getComputedStyle(scope).getPropertyValue(node.dataset.hex).trim();
+      if (!raw) return;
+      node.textContent = VisualManualColor.hex(raw);
     });
     document.querySelectorAll("[data-ratio]").forEach((node) => {
-      const scope = node.closest("[data-theme]") || root;
+      const themeName = node.dataset.theme;
+      const scope = themeName ? themeProbe(themeName) : (node.closest("[data-theme]") || root);
       const style = getComputedStyle(scope);
-      const fg = style.getPropertyValue(node.dataset.fg);
-      const bg = style.getPropertyValue(node.dataset.bg);
+      const fg = style.getPropertyValue(node.dataset.fg).trim();
+      const bg = style.getPropertyValue(node.dataset.bg).trim();
+      if (!fg || !bg) return;
       const value = VisualManualColor.contrast(fg, bg);
       const min = Number(node.dataset.min || 0);
       node.textContent = value.toFixed(2) + ":1";
-      const mark = node.parentElement?.querySelector("[data-pass]");
-      if (mark) mark.textContent = min ? (VisualManualColor.passes(value, min) ? "pasa" : "no llega") : "";
+      const mark = node.parentElement?.querySelector(`[data-pass][data-theme="${themeName}"]`)
+        || (themeName ? null : node.parentElement?.querySelector("[data-pass]"));
+      if (mark && (!themeName || mark.dataset.theme === themeName)) {
+        mark.textContent = min ? (VisualManualColor.passes(value, min) ? "pasa" : "no llega") : "";
+      } else if (mark && !themeName) {
+        mark.textContent = min ? (VisualManualColor.passes(value, min) ? "pasa" : "no llega") : "";
+      } else if (themeName) {
+        const themed = node.parentElement?.querySelector(`[data-pass][data-theme="${themeName}"]`);
+        if (themed) themed.textContent = min ? (VisualManualColor.passes(value, min) ? "pasa" : "no llega") : "";
+      }
     });
     const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16;
     document.querySelectorAll("[data-type-token]").forEach((row) => {
@@ -209,6 +254,23 @@
       if (unit === "ch") {
         output.value = range.value + " caracteres";
         if (target) target.style.width = range.value + "ch";
+      } else if (unit === "scale") {
+        const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16;
+        const px = Math.round(rootSize * (Number(range.value) / 100));
+        output.value = range.value + "% · " + px + " px";
+        document.querySelectorAll("#tipo .type-sample").forEach((sample) => {
+          sample.style.transform = "scale(" + (Number(range.value) / 100) + ")";
+        });
+      } else if (unit === "grid") {
+        const snaps = [360, 800, 960, 1100];
+        const value = Number(range.value);
+        const nearest = snaps.reduce((best, snap) => Math.abs(snap - value) < Math.abs(best - value) ? snap : best, snaps[0]);
+        const use = Math.abs(nearest - value) <= 20 ? nearest : value;
+        if (use !== value) range.value = String(use);
+        output.value = use + " px";
+        const sample = document.getElementById("muestra-rejilla");
+        if (sample) sample.style.width = use + "px";
+        document.querySelectorAll("[data-grid-width]").forEach((node) => { node.textContent = String(use); });
       } else {
         output.value = range.value + "%";
       }
@@ -218,7 +280,7 @@
       output.classList.add("is-settling");
     };
     range.addEventListener("input", () => paint(true));
-    if (unit === "ch") paint(false);
+    if (unit === "ch" || unit === "scale" || unit === "grid") paint(false);
   });
 
   const tokenIndex = [
@@ -291,6 +353,9 @@
     { title: "--ds-danger-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de peligro" },
     { title: "--ds-info", href: "fundamentos.html#tokens", kind: "Texto de info" },
     { title: "--ds-info-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de info" },
+    { title: "--ds-accent", href: "fundamentos.html#tokens", kind: "Relleno del acento opcional. Solo con data-accent." },
+    { title: "--ds-accent-foreground", href: "fundamentos.html#tokens", kind: "Tinta del acento opcional" },
+    { title: "--ds-accent-soft", href: "fundamentos.html#tokens", kind: "Fondo suave del acento opcional" },
 /* tokens-index:end */
   ];
 
@@ -343,23 +408,54 @@
     });
   });
 
+  const motionSample = document.getElementById("muestra-movimiento");
+  const motionReduced = document.getElementById("movimiento-reducido");
+  motionReduced?.addEventListener("change", () => {
+    motionSample?.classList.toggle("is-reduced", motionReduced.checked);
+  });
   document.getElementById("reproducir-movimiento")?.addEventListener("click", () => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    document.querySelectorAll(".motion-track").forEach((track) => {
+    const reducedSample = motionSample?.classList.contains("is-reduced");
+    if (!reducedSample && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tracks = motionSample
+      ? motionSample.querySelectorAll(".motion-track")
+      : document.querySelectorAll(".motion-track");
+    tracks.forEach((track) => {
       track.classList.remove("is-end");
       void track.offsetWidth;
       track.classList.add("is-end");
     });
   });
 
-  const tokenFilter = document.getElementById("filtro-tokens");
-  tokenFilter?.addEventListener("input", () => {
-    const query = tokenFilter.value.trim().toLowerCase();
+  function applyTokenFilters() {
+    const query = (document.getElementById("filtro-tokens")?.value || "").trim().toLowerCase();
+    const group = document.getElementById("filtro-grupo")?.value || "";
+    const contrast = document.getElementById("filtro-contraste")?.value || "";
+    const theme = document.getElementById("filtro-tema")?.value || "light";
     const rows = [...document.querySelectorAll("#tokens tbody tr")];
     rows.forEach((row) => {
       if (row.classList.contains("token-group")) return;
       const hay = ((row.dataset.token || "") + " " + (row.dataset.role || "") + " " + row.textContent).toLowerCase();
-      row.hidden = Boolean(query) && !hay.includes(query);
+      const groupOk = !group || row.dataset.group === group;
+      const queryOk = !query || hay.includes(query);
+      let contrastOk = true;
+      if (contrast) {
+        const mark = row.querySelector(`[data-pass][data-theme="${theme}"]`);
+        contrastOk = Boolean(mark && mark.textContent.trim() === contrast);
+      }
+      row.hidden = !(groupOk && queryOk && contrastOk);
+      row.querySelectorAll("[data-hex], [data-ratio], [data-pass]").forEach((node) => {
+        if (!node.dataset.theme) return;
+        node.hidden = node.dataset.theme !== theme && Boolean(contrast || theme);
+        if (!contrast && theme) {
+          // When filtering by theme for display, still show both hex lines unless contraste filter is on
+        }
+      });
+      if (theme) {
+        row.querySelectorAll("[data-hex], [data-ratio], [data-pass]").forEach((node) => {
+          if (!node.dataset.theme) return;
+          node.hidden = node.dataset.theme !== theme;
+        });
+      }
     });
     rows.forEach((row) => {
       if (!row.classList.contains("token-group")) return;
@@ -369,7 +465,37 @@
         if (!next.hidden) visible = true;
         next = next.nextElementSibling;
       }
-      row.hidden = Boolean(query) && !visible;
+      row.hidden = !visible && Boolean(query || group || contrast);
+    });
+  }
+  ["filtro-tokens", "filtro-grupo", "filtro-contraste", "filtro-tema"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", applyTokenFilters);
+    document.getElementById(id)?.addEventListener("change", applyTokenFilters);
+  });
+  applyTokenFilters();
+
+  function copyToken(name) {
+    const format = document.getElementById("copiar-formato")?.value || "css";
+    const row = document.querySelector(`#tokens tr[data-token="${name}"]`);
+    const light = row?.querySelector("td:nth-child(5) code")?.textContent?.trim() || "";
+    const hex = row?.querySelector('[data-hex][data-theme="light"]')?.textContent?.trim() || "";
+    const short = name.slice(5);
+    let text = name;
+    if (format === "css") text = name;
+    else if (format === "oklch") text = light;
+    else if (format === "hex") text = hex || name;
+    else if (format === "tailwind") text = short;
+    else if (format === "json") text = JSON.stringify({ [short]: light.startsWith("oklch") || light.startsWith("var(") ? light : light }, null, 2);
+    return navigator.clipboard.writeText(text);
+  }
+  document.querySelectorAll("[data-copy-token]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      try {
+        await copyToken(button.dataset.copyToken);
+        say("Copiado");
+      } catch {
+        say("No se pudo copiar");
+      }
     });
   });
 
@@ -380,15 +506,40 @@
   const searchItems = () => {
     const items = [];
     document.querySelectorAll(".rail a").forEach((link) => {
-      items.push({ title: link.textContent.trim(), href: link.getAttribute("href"), kind: "Sección" });
+      const title = link.textContent.trim().replace(/#$/, "").trim();
+      items.push({ title, href: link.getAttribute("href"), group: "Secciones" });
     });
-    tokenIndex.forEach((item) => items.push(item));
+    document.querySelectorAll("article.piece[id]").forEach((piece) => {
+      const title = piece.querySelector("h2")?.childNodes[0]?.textContent?.trim() || piece.id;
+      const page = location.pathname.endsWith("componentes.html") ? "" : "componentes.html";
+      items.push({ title, href: page + "#" + piece.id, group: "Piezas" });
+    });
+    if (!document.querySelector("article.piece[id]")) {
+      [
+        ["boton", "Botón"],
+        ["campo", "Campo"],
+        ["eleccion", "Elección"],
+        ["insignia", "Insignia y aviso"],
+        ["ficha", "Ficha, tabla y pestañas"],
+        ["confirmar", "Diálogo, cajón y aviso breve"],
+        ["vacio", "Vacío, carga, código y tecla"],
+        ["migas", "Migas"],
+        ["paginacion", "Paginación"],
+        ["glosario-pieza", "Término del glosario"],
+        ["menu", "Menú"],
+        ["progreso", "Progreso"],
+        ["revelar", "Revelar"],
+      ].forEach(([id, title]) => {
+        items.push({ title, href: "componentes.html#" + id, group: "Piezas" });
+      });
+    }
+    tokenIndex.forEach((item) => items.push({ title: item.title, href: item.href, group: "Tokens", kind: item.kind }));
     return items;
   };
   function renderSearch(query) {
     if (!searchList) return;
     const needle = query.trim().toLowerCase();
-    const found = searchItems().filter((item) => !needle || (item.title + " " + item.kind).toLowerCase().includes(needle)).slice(0, 12);
+    const found = searchItems().filter((item) => !needle || (item.title + " " + (item.kind || "") + " " + item.group).toLowerCase().includes(needle));
     searchList.replaceChildren();
     if (!found.length) {
       const empty = document.createElement("li");
@@ -396,14 +547,23 @@
       searchList.append(empty);
       return;
     }
-    found.forEach((item) => {
-      const li = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = item.href;
-      link.textContent = item.title + " · " + item.kind;
-      link.addEventListener("click", () => searchDialog.close());
-      li.append(link);
-      searchList.append(li);
+    const order = ["Tokens", "Piezas", "Secciones"];
+    order.forEach((group) => {
+      const chunk = found.filter((item) => item.group === group).slice(0, 8);
+      if (!chunk.length) return;
+      const heading = document.createElement("li");
+      heading.className = "search-group";
+      heading.textContent = group;
+      searchList.append(heading);
+      chunk.forEach((item) => {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = item.href;
+        link.textContent = item.kind ? item.title + " · " + item.kind : item.title;
+        link.addEventListener("click", () => searchDialog.close());
+        li.append(link);
+        searchList.append(li);
+      });
     });
   }
   function openSearch() {
@@ -439,7 +599,7 @@
   syncRailMenu();
 
   document.querySelectorAll(".column > section[id], article.piece[id]").forEach((section) => {
-    const heading = section.querySelector("h1, h2");
+    const heading = section.querySelector(":scope > h1, :scope > h2, :scope > .piece-copy > h2, :scope > .hero h1");
     if (!heading || heading.querySelector(".anchor")) return;
     const link = document.createElement("a");
     link.className = "anchor";
@@ -456,6 +616,157 @@
     link.setAttribute("aria-label", "Enlace a esta sección");
     link.textContent = "#";
     heading.append(link);
+  });
+
+  const pieceHtml = {
+    boton(variant, size, state) {
+      const classes = ["ds-button"];
+      if (variant && variant !== "primary") classes.push("ds-button--" + variant);
+      if (size) classes.push("ds-button--" + size);
+      if (state === "hover") classes.push("is-hover");
+      if (state === "focus") classes.push("is-focus");
+      const disabled = state === "disabled" ? " disabled" : "";
+      const busy = state === "busy" ? ' aria-disabled="true" aria-busy="true"' : "";
+      const label = state === "busy" ? "Guardando…" : ({ primary: "Guardar", secondary: "Secundario", outline: "Cancelar", ghost: "Fantasma", link: "Enlace", destructive: "Eliminar" }[variant] || "Guardar");
+      return `<button type="button" class="${classes.join(" ")}"${disabled}${busy}>${label}</button>`;
+    },
+    campo(variant, _size, state) {
+      if (variant === "textarea") {
+        return `<label class="ds-field"><span>Nota</span><textarea class="ds-textarea${state === "focus" ? " is-focus" : ""}"${state === "disabled" ? " disabled" : ""}>Una línea de contexto.</textarea></label>`;
+      }
+      if (variant === "select") {
+        return `<label class="ds-field"><span>Origen</span><select class="ds-select"${state === "disabled" ? " disabled" : ""}><option>Archivo local</option></select></label>`;
+      }
+      const invalid = state === "error" ? ' aria-invalid="true"' : "";
+      return `<label class="ds-field"><span>Origen</span><input class="ds-input${state === "focus" ? " is-focus" : ""}" type="text"${state === "disabled" ? " disabled" : ""}${invalid}></label>`;
+    },
+    eleccion(variant, _size, state) {
+      const disabled = state === "disabled" ? " disabled" : "";
+      const focus = state === "focus" ? " is-focus" : "";
+      if (variant === "radio") return `<label class="ds-radio"><input class="${focus.trim()}" type="radio" name="pieza-radio" checked${disabled}> Lista</label>`;
+      if (variant === "switch") return `<label class="ds-switch"><input type="checkbox" role="switch"${disabled}> Seguir al sistema</label>`;
+      if (variant === "slider") return `<div class="ds-slider"><label>Brillo</label><input type="range" min="0" max="100" value="60"${disabled}></div>`;
+      return `<label class="ds-check"><input class="${focus.trim()}" type="checkbox" checked${disabled}> Conservar el original</label>`;
+    },
+    insignia(variant, _size, state) {
+      const tone = state || "neutral";
+      if (variant === "alert") {
+        const role = tone === "danger" ? ' role="alert"' : tone === "success" ? ' role="status"' : "";
+        return `<div class="ds-alert ds-alert--${tone === "neutral" ? "info" : tone}"${role}><strong>${tone}.</strong><p>Ejemplo de aviso.</p></div>`;
+      }
+      const klass = tone === "neutral" ? "ds-badge" : `ds-badge ds-badge--${tone}`;
+      return `<span class="${klass}">${tone === "neutral" ? "neutro" : tone}</span>`;
+    },
+    ficha(variant) {
+      if (variant === "table") return `<table class="ds-table"><caption>Ejemplo</caption><thead><tr><th scope="col">Origen</th></tr></thead><tbody><tr><td>teclado</td></tr></tbody></table>`;
+      if (variant === "tabs") return `<div class="ds-tabs"><div role="tablist" aria-label="Vista"><button type="button" role="tab" aria-selected="true">Lista</button></div></div>`;
+      return `<div class="ds-card"><h3>ingesta-2026-11-26</h3><p>Ejemplo de ficha.</p></div>`;
+    },
+    confirmar(variant) {
+      if (variant === "sheet") return `<button type="button" class="ds-button ds-button--outline">Abrir cajón</button>`;
+      if (variant === "toast") return `<button type="button" class="ds-button ds-button--secondary">Mostrar aviso</button>`;
+      return `<button type="button" class="ds-button ds-button--outline">Abrir diálogo</button>`;
+    },
+    vacio(variant) {
+      if (variant === "skeleton") return `<span class="ds-skeleton" aria-hidden="true"></span>`;
+      if (variant === "kbd") return `<kbd class="ds-kbd">Ctrl</kbd> <kbd class="ds-kbd">K</kbd>`;
+      return `<div class="ds-empty"><h3>No hay registros en este origen</h3><p>Cuando llegue el primero, aparecerá en la lista.</p></div>`;
+    },
+    migas(_variant, _size, state) {
+      if (state === "short") return `<nav class="ds-breadcrumbs" aria-label="Migas"><a href="index.html">Empieza</a><span aria-hidden="true">/</span><span aria-current="page">Migas</span></nav>`;
+      return `<nav class="ds-breadcrumbs" aria-label="Migas"><a href="index.html">Empieza</a><span aria-hidden="true">/</span><a href="componentes.html">Componentes</a><span aria-hidden="true">/</span><span aria-current="page">Migas</span></nav>`;
+    },
+    paginacion(_variant, _size, state) {
+      if (state === "current") return `<nav class="ds-pagination" aria-label="Páginas"><span aria-current="page">1</span></nav>`;
+      return `<nav class="ds-pagination" aria-label="Páginas"><a href="#paginacion">Anterior</a><span aria-current="page">1</span><a href="#paginacion">2</a><a href="#paginacion">Siguiente</a></nav>`;
+    },
+    "glosario-pieza"() {
+      return `<button type="button" class="ds-button ds-button--link" popovertarget="pop-live">Croma</button>`;
+    },
+    menu() {
+      return `<label class="ds-field"><span>Origen</span><select class="ds-select"><option>Archivo local</option></select></label>`;
+    },
+    progreso() {
+      return `<progress class="ds-progress" max="100" value="40">40%</progress>`;
+    },
+    revelar() {
+      return `<details class="ds-details"><summary>Detalle del origen</summary><p>Tres líneas.</p></details>`;
+    },
+  };
+
+  function pieceValues(id) {
+    const controls = [...document.querySelectorAll(`[data-piece-id="${id}"]`)];
+    const values = { variant: "", size: "", state: "" };
+    controls.forEach((control) => {
+      values[control.dataset.pieceControl] = control.value;
+    });
+    return values;
+  }
+
+  function renderPiece(id) {
+    const values = pieceValues(id);
+    const factory = pieceHtml[id];
+    if (!factory) return;
+    const html = factory(values.variant, values.size, values.state);
+    const pair = document.querySelector(`[data-piece-preview="${id}"]`);
+    if (pair) {
+      pair.querySelectorAll(".preview-frame").forEach((frame, index) => {
+        let host = frame.querySelector("[data-piece-live]");
+        if (!host) {
+          [...frame.children].forEach((child) => { child.hidden = true; });
+          host = document.createElement("div");
+          host.dataset.pieceLive = "true";
+          frame.prepend(host);
+        }
+        host.innerHTML = html;
+        if (index === 1) {
+          host.querySelectorAll("[id], [name]").forEach((node) => {
+            node.removeAttribute("id");
+            node.removeAttribute("name");
+          });
+        }
+      });
+    }
+    const code = document.querySelector(`#${id}-panel-html code`);
+    if (code) code.textContent = html;
+  }
+
+  document.querySelectorAll("[data-piece-preview]").forEach((pair) => {
+    const light = pair.querySelector('.preview-frame[data-theme="light"]');
+    if (!light || pair.querySelector('.preview-frame[data-theme="dark"]')) return;
+    const dark = light.cloneNode(true);
+    dark.dataset.theme = "dark";
+    dark.setAttribute("inert", "");
+    dark.setAttribute("aria-hidden", "true");
+    dark.querySelectorAll("[id], [name], [for], [aria-labelledby], [aria-controls], [aria-describedby]").forEach((node) => {
+      node.removeAttribute("id");
+      node.removeAttribute("name");
+      node.removeAttribute("for");
+      node.removeAttribute("aria-labelledby");
+      node.removeAttribute("aria-controls");
+      node.removeAttribute("aria-describedby");
+    });
+    dark.querySelectorAll("input, button, select, textarea, a, [tabindex]").forEach((node) => {
+      const shell = document.createElement("span");
+      shell.className = node.className;
+      shell.textContent = node.value || node.textContent || "";
+      if (node.getAttribute("aria-label")) shell.textContent = node.getAttribute("aria-label");
+      if (node.type === "checkbox" || node.type === "radio") shell.textContent = node.checked ? "●" : "○";
+      if (node.tagName === "SELECT") shell.textContent = node.options[node.selectedIndex]?.textContent || "";
+      node.replaceWith(shell);
+    });
+    dark.querySelectorAll("[data-open-dialog], [data-open-toast], [data-close-dialog], [data-close-toast], [data-status-region]").forEach((node) => {
+      delete node.dataset.openDialog;
+      delete node.dataset.openToast;
+      delete node.dataset.closeDialog;
+      delete node.dataset.closeToast;
+      delete node.dataset.statusRegion;
+    });
+    pair.append(dark);
+  });
+
+  document.querySelectorAll("[data-piece-control]").forEach((control) => {
+    control.addEventListener("change", () => renderPiece(control.dataset.pieceId));
   });
 
   const sectionLinks = Array.from(document.querySelectorAll(".rail a[href^='#'], .local a[href^='#']"));

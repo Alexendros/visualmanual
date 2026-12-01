@@ -92,8 +92,8 @@ assert(html.includes("Reservado. Revisión 2027-05-30."), "Falta la fecha de rev
 assert(html.includes("Alias de --ds-border"), "Falta el alias documentado de --ds-input");
 
 const piezas = [...read("componentes.html").matchAll(/<article class="piece" id="([^"]+)">([\s\S]*?)<\/article>/g)];
-assert.equal(piezas.length, 9, "El catálogo debe tener 9 piezas");
-const huecos = ['class="decide"', "Cuándo", "Cuándo no", "Alternativa", "<h3>Estados</h3>", "-panel-html", "<h3>Teclado</h3>", "<h3>Accesibilidad</h3>"];
+assert.equal(piezas.length, 13, "El catálogo debe tener 13 piezas");
+const huecos = ["Por qué", 'class="decide"', "Cuándo", "Cuándo no", "Alternativa", "<h3>Estados</h3>", "-panel-html", "<h3>Anatomía</h3>", "<h3>Tokens</h3>", "<h3>Teclado</h3>", "<h3>Accesibilidad</h3>"];
 for (const [, id, body] of piezas) {
   assert(body.includes('class="decide"'), id + " sin .decide");
   let at = -1;
@@ -104,7 +104,12 @@ for (const [, id, body] of piezas) {
   }
   assert(/<span class="ds-badge(?: ds-badge--(?:info|warning))?">(estable|beta|retirada)<\/span>/.test(body), id + " sin estado de madurez");
   assert(body.includes('aria-label="Copiar código"'), id + " sin botón de copiar");
+  assert(body.includes('href="DESIGN.md"') && body.includes('href="PRODUCT.md"'), id + " sin enlace a DESIGN.md o PRODUCT.md");
+  assert(/Alternativa[\s\S]*href="#[^"]+"/.test(body), id + " sin alternativa enlazada");
 }
+assert(!read("uso.html").includes("No las vuelve a dibujar aquí"), "Patrones sigue sin dibujar las piezas");
+assert(read("uso.html").includes('id="patron-borrar"'), "Falta el patrón de confirmar borrado");
+
 const pres = [...html.matchAll(/<pre class="ds-code" tabindex="0">[\s\S]*?<\/pre>/g)];
 assert(pres.length >= 12, "Faltan bloques de código");
 for (const match of pres) {
@@ -114,6 +119,24 @@ for (const match of pres) {
 
 const tableNames = new Set([...read("fundamentos.html").matchAll(/data-token="(--ds-[\w-]+)"/g)].map(m => m[1]));
 assert.deepEqual([...tableNames].sort(), [...defined].sort(), "La tabla de tokens no coincide con tokens.css");
+
+const tokenTable = read("fundamentos.html").match(/<!-- tokens:start -->([\s\S]*?)<!-- tokens:end -->/)?.[1] || "";
+assert(tokenTable.includes(">Relación</th>"), "Falta la columna Relación");
+assert(!tokenTable.includes("se calculan al vuelo"), "La leyenda de cálculo al vuelo sigue en la tabla");
+for (const name of defined) {
+  const light = themes.light[name];
+  if (!light || !(light.startsWith("oklch(") || light.startsWith("var(--ds-"))) continue;
+  if (!/^oklch\([^/]+\)$/.test(light.trim()) && !/^var\(--ds-[\w-]+\)$/.test(light.trim())) continue;
+  const row = tokenTable.match(new RegExp(`data-token="${name}"[\\s\\S]*?</tr>`))?.[0];
+  assert(row, "Falta la fila de " + name);
+  const hexes = [...row.matchAll(/data-hex="[^"]+" data-theme="(light|dark)">(#[0-9a-fA-F]+)</g)];
+  assert.equal(hexes.length, 2, name + " sin hex estático de claro y oscuro");
+  const alias = light.match(/^var\((--ds-[\w-]+)\)$/);
+  if (alias) {
+    assert(row.includes("Alias de"), name + " alias sin columna Relación");
+    assert(row.includes(alias[1]), name + " alias sin destino en Relación");
+  }
+}
 
 const tokenJson = JSON.parse(read("tokens.json"));
 const jsonNames = new Set(Object.values(tokenJson.ds).map(token => token.$extensions["com.visualmanual.token"]));
@@ -148,13 +171,21 @@ try {
     "/v0.1.0/tokens.css",
     "/v0.1.0/components.css",
     "/v0.1.0/starter.html",
+    "/v0.2.0/tokens.css",
+    "/v0.2.0/components.css",
+    "/v0.2.0/starter.html",
     "/starter.html",
     "/lista-comprobacion.md",
     "/tokens.json",
     "/tailwind.snippet.js",
     "/og.png",
-    ...readdirSync(new URL("../fonts", import.meta.url)).filter(name => name.endsWith(".woff2")).map(name => "/v0.1.0/fonts/" + name),
+    ...readdirSync(new URL("../fonts", import.meta.url)).filter(name => name.endsWith(".woff2")).map(name => "/v0.2.0/fonts/" + name),
   ];
+  assert(read("components.css").includes(".ds-icon"), "Falta la clase pública .ds-icon");
+  assert(html.includes("palabra + icono + color"), "Falta la regla palabra + icono + color");
+  for (const word of ["éxito", "aviso", "peligro", "info"]) {
+    assert(new RegExp(`ds-(?:status|badge|alert)[\\s\\S]{0,120}${word}`, "i").test(html), "Estado sin palabra visible: " + word);
+  }
   for (const path of paths) {
     const response = await fetch(site.url + path);
     assert.equal(response.status, 200, path + " no responde 200");
