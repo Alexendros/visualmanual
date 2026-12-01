@@ -237,6 +237,52 @@ const VisualManualCatalog = (() => {
     return wide !== true;
   }
 
+  function pieceSearch(state, defaults) {
+    const id = String(state?.id || "").trim();
+    if (!id) return "";
+    const base = defaults || {};
+    const pairs = [];
+    const add = (name, key) => {
+      const value = String(state?.[key] ?? "");
+      const fallback = String(base[key] ?? "");
+      if (!value || value === fallback) return;
+      pairs.push(name + "=" + encodeURIComponent(value));
+    };
+    add("variante", "variant");
+    add("tamano", "size");
+    add("estado", "state");
+    if (!pairs.length) return "";
+    return "pieza=" + encodeURIComponent(id) + "&" + pairs.join("&");
+  }
+
+  function pieceFromSearch(search, catalog) {
+    const raw = String(search || "").trim().replace(/^\?/, "");
+    if (!raw) return null;
+    const params = new URLSearchParams(raw);
+    const id = (params.get("pieza") || "").trim();
+    const piece = catalog && catalog[id];
+    if (!id || !piece) return null;
+    const pick = (name, key) => {
+      if (!params.has(name)) return "";
+      const value = params.get(name) || "";
+      const options = Array.isArray(piece[key]) ? piece[key] : [];
+      return options.includes(value) ? value : "";
+    };
+    return {
+      id,
+      variant: pick("variante", "variant"),
+      size: pick("tamano", "size"),
+      state: pick("estado", "state"),
+    };
+  }
+
+  function pieceSummary(labels, custom) {
+    if (!custom) return "";
+    const parts = (Array.isArray(labels) ? labels : []).map((part) => String(part || "").trim()).filter(Boolean);
+    if (!parts.length) return "";
+    return "Muestra: " + parts.join(", ") + ".";
+  }
+
   return {
     resolvedTheme,
     passLabel,
@@ -256,6 +302,9 @@ const VisualManualCatalog = (() => {
     copyFace,
     copyName,
     collapseRail,
+    pieceSearch,
+    pieceFromSearch,
+    pieceSummary,
   };
 })();
 

@@ -489,6 +489,65 @@ try {
   assert.equal(await copy.getAttribute("aria-label"), "Código copiado");
   assert.equal(await copy.evaluate((el) => getComputedStyle(el).fontWeight), "600");
 
+  await page.goto(site.url + "/componentes.html#boton");
+  const variant = page.locator('[data-piece-id="boton"][data-piece-control="variant"]');
+  const size = page.locator('[data-piece-id="boton"][data-piece-control="size"]');
+  const state = page.locator('[data-piece-id="boton"][data-piece-control="state"]');
+  await variant.selectOption("destructive");
+  await size.selectOption("sm");
+  await state.selectOption("focus");
+  const shared = new URL(page.url());
+  assert.equal(shared.search, "?pieza=boton&variante=destructive&tamano=sm&estado=focus");
+  assert.equal(shared.hash, "#boton");
+  assert.equal(await page.locator("#boton-muestra").textContent(), "Muestra: Eliminar, Pequeño, Foco.");
+  assert.equal(await page.locator("#boton-muestra").isVisible(), true);
+  assert.equal(await variant.evaluate((el) => el.classList.contains("is-custom")), true);
+  assert.equal(await size.evaluate((el) => el.classList.contains("is-custom")), true);
+  assert.equal(await state.evaluate((el) => getComputedStyle(el).borderTopColor), await page.locator("h1").evaluate((el) => getComputedStyle(el).color));
+  assert.match(await page.locator("#boton-panel-html code").textContent(), /ds-button--destructive/);
+  assert.match(await page.locator("#boton-panel-html code").textContent(), /ds-button--sm/);
+  assert.match(await page.locator("#boton-panel-html code").textContent(), /is-focus/);
+  const liveButtons = await page.locator('[data-piece-preview="boton"] [data-piece-live] .ds-button--destructive.ds-button--sm.is-focus').count();
+  assert.equal(liveButtons, 2);
+  assert.equal(await page.locator('[data-piece-preview="boton"] .preview-frame button:visible').count(), 2);
+  assert.equal(await page.locator('[data-piece-preview="boton"] .preview-frame > .cluster').evaluateAll((nodes) => {
+    return nodes.length === 4 && nodes.every((node) => getComputedStyle(node).display === "none");
+  }), true);
+  const specimenAxe = await new AxeBuilder({ page }).include("#boton-muestra").include(".piece-toolbar").withTags(axeTags).analyze();
+  assert.deepEqual(specimenAxe.violations.map((item) => [item.id, item.nodes.map((node) => node.target)]), []);
+  await page.reload();
+  assert.equal(await variant.inputValue(), "destructive");
+  assert.equal(await size.inputValue(), "sm");
+  assert.equal(await state.inputValue(), "focus");
+  assert.equal(await page.locator('[data-piece-preview="boton"] [data-piece-live] .ds-button--destructive.ds-button--sm.is-focus').count(), 2);
+  assert.equal(await page.locator("#boton-muestra").textContent(), "Muestra: Eliminar, Pequeño, Foco.");
+  await variant.selectOption("primary");
+  await size.selectOption("");
+  await state.selectOption("");
+  assert.equal(new URL(page.url()).search, "");
+  assert.equal(new URL(page.url()).hash, "#boton");
+  assert.equal(await page.locator("#boton-muestra").textContent(), "");
+  assert.equal(await page.locator("#boton-muestra").isHidden(), true);
+  assert.equal(await variant.evaluate((el) => el.classList.contains("is-custom")), false);
+
+  await page.goto(site.url + "/componentes.html?pieza=boton&variante=no-existe&estado=disabled#boton");
+  assert.equal(await variant.inputValue(), "primary");
+  assert.equal(await state.inputValue(), "disabled");
+  const cleaned = new URL(page.url());
+  assert.equal(cleaned.search, "?pieza=boton&estado=disabled");
+  assert.equal(cleaned.hash, "#boton");
+  assert.equal(await page.locator("#boton-muestra").textContent(), "Muestra: Principal, Normal, Desactivado.");
+  assert.equal(await page.locator('[data-piece-preview="boton"] [data-piece-live] button[disabled]').count(), 2);
+
+  await page.goto(site.url + "/componentes.html#campo");
+  await page.locator('[data-piece-id="campo"][data-piece-control="variant"]').selectOption("textarea");
+  await page.locator('[data-piece-id="campo"][data-piece-control="state"]').selectOption("error");
+  assert.equal(new URL(page.url()).search, "?pieza=campo&variante=textarea&estado=error");
+  assert.equal(new URL(page.url()).hash, "#campo");
+  assert.equal(await page.locator("#campo-muestra").textContent(), "Muestra: Párrafo, Error.");
+  assert.equal(await page.locator('[data-piece-preview="campo"] [data-piece-live] textarea[aria-invalid="true"]').count(), 2);
+  assert.match(await page.locator("#campo-panel-html code").textContent(), /ds-textarea/);
+
   await page.goto(site.url + "/uso.html#glosario");
   await page.waitForFunction(() => document.querySelector('.rail a[href="#glosario"]')?.getAttribute("aria-current") === "location");
   assert.equal(await page.locator('.rail a[href="uso.html"]').getAttribute("aria-current"), "page");

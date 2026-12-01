@@ -134,6 +134,40 @@ assert.equal(catalog.copyName(true), "Código copiado");
 assert.equal(catalog.collapseRail(true), false);
 assert.equal(catalog.collapseRail(false), true);
 
+const botonPiece = { variant: ["primary", "destructive"], size: ["", "sm", "lg"], state: ["", "focus", "disabled"] };
+const botonDefaults = { variant: "primary", size: "", state: "" };
+assert.equal(
+  catalog.pieceSearch({ id: "boton", variant: "destructive", size: "sm", state: "focus" }, botonDefaults),
+  "pieza=boton&variante=destructive&tamano=sm&estado=focus",
+);
+assert.equal(catalog.pieceSearch({ id: "boton", variant: "primary", size: "", state: "" }, botonDefaults), "");
+assert.equal(catalog.pieceSearch({ id: "", variant: "destructive", size: "", state: "" }, botonDefaults), "");
+assert.equal(
+  catalog.pieceSearch({ id: "campo", variant: "textarea", size: "", state: "error" }, { variant: "input", size: "", state: "" }),
+  "pieza=campo&variante=textarea&estado=error",
+);
+assert.deepEqual(
+  catalog.pieceFromSearch("?pieza=boton&variante=destructive&tamano=sm&estado=focus", { boton: botonPiece }),
+  { id: "boton", variant: "destructive", size: "sm", state: "focus" },
+);
+assert.deepEqual(
+  catalog.pieceFromSearch("estado=disabled&pieza=boton&variante=no-existe", { boton: botonPiece }),
+  { id: "boton", variant: "", size: "", state: "disabled" },
+);
+assert.equal(catalog.pieceFromSearch("?pieza=ausente&variante=destructive", { boton: botonPiece }), null);
+assert.equal(catalog.pieceFromSearch("", { boton: botonPiece }), null);
+assert.equal(catalog.pieceFromSearch("?variante=destructive", { boton: botonPiece }), null);
+assert.equal(
+  catalog.pieceSearch(
+    catalog.pieceFromSearch("estado=disabled&pieza=boton&variante=no-existe", { boton: botonPiece }),
+    botonDefaults,
+  ),
+  "pieza=boton&estado=disabled",
+);
+assert.equal(catalog.pieceSummary(["Eliminar", "Pequeño", "Foco"], true), "Muestra: Eliminar, Pequeño, Foco.");
+assert.equal(catalog.pieceSummary(["Principal", "Normal", "Reposo"], false), "");
+assert.equal(catalog.pieceSummary(["", "Pequeño"], true), "Muestra: Pequeño.");
+
 for (const file of ["index.html", "fundamentos.html", "componentes.html", "uso.html"]) {
   assert.match(read(file), /id="abrir-busqueda"[^>]*aria-keyshortcuts="Control\+K"/);
 }
@@ -175,7 +209,7 @@ for (const [id, needle] of [
 }
 assert.equal(catalog.pieceHtml("ausente"), "");
 
-const exported = ["resolvedTheme", "passLabel", "classList", "attr", "pieceHtml", "sliderState", "tokenCopyText", "rowMatches", "searchResults", "highlight", "nextIndex", "activeSectionId", "pageName", "linkTargets", "samePageId", "copyFace", "copyName", "collapseRail"];
+const exported = ["resolvedTheme", "passLabel", "classList", "attr", "pieceHtml", "sliderState", "tokenCopyText", "rowMatches", "searchResults", "highlight", "nextIndex", "activeSectionId", "pageName", "linkTargets", "samePageId", "copyFace", "copyName", "collapseRail", "pieceSearch", "pieceFromSearch", "pieceSummary"];
 for (const name of exported) assert.equal(typeof catalog[name], "function", name);
 
-console.log("Comportamiento OK · color, piezas, búsqueda, filtros, tema, riel, aterrizaje y copia.");
+console.log("Comportamiento OK · color, piezas, búsqueda, filtros, tema, riel, aterrizaje, copia y muestra.");
