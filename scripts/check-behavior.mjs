@@ -121,6 +121,18 @@ assert.equal(catalog.linkTargets("index.html#principios", "/", "principios"), tr
 assert.equal(catalog.linkTargets("componentes.html#boton", "/uso.html", "boton"), false);
 assert.equal(catalog.linkTargets("#boton", "/componentes.html", ""), false);
 assert.equal(catalog.linkTargets("fundamentos.html#tokens", "/fundamentos.html", "color"), false);
+assert.equal(catalog.samePageId("#campo", "/componentes.html"), "campo");
+assert.equal(catalog.samePageId("componentes.html#campo", "/componentes.html"), "campo");
+assert.equal(catalog.samePageId("componentes.html#campo", "/uso.html"), "");
+assert.equal(catalog.samePageId("uso.html", "/uso.html"), "");
+assert.equal(catalog.samePageId("#", "/"), "");
+assert.equal(catalog.samePageId("https://visualmanual.alexendros.dev/#empieza", "/"), "");
+assert.equal(catalog.copyFace(false), "Copiar");
+assert.equal(catalog.copyFace(true), "Copiado");
+assert.equal(catalog.copyName(false), "Copiar código");
+assert.equal(catalog.copyName(true), "Código copiado");
+assert.equal(catalog.collapseRail(true), false);
+assert.equal(catalog.collapseRail(false), true);
 
 for (const file of ["index.html", "fundamentos.html", "componentes.html", "uso.html"]) {
   assert.match(read(file), /id="abrir-busqueda"[^>]*aria-keyshortcuts="Control\+K"/);
@@ -163,7 +175,7 @@ for (const [id, needle] of [
 }
 assert.equal(catalog.pieceHtml("ausente"), "");
 
-const exported = ["resolvedTheme", "passLabel", "classList", "attr", "pieceHtml", "sliderState", "tokenCopyText", "rowMatches", "searchResults", "highlight", "nextIndex", "activeSectionId", "pageName", "linkTargets"];
+const exported = ["resolvedTheme", "passLabel", "classList", "attr", "pieceHtml", "sliderState", "tokenCopyText", "rowMatches", "searchResults", "highlight", "nextIndex", "activeSectionId", "pageName", "linkTargets", "samePageId", "copyFace", "copyName", "collapseRail"];
 for (const name of exported) assert.equal(typeof catalog[name], "function", name);
 
-console.log("Comportamiento OK · color, piezas, búsqueda, filtros, tema, riel y sombra.");
+console.log("Comportamiento OK · color, piezas, búsqueda, filtros, tema, riel, aterrizaje y copia.");
