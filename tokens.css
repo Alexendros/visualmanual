@@ -139,6 +139,35 @@
   }
 }
 
+/* Acento opcional. Solo --ds-accent*. Apagado sin data-accent. Hue 300. */
+[data-theme="light"][data-accent="violet"],
+:root:not([data-theme])[data-accent="violet"] {
+  --ds-accent: oklch(0.42 0.18 300);
+  --ds-accent-foreground: oklch(0.985 0 0);
+  --ds-accent-soft: oklch(0.96 0.03 300);
+}
+
+[data-theme="dark"][data-accent="violet"] {
+  --ds-accent: oklch(0.82 0.12 300);
+  --ds-accent-foreground: oklch(0.141 0 0);
+  --ds-accent-soft: oklch(0.28 0.06 300);
+}
+
+@supports not (color: oklch(0 0 0)) {
+  [data-theme="light"][data-accent="violet"],
+  :root:not([data-theme])[data-accent="violet"] {
+    --ds-accent: #5f279e;
+    --ds-accent-foreground: #fafafa;
+    --ds-accent-soft: #f5eeff;
+  }
+
+  [data-theme="dark"][data-accent="violet"] {
+    --ds-accent: #d0b2ff;
+    --ds-accent-foreground: #090909;
+    --ds-accent-soft: #2e2142;
+  }
+}
+
 /* Reserva generada por make tokens. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {

@@ -30,12 +30,79 @@
   <link rel="stylesheet" href="docs.css">
 </head>
 <body>
+  <!-- icons-sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="ds-icon-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="ds-icon-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 9v4"/><path d="M12 17h.01"/><path d="m10.3 4.3-7.4 12.8A2 2 0 0 0 4.6 20h14.8a2 2 0 0 0 1.7-2.9L13.7 4.3a2 2 0 0 0-3.4 0Z"/>
+  </symbol>
+  <symbol id="ds-icon-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>
+  </symbol>
+  <symbol id="ds-icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+  </symbol>
+  <symbol id="ds-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 7l10 10"/><path d="M17 7 7 17"/>
+  </symbol>
+  <symbol id="ds-icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>
+  </symbol>
+  <symbol id="ds-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="10" height="10" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/>
+  </symbol>
+  <symbol id="ds-icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>
+  </symbol>
+  <symbol id="ds-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h14"/>
+  </symbol>
+  <symbol id="ds-icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="12" r="1.25" fill="currentColor"/><circle cx="12" cy="12" r="1.25" fill="currentColor"/><circle cx="18" cy="12" r="1.25" fill="currentColor"/>
+  </symbol>
+  <symbol id="ds-icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 7h14"/><path d="M10 7V5h4v2"/><path d="m8 7 1 12h6l1-12"/>
+  </symbol>
+  <symbol id="ds-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+  </symbol>
+  <symbol id="ds-icon-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8"/><path d="M8 14h5"/>
+  </symbol>
+  <symbol id="ds-icon-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="m10 13 4 4"/><path d="m14 13-4 4"/>
+  </symbol>
+</svg>
+
+  <!-- /icons-sprite -->
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#cambios">v0.1.0</a>
+    <a class="ds-badge" href="uso.html#v0-2-0">v0.2.0</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda">Buscar</button>
+      <label class="ds-field lens-field">
+        <span class="ds-vh">Acento</span>
+        <select id="acento" class="ds-select" aria-label="Acento">
+          <option value="">Ninguno</option>
+          <option value="violet">Violeta</option>
+        </select>
+      </label>
+      <label class="ds-field lens-field">
+        <span class="ds-vh">Lente</span>
+        <select id="lente" class="ds-select ds-select--sm" aria-label="Lente">
+          <option value="normal">Normal</option>
+          <option value="protanopia">Protanopia</option>
+          <option value="deuteranopia">Deuteranopia</option>
+          <option value="tritanopia">Tritanopia</option>
+          <option value="grayscale">Escala de grises</option>
+          <option value="forced">Contraste forzado</option>
+          <option value="text">Texto ×1,5</option>
+          <option value="motion">Sin movimiento</option>
+        </select>
+      </label>
       <div class="segment" role="group" aria-label="Tema">
         <button type="button" data-choice="light" aria-pressed="false">Claro</button>
         <button type="button" data-choice="dark" aria-pressed="false">Oscuro</button>
@@ -53,6 +120,7 @@
         <a href="index.html">Empieza</a>
         <a class="rail-sub" href="index.html#principios">Principios</a>
         <a href="fundamentos.html" aria-current="page">Fundamentos</a>
+        <a class="rail-sub" href="#tokens">Tokens</a>
         <a class="rail-sub" href="#color">Color</a>
         <a class="rail-sub" href="#tipo">Tipo</a>
         <a class="rail-sub" href="#medida">Medida</a>
@@ -69,6 +137,10 @@
         <a class="rail-sub" href="componentes.html#vacio">Vacío</a>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
+        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
+        <a class="rail-sub" href="componentes.html#menu">Menú</a>
+        <a class="rail-sub" href="componentes.html#progreso">Progreso</a>
+        <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
         <a href="uso.html">Uso</a>
         <a class="rail-sub" href="uso.html#patrones">Patrones</a>
         <a class="rail-sub" href="uso.html#formulario">Formulario</a>
@@ -87,24 +159,66 @@
           <h1>Fundamentos</h1>
           <p class="lede">Color, tipo, medida, iconos, rejilla y movimiento. Un nombre, y el mismo nombre en claro y en oscuro.</p>
         </header>
-        <section id="color" class="chapter">
-          <h2 class="chapter-title">Color</h2>
-          <p>Un nombre, dos valores. La fuente es OKLCH. El ratio se mide en sRGB.</p>
-          <p>El neutro va a croma 0. El color nombra éxito, aviso, peligro, info y la acción de borrar.</p>
-          <h3>Tokens</h3>
-          <label class="ds-field">
-            <span>Filtrar por nombre, papel o valor</span>
-            <input id="filtro-tokens" class="ds-input" type="search" autocomplete="off">
-          </label>
-          <div class="ds-scroll" id="tokens" tabindex="0" aria-label="Tabla de tokens, se desplaza de lado">
+        <section id="tokens" class="chapter">
+          <h2 class="chapter-title">Tokens<a class="anchor" href="#tokens" aria-label="Enlace a esta sección">#</a></h2>
+          <p>El catálogo completo. Hex, ratio y relación van en el HTML. Un nombre, dos valores.</p>
+          <div class="token-filters">
+            <label class="ds-field">
+              <span>Filtrar por nombre, papel o valor</span>
+              <input id="filtro-tokens" class="ds-input" type="search" autocomplete="off">
+            </label>
+            <label class="ds-field">
+              <span>Grupo</span>
+              <select id="filtro-grupo" class="ds-select">
+                <option value="">Todos</option>
+                <option>Tipo</option>
+                <option>Espacio</option>
+                <option>Forma</option>
+                <option>Tiempo</option>
+                <option>Superficies</option>
+                <option>Texto</option>
+                <option>Acciones</option>
+                <option>Acento</option>
+                <option>Estados</option>
+                <option>Bordes y foco</option>
+              </select>
+            </label>
+            <label class="ds-field">
+              <span>Contraste</span>
+              <select id="filtro-contraste" class="ds-select">
+                <option value="">Todos</option>
+                <option value="pasa">Pasa</option>
+                <option value="no llega">No llega</option>
+              </select>
+            </label>
+            <label class="ds-field">
+              <span>Tema del ratio</span>
+              <select id="filtro-tema" class="ds-select">
+                <option value="light">Claro</option>
+                <option value="dark">Oscuro</option>
+              </select>
+            </label>
+            <label class="ds-field">
+              <span>Formato al copiar</span>
+              <select id="copiar-formato" class="ds-select">
+                <option value="css">CSS</option>
+                <option value="oklch">OKLCH</option>
+                <option value="hex">Hex</option>
+                <option value="tailwind">Tailwind</option>
+                <option value="json">JSON</option>
+              </select>
+            </label>
+          </div>
+          <div class="ds-scroll" tabindex="0" aria-label="Tabla de tokens, se desplaza de lado">
 <!-- tokens:start -->
 <table class="docs-table">
-        <caption>Tokens de VisualManual. El hex y el ratio se calculan al vuelo.</caption>
+        <caption>Tokens de VisualManual. Hex, ratio y relación van horneados.</caption>
         <thead>
           <tr>
             <th scope="col">Muestra</th>
             <th scope="col">Nombre</th>
             <th scope="col">Papel</th>
+            <th scope="col">Relación</th>
             <th scope="col">Claro</th>
             <th scope="col">Oscuro</th>
             <th scope="col">Hex</th>
@@ -112,637 +226,788 @@
           </tr>
         </thead>
         <tbody>
-          <tr class="token-group"><th colspan="7" scope="col">Tipo</th></tr>
-          <tr data-token="--ds-font-sans" data-role="Interfaz">
+          <tr class="token-group"><th colspan="8" scope="col">Tipo</th></tr>
+          <tr data-token="--ds-font-sans" data-role="Interfaz" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-font-sans</code></td>
+            <td><code>--ds-font-sans</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-font-sans">Copiar</button></td>
             <td class="prose">Interfaz</td>
+            <td class="prose">—</td>
             <td><code>"Geist", system-ui, sans-serif</code></td>
             <td><code>"Geist", system-ui, sans-serif</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-font-mono" data-role="Datos y código">
+          <tr data-token="--ds-font-mono" data-role="Datos y código" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-font-mono</code></td>
+            <td><code>--ds-font-mono</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-font-mono">Copiar</button></td>
             <td class="prose">Datos y código</td>
+            <td class="prose">—</td>
             <td><code>"Geist Mono", ui-monospace, monospace</code></td>
             <td><code>"Geist Mono", ui-monospace, monospace</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-text-xs" data-role="Reservado. Revisión 2027-05-30.">
+          <tr data-token="--ds-text-xs" data-role="Reservado. Revisión 2027-05-30." data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-text-xs</code></td>
+            <td><code>--ds-text-xs</code> <span class="ds-badge ds-badge--warning">reservado</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-xs">Copiar</button></td>
             <td class="prose">Reservado. Revisión 2027-05-30.</td>
+            <td class="prose">—</td>
             <td><code>0.64rem</code></td>
             <td><code>0.64rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-text-sm" data-role="Texto secundario">
+          <tr data-token="--ds-text-sm" data-role="Texto secundario" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-text-sm</code></td>
+            <td><code>--ds-text-sm</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-sm">Copiar</button></td>
             <td class="prose">Texto secundario</td>
+            <td class="prose">—</td>
             <td><code>0.8rem</code></td>
             <td><code>0.8rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-text-base" data-role="Cuerpo">
+          <tr data-token="--ds-text-base" data-role="Cuerpo" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-text-base</code></td>
+            <td><code>--ds-text-base</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-base">Copiar</button></td>
             <td class="prose">Cuerpo</td>
+            <td class="prose">—</td>
             <td><code>1rem</code></td>
             <td><code>1rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-text-md" data-role="Título de bloque">
+          <tr data-token="--ds-text-md" data-role="Título de bloque" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-text-md</code></td>
+            <td><code>--ds-text-md</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-md">Copiar</button></td>
             <td class="prose">Título de bloque</td>
+            <td class="prose">—</td>
             <td><code>1.25rem</code></td>
             <td><code>1.25rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-text-lg" data-role="Subtítulo">
+          <tr data-token="--ds-text-lg" data-role="Subtítulo" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-text-lg</code></td>
+            <td><code>--ds-text-lg</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-lg">Copiar</button></td>
             <td class="prose">Subtítulo</td>
+            <td class="prose">—</td>
             <td><code>1.563rem</code></td>
             <td><code>1.563rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-text-xl" data-role="Título de sección">
+          <tr data-token="--ds-text-xl" data-role="Título de sección" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-text-xl</code></td>
+            <td><code>--ds-text-xl</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-xl">Copiar</button></td>
             <td class="prose">Título de sección</td>
+            <td class="prose">—</td>
             <td><code>1.953rem</code></td>
             <td><code>1.953rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-text-2xl" data-role="Paso grande de la escala">
+          <tr data-token="--ds-text-2xl" data-role="Paso grande de la escala" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-text-2xl</code></td>
+            <td><code>--ds-text-2xl</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-2xl">Copiar</button></td>
             <td class="prose">Paso grande de la escala</td>
+            <td class="prose">—</td>
             <td><code>2.441rem</code></td>
             <td><code>2.441rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-text-3xl" data-role="Título de página">
+          <tr data-token="--ds-text-3xl" data-role="Título de página" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-text-3xl</code></td>
+            <td><code>--ds-text-3xl</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-3xl">Copiar</button></td>
             <td class="prose">Título de página</td>
+            <td class="prose">—</td>
             <td><code>3.052rem</code></td>
             <td><code>3.052rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-leading-body" data-role="Interlineado de cuerpo">
+          <tr data-token="--ds-leading-body" data-role="Interlineado de cuerpo" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-leading-body</code></td>
+            <td><code>--ds-leading-body</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-leading-body">Copiar</button></td>
             <td class="prose">Interlineado de cuerpo</td>
+            <td class="prose">—</td>
             <td><code>1.5</code></td>
             <td><code>1.5</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-leading-heading" data-role="Interlineado de título">
+          <tr data-token="--ds-leading-heading" data-role="Interlineado de título" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-leading-heading</code></td>
+            <td><code>--ds-leading-heading</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-leading-heading">Copiar</button></td>
             <td class="prose">Interlineado de título</td>
+            <td class="prose">—</td>
             <td><code>1.25</code></td>
             <td><code>1.25</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-leading-mono" data-role="Interlineado mono">
+          <tr data-token="--ds-leading-mono" data-role="Interlineado mono" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-leading-mono</code></td>
+            <td><code>--ds-leading-mono</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-leading-mono">Copiar</button></td>
             <td class="prose">Interlineado mono</td>
+            <td class="prose">—</td>
             <td><code>1.45</code></td>
             <td><code>1.45</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-weight-regular" data-role="Peso 400">
+          <tr data-token="--ds-weight-regular" data-role="Peso 400" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-weight-regular</code></td>
+            <td><code>--ds-weight-regular</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-weight-regular">Copiar</button></td>
             <td class="prose">Peso 400</td>
+            <td class="prose">—</td>
             <td><code>400</code></td>
             <td><code>400</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-weight-medium" data-role="Peso 500">
+          <tr data-token="--ds-weight-medium" data-role="Peso 500" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-weight-medium</code></td>
+            <td><code>--ds-weight-medium</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-weight-medium">Copiar</button></td>
             <td class="prose">Peso 500</td>
+            <td class="prose">—</td>
             <td><code>500</code></td>
             <td><code>500</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-weight-semibold" data-role="Peso 600">
+          <tr data-token="--ds-weight-semibold" data-role="Peso 600" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-weight-semibold</code></td>
+            <td><code>--ds-weight-semibold</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-weight-semibold">Copiar</button></td>
             <td class="prose">Peso 600</td>
+            <td class="prose">—</td>
             <td><code>600</code></td>
             <td><code>600</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-measure" data-role="Medida del párrafo">
+          <tr data-token="--ds-measure" data-role="Medida del párrafo" data-group="Tipo">
             <td>—</td>
-            <td><code>--ds-measure</code></td>
+            <td><code>--ds-measure</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-measure">Copiar</button></td>
             <td class="prose">Medida del párrafo</td>
+            <td class="prose">—</td>
             <td><code>68ch</code></td>
             <td><code>68ch</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr class="token-group"><th colspan="7" scope="col">Espacio</th></tr>
-          <tr data-token="--ds-space-1" data-role="0,25 rem">
+          <tr class="token-group"><th colspan="8" scope="col">Espacio</th></tr>
+          <tr data-token="--ds-space-1" data-role="0,25 rem" data-group="Espacio">
             <td>—</td>
-            <td><code>--ds-space-1</code></td>
+            <td><code>--ds-space-1</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-1">Copiar</button></td>
             <td class="prose">0,25 rem</td>
+            <td class="prose">—</td>
             <td><code>0.25rem</code></td>
             <td><code>0.25rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-space-2" data-role="0,5 rem">
+          <tr data-token="--ds-space-2" data-role="0,5 rem" data-group="Espacio">
             <td>—</td>
-            <td><code>--ds-space-2</code></td>
+            <td><code>--ds-space-2</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-2">Copiar</button></td>
             <td class="prose">0,5 rem</td>
+            <td class="prose">—</td>
             <td><code>0.5rem</code></td>
             <td><code>0.5rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-space-3" data-role="0,75 rem">
+          <tr data-token="--ds-space-3" data-role="0,75 rem" data-group="Espacio">
             <td>—</td>
-            <td><code>--ds-space-3</code></td>
+            <td><code>--ds-space-3</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-3">Copiar</button></td>
             <td class="prose">0,75 rem</td>
+            <td class="prose">—</td>
             <td><code>0.75rem</code></td>
             <td><code>0.75rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-space-4" data-role="1 rem">
+          <tr data-token="--ds-space-4" data-role="1 rem" data-group="Espacio">
             <td>—</td>
-            <td><code>--ds-space-4</code></td>
+            <td><code>--ds-space-4</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-4">Copiar</button></td>
             <td class="prose">1 rem</td>
+            <td class="prose">—</td>
             <td><code>1rem</code></td>
             <td><code>1rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-space-5" data-role="1,5 rem">
+          <tr data-token="--ds-space-5" data-role="1,5 rem" data-group="Espacio">
             <td>—</td>
-            <td><code>--ds-space-5</code></td>
+            <td><code>--ds-space-5</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-5">Copiar</button></td>
             <td class="prose">1,5 rem</td>
+            <td class="prose">—</td>
             <td><code>1.5rem</code></td>
             <td><code>1.5rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-space-6" data-role="2 rem">
+          <tr data-token="--ds-space-6" data-role="2 rem" data-group="Espacio">
             <td>—</td>
-            <td><code>--ds-space-6</code></td>
+            <td><code>--ds-space-6</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-6">Copiar</button></td>
             <td class="prose">2 rem</td>
+            <td class="prose">—</td>
             <td><code>2rem</code></td>
             <td><code>2rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-space-8" data-role="3 rem">
+          <tr data-token="--ds-space-8" data-role="3 rem" data-group="Espacio">
             <td>—</td>
-            <td><code>--ds-space-8</code></td>
+            <td><code>--ds-space-8</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-8">Copiar</button></td>
             <td class="prose">3 rem</td>
+            <td class="prose">—</td>
             <td><code>3rem</code></td>
             <td><code>3rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-space-10" data-role="4,5 rem">
+          <tr data-token="--ds-space-10" data-role="4,5 rem" data-group="Espacio">
             <td>—</td>
-            <td><code>--ds-space-10</code></td>
+            <td><code>--ds-space-10</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-10">Copiar</button></td>
             <td class="prose">4,5 rem</td>
+            <td class="prose">—</td>
             <td><code>4.5rem</code></td>
             <td><code>4.5rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr class="token-group"><th colspan="7" scope="col">Forma</th></tr>
-          <tr data-token="--ds-radius" data-role="Canto de 8 px">
+          <tr class="token-group"><th colspan="8" scope="col">Forma</th></tr>
+          <tr data-token="--ds-radius" data-role="Canto de 8 px" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-radius</code></td>
+            <td><code>--ds-radius</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-radius">Copiar</button></td>
             <td class="prose">Canto de 8 px</td>
+            <td class="prose">—</td>
             <td><code>0.5rem</code></td>
             <td><code>0.5rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-radius-sm" data-role="Canto de 6 px">
+          <tr data-token="--ds-radius-sm" data-role="Canto de 6 px" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-radius-sm</code></td>
+            <td><code>--ds-radius-sm</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-radius-sm">Copiar</button></td>
             <td class="prose">Canto de 6 px</td>
+            <td class="prose">—</td>
             <td><code>0.375rem</code></td>
             <td><code>0.375rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-radius-pill" data-role="Píldora">
+          <tr data-token="--ds-radius-pill" data-role="Píldora" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-radius-pill</code></td>
+            <td><code>--ds-radius-pill</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-radius-pill">Copiar</button></td>
             <td class="prose">Píldora</td>
+            <td class="prose">—</td>
             <td><code>999px</code></td>
             <td><code>999px</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-control-height" data-role="Control normal, 36 px">
+          <tr data-token="--ds-control-height" data-role="Control normal, 36 px" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-control-height</code></td>
+            <td><code>--ds-control-height</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-control-height">Copiar</button></td>
             <td class="prose">Control normal, 36 px</td>
+            <td class="prose">—</td>
             <td><code>2.25rem</code></td>
             <td><code>2.25rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-control-height-sm" data-role="Control pequeño, 32 px">
+          <tr data-token="--ds-control-height-sm" data-role="Control pequeño, 32 px" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-control-height-sm</code></td>
+            <td><code>--ds-control-height-sm</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-control-height-sm">Copiar</button></td>
             <td class="prose">Control pequeño, 32 px</td>
+            <td class="prose">—</td>
             <td><code>2rem</code></td>
             <td><code>2rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-control-height-lg" data-role="Control grande, 44 px">
+          <tr data-token="--ds-control-height-lg" data-role="Control grande, 44 px" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-control-height-lg</code></td>
+            <td><code>--ds-control-height-lg</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-control-height-lg">Copiar</button></td>
             <td class="prose">Control grande, 44 px</td>
+            <td class="prose">—</td>
             <td><code>2.75rem</code></td>
             <td><code>2.75rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-target-min" data-role="Diana mínima, 24 px">
+          <tr data-token="--ds-target-min" data-role="Diana mínima, 24 px" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-target-min</code></td>
+            <td><code>--ds-target-min</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-target-min">Copiar</button></td>
             <td class="prose">Diana mínima, 24 px</td>
+            <td class="prose">—</td>
             <td><code>1.5rem</code></td>
             <td><code>1.5rem</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-focus-width" data-role="Grosor del anillo">
+          <tr data-token="--ds-focus-width" data-role="Grosor del anillo" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-focus-width</code></td>
+            <td><code>--ds-focus-width</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-focus-width">Copiar</button></td>
             <td class="prose">Grosor del anillo</td>
+            <td class="prose">—</td>
             <td><code>2px</code></td>
             <td><code>2px</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-focus-offset" data-role="Separación del anillo">
+          <tr data-token="--ds-focus-offset" data-role="Separación del anillo" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-focus-offset</code></td>
+            <td><code>--ds-focus-offset</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-focus-offset">Copiar</button></td>
             <td class="prose">Separación del anillo</td>
+            <td class="prose">—</td>
             <td><code>2px</code></td>
             <td><code>2px</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-shadow" data-role="Sombra corta">
+          <tr data-token="--ds-shadow" data-role="Sombra corta" data-group="Forma">
             <td>—</td>
-            <td><code>--ds-shadow</code></td>
+            <td><code>--ds-shadow</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-shadow">Copiar</button></td>
             <td class="prose">Sombra corta</td>
+            <td class="prose">—</td>
             <td><code>0 1px 2px oklch(0.141 0 0 / 0.06)</code></td>
             <td><code>0 1px 2px oklch(0 0 0 / 0.4)</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr class="token-group"><th colspan="7" scope="col">Tiempo</th></tr>
-          <tr data-token="--ds-duration-fast" data-role="Puntero">
+          <tr class="token-group"><th colspan="8" scope="col">Tiempo</th></tr>
+          <tr data-token="--ds-duration-fast" data-role="Puntero" data-group="Tiempo">
             <td>—</td>
-            <td><code>--ds-duration-fast</code></td>
+            <td><code>--ds-duration-fast</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-duration-fast">Copiar</button></td>
             <td class="prose">Puntero</td>
+            <td class="prose">—</td>
             <td><code>150ms</code></td>
             <td><code>150ms</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-duration-base" data-role="Cambio de tema">
+          <tr data-token="--ds-duration-base" data-role="Cambio de tema" data-group="Tiempo">
             <td>—</td>
-            <td><code>--ds-duration-base</code></td>
+            <td><code>--ds-duration-base</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-duration-base">Copiar</button></td>
             <td class="prose">Cambio de tema</td>
+            <td class="prose">—</td>
             <td><code>250ms</code></td>
             <td><code>250ms</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-ease-out" data-role="Curva de salida">
+          <tr data-token="--ds-ease-out" data-role="Curva de salida" data-group="Tiempo">
             <td>—</td>
-            <td><code>--ds-ease-out</code></td>
+            <td><code>--ds-ease-out</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-ease-out">Copiar</button></td>
             <td class="prose">Curva de salida</td>
+            <td class="prose">—</td>
             <td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td>
             <td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr class="token-group"><th colspan="7" scope="col">Superficies</th></tr>
-          <tr data-token="--ds-scrim" data-role="Velo del diálogo">
+          <tr class="token-group"><th colspan="8" scope="col">Superficies</th></tr>
+          <tr data-token="--ds-scrim" data-role="Velo del diálogo" data-group="Superficies">
             <td><span class="chip chip-scrim"></span></td>
-            <td><code>--ds-scrim</code></td>
+            <td><code>--ds-scrim</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-scrim">Copiar</button></td>
             <td class="prose">Velo del diálogo</td>
+            <td class="prose">—</td>
             <td><code>oklch(0 0 0 / 0.55)</code></td>
             <td><code>oklch(0 0 0 / 0.55)</code></td>
             <td class="mono">—</td>
-            <td>—</td>
+            <td class="mono">—</td>
           </tr>
-          <tr data-token="--ds-background" data-role="Lienzo">
+          <tr data-token="--ds-background" data-role="Lienzo" data-group="Superficies">
             <td><span class="chip chip-background"></span></td>
-            <td><code>--ds-background</code></td>
+            <td><code>--ds-background</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-background">Copiar</button></td>
             <td class="prose">Lienzo</td>
+            <td class="prose">—</td>
             <td><code>oklch(1 0 0)</code></td>
             <td><code>oklch(0.141 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-background" data-theme="light"></span><br><span data-hex="--ds-background" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-background" data-theme="light">#ffffff</span><br><span data-hex="--ds-background" data-theme="dark">#090909</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5" data-theme="light">19.89:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5" data-theme="dark">19.05:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-card" data-role="Tarjeta">
+          <tr data-token="--ds-card" data-role="Tarjeta" data-group="Superficies">
             <td><span class="chip chip-card"></span></td>
-            <td><code>--ds-card</code></td>
+            <td><code>--ds-card</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-card">Copiar</button></td>
             <td class="prose">Tarjeta</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.985 0 0)</code></td>
             <td><code>oklch(0.21 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-card" data-theme="light"></span><br><span data-hex="--ds-card" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-card" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-card" data-theme="light">#fafafa</span><br><span data-hex="--ds-card" data-theme="dark">#181818</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-foreground" data-bg="--ds-card" data-min="4.5" data-theme="light">19.05:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-foreground" data-bg="--ds-card" data-min="4.5" data-theme="dark">16.97:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-popover" data-role="Superficie del diálogo">
+          <tr data-token="--ds-popover" data-role="Superficie del diálogo" data-group="Superficies">
             <td><span class="chip chip-popover"></span></td>
-            <td><code>--ds-popover</code></td>
+            <td><code>--ds-popover</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-popover">Copiar</button></td>
             <td class="prose">Superficie del diálogo</td>
+            <td class="prose">—</td>
             <td><code>oklch(1 0 0)</code></td>
             <td><code>oklch(0.21 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-popover" data-theme="light"></span><br><span data-hex="--ds-popover" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-popover-foreground" data-bg="--ds-popover" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-popover" data-theme="light">#ffffff</span><br><span data-hex="--ds-popover" data-theme="dark">#181818</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-popover-foreground" data-bg="--ds-popover" data-min="4.5" data-theme="light">19.89:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-popover-foreground" data-bg="--ds-popover" data-min="4.5" data-theme="dark">16.97:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-secondary" data-role="Relleno secundario">
+          <tr data-token="--ds-secondary" data-role="Relleno secundario" data-group="Superficies">
             <td><span class="chip chip-secondary"></span></td>
-            <td><code>--ds-secondary</code></td>
+            <td><code>--ds-secondary</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-secondary">Copiar</button></td>
             <td class="prose">Relleno secundario</td>
+            <td class="prose">igual a <code>--ds-muted</code></td>
             <td><code>oklch(0.967 0 0)</code></td>
             <td><code>oklch(0.274 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-secondary" data-theme="light"></span><br><span data-hex="--ds-secondary" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-secondary-foreground" data-bg="--ds-secondary" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-secondary" data-theme="light">#f4f4f4</span><br><span data-hex="--ds-secondary" data-theme="dark">#272727</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-secondary-foreground" data-bg="--ds-secondary" data-min="4.5" data-theme="light">18.07:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-secondary-foreground" data-bg="--ds-secondary" data-min="4.5" data-theme="dark">14.25:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-muted" data-role="Relleno apagado">
+          <tr data-token="--ds-muted" data-role="Relleno apagado" data-group="Superficies">
             <td><span class="chip chip-muted"></span></td>
-            <td><code>--ds-muted</code></td>
+            <td><code>--ds-muted</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-muted">Copiar</button></td>
             <td class="prose">Relleno apagado</td>
+            <td class="prose">igual a <code>--ds-secondary</code></td>
             <td><code>oklch(0.967 0 0)</code></td>
             <td><code>oklch(0.274 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-muted" data-theme="light"></span><br><span data-hex="--ds-muted" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-muted" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-muted" data-theme="light">#f4f4f4</span><br><span data-hex="--ds-muted" data-theme="dark">#272727</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-foreground" data-bg="--ds-muted" data-min="4.5" data-theme="light">18.07:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-foreground" data-bg="--ds-muted" data-min="4.5" data-theme="dark">14.25:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-wash" data-role="Lavado del puntero">
+          <tr data-token="--ds-wash" data-role="Lavado del puntero" data-group="Superficies">
             <td><span class="chip chip-wash"></span></td>
-            <td><code>--ds-wash</code></td>
+            <td><code>--ds-wash</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-wash">Copiar</button></td>
             <td class="prose">Lavado del puntero</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.94 0 0)</code></td>
             <td><code>oklch(0.32 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-wash" data-theme="light"></span><br><span data-hex="--ds-wash" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-wash" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-wash" data-theme="light">#ebebeb</span><br><span data-hex="--ds-wash" data-theme="dark">#333333</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-foreground" data-bg="--ds-wash" data-min="4.5" data-theme="light">16.68:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-foreground" data-bg="--ds-wash" data-min="4.5" data-theme="dark">12.15:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-success-soft" data-role="Fondo suave de éxito">
+          <tr data-token="--ds-success-soft" data-role="Fondo suave de éxito" data-group="Superficies">
             <td><span class="chip chip-success-soft"></span></td>
-            <td><code>--ds-success-soft</code></td>
+            <td><code>--ds-success-soft</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-success-soft">Copiar</button></td>
             <td class="prose">Fondo suave de éxito</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.96 0.02 164)</code></td>
             <td><code>oklch(0.28 0.04 158)</code></td>
-            <td class="mono"><span data-hex="--ds-success-soft" data-theme="light"></span><br><span data-hex="--ds-success-soft" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-success" data-bg="--ds-success-soft" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-success-soft" data-theme="light">#e6f6ee</span><br><span data-hex="--ds-success-soft" data-theme="dark">#162f21</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-success" data-bg="--ds-success-soft" data-min="4.5" data-theme="light">6.30:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-success" data-bg="--ds-success-soft" data-min="4.5" data-theme="dark">7.67:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-warning-soft" data-role="Fondo suave de aviso">
+          <tr data-token="--ds-warning-soft" data-role="Fondo suave de aviso" data-group="Superficies">
             <td><span class="chip chip-warning-soft"></span></td>
-            <td><code>--ds-warning-soft</code></td>
+            <td><code>--ds-warning-soft</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-warning-soft">Copiar</button></td>
             <td class="prose">Fondo suave de aviso</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.96 0.03 76)</code></td>
             <td><code>oklch(0.3 0.05 72)</code></td>
-            <td class="mono"><span data-hex="--ds-warning-soft" data-theme="light"></span><br><span data-hex="--ds-warning-soft" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-warning" data-bg="--ds-warning-soft" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-warning-soft" data-theme="light">#fef0dc</span><br><span data-hex="--ds-warning-soft" data-theme="dark">#3d290e</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-warning" data-bg="--ds-warning-soft" data-min="4.5" data-theme="light">6.17:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-warning" data-bg="--ds-warning-soft" data-min="4.5" data-theme="dark">6.71:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-danger-soft" data-role="Fondo suave de peligro">
+          <tr data-token="--ds-danger-soft" data-role="Fondo suave de peligro" data-group="Superficies">
             <td><span class="chip chip-danger-soft"></span></td>
-            <td><code>--ds-danger-soft</code></td>
+            <td><code>--ds-danger-soft</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-danger-soft">Copiar</button></td>
             <td class="prose">Fondo suave de peligro</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.96 0.02 27)</code></td>
             <td><code>oklch(0.3 0.05 31)</code></td>
-            <td class="mono"><span data-hex="--ds-danger-soft" data-theme="light"></span><br><span data-hex="--ds-danger-soft" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-danger" data-bg="--ds-danger-soft" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-danger-soft" data-theme="light">#ffedeb</span><br><span data-hex="--ds-danger-soft" data-theme="dark">#44241e</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-danger" data-bg="--ds-danger-soft" data-min="4.5" data-theme="light">5.73:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-danger" data-bg="--ds-danger-soft" data-min="4.5" data-theme="dark">6.04:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-info-soft" data-role="Fondo suave de info">
+          <tr data-token="--ds-info-soft" data-role="Fondo suave de info" data-group="Superficies">
             <td><span class="chip chip-info-soft"></span></td>
-            <td><code>--ds-info-soft</code></td>
+            <td><code>--ds-info-soft</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-info-soft">Copiar</button></td>
             <td class="prose">Fondo suave de info</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.96 0.02 255)</code></td>
             <td><code>oklch(0.28 0.04 252)</code></td>
-            <td class="mono"><span data-hex="--ds-info-soft" data-theme="light"></span><br><span data-hex="--ds-info-soft" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-info" data-bg="--ds-info-soft" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-info-soft" data-theme="light">#e9f3ff</span><br><span data-hex="--ds-info-soft" data-theme="dark">#1a2a3c</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-info" data-bg="--ds-info-soft" data-min="4.5" data-theme="light">7.48:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-info" data-bg="--ds-info-soft" data-min="4.5" data-theme="dark">8.08:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr class="token-group"><th colspan="7" scope="col">Texto</th></tr>
-          <tr data-token="--ds-foreground" data-role="Tinta">
+          <tr class="token-group"><th colspan="8" scope="col">Texto</th></tr>
+          <tr data-token="--ds-foreground" data-role="Tinta" data-group="Texto">
             <td><span class="chip chip-foreground"></span></td>
-            <td><code>--ds-foreground</code></td>
+            <td><code>--ds-foreground</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-foreground">Copiar</button></td>
             <td class="prose">Tinta</td>
+            <td class="prose">igual a <code>--ds-ring</code></td>
             <td><code>oklch(0.141 0 0)</code></td>
             <td><code>oklch(0.985 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-foreground" data-theme="light"></span><br><span data-hex="--ds-foreground" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-foreground" data-theme="light">#090909</span><br><span data-hex="--ds-foreground" data-theme="dark">#fafafa</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5" data-theme="light">19.89:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-foreground" data-bg="--ds-background" data-min="4.5" data-theme="dark">19.05:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-card-foreground" data-role="Tinta de la tarjeta">
+          <tr data-token="--ds-card-foreground" data-role="Tinta de la tarjeta" data-group="Texto">
             <td><span class="chip chip-card-foreground"></span></td>
-            <td><code>--ds-card-foreground</code></td>
+            <td><code>--ds-card-foreground</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-card-foreground">Copiar</button></td>
             <td class="prose">Tinta de la tarjeta</td>
+            <td class="prose">igual a <code>--ds-foreground</code></td>
             <td><code>oklch(0.141 0 0)</code></td>
             <td><code>oklch(0.985 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-card-foreground" data-theme="light"></span><br><span data-hex="--ds-card-foreground" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-card-foreground" data-bg="--ds-card" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-card-foreground" data-theme="light">#090909</span><br><span data-hex="--ds-card-foreground" data-theme="dark">#fafafa</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-card-foreground" data-bg="--ds-card" data-min="4.5" data-theme="light">19.05:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-card-foreground" data-bg="--ds-card" data-min="4.5" data-theme="dark">16.97:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-popover-foreground" data-role="Tinta del diálogo">
+          <tr data-token="--ds-popover-foreground" data-role="Tinta del diálogo" data-group="Texto">
             <td><span class="chip chip-popover-foreground"></span></td>
-            <td><code>--ds-popover-foreground</code></td>
+            <td><code>--ds-popover-foreground</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-popover-foreground">Copiar</button></td>
             <td class="prose">Tinta del diálogo</td>
+            <td class="prose">igual a <code>--ds-foreground</code></td>
             <td><code>oklch(0.141 0 0)</code></td>
             <td><code>oklch(0.985 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-popover-foreground" data-theme="light"></span><br><span data-hex="--ds-popover-foreground" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-popover-foreground" data-bg="--ds-popover" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-popover-foreground" data-theme="light">#090909</span><br><span data-hex="--ds-popover-foreground" data-theme="dark">#fafafa</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-popover-foreground" data-bg="--ds-popover" data-min="4.5" data-theme="light">19.89:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-popover-foreground" data-bg="--ds-popover" data-min="4.5" data-theme="dark">16.97:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-primary-foreground" data-role="Tinta del principal">
+          <tr data-token="--ds-primary-foreground" data-role="Tinta del principal" data-group="Texto">
             <td><span class="chip chip-primary-foreground"></span></td>
-            <td><code>--ds-primary-foreground</code></td>
+            <td><code>--ds-primary-foreground</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-primary-foreground">Copiar</button></td>
             <td class="prose">Tinta del principal</td>
+            <td class="prose">igual a <code>--ds-accent-foreground</code></td>
             <td><code>oklch(0.985 0 0)</code></td>
             <td><code>oklch(0.141 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-primary-foreground" data-theme="light"></span><br><span data-hex="--ds-primary-foreground" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-primary-foreground" data-theme="light">#fafafa</span><br><span data-hex="--ds-primary-foreground" data-theme="dark">#090909</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5" data-theme="light">19.05:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5" data-theme="dark">19.05:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-secondary-foreground" data-role="Tinta secundaria">
+          <tr data-token="--ds-secondary-foreground" data-role="Tinta secundaria" data-group="Texto">
             <td><span class="chip chip-secondary-foreground"></span></td>
-            <td><code>--ds-secondary-foreground</code></td>
+            <td><code>--ds-secondary-foreground</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-secondary-foreground">Copiar</button></td>
             <td class="prose">Tinta secundaria</td>
+            <td class="prose">igual a <code>--ds-foreground</code></td>
             <td><code>oklch(0.141 0 0)</code></td>
             <td><code>oklch(0.985 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-secondary-foreground" data-theme="light"></span><br><span data-hex="--ds-secondary-foreground" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-secondary-foreground" data-bg="--ds-secondary" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-secondary-foreground" data-theme="light">#090909</span><br><span data-hex="--ds-secondary-foreground" data-theme="dark">#fafafa</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-secondary-foreground" data-bg="--ds-secondary" data-min="4.5" data-theme="light">18.07:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-secondary-foreground" data-bg="--ds-secondary" data-min="4.5" data-theme="dark">14.25:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-muted-foreground" data-role="Texto suave">
+          <tr data-token="--ds-muted-foreground" data-role="Texto suave" data-group="Texto">
             <td><span class="chip chip-muted-foreground"></span></td>
-            <td><code>--ds-muted-foreground</code></td>
+            <td><code>--ds-muted-foreground</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-muted-foreground">Copiar</button></td>
             <td class="prose">Texto suave</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.442 0 0)</code></td>
             <td><code>oklch(0.712 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-muted-foreground" data-theme="light"></span><br><span data-hex="--ds-muted-foreground" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-muted-foreground" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-muted-foreground" data-theme="light">#535353</span><br><span data-hex="--ds-muted-foreground" data-theme="dark">#a2a2a2</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-muted-foreground" data-bg="--ds-background" data-min="4.5" data-theme="light">7.70:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-muted-foreground" data-bg="--ds-background" data-min="4.5" data-theme="dark">7.78:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-destructive-foreground" data-role="Tinta de borrar">
+          <tr data-token="--ds-destructive-foreground" data-role="Tinta de borrar" data-group="Texto">
             <td><span class="chip chip-destructive-foreground"></span></td>
-            <td><code>--ds-destructive-foreground</code></td>
+            <td><code>--ds-destructive-foreground</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-destructive-foreground">Copiar</button></td>
             <td class="prose">Tinta de borrar</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.985 0 0)</code></td>
             <td><code>oklch(0.985 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-destructive-foreground" data-theme="light"></span><br><span data-hex="--ds-destructive-foreground" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-destructive-foreground" data-theme="light">#fafafa</span><br><span data-hex="--ds-destructive-foreground" data-theme="dark">#fafafa</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5" data-theme="light">4.63:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5" data-theme="dark">4.63:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr class="token-group"><th colspan="7" scope="col">Acciones</th></tr>
-          <tr data-token="--ds-primary" data-role="Relleno del principal">
+          <tr class="token-group"><th colspan="8" scope="col">Acciones</th></tr>
+          <tr data-token="--ds-primary" data-role="Relleno del principal" data-group="Acciones">
             <td><span class="chip chip-primary"></span></td>
-            <td><code>--ds-primary</code></td>
+            <td><code>--ds-primary</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-primary">Copiar</button></td>
             <td class="prose">Relleno del principal</td>
+            <td class="prose">igual a <code>--ds-foreground</code></td>
             <td><code>oklch(0.141 0 0)</code></td>
             <td><code>oklch(0.985 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-primary" data-theme="light"></span><br><span data-hex="--ds-primary" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-primary" data-theme="light">#090909</span><br><span data-hex="--ds-primary" data-theme="dark">#fafafa</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5" data-theme="light">19.05:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary" data-min="4.5" data-theme="dark">19.05:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-primary-hover" data-role="Puntero del principal">
+          <tr data-token="--ds-primary-hover" data-role="Puntero del principal" data-group="Acciones">
             <td><span class="chip chip-primary-hover"></span></td>
-            <td><code>--ds-primary-hover</code></td>
+            <td><code>--ds-primary-hover</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-primary-hover">Copiar</button></td>
             <td class="prose">Puntero del principal</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.28 0 0)</code></td>
             <td><code>oklch(0.85 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-primary-hover" data-theme="light"></span><br><span data-hex="--ds-primary-hover" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary-hover" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-primary-hover" data-theme="light">#292929</span><br><span data-hex="--ds-primary-hover" data-theme="dark">#cecece</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary-hover" data-min="4.5" data-theme="light">13.98:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary-hover" data-min="4.5" data-theme="dark">12.58:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-destructive" data-role="Relleno de borrar">
+          <tr data-token="--ds-destructive" data-role="Relleno de borrar" data-group="Acciones">
             <td><span class="chip chip-destructive"></span></td>
-            <td><code>--ds-destructive</code></td>
+            <td><code>--ds-destructive</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-destructive">Copiar</button></td>
             <td class="prose">Relleno de borrar</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.577 0.215 27)</code></td>
             <td><code>oklch(0.577 0.215 27)</code></td>
-            <td class="mono"><span data-hex="--ds-destructive" data-theme="light"></span><br><span data-hex="--ds-destructive" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-destructive" data-theme="light">#dc2627</span><br><span data-hex="--ds-destructive" data-theme="dark">#dc2627</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5" data-theme="light">4.63:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive" data-min="4.5" data-theme="dark">4.63:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-destructive-hover" data-role="Puntero de borrar">
+          <tr data-token="--ds-destructive-hover" data-role="Puntero de borrar" data-group="Acciones">
             <td><span class="chip chip-destructive-hover"></span></td>
-            <td><code>--ds-destructive-hover</code></td>
+            <td><code>--ds-destructive-hover</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-destructive-hover">Copiar</button></td>
             <td class="prose">Puntero de borrar</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.48 0.18 27)</code></td>
             <td><code>oklch(0.48 0.18 27)</code></td>
-            <td class="mono"><span data-hex="--ds-destructive-hover" data-theme="light"></span><br><span data-hex="--ds-destructive-hover" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive-hover" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-destructive-hover" data-theme="light">#ac1a1c</span><br><span data-hex="--ds-destructive-hover" data-theme="dark">#ac1a1c</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive-hover" data-min="4.5" data-theme="light">6.88:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-destructive-foreground" data-bg="--ds-destructive-hover" data-min="4.5" data-theme="dark">6.88:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr class="token-group"><th colspan="7" scope="col">Estados</th></tr>
-          <tr data-token="--ds-success" data-role="Texto de éxito">
+          <tr class="token-group"><th colspan="8" scope="col">Acento</th></tr>
+          <tr data-token="--ds-accent" data-role="Relleno del acento opcional. Solo con data-accent." data-group="Acento">
+            <td><span class="chip chip-accent"></span></td>
+            <td><code>--ds-accent</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-accent">Copiar</button></td>
+            <td class="prose">Relleno del acento opcional. Solo con data-accent.</td>
+            <td class="prose">—</td>
+            <td><code>oklch(0.42 0.18 300)</code></td>
+            <td><code>oklch(0.82 0.12 300)</code></td>
+            <td class="mono"><span data-hex="--ds-accent" data-theme="light">#5f279e</span><br><span data-hex="--ds-accent" data-theme="dark">#d0b2ff</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-accent-foreground" data-bg="--ds-accent" data-min="4.5" data-theme="light">8.89:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-accent-foreground" data-bg="--ds-accent" data-min="4.5" data-theme="dark">10.90:1</span> <span data-pass data-theme="dark">pasa</span></td>
+          </tr>
+          <tr data-token="--ds-accent-foreground" data-role="Tinta del acento opcional" data-group="Acento">
+            <td><span class="chip chip-accent-foreground"></span></td>
+            <td><code>--ds-accent-foreground</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-accent-foreground">Copiar</button></td>
+            <td class="prose">Tinta del acento opcional</td>
+            <td class="prose">—</td>
+            <td><code>oklch(0.985 0 0)</code></td>
+            <td><code>oklch(0.141 0 0)</code></td>
+            <td class="mono"><span data-hex="--ds-accent-foreground" data-theme="light">#fafafa</span><br><span data-hex="--ds-accent-foreground" data-theme="dark">#090909</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-accent-foreground" data-bg="--ds-accent" data-min="4.5" data-theme="light">8.89:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-accent-foreground" data-bg="--ds-accent" data-min="4.5" data-theme="dark">10.90:1</span> <span data-pass data-theme="dark">pasa</span></td>
+          </tr>
+          <tr data-token="--ds-accent-soft" data-role="Fondo suave del acento opcional" data-group="Acento">
+            <td><span class="chip chip-accent-soft"></span></td>
+            <td><code>--ds-accent-soft</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-accent-soft">Copiar</button></td>
+            <td class="prose">Fondo suave del acento opcional</td>
+            <td class="prose">—</td>
+            <td><code>oklch(0.96 0.03 300)</code></td>
+            <td><code>oklch(0.28 0.06 300)</code></td>
+            <td class="mono"><span data-hex="--ds-accent-soft" data-theme="light">#f5eeff</span><br><span data-hex="--ds-accent-soft" data-theme="dark">#2e2142</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-accent" data-bg="--ds-accent-soft" data-min="4.5" data-theme="light">8.18:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-accent" data-bg="--ds-accent-soft" data-min="4.5" data-theme="dark">8.15:1</span> <span data-pass data-theme="dark">pasa</span></td>
+          </tr>
+          <tr class="token-group"><th colspan="8" scope="col">Estados</th></tr>
+          <tr data-token="--ds-success" data-role="Texto de éxito" data-group="Estados">
             <td><span class="chip chip-success"></span></td>
-            <td><code>--ds-success</code></td>
+            <td><code>--ds-success</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-success">Copiar</button></td>
             <td class="prose">Texto de éxito</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.45 0.1 164)</code></td>
             <td><code>oklch(0.787 0.104 158)</code></td>
-            <td class="mono"><span data-hex="--ds-success" data-theme="light"></span><br><span data-hex="--ds-success" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-success" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-success" data-theme="light">#006646</span><br><span data-hex="--ds-success" data-theme="dark">#7dcea0</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-success" data-bg="--ds-background" data-min="4.5" data-theme="light">7.02:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-success" data-bg="--ds-background" data-min="4.5" data-theme="dark">10.62:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-warning" data-role="Texto de aviso">
+          <tr data-token="--ds-warning" data-role="Texto de aviso" data-group="Estados">
             <td><span class="chip chip-warning"></span></td>
-            <td><code>--ds-warning</code></td>
+            <td><code>--ds-warning</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-warning">Copiar</button></td>
             <td class="prose">Texto de aviso</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.47 0.1 76)</code></td>
             <td><code>oklch(0.781 0.156 72)</code></td>
-            <td class="mono"><span data-hex="--ds-warning" data-theme="light"></span><br><span data-hex="--ds-warning" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-warning" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-warning" data-theme="light">#7a5200</span><br><span data-hex="--ds-warning" data-theme="dark">#f4a52a</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-warning" data-bg="--ds-background" data-min="4.5" data-theme="light">6.94:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-warning" data-bg="--ds-background" data-min="4.5" data-theme="dark">9.72:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-danger" data-role="Texto de peligro">
+          <tr data-token="--ds-danger" data-role="Texto de peligro" data-group="Estados">
             <td><span class="chip chip-danger"></span></td>
-            <td><code>--ds-danger</code></td>
+            <td><code>--ds-danger</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-danger">Copiar</button></td>
             <td class="prose">Texto de peligro</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.505 0.19 27.5)</code></td>
             <td><code>oklch(0.757 0.146 31)</code></td>
-            <td class="mono"><span data-hex="--ds-danger" data-theme="light"></span><br><span data-hex="--ds-danger" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-danger" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-danger" data-theme="light">#b91c1c</span><br><span data-hex="--ds-danger" data-theme="dark">#ff8a76</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-danger" data-bg="--ds-background" data-min="4.5" data-theme="light">6.48:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-danger" data-bg="--ds-background" data-min="4.5" data-theme="dark">8.65:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-info" data-role="Texto de info">
+          <tr data-token="--ds-info" data-role="Texto de info" data-group="Estados">
             <td><span class="chip chip-info"></span></td>
-            <td><code>--ds-info</code></td>
+            <td><code>--ds-info</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-info">Copiar</button></td>
             <td class="prose">Texto de info</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.423 0.111 255)</code></td>
             <td><code>oklch(0.809 0.096 252)</code></td>
-            <td class="mono"><span data-hex="--ds-info" data-theme="light"></span><br><span data-hex="--ds-info" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-info" data-bg="--ds-background" data-min="4.5"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-info" data-theme="light">#1d4e89</span><br><span data-hex="--ds-info" data-theme="dark">#93c5fd</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-info" data-bg="--ds-background" data-min="4.5" data-theme="light">8.40:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-info" data-bg="--ds-background" data-min="4.5" data-theme="dark">11.02:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr class="token-group"><th colspan="7" scope="col">Bordes y foco</th></tr>
-          <tr data-token="--ds-border" data-role="Borde de control">
+          <tr class="token-group"><th colspan="8" scope="col">Bordes y foco</th></tr>
+          <tr data-token="--ds-border" data-role="Borde de control" data-group="Bordes y foco">
             <td><span class="chip chip-border"></span></td>
-            <td><code>--ds-border</code></td>
+            <td><code>--ds-border</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-border">Copiar</button></td>
             <td class="prose">Borde de control</td>
+            <td class="prose">igual a <code>--ds-input</code></td>
             <td><code>oklch(0.552 0 0)</code></td>
             <td><code>oklch(0.712 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-border" data-theme="light"></span><br><span data-hex="--ds-border" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-border" data-theme="light">#727272</span><br><span data-hex="--ds-border" data-theme="dark">#a2a2a2</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3" data-theme="light">4.81:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3" data-theme="dark">7.78:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-input" data-role="Alias de --ds-border">
+          <tr data-token="--ds-input" data-role="Alias de --ds-border" data-group="Bordes y foco">
             <td><span class="chip chip-input"></span></td>
-            <td><code>--ds-input</code></td>
+            <td><code>--ds-input</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-input">Copiar</button></td>
             <td class="prose">Alias de --ds-border</td>
+            <td class="prose">Alias de <code>--ds-border</code></td>
             <td><code>var(--ds-border)</code></td>
             <td><code>var(--ds-border)</code></td>
-            <td class="mono"><span data-hex="--ds-input" data-theme="light"></span><br><span data-hex="--ds-input" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-input" data-theme="light">#727272</span><br><span data-hex="--ds-input" data-theme="dark">#a2a2a2</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3" data-theme="light">4.81:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-border" data-bg="--ds-background" data-min="3" data-theme="dark">7.78:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
-          <tr data-token="--ds-separator" data-role="Filete entre regiones. Puede quedar bajo 3:1.">
+          <tr data-token="--ds-separator" data-role="Filete entre regiones. Puede quedar bajo 3:1." data-group="Bordes y foco">
             <td><span class="chip chip-separator"></span></td>
-            <td><code>--ds-separator</code></td>
+            <td><code>--ds-separator</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-separator">Copiar</button></td>
             <td class="prose">Filete entre regiones. Puede quedar bajo 3:1.</td>
+            <td class="prose">—</td>
             <td><code>oklch(0.92 0 0)</code></td>
             <td><code>oklch(0.32 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-separator" data-theme="light"></span><br><span data-hex="--ds-separator" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-separator" data-bg="--ds-background"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-separator" data-theme="light">#e4e4e4</span><br><span data-hex="--ds-separator" data-theme="dark">#333333</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-separator" data-bg="--ds-background" data-theme="light">1.27:1</span> <span data-pass data-theme="light"></span><br><span data-ratio data-fg="--ds-separator" data-bg="--ds-background" data-theme="dark">1.57:1</span> <span data-pass data-theme="dark"></span></td>
           </tr>
-          <tr data-token="--ds-ring" data-role="Anillo de foco">
+          <tr data-token="--ds-ring" data-role="Anillo de foco" data-group="Bordes y foco">
             <td><span class="chip chip-ring"></span></td>
-            <td><code>--ds-ring</code></td>
+            <td><code>--ds-ring</code> <span class="ds-badge">estable</span> <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-ring">Copiar</button></td>
             <td class="prose">Anillo de foco</td>
+            <td class="prose">igual a <code>--ds-foreground</code></td>
             <td><code>oklch(0.141 0 0)</code></td>
             <td><code>oklch(0.985 0 0)</code></td>
-            <td class="mono"><span data-hex="--ds-ring" data-theme="light"></span><br><span data-hex="--ds-ring" data-theme="dark"></span></td>
-            <td><span data-ratio data-fg="--ds-ring" data-bg="--ds-background" data-min="3"></span> <span data-pass></span></td>
+            <td class="mono"><span data-hex="--ds-ring" data-theme="light">#090909</span><br><span data-hex="--ds-ring" data-theme="dark">#fafafa</span></td>
+            <td class="mono"><span data-ratio data-fg="--ds-ring" data-bg="--ds-background" data-min="3" data-theme="light">19.89:1</span> <span data-pass data-theme="light">pasa</span><br><span data-ratio data-fg="--ds-ring" data-bg="--ds-background" data-min="3" data-theme="dark">19.05:1</span> <span data-pass data-theme="dark">pasa</span></td>
           </tr>
         </tbody>
       </table>
 <!-- tokens:end -->
           </div>
-          <p class="next"><a href="index.html#principios">Anterior: Principios</a> · <a href="#tipo">Siguiente: Tipo</a></p>
+          <p class="next"><a href="index.html#principios">Anterior: Principios</a> · <a href="#color">Siguiente: Color</a></p>
+        </section>
+        <section id="color" class="chapter">
+          <h2 class="chapter-title">Color<a class="anchor" href="#color" aria-label="Enlace a esta sección">#</a></h2>
+          <p>Un nombre, dos valores. La fuente es OKLCH. El ratio se mide en sRGB. El neutro va a croma 0.</p>
+          <h3>Pares de tinta</h3>
+          <p>Cada superficie lleva su tinta. El par se mide en claro y en oscuro.</p>
+          <div class="color-pairs">
+            <figure class="color-pair">
+              <div class="swatch swatch-on-background">Aa</div>
+              <figcaption><code>--ds-foreground</code> sobre <code>--ds-background</code></figcaption>
+            </figure>
+            <figure class="color-pair">
+              <div class="swatch swatch-on-card">Aa</div>
+              <figcaption><code>--ds-card-foreground</code> sobre <code>--ds-card</code></figcaption>
+            </figure>
+            <figure class="color-pair">
+              <div class="swatch swatch-on-primary">Aa</div>
+              <figcaption><code>--ds-primary-foreground</code> sobre <code>--ds-primary</code></figcaption>
+            </figure>
+            <figure class="color-pair">
+              <div class="swatch swatch-on-secondary">Aa</div>
+              <figcaption><code>--ds-secondary-foreground</code> sobre <code>--ds-secondary</code></figcaption>
+            </figure>
+          </div>
+          <h3>Rampa neutra</h3>
+          <p>De lienzo a tinta, ordenada por luminosidad en el tema actual.</p>
+          <div class="color-ramp">
+            <span class="chip chip-background" title="--ds-background"></span>
+            <span class="chip chip-card" title="--ds-card"></span>
+            <span class="chip chip-muted" title="--ds-muted"></span>
+            <span class="chip chip-wash" title="--ds-wash"></span>
+            <span class="chip chip-border" title="--ds-border"></span>
+            <span class="chip chip-muted-foreground" title="--ds-muted-foreground"></span>
+            <span class="chip chip-foreground" title="--ds-foreground"></span>
+          </div>
+          <h3>Estados sobre suave</h3>
+          <p>Éxito, aviso, peligro e info se leen sobre su fondo <code>-soft</code>.</p>
+          <div class="color-states">
+            <p class="swatch swatch-success-soft">éxito</p>
+            <p class="swatch swatch-warning-soft">aviso</p>
+            <p class="swatch swatch-danger-soft">peligro</p>
+            <p class="swatch swatch-info-soft">info</p>
+          </div>
+          <p class="next"><a href="#tokens">Anterior: Tokens</a> · <a href="#tipo">Siguiente: Tipo</a></p>
         </section>
         <section id="tipo">
-          <h2>Tipo</h2>
+          <h2>Tipo<a class="anchor" href="#tipo" aria-label="Enlace a esta sección">#</a></h2>
           <p>Geist para la interfaz. Geist Mono para datos y código. Los pesos en uso son 400, 500 y 600.</p>
           <p>El título de página usa <code>--ds-text-3xl</code>. El subtítulo usa <code>--ds-text-lg</code>. <code>--ds-text-xs</code> está reservado hasta el 2027-05-30.</p>
+          <div class="type-specimen" data-lens-target>
+            <p class="specimen-sans specimen-400">Geist 400 · 0123456789</p>
+            <p class="specimen-sans specimen-500">Geist 500 · 0123456789</p>
+            <p class="specimen-sans specimen-600">Geist 600 · 0123456789</p>
+            <p class="specimen-mono specimen-400">Geist Mono 400 · 0123456789</p>
+            <p class="specimen-mono specimen-500">Geist Mono 500 · 0123456789</p>
+            <p class="specimen-mono specimen-600">Geist Mono 600 · 0123456789</p>
+          </div>
           <div class="type-row" data-type-token="--ds-text-3xl" data-leading="--ds-leading-heading">
             <div class="type-meta">
               <small>3xl</small>
@@ -832,15 +1097,22 @@
               <p class="mono type-mono">Reservado. Revisión 2027-05-30.</p>
             </div>
           </div>
-          <div class="ds-slider" data-unit="ch" data-target="muestra-medida">
-            <label for="medida-cuerpo">Medida del cuerpo</label>
-            <output for="medida-cuerpo" aria-live="off">68 caracteres</output>
-            <input id="medida-cuerpo" type="range" min="40" max="80" value="68" step="1">
+          <div class="type-controls">
+            <div class="ds-slider" data-unit="ch" data-target="muestra-medida">
+              <label for="medida-cuerpo">Medida del cuerpo</label>
+              <output for="medida-cuerpo" aria-live="off">68 caracteres</output>
+              <input id="medida-cuerpo" type="range" min="45" max="80" value="68" step="1">
+            </div>
+            <div class="ds-slider" data-unit="scale">
+              <label for="escala-tipo">Escala de la muestra</label>
+              <output for="escala-tipo" aria-live="off">100% · 16 px</output>
+              <input id="escala-tipo" type="range" min="80" max="140" value="100" step="1">
+            </div>
           </div>
-          <p class="next"><a href="#color">Anterior: Color</a> · <a href="#medida">Siguiente: Medida</a></p>
+          <p class="next"><a href="#tokens">Anterior: Tokens</a> · <a href="#medida">Siguiente: Medida</a></p>
         </section>
         <section id="medida">
-          <h2>Medida</h2>
+          <h2>Medida<a class="anchor" href="#medida" aria-label="Enlace a esta sección">#</a></h2>
           <p>Espacio, radio, sombra y tiempos son los mismos en claro y en oscuro. Hay una sola densidad.</p>
           <h3>Espacio</h3>
           <ul class="scale">
@@ -876,8 +1148,23 @@
           <p class="next"><a href="#tipo">Anterior: Tipo</a> · <a href="#iconos">Siguiente: Iconos</a></p>
         </section>
         <section id="iconos">
-          <h2>Iconos</h2>
-          <p>El icono es el trazo de la pieza. Hoy el conjunto es cerrar y el giro de «Guardando…».</p>
+          <h2>Iconos<a class="anchor" href="#iconos" aria-label="Enlace a esta sección">#</a></h2>
+          <p>El icono es el trazo de la pieza, clase <code>.ds-icon</code>. Grosor 1,5, puntas redondas, 1 rem.</p>
+          <p>Regla de estado: palabra + icono + color. El color no va solo.</p>
+          <div class="cluster icon-sprite-demo">
+            <span class="ds-status"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-success"></use></svg> éxito</span>
+            <span class="ds-status"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-warning"></use></svg> aviso</span>
+            <span class="ds-status"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-danger"></use></svg> peligro</span>
+            <span class="ds-status"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-info"></use></svg> info</span>
+            <button type="button" class="ds-button ds-button--icon" aria-label="Cerrar"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-close"></use></svg></button>
+            <button type="button" class="ds-button ds-button--icon" aria-label="Buscar"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-search"></use></svg></button>
+            <button type="button" class="ds-button ds-button--icon" aria-label="Copiar"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-copy"></use></svg></button>
+            <button type="button" class="ds-button ds-button--icon" aria-label="Abrir en otra pestaña"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-external"></use></svg></button>
+            <button type="button" class="ds-button ds-button--icon" aria-label="Menú"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-menu"></use></svg></button>
+            <button type="button" class="ds-button ds-button--icon" aria-label="Más"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-more"></use></svg></button>
+            <button type="button" class="ds-button ds-button--icon" aria-label="Eliminar"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-trash"></use></svg></button>
+            <button type="button" class="ds-button ds-button--icon" aria-label="Siguiente"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-arrow"></use></svg></button>
+          </div>
           <table class="docs-table">
             <caption>Reglas del trazo</caption>
             <thead><tr><th scope="col">Regla</th><th scope="col">Valor</th></tr></thead>
@@ -895,12 +1182,32 @@
           <p class="next"><a href="#medida">Anterior: Medida</a> · <a href="#rejilla">Siguiente: Rejilla</a></p>
         </section>
         <section id="rejilla">
-          <h2>Rejilla</h2>
+          <h2>Rejilla<a class="anchor" href="#rejilla" aria-label="Enlace a esta sección">#</a></h2>
           <p>No hay una rejilla de doce columnas. La página usa la columna de lectura y estos anchos.</p>
+          <div class="ds-slider" data-unit="grid">
+            <label for="ancho-rejilla">Ancho de la muestra</label>
+            <output for="ancho-rejilla" aria-live="off" id="ancho-rejilla-valor">1100 px</output>
+            <input id="ancho-rejilla" type="range" min="360" max="1100" value="1100" step="10" list="anchos-rejilla">
+            <datalist id="anchos-rejilla">
+              <option value="360" label="360"></option>
+              <option value="800" label="800"></option>
+              <option value="960" label="960"></option>
+              <option value="1100" label="1100"></option>
+            </datalist>
+          </div>
+          <div class="grid-sample" id="muestra-rejilla">
+            <p class="grid-sample-label">Muestra a <span data-grid-width>1100</span> px</p>
+            <div class="cluster">
+              <button type="button" class="ds-button" tabindex="-1">Principal</button>
+              <button type="button" class="ds-button ds-button--outline" tabindex="-1">Contorno</button>
+              <span class="ds-badge ds-badge--info">info</span>
+            </div>
+          </div>
           <table class="docs-table">
             <caption>Anchos</caption>
             <thead><tr><th scope="col">Ancho</th><th scope="col">Qué hace</th></tr></thead>
             <tbody>
+              <tr><td>360 px</td><td class="prose">Tope estrecho de la muestra. Sirve para ver el apilado.</td></tr>
               <tr><td>Hasta 800 px</td><td class="prose">La columna aprieta el relleno. Los estados de ejemplo se apilan.</td></tr>
               <tr><td>Desde 960 px</td><td class="prose">La barra lateral queda fija, de unos 14 rem. Por debajo, las secciones viven en el menú.</td></tr>
               <tr><td>Desde 1100 px</td><td class="prose">El texto de la pieza queda al lado de la muestra.</td></tr>
@@ -910,15 +1217,28 @@
           <p class="next"><a href="#iconos">Anterior: Iconos</a> · <a href="#movimiento">Siguiente: Movimiento</a></p>
         </section>
         <section id="movimiento">
-          <h2>Movimiento</h2>
+          <h2>Movimiento<a class="anchor" href="#movimiento" aria-label="Enlace a esta sección">#</a></h2>
           <p>Se anima el color del puntero, el cambio de tema y el asentamiento de un valor. No se anima la maqueta ni la sombra al pasar el puntero.</p>
-          <p><code>--ds-duration-fast</code> dura 150 ms. <code>--ds-duration-base</code> dura 250 ms. Las dos usan <code>--ds-ease-out</code>.</p>
+          <p><code>--ds-duration-fast</code> dura 150 ms. <code>--ds-duration-base</code> dura 250 ms. Las dos usan <code>--ds-ease-out</code>, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>.</p>
           <p>Si el sistema pide menos movimiento, esas duraciones bajan a 0,01 ms y el giro se para.</p>
-          <button type="button" class="ds-button ds-button--outline" id="reproducir-movimiento">Repetir</button>
-          <p>Rápida · 150 ms</p>
-          <div class="motion-track"><span class="motion-dot motion-fast"></span></div>
-          <p>Base · 250 ms</p>
-          <div class="motion-track"><span class="motion-dot motion-base"></span></div>
+          <figure class="ease-curve">
+            <svg viewBox="0 0 120 80" width="240" height="160" role="img" aria-label="Curva cubic-bezier 0.16 1 0.3 1">
+              <path d="M10 70 C29.2 70 46 10 110 10" fill="none" stroke="currentColor" stroke-width="2"></path>
+              <circle cx="10" cy="70" r="3" fill="currentColor"></circle>
+              <circle cx="110" cy="10" r="3" fill="currentColor"></circle>
+              <line x1="10" y1="70" x2="29.2" y2="70" stroke="currentColor" stroke-opacity="0.35"></line>
+              <line x1="110" y1="10" x2="46" y2="10" stroke="currentColor" stroke-opacity="0.35"></line>
+            </svg>
+            <figcaption><code>cubic-bezier(0.16, 1, 0.3, 1)</code></figcaption>
+          </figure>
+          <label class="ds-check"><input type="checkbox" id="movimiento-reducido"> Movimiento reducido en esta muestra</label>
+          <div class="motion-sample" id="muestra-movimiento">
+            <button type="button" class="ds-button ds-button--outline" id="reproducir-movimiento">Repetir</button>
+            <p>Rápida · 150 ms</p>
+            <div class="motion-track"><span class="motion-dot motion-fast"></span></div>
+            <p>Base · 250 ms</p>
+            <div class="motion-track"><span class="motion-dot motion-base"></span></div>
+          </div>
           <p class="next"><a href="#rejilla">Anterior: Rejilla</a> · <a href="componentes.html#boton">Siguiente: Botón</a></p>
         </section>
     </main>
@@ -934,5 +1254,10 @@
   </dialog>
   <script src="color.js"></script>
   <script src="catalog.js"></script>
+  <svg class="lens-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <filter id="lens-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0"/></filter>
+    <filter id="lens-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0"/></filter>
+    <filter id="lens-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0"/></filter>
+  </svg>
 </body>
 </html>

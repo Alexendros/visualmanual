@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import color from "../color.js";
 import { themes } from "./tokens.mjs";
 import { groupOrder, ratios, roles } from "./token-roles.mjs";
 
@@ -20,43 +21,119 @@ const chipName = name => name.slice(5);
 const isColor = value => value.startsWith("oklch(") || value.startsWith("var(--ds-");
 const opaque = value => /^oklch\([^/]+\)$/.test(value.trim()) || /^var\(--ds-[\w-]+\)$/.test(value.trim());
 
+function resolve(theme, name, seen = new Set()) {
+  if (seen.has(name)) throw Error("Ciclo de alias: " + name);
+  seen.add(name);
+  const raw = theme[name];
+  if (!raw) throw Error("Token ausente: " + name);
+  const alias = raw.match(/^var\((--ds-[\w-]+)\)$/);
+  return alias ? resolve(theme, alias[1], seen) : raw;
+}
+
+const preferredEquals = {
+  "--ds-muted": "--ds-secondary",
+  "--ds-card-foreground": "--ds-foreground",
+  "--ds-popover-foreground": "--ds-foreground",
+  "--ds-secondary-foreground": "--ds-foreground",
+  "--ds-primary": "--ds-foreground",
+  "--ds-ring": "--ds-foreground",
+};
+
+function relation(name) {
+  const light = themes.light[name];
+  const dark = themes.dark[name];
+  const aliasLight = light.match(/^var\((--ds-[\w-]+)\)$/);
+  const aliasDark = dark.match(/^var\((--ds-[\w-]+)\)$/);
+  if (aliasLight && aliasDark && aliasLight[1] === aliasDark[1]) {
+    return `Alias de <code>${aliasLight[1]}</code>`;
+  }
+  if (!isColor(light) || !opaque(light)) return "—";
+  const preferred = preferredEquals[name];
+  if (preferred) {
+    const same =
+      resolve(themes.light, name) === resolve(themes.light, preferred) &&
+      resolve(themes.dark, name) === resolve(themes.dark, preferred);
+    if (same) return `igual a <code>${preferred}</code>`;
+  }
+  const lightValue = resolve(themes.light, name);
+  const darkValue = resolve(themes.dark, name);
+  if (!lightValue.startsWith("oklch(")) return "—";
+  const candidates = defined.filter(other => {
+    if (other === name || !isColor(themes.light[other])) return false;
+    return resolve(themes.light, other) === lightValue && resolve(themes.dark, other) === darkValue;
+  });
+  if (!candidates.length) return "—";
+  candidates.sort((a, b) => a.length - b.length || a.localeCompare(b));
+  const best = candidates[0];
+  if (name.length < best.length || (name.length === best.length && name < best)) return "—";
+  return `igual a <code>${best}</code>`;
+}
+
+function maturity(name) {
+  if (name === "--ds-text-xs") {
+    return `<span class="ds-badge ds-badge--warning">reservado</span>`;
+  }
+  return `<span class="ds-badge">estable</span>`;
+}
+
+function hexCell(name, light) {
+  if (!(isColor(light) && opaque(light))) return "—";
+  const lightHex = color.hex(resolve(themes.light, name));
+  const darkHex = color.hex(resolve(themes.dark, name));
+  return `<span data-hex="${name}" data-theme="light">${lightHex}</span><br><span data-hex="${name}" data-theme="dark">${darkHex}</span>`;
+}
+
+function ratioCell(name) {
+  const pair = ratios[name];
+  if (!pair) return "—";
+  const [fg, bg, min] = pair;
+  return ["light", "dark"].map(themeName => {
+    const theme = themes[themeName];
+    const value = color.contrast(resolve(theme, fg), resolve(theme, bg));
+    const label = value.toFixed(2) + ":1";
+    const mark = min
+      ? (color.passes(value, Number(min)) ? "pasa" : "no llega")
+      : "";
+    const minAttr = min ? ` data-min="${min}"` : "";
+    const pass = mark
+      ? ` <span data-pass data-theme="${themeName}">${mark}</span>`
+      : ` <span data-pass data-theme="${themeName}"></span>`;
+    return `<span data-ratio data-fg="${fg}" data-bg="${bg}"${minAttr} data-theme="${themeName}">${label}</span>${pass}`;
+  }).join("<br>");
+}
+
 function row(name) {
   const { papel } = roles[name];
   const light = themes.light[name];
   const dark = themes.dark[name];
-  const color = isColor(light);
-  const sample = color ? `<span class="chip chip-${chipName(name)}"></span>` : "—";
-  const ratio = ratios[name];
-  const ratioCell = ratio
-    ? `<span data-ratio data-fg="${ratio[0]}" data-bg="${ratio[1]}"${ratio[2] ? ` data-min="${ratio[2]}"` : ""}></span> <span data-pass></span>`
-    : "—";
-  const hex = color && opaque(light)
-    ? `<span data-hex="${name}" data-theme="light"></span><br><span data-hex="${name}" data-theme="dark"></span>`
-    : "—";
-  return `          <tr data-token="${name}" data-role="${esc(papel)}">
+  const sample = isColor(light) ? `<span class="chip chip-${chipName(name)}"></span>` : "—";
+  const group = roles[name].group;
+  return `          <tr data-token="${name}" data-role="${esc(papel)}" data-group="${esc(group)}">
             <td>${sample}</td>
-            <td><code>${name}</code></td>
+            <td><code>${name}</code> ${maturity(name)} <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="${name}">Copiar</button></td>
             <td class="prose">${esc(papel)}</td>
+            <td class="prose">${relation(name)}</td>
             <td><code>${esc(light)}</code></td>
             <td><code>${esc(dark)}</code></td>
-            <td class="mono">${hex}</td>
-            <td>${ratioCell}</td>
+            <td class="mono">${hexCell(name, light)}</td>
+            <td class="mono">${ratioCell(name)}</td>
           </tr>`;
 }
 
 const body = groupOrder.map(group => {
   const names = defined.filter(name => roles[name].group === group);
   if (!names.length) return "";
-  return `          <tr class="token-group"><th colspan="7" scope="col">${group}</th></tr>\n` + names.map(row).join("\n");
+  return `          <tr class="token-group"><th colspan="8" scope="col">${group}</th></tr>\n` + names.map(row).join("\n");
 }).filter(Boolean).join("\n");
 
 const table = `<table class="docs-table">
-        <caption>Tokens de VisualManual. El hex y el ratio se calculan al vuelo.</caption>
+        <caption>Tokens de VisualManual. Hex, ratio y relación van horneados.</caption>
         <thead>
           <tr>
             <th scope="col">Muestra</th>
             <th scope="col">Nombre</th>
             <th scope="col">Papel</th>
+            <th scope="col">Relación</th>
             <th scope="col">Claro</th>
             <th scope="col">Oscuro</th>
             <th scope="col">Hex</th>
@@ -68,8 +145,19 @@ ${body}
         </tbody>
       </table>`;
 
-const chips = defined.filter(name => isColor(themes.light[name])).map(name =>
-  `.chip-${chipName(name)} { background: var(${name}); }`).join("\n");
+const chips = defined.filter(name => isColor(themes.light[name])).map(name => {
+  const klass = `.chip-${chipName(name)}`;
+  if (name.startsWith("--ds-accent")) {
+    const lightHex = color.hex(themes.light[name]);
+    const darkHex = color.hex(themes.dark[name]);
+    return [
+      `${klass} { background: ${lightHex}; }`,
+      `[data-theme="dark"] ${klass} { background: ${darkHex}; }`,
+      `[data-accent="violet"] ${klass} { background: var(${name}); }`,
+    ].join("\n");
+  }
+  return `${klass} { background: var(${name}); }`;
+}).join("\n");
 
 const index = defined.map(name =>
   `    { title: ${JSON.stringify(name)}, href: "fundamentos.html#tokens", kind: ${JSON.stringify(roles[name].papel)} },`).join("\n");
