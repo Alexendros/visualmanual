@@ -341,6 +341,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#aviso-breve")?.textContent === "Copiado");
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "border");
   assert.equal(await page.locator('[data-copy-token="--ds-border"]').evaluate((el) => el.classList.contains("is-copied")), true);
+  assert.equal(await page.locator('[data-copy-token="--ds-border"]').textContent(), "Copiado");
 
   await page.locator("#medida-cuerpo").focus();
   await page.keyboard.press("ArrowRight");
@@ -375,6 +376,8 @@ try {
   const landed = await page.locator("#color").evaluate((el) => el.getBoundingClientRect().top);
   const stickyTop = await cssPx("--docs-sticky-top");
   assert(landed + 1 >= stickyTop - 1, "El ancla #color queda bajo el cromo: " + landed + " < " + stickyTop);
+  assert.equal(await page.evaluate(() => document.activeElement.closest("section")?.id), "color");
+  assert.equal(await page.locator("#color h2").evaluate((el) => el.classList.contains("is-landed")), true);
 
   await page.goto(site.url + "/componentes.html");
   const pieceControls = await page.locator("[data-piece-control]").evaluateAll((nodes) => nodes.map((node) => ({
@@ -444,6 +447,48 @@ try {
   assert.equal(destructive.length, 2);
   assert.equal(destructive[0], destructive[1], "Eliminar cambia entre claro y oscuro");
   assert.equal(await page.locator('[data-piece-preview="boton"] .preview-theme').count(), 2);
+  await page.locator('.rail a[href="#campo"]').click();
+  await page.waitForFunction(() => document.activeElement?.closest("article")?.id === "campo");
+  const campo = await page.evaluate(() => {
+    const el = document.activeElement;
+    const css = getComputedStyle(el);
+    const box = el.getBoundingClientRect();
+    return {
+      tag: el.tagName,
+      piece: el.closest("article")?.id || "",
+      landed: el.classList.contains("is-landed"),
+      outline: css.outlineStyle,
+      width: parseFloat(css.outlineWidth),
+      top: box.top,
+      anchor: getComputedStyle(el.querySelector(".anchor")).opacity,
+    };
+  });
+  assert.equal(campo.tag, "H2");
+  assert.equal(campo.piece, "campo");
+  assert.equal(campo.landed, true);
+  assert.notEqual(campo.outline, "none");
+  assert(campo.width >= 2, "El aterrizaje no muestra anillo");
+  assert.equal(campo.anchor, "1");
+  const campoSticky = await cssPx("--docs-sticky-top");
+  assert(campo.top + 1 >= campoSticky - 1, "El título Campo queda bajo el cromo: " + campo.top);
+  await page.locator("#campo + p.next a[href='#eleccion']").focus();
+  await press("Enter");
+  await page.waitForFunction(() => document.activeElement?.closest("article")?.id === "eleccion");
+  assert.equal(await page.evaluate(() => location.hash), "#eleccion");
+  await page.keyboard.press("Control+k");
+  await page.locator("#buscar").fill("Revelar");
+  await page.locator("#buscar-resultados a.is-active").waitFor();
+  await press("Enter");
+  await page.waitForFunction(() => document.activeElement?.closest("article")?.id === "revelar");
+  assert.equal(await page.locator("#busqueda").evaluate((el) => el.open), false);
+  assert.equal(await page.evaluate(() => document.activeElement.closest("article")?.id), "revelar");
+  await page.locator("#revelar-html").click();
+  const copy = page.locator("#revelar-panel-html .code-block button");
+  await copy.click();
+  await page.waitForFunction(() => document.querySelector("#revelar-panel-html .code-block button")?.textContent === "Copiado");
+  assert.equal(await copy.getAttribute("aria-label"), "Código copiado");
+  assert.equal(await copy.evaluate((el) => getComputedStyle(el).fontWeight), "600");
+
   await page.goto(site.url + "/uso.html#glosario");
   await page.waitForFunction(() => document.querySelector('.rail a[href="#glosario"]')?.getAttribute("aria-current") === "location");
   assert.equal(await page.locator('.rail a[href="uso.html"]').getAttribute("aria-current"), "page");
@@ -476,6 +521,17 @@ try {
   assert.equal(mobileOverflow, false);
   await page.locator(".rail-menu > summary").click();
   assert.equal(await page.locator(".rail-sub").first().isVisible(), true);
+  await page.locator('.rail a[href="#principios"]').click();
+  await page.waitForFunction(() => document.activeElement?.closest("section")?.id === "principios");
+  assert.equal(await page.locator(".rail-menu").evaluate((el) => el.open), false);
+  assert.equal(await page.locator(".rail-sub").first().isVisible(), false);
+  const principios = await page.evaluate(() => {
+    const el = document.activeElement;
+    return { id: el.closest("section")?.id || "", top: el.getBoundingClientRect().top };
+  });
+  assert.equal(principios.id, "principios");
+  const principiosSticky = await cssPx("--docs-sticky-top");
+  assert(principios.top + 1 >= principiosSticky - 1, "Principios queda bajo el cromo móvil: " + principios.top);
 
   await page.setViewportSize({ width: 1100, height: 800 });
   await page.goto(site.url + "/");

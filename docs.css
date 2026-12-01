@@ -61,7 +61,8 @@ body::before {
 }
 
 :focus-visible,
-.is-focus {
+.is-focus,
+.is-landed {
   outline: var(--ds-focus-width) solid var(--ds-ring);
   outline-offset: var(--ds-focus-offset);
 }
@@ -1241,7 +1242,7 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
 @media (forced-colors: active) {
   .segment button[aria-pressed="true"] { border: 2px solid Highlight; text-decoration: underline; }
   .scale span[class^="muestra-space"] { border: 1px solid CanvasText; }
-  :focus-visible, .is-focus { outline-color: Highlight; }
+  :focus-visible, .is-focus, .is-landed { outline-color: Highlight; }
   #buscar-resultados a.is-active::before,
   .rail a[aria-current="page"]::before,
   .rail a[aria-current="location"]::before { background: Highlight; }
@@ -1473,6 +1474,12 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
 .code-block .ds-button {
   position: static;
   margin: var(--ds-space-2);
+  min-width: 6.75rem;
+}
+
+.code-block .ds-button.is-copied,
+[data-copy-token].is-copied {
+  font-weight: var(--ds-weight-semibold);
 }
 
 h1[id],
@@ -1490,8 +1497,12 @@ h3[id],
   opacity: 0;
 }
 
+h1:hover .anchor,
 h2:hover .anchor,
 h3:hover .anchor,
+h1:focus-within .anchor,
+h2:focus-within .anchor,
+h3:focus-within .anchor,
 .anchor:focus-visible {
   opacity: 1;
 }
@@ -1794,6 +1805,9 @@ h3:hover .anchor,
 
 h2[id],
 h3[id],
+.hero-brand,
+.chapter-title,
+.piece-copy > h2,
 .column > section,
 .piece {
   scroll-margin-top: calc(var(--docs-sticky-top) + var(--ds-space-4));

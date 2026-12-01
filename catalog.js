@@ -359,6 +359,12 @@
     briefTimer = window.setTimeout(() => { brief.hidden = true; }, 2000);
   }
 
+  function paintCopied(button, copied, named) {
+    button.classList.toggle("is-copied", copied);
+    button.textContent = VisualManualCatalog.copyFace(copied);
+    if (named) button.setAttribute("aria-label", VisualManualCatalog.copyName(copied));
+  }
+
   document.querySelectorAll(".code-block").forEach((wrap) => {
     const code = wrap.querySelector("code");
     const button = wrap.querySelector('[aria-label="Copiar código"]');
@@ -367,12 +373,12 @@
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(code.textContent);
-        button.classList.add("is-copied");
+        paintCopied(button, true, true);
         window.clearTimeout(copiedTimer);
-        copiedTimer = window.setTimeout(() => button.classList.remove("is-copied"), 1200);
+        copiedTimer = window.setTimeout(() => paintCopied(button, false, true), 1200);
         say("Copiado");
       } catch {
-        button.classList.remove("is-copied");
+        paintCopied(button, false, true);
         say("No se pudo copiar");
       }
     });
@@ -479,12 +485,12 @@
     button.addEventListener("click", async () => {
       try {
         await copyToken(button.dataset.copyToken);
-        button.classList.add("is-copied");
+        paintCopied(button, true, false);
         window.clearTimeout(copiedTimer);
-        copiedTimer = window.setTimeout(() => button.classList.remove("is-copied"), 1200);
+        copiedTimer = window.setTimeout(() => paintCopied(button, false, false), 1200);
         say("Copiado");
       } catch {
-        button.classList.remove("is-copied");
+        paintCopied(button, false, false);
         say("No se pudo copiar");
       }
     });
@@ -801,8 +807,72 @@
     });
   }
   document.addEventListener("scroll", () => scheduleMark(false), { passive: true, capture: true });
-  window.addEventListener("hashchange", () => scheduleMark(false));
+  window.addEventListener("hashchange", () => {
+    scheduleMark(false);
+    landFromHash();
+  });
   window.addEventListener("resize", () => scheduleMark(true));
-  window.addEventListener("load", () => scheduleMark(true));
+  window.addEventListener("load", () => {
+    scheduleMark(true);
+    landFromHash();
+  });
   markSection();
+
+  function hashId() {
+    const raw = location.hash.startsWith("#") ? location.hash.slice(1) : "";
+    if (!raw) return "";
+    try { return decodeURIComponent(raw); } catch { return raw; }
+  }
+
+  function landingTarget(id) {
+    const node = document.getElementById(id);
+    if (!node) return null;
+    if (node.matches("h1, h2, h3, h4")) return node;
+    return node.querySelector(":scope > h1, :scope > h2, :scope > .piece-copy > h2, :scope > .hero h1") || node;
+  }
+
+  function land(id) {
+    const target = landingTarget(id);
+    if (!target) return;
+    if (railMenu && VisualManualCatalog.collapseRail(railMq.matches)) {
+      railMenu.open = false;
+      void document.body.offsetHeight;
+    }
+    document.querySelectorAll(".is-landed").forEach((node) => {
+      if (node !== target) node.classList.remove("is-landed");
+    });
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.classList.add("is-landed");
+    if (!target.dataset.landBound) {
+      target.dataset.landBound = "true";
+      target.addEventListener("blur", () => target.classList.remove("is-landed"));
+    }
+    const anchor = document.getElementById(id) || target;
+    anchor.scrollIntoView({ block: "start" });
+    const box = target.getBoundingClientRect();
+    const edge = readingLine();
+    if (box.top < edge - 1 || box.bottom > window.innerHeight - 1) {
+      target.scrollIntoView({ block: "start" });
+    }
+    target.focus({ preventScroll: true });
+  }
+
+  function landFromHash() {
+    const id = hashId();
+    if (id && document.getElementById(id)) land(id);
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.target && link.target !== "_self") return;
+    const id = VisualManualCatalog.samePageId(link.getAttribute("href"), location.pathname);
+    if (!id || !document.getElementById(id)) return;
+    event.preventDefault();
+    if (location.hash !== "#" + id) location.hash = id;
+    else land(id);
+  });
+
+  landFromHash();
 })();

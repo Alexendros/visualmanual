@@ -213,6 +213,30 @@ const VisualManualCatalog = (() => {
     return value === pageName(pathname) + "#" + id;
   }
 
+  function samePageId(href, pathname) {
+    const value = String(href || "").trim();
+    if (!value || value.includes("://")) return "";
+    const hashAt = value.indexOf("#");
+    if (hashAt < 0) return "";
+    const id = value.slice(hashAt + 1);
+    if (!id) return "";
+    const path = value.slice(0, hashAt);
+    if (path && pageName(path) !== pageName(pathname)) return "";
+    return id;
+  }
+
+  function copyFace(copied) {
+    return copied ? "Copiado" : "Copiar";
+  }
+
+  function copyName(copied) {
+    return copied ? "Código copiado" : "Copiar código";
+  }
+
+  function collapseRail(wide) {
+    return wide !== true;
+  }
+
   return {
     resolvedTheme,
     passLabel,
@@ -228,6 +252,10 @@ const VisualManualCatalog = (() => {
     activeSectionId,
     pageName,
     linkTargets,
+    samePageId,
+    copyFace,
+    copyName,
+    collapseRail,
   };
 })();
 
