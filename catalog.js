@@ -71,34 +71,35 @@
     return probe;
   }
 
+  function passLabel(value, min) {
+    if (!min) return "";
+    return VisualManualColor.passes(value, min) ? "pasa" : "no llega";
+  }
+
+  function measureScope(node) {
+    const themeName = node.dataset.theme;
+    return themeName ? themeProbe(themeName) : (node.closest("[data-theme]") || root);
+  }
+
   function measure() {
     document.querySelectorAll("[data-hex]").forEach((node) => {
-      const themeName = node.dataset.theme;
-      const scope = themeName ? themeProbe(themeName) : (node.closest("[data-theme]") || root);
-      const raw = getComputedStyle(scope).getPropertyValue(node.dataset.hex).trim();
+      const raw = getComputedStyle(measureScope(node)).getPropertyValue(node.dataset.hex).trim();
       if (!raw) return;
       node.textContent = VisualManualColor.hex(raw);
     });
     document.querySelectorAll("[data-ratio]").forEach((node) => {
       const themeName = node.dataset.theme;
-      const scope = themeName ? themeProbe(themeName) : (node.closest("[data-theme]") || root);
-      const style = getComputedStyle(scope);
+      const style = getComputedStyle(measureScope(node));
       const fg = style.getPropertyValue(node.dataset.fg).trim();
       const bg = style.getPropertyValue(node.dataset.bg).trim();
       if (!fg || !bg) return;
       const value = VisualManualColor.contrast(fg, bg);
       const min = Number(node.dataset.min || 0);
       node.textContent = value.toFixed(2) + ":1";
-      const mark = node.parentElement?.querySelector(`[data-pass][data-theme="${themeName}"]`)
-        || (themeName ? null : node.parentElement?.querySelector("[data-pass]"));
-      if (mark && (!themeName || mark.dataset.theme === themeName)) {
-        mark.textContent = min ? (VisualManualColor.passes(value, min) ? "pasa" : "no llega") : "";
-      } else if (mark && !themeName) {
-        mark.textContent = min ? (VisualManualColor.passes(value, min) ? "pasa" : "no llega") : "";
-      } else if (themeName) {
-        const themed = node.parentElement?.querySelector(`[data-pass][data-theme="${themeName}"]`);
-        if (themed) themed.textContent = min ? (VisualManualColor.passes(value, min) ? "pasa" : "no llega") : "";
-      }
+      const mark = themeName
+        ? node.parentElement?.querySelector(`[data-pass][data-theme="${themeName}"]`)
+        : node.parentElement?.querySelector("[data-pass]");
+      if (mark) mark.textContent = passLabel(value, min);
     });
     const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16;
     document.querySelectorAll("[data-type-token]").forEach((row) => {
@@ -426,12 +427,20 @@
     });
   });
 
+  function showThemeCells(row, theme) {
+    row.querySelectorAll("[data-hex], [data-ratio], [data-pass]").forEach((node) => {
+      if (!node.dataset.theme) return;
+      node.hidden = node.dataset.theme !== theme;
+    });
+  }
+
   function applyTokenFilters() {
     const query = (document.getElementById("filtro-tokens")?.value || "").trim().toLowerCase();
     const group = document.getElementById("filtro-grupo")?.value || "";
     const contrast = document.getElementById("filtro-contraste")?.value || "";
     const theme = document.getElementById("filtro-tema")?.value || "light";
     const rows = [...document.querySelectorAll("#tokens tbody tr")];
+    const filtering = Boolean(query || group || contrast);
     rows.forEach((row) => {
       if (row.classList.contains("token-group")) return;
       const hay = ((row.dataset.token || "") + " " + (row.dataset.role || "") + " " + row.textContent).toLowerCase();
@@ -443,19 +452,7 @@
         contrastOk = Boolean(mark && mark.textContent.trim() === contrast);
       }
       row.hidden = !(groupOk && queryOk && contrastOk);
-      row.querySelectorAll("[data-hex], [data-ratio], [data-pass]").forEach((node) => {
-        if (!node.dataset.theme) return;
-        node.hidden = node.dataset.theme !== theme && Boolean(contrast || theme);
-        if (!contrast && theme) {
-          // When filtering by theme for display, still show both hex lines unless contraste filter is on
-        }
-      });
-      if (theme) {
-        row.querySelectorAll("[data-hex], [data-ratio], [data-pass]").forEach((node) => {
-          if (!node.dataset.theme) return;
-          node.hidden = node.dataset.theme !== theme;
-        });
-      }
+      showThemeCells(row, theme);
     });
     rows.forEach((row) => {
       if (!row.classList.contains("token-group")) return;
@@ -465,12 +462,13 @@
         if (!next.hidden) visible = true;
         next = next.nextElementSibling;
       }
-      row.hidden = !visible && Boolean(query || group || contrast);
+      row.hidden = !visible && filtering;
     });
   }
   ["filtro-tokens", "filtro-grupo", "filtro-contraste", "filtro-tema"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("input", applyTokenFilters);
-    document.getElementById(id)?.addEventListener("change", applyTokenFilters);
+    const control = document.getElementById(id);
+    control?.addEventListener("input", applyTokenFilters);
+    control?.addEventListener("change", applyTokenFilters);
   });
   applyTokenFilters();
 
@@ -480,12 +478,13 @@
     const light = row?.querySelector("td:nth-child(5) code")?.textContent?.trim() || "";
     const hex = row?.querySelector('[data-hex][data-theme="light"]')?.textContent?.trim() || "";
     const short = name.slice(5);
-    let text = name;
-    if (format === "css") text = name;
-    else if (format === "oklch") text = light;
-    else if (format === "hex") text = hex || name;
-    else if (format === "tailwind") text = short;
-    else if (format === "json") text = JSON.stringify({ [short]: light.startsWith("oklch") || light.startsWith("var(") ? light : light }, null, 2);
+    const text = {
+      css: name,
+      oklch: light,
+      hex: hex || name,
+      tailwind: short,
+      json: JSON.stringify({ [short]: light }, null, 2),
+    }[format] || name;
     return navigator.clipboard.writeText(text);
   }
   document.querySelectorAll("[data-copy-token]").forEach((button) => {
@@ -503,33 +502,36 @@
   const searchInput = document.getElementById("buscar");
   const searchList = document.getElementById("buscar-resultados");
   const searchOpener = document.getElementById("abrir-busqueda");
+  const pieceCatalog = [
+    ["boton", "Botón"],
+    ["campo", "Campo"],
+    ["eleccion", "Elección"],
+    ["insignia", "Insignia y aviso"],
+    ["ficha", "Ficha, tabla y pestañas"],
+    ["confirmar", "Diálogo, cajón y aviso breve"],
+    ["vacio", "Vacío, carga, código y tecla"],
+    ["migas", "Migas"],
+    ["paginacion", "Paginación"],
+    ["glosario-pieza", "Término del glosario"],
+    ["menu", "Menú"],
+    ["progreso", "Progreso"],
+    ["revelar", "Revelar"],
+  ];
   const searchItems = () => {
     const items = [];
     document.querySelectorAll(".rail a").forEach((link) => {
       const title = link.textContent.trim().replace(/#$/, "").trim();
       items.push({ title, href: link.getAttribute("href"), group: "Secciones" });
     });
-    document.querySelectorAll("article.piece[id]").forEach((piece) => {
-      const title = piece.querySelector("h2")?.childNodes[0]?.textContent?.trim() || piece.id;
+    const pieces = document.querySelectorAll("article.piece[id]");
+    if (pieces.length) {
       const page = location.pathname.endsWith("componentes.html") ? "" : "componentes.html";
-      items.push({ title, href: page + "#" + piece.id, group: "Piezas" });
-    });
-    if (!document.querySelector("article.piece[id]")) {
-      [
-        ["boton", "Botón"],
-        ["campo", "Campo"],
-        ["eleccion", "Elección"],
-        ["insignia", "Insignia y aviso"],
-        ["ficha", "Ficha, tabla y pestañas"],
-        ["confirmar", "Diálogo, cajón y aviso breve"],
-        ["vacio", "Vacío, carga, código y tecla"],
-        ["migas", "Migas"],
-        ["paginacion", "Paginación"],
-        ["glosario-pieza", "Término del glosario"],
-        ["menu", "Menú"],
-        ["progreso", "Progreso"],
-        ["revelar", "Revelar"],
-      ].forEach(([id, title]) => {
+      pieces.forEach((piece) => {
+        const title = piece.querySelector("h2")?.childNodes[0]?.textContent?.trim() || piece.id;
+        items.push({ title, href: page + "#" + piece.id, group: "Piezas" });
+      });
+    } else {
+      pieceCatalog.forEach(([id, title]) => {
         items.push({ title, href: "componentes.html#" + id, group: "Piezas" });
       });
     }
@@ -598,50 +600,65 @@
   railMq.addEventListener("change", syncRailMenu);
   syncRailMenu();
 
-  document.querySelectorAll(".column > section[id], article.piece[id]").forEach((section) => {
-    const heading = section.querySelector(":scope > h1, :scope > h2, :scope > .piece-copy > h2, :scope > .hero h1");
+  function addPermalink(heading, id) {
     if (!heading || heading.querySelector(".anchor")) return;
     const link = document.createElement("a");
     link.className = "anchor";
-    link.href = "#" + section.id;
+    link.href = "#" + id;
     link.setAttribute("aria-label", "Enlace a esta sección");
     link.textContent = "#";
     heading.append(link);
+  }
+
+  document.querySelectorAll(".column > section[id], article.piece[id]").forEach((section) => {
+    const heading = section.querySelector(":scope > h1, :scope > h2, :scope > .piece-copy > h2, :scope > .hero h1");
+    addPermalink(heading, section.id);
   });
   document.querySelectorAll(".column h3[id]").forEach((heading) => {
-    if (heading.closest("dialog") || heading.querySelector(".anchor")) return;
-    const link = document.createElement("a");
-    link.className = "anchor";
-    link.href = "#" + heading.id;
-    link.setAttribute("aria-label", "Enlace a esta sección");
-    link.textContent = "#";
-    heading.append(link);
+    if (heading.closest("dialog")) return;
+    addPermalink(heading, heading.id);
   });
+
+  const buttonLabels = {
+    primary: "Guardar",
+    secondary: "Secundario",
+    outline: "Cancelar",
+    ghost: "Fantasma",
+    link: "Enlace",
+    destructive: "Eliminar",
+  };
+
+  function classList(...parts) {
+    return parts.filter(Boolean).join(" ");
+  }
+
+  function attr(name, on) {
+    return on ? " " + name : "";
+  }
 
   const pieceHtml = {
     boton(variant, size, state) {
-      const classes = ["ds-button"];
-      if (variant && variant !== "primary") classes.push("ds-button--" + variant);
-      if (size) classes.push("ds-button--" + size);
-      if (state === "hover") classes.push("is-hover");
-      if (state === "focus") classes.push("is-focus");
-      const disabled = state === "disabled" ? " disabled" : "";
-      const busy = state === "busy" ? ' aria-disabled="true" aria-busy="true"' : "";
-      const label = state === "busy" ? "Guardando…" : ({ primary: "Guardar", secondary: "Secundario", outline: "Cancelar", ghost: "Fantasma", link: "Enlace", destructive: "Eliminar" }[variant] || "Guardar");
-      return `<button type="button" class="${classes.join(" ")}"${disabled}${busy}>${label}</button>`;
+      const classes = classList(
+        "ds-button",
+        variant && variant !== "primary" && ("ds-button--" + variant),
+        size && ("ds-button--" + size),
+        state === "hover" && "is-hover",
+        state === "focus" && "is-focus",
+      );
+      const label = state === "busy" ? "Guardando…" : (buttonLabels[variant] || "Guardar");
+      return `<button type="button" class="${classes}"${attr("disabled", state === "disabled")}${state === "busy" ? ' aria-disabled="true" aria-busy="true"' : ""}>${label}</button>`;
     },
     campo(variant, _size, state) {
       if (variant === "textarea") {
-        return `<label class="ds-field"><span>Nota</span><textarea class="ds-textarea${state === "focus" ? " is-focus" : ""}"${state === "disabled" ? " disabled" : ""}>Una línea de contexto.</textarea></label>`;
+        return `<label class="ds-field"><span>Nota</span><textarea class="ds-textarea${state === "focus" ? " is-focus" : ""}"${attr("disabled", state === "disabled")}>Una línea de contexto.</textarea></label>`;
       }
       if (variant === "select") {
-        return `<label class="ds-field"><span>Origen</span><select class="ds-select"${state === "disabled" ? " disabled" : ""}><option>Archivo local</option></select></label>`;
+        return `<label class="ds-field"><span>Origen</span><select class="ds-select"${attr("disabled", state === "disabled")}><option>Archivo local</option></select></label>`;
       }
-      const invalid = state === "error" ? ' aria-invalid="true"' : "";
-      return `<label class="ds-field"><span>Origen</span><input class="ds-input${state === "focus" ? " is-focus" : ""}" type="text"${state === "disabled" ? " disabled" : ""}${invalid}></label>`;
+      return `<label class="ds-field"><span>Origen</span><input class="ds-input${state === "focus" ? " is-focus" : ""}" type="text"${attr("disabled", state === "disabled")}${state === "error" ? ' aria-invalid="true"' : ""}></label>`;
     },
     eleccion(variant, _size, state) {
-      const disabled = state === "disabled" ? " disabled" : "";
+      const disabled = attr("disabled", state === "disabled");
       const focus = state === "focus" ? " is-focus" : "";
       if (variant === "radio") return `<label class="ds-radio"><input class="${focus.trim()}" type="radio" name="pieza-radio" checked${disabled}> Lista</label>`;
       if (variant === "switch") return `<label class="ds-switch"><input type="checkbox" role="switch"${disabled}> Seguir al sistema</label>`;
@@ -695,12 +712,49 @@
   };
 
   function pieceValues(id) {
-    const controls = [...document.querySelectorAll(`[data-piece-id="${id}"]`)];
     const values = { variant: "", size: "", state: "" };
-    controls.forEach((control) => {
+    document.querySelectorAll(`[data-piece-id="${id}"]`).forEach((control) => {
       values[control.dataset.pieceControl] = control.value;
     });
     return values;
+  }
+
+  function ensureLiveHost(frame) {
+    let host = frame.querySelector("[data-piece-live]");
+    if (host) return host;
+    [...frame.children].forEach((child) => { child.hidden = true; });
+    host = document.createElement("div");
+    host.dataset.pieceLive = "true";
+    frame.prepend(host);
+    return host;
+  }
+
+  function stripIdentity(root) {
+    root.querySelectorAll("[id], [name]").forEach((node) => {
+      node.removeAttribute("id");
+      node.removeAttribute("name");
+    });
+  }
+
+  function stripCloneRefs(root) {
+    root.querySelectorAll("[id], [name], [for], [aria-labelledby], [aria-controls], [aria-describedby]").forEach((node) => {
+      node.removeAttribute("id");
+      node.removeAttribute("name");
+      node.removeAttribute("for");
+      node.removeAttribute("aria-labelledby");
+      node.removeAttribute("aria-controls");
+      node.removeAttribute("aria-describedby");
+    });
+  }
+
+  function inertShell(node) {
+    const shell = document.createElement("span");
+    shell.className = node.className;
+    if (node.getAttribute("aria-label")) shell.textContent = node.getAttribute("aria-label");
+    else if (node.type === "checkbox" || node.type === "radio") shell.textContent = node.checked ? "●" : "○";
+    else if (node.tagName === "SELECT") shell.textContent = node.options[node.selectedIndex]?.textContent || "";
+    else shell.textContent = node.value || node.textContent || "";
+    node.replaceWith(shell);
   }
 
   function renderPiece(id) {
@@ -709,24 +763,11 @@
     if (!factory) return;
     const html = factory(values.variant, values.size, values.state);
     const pair = document.querySelector(`[data-piece-preview="${id}"]`);
-    if (pair) {
-      pair.querySelectorAll(".preview-frame").forEach((frame, index) => {
-        let host = frame.querySelector("[data-piece-live]");
-        if (!host) {
-          [...frame.children].forEach((child) => { child.hidden = true; });
-          host = document.createElement("div");
-          host.dataset.pieceLive = "true";
-          frame.prepend(host);
-        }
-        host.innerHTML = html;
-        if (index === 1) {
-          host.querySelectorAll("[id], [name]").forEach((node) => {
-            node.removeAttribute("id");
-            node.removeAttribute("name");
-          });
-        }
-      });
-    }
+    pair?.querySelectorAll(".preview-frame").forEach((frame, index) => {
+      const host = ensureLiveHost(frame);
+      host.innerHTML = html;
+      if (index === 1) stripIdentity(host);
+    });
     const code = document.querySelector(`#${id}-panel-html code`);
     if (code) code.textContent = html;
   }
@@ -738,23 +779,8 @@
     dark.dataset.theme = "dark";
     dark.setAttribute("inert", "");
     dark.setAttribute("aria-hidden", "true");
-    dark.querySelectorAll("[id], [name], [for], [aria-labelledby], [aria-controls], [aria-describedby]").forEach((node) => {
-      node.removeAttribute("id");
-      node.removeAttribute("name");
-      node.removeAttribute("for");
-      node.removeAttribute("aria-labelledby");
-      node.removeAttribute("aria-controls");
-      node.removeAttribute("aria-describedby");
-    });
-    dark.querySelectorAll("input, button, select, textarea, a, [tabindex]").forEach((node) => {
-      const shell = document.createElement("span");
-      shell.className = node.className;
-      shell.textContent = node.value || node.textContent || "";
-      if (node.getAttribute("aria-label")) shell.textContent = node.getAttribute("aria-label");
-      if (node.type === "checkbox" || node.type === "radio") shell.textContent = node.checked ? "●" : "○";
-      if (node.tagName === "SELECT") shell.textContent = node.options[node.selectedIndex]?.textContent || "";
-      node.replaceWith(shell);
-    });
+    stripCloneRefs(dark);
+    dark.querySelectorAll("input, button, select, textarea, a, [tabindex]").forEach(inertShell);
     dark.querySelectorAll("[data-open-dialog], [data-open-toast], [data-close-dialog], [data-close-toast], [data-status-region]").forEach((node) => {
       delete node.dataset.openDialog;
       delete node.dataset.openToast;
