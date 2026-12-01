@@ -746,9 +746,84 @@
     pair.append(dark);
   });
 
+  function pieceOptionCatalog() {
+    const catalog = {};
+    document.querySelectorAll("[data-piece-control]").forEach((control) => {
+      const id = control.dataset.pieceId;
+      const key = control.dataset.pieceControl;
+      if (!id || !["variant", "size", "state"].includes(key)) return;
+      catalog[id] ??= { variant: [], size: [], state: [] };
+      catalog[id][key] = [...control.options].map((option) => option.value);
+    });
+    return catalog;
+  }
+
+  function pieceDefaults(id) {
+    const defaults = { variant: "", size: "", state: "" };
+    document.querySelectorAll(`[data-piece-id="${id}"]`).forEach((control) => {
+      const key = control.dataset.pieceControl;
+      if (!(key in defaults)) return;
+      defaults[key] = control.options[0]?.value || "";
+    });
+    return defaults;
+  }
+
+  function paintPieceStatus(id) {
+    const toolbar = document.querySelector(`[data-piece-id="${id}"]`)?.closest(".piece-toolbar");
+    if (!toolbar) return;
+    let status = toolbar.nextElementSibling;
+    if (!status?.classList.contains("piece-status")) {
+      status = document.createElement("p");
+      status.className = "piece-status";
+      status.id = id + "-muestra";
+      toolbar.after(status);
+    }
+    const values = pieceValues(id);
+    const defaults = pieceDefaults(id);
+    const labels = [];
+    let custom = false;
+    ["variant", "size", "state"].forEach((key) => {
+      const control = document.querySelector(`[data-piece-id="${id}"][data-piece-control="${key}"]`);
+      if (!control) return;
+      const changed = values[key] !== defaults[key];
+      control.classList.toggle("is-custom", changed);
+      if (changed) custom = true;
+      labels.push(control.selectedOptions[0]?.textContent?.trim() || "");
+    });
+    status.textContent = VisualManualCatalog.pieceSummary(labels, custom);
+  }
+
+  function syncPieceAddress(id) {
+    const next = VisualManualCatalog.pieceSearch({ id, ...pieceValues(id) }, pieceDefaults(id));
+    const url = new URL(location.href);
+    const current = url.search.startsWith("?") ? url.search.slice(1) : "";
+    if (current === next) return;
+    url.search = next;
+    history.replaceState(null, "", url);
+  }
+
+  function applyPieceAddress() {
+    const state = VisualManualCatalog.pieceFromSearch(location.search, pieceOptionCatalog());
+    if (!state) return;
+    ["variant", "size", "state"].forEach((key) => {
+      if (!state[key]) return;
+      const control = document.querySelector(`[data-piece-id="${state.id}"][data-piece-control="${key}"]`);
+      if (control) control.value = state[key];
+    });
+    renderPiece(state.id);
+    paintPieceStatus(state.id);
+    syncPieceAddress(state.id);
+  }
+
   document.querySelectorAll("[data-piece-control]").forEach((control) => {
-    control.addEventListener("change", () => renderPiece(control.dataset.pieceId));
+    control.addEventListener("change", () => {
+      const id = control.dataset.pieceId;
+      renderPiece(id);
+      paintPieceStatus(id);
+      syncPieceAddress(id);
+    });
   });
+  applyPieceAddress();
 
   const sectionLinks = Array.from(document.querySelectorAll(".rail a[href*='#'], .local a[href*='#']"));
   const sectionIds = [...new Set(sectionLinks.map((link) => {
