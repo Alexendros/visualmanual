@@ -29,7 +29,7 @@ for (const file of ["docs.css", "components.css"]) {
 
 const chrome = postcss.parse(read("docs.css"));
 chrome.walkRules((rule) => {
-  if (!/\.(?:docs-header|header-tools|mark|segment|rail)\b/.test(rule.selector)) return;
+  if (!/\.(?:docs-header|header-tools|mark|segment|rail|chapter-title|preview-theme|preview-frame)\b/.test(rule.selector)) return;
   rule.walkDecls((decl) => {
     assert.equal(decl.value.includes("--ds-accent"), false, rule.selector + " usa acento");
   });
@@ -106,6 +106,26 @@ assert.equal(catalog.nextIndex(0, 3, "End"), 2);
 assert.equal(catalog.nextIndex(0, 0, "ArrowDown"), -1);
 assert.equal(catalog.nextIndex(1, 3, "Enter"), 1);
 
+assert.equal(catalog.activeSectionId(["a", "b", "c"], [100, 400, 800], 0), "");
+assert.equal(catalog.activeSectionId(["a", "b", "c"], [100, 400, 800], 100), "a");
+assert.equal(catalog.activeSectionId(["a", "b", "c"], [100, 400, 800], 450), "b");
+assert.equal(catalog.activeSectionId(["a", "b", "c"], [100, 400, 800], 900), "c");
+assert.equal(catalog.activeSectionId([], [], 10), "");
+assert.equal(catalog.activeSectionId(["a"], [40], Number.NaN), "");
+assert.equal(catalog.pageName("/"), "index.html");
+assert.equal(catalog.pageName("/componentes.html"), "componentes.html");
+assert.equal(catalog.pageName("/docs/uso.html"), "uso.html");
+assert.equal(catalog.linkTargets("#boton", "/componentes.html", "boton"), true);
+assert.equal(catalog.linkTargets("componentes.html#boton", "/componentes.html", "boton"), true);
+assert.equal(catalog.linkTargets("index.html#principios", "/", "principios"), true);
+assert.equal(catalog.linkTargets("componentes.html#boton", "/uso.html", "boton"), false);
+assert.equal(catalog.linkTargets("#boton", "/componentes.html", ""), false);
+assert.equal(catalog.linkTargets("fundamentos.html#tokens", "/fundamentos.html", "color"), false);
+
+for (const file of ["index.html", "fundamentos.html", "componentes.html", "uso.html"]) {
+  assert.match(read(file), /id="abrir-busqueda"[^>]*aria-keyshortcuts="Control\+K"/);
+}
+
 const html = read("componentes.html");
 const controls = new Map();
 for (const match of html.matchAll(/data-piece-id="([^"]+)" data-piece-control="([^"]+)"[^>]*>[\s\S]*?<\/select>/g)) {
@@ -143,7 +163,7 @@ for (const [id, needle] of [
 }
 assert.equal(catalog.pieceHtml("ausente"), "");
 
-const exported = ["resolvedTheme", "passLabel", "classList", "attr", "pieceHtml", "sliderState", "tokenCopyText", "rowMatches", "searchResults", "highlight", "nextIndex"];
+const exported = ["resolvedTheme", "passLabel", "classList", "attr", "pieceHtml", "sliderState", "tokenCopyText", "rowMatches", "searchResults", "highlight", "nextIndex", "activeSectionId", "pageName", "linkTargets"];
 for (const name of exported) assert.equal(typeof catalog[name], "function", name);
 
-console.log("Comportamiento OK · color, piezas, búsqueda, filtros, tema y sombra.");
+console.log("Comportamiento OK · color, piezas, búsqueda, filtros, tema, riel y sombra.");

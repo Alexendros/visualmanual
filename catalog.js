@@ -667,10 +667,14 @@
   function ensureLiveHost(frame) {
     let host = frame.querySelector("[data-piece-live]");
     if (host) return host;
-    [...frame.children].forEach((child) => { child.hidden = true; });
+    [...frame.children].forEach((child) => {
+      if (!child.classList.contains("preview-theme")) child.hidden = true;
+    });
     host = document.createElement("div");
     host.dataset.pieceLive = "true";
-    frame.prepend(host);
+    const label = frame.querySelector(".preview-theme");
+    if (label) label.after(host);
+    else frame.prepend(host);
     return host;
   }
 
@@ -692,16 +696,6 @@
     });
   }
 
-  function inertShell(node) {
-    const shell = document.createElement("span");
-    shell.className = node.className;
-    if (node.getAttribute("aria-label")) shell.textContent = node.getAttribute("aria-label");
-    else if (node.type === "checkbox" || node.type === "radio") shell.textContent = node.checked ? "●" : "○";
-    else if (node.tagName === "SELECT") shell.textContent = node.options[node.selectedIndex]?.textContent || "";
-    else shell.textContent = node.value || node.textContent || "";
-    node.replaceWith(shell);
-  }
-
   function renderPiece(id) {
     const values = pieceValues(id);
     const html = VisualManualCatalog.pieceHtml(id, values.variant, values.size, values.state);
@@ -716,15 +710,26 @@
     if (code) code.textContent = html;
   }
 
+  function labelFrame(frame) {
+    let label = frame.querySelector(".preview-theme");
+    if (!label) {
+      label = document.createElement("p");
+      label.className = "preview-theme";
+      frame.prepend(label);
+    }
+    label.textContent = frame.dataset.theme === "dark" ? "Oscuro" : "Claro";
+  }
+
   document.querySelectorAll("[data-piece-preview]").forEach((pair) => {
     const light = pair.querySelector('.preview-frame[data-theme="light"]');
     if (!light || pair.querySelector('.preview-frame[data-theme="dark"]')) return;
+    labelFrame(light);
     const dark = light.cloneNode(true);
     dark.dataset.theme = "dark";
     dark.setAttribute("inert", "");
     dark.setAttribute("aria-hidden", "true");
+    labelFrame(dark);
     stripCloneRefs(dark);
-    dark.querySelectorAll("input, button, select, textarea, a, [tabindex]").forEach(inertShell);
     dark.querySelectorAll("[data-open-dialog], [data-open-toast], [data-close-dialog], [data-close-toast], [data-status-region]").forEach((node) => {
       delete node.dataset.openDialog;
       delete node.dataset.openToast;
@@ -739,21 +744,65 @@
     control.addEventListener("change", () => renderPiece(control.dataset.pieceId));
   });
 
-  const sectionLinks = Array.from(document.querySelectorAll(".rail a[href^='#'], .local a[href^='#']"));
-  const sections = [...new Set(sectionLinks.map((link) => link.getAttribute("href").slice(1)))]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-  if ("IntersectionObserver" in window && sections.length) {
-    const seen = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = "#" + entry.target.id;
-        sectionLinks.forEach((link) => {
-          if (link.getAttribute("href") === id) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    sections.forEach((section) => seen.observe(section));
+  const sectionLinks = Array.from(document.querySelectorAll(".rail a[href*='#'], .local a[href*='#']"));
+  const sectionIds = [...new Set(sectionLinks.map((link) => {
+    const href = link.getAttribute("href") || "";
+    const hash = href.slice(href.indexOf("#") + 1);
+    return VisualManualCatalog.linkTargets(href, location.pathname, hash) ? hash : "";
+  }).filter(Boolean))];
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+  let readingLinePx = 0;
+  function readingLine() {
+    if (readingLinePx) return readingLinePx;
+    const probe = document.createElement("div");
+    probe.style.position = "absolute";
+    probe.style.height = "calc(var(--docs-sticky-top) + var(--ds-space-4))";
+    document.body.append(probe);
+    readingLinePx = probe.getBoundingClientRect().height;
+    probe.remove();
+    return readingLinePx;
   }
+  function keepLinkVisible(link) {
+    const rail = link.closest(".rail");
+    if (!rail) return;
+    const overflow = getComputedStyle(rail).overflowY;
+    if (overflow !== "auto" && overflow !== "scroll") return;
+    const railBox = rail.getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+    if (box.top < railBox.top - 1) rail.scrollTop -= railBox.top - box.top;
+    else if (box.bottom > railBox.bottom + 1) rail.scrollTop += box.bottom - railBox.bottom;
+  }
+  function markSection() {
+    if (!sections.length) return;
+    const id = VisualManualCatalog.activeSectionId(
+      sections.map((section) => section.id),
+      sections.map((section) => section.getBoundingClientRect().top),
+      readingLine() + 1,
+    );
+    let currentLink = null;
+    sectionLinks.forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      if (VisualManualCatalog.linkTargets(href, location.pathname, id)) {
+        link.setAttribute("aria-current", "location");
+        if (link.closest(".rail")) currentLink = link;
+      } else if (link.getAttribute("aria-current") === "location") {
+        link.removeAttribute("aria-current");
+      }
+    });
+    if (currentLink) keepLinkVisible(currentLink);
+  }
+  let markFrame = 0;
+  function scheduleMark(resetLine) {
+    if (resetLine) readingLinePx = 0;
+    if (markFrame) return;
+    markFrame = window.requestAnimationFrame(() => {
+      markFrame = 0;
+      markSection();
+    });
+  }
+  document.addEventListener("scroll", () => scheduleMark(false), { passive: true, capture: true });
+  window.addEventListener("hashchange", () => scheduleMark(false));
+  window.addEventListener("resize", () => scheduleMark(true));
+  window.addEventListener("load", () => scheduleMark(true));
+  markSection();
 })();

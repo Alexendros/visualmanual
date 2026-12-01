@@ -50,6 +50,17 @@ const axeClean = async () => {
   assert.deepEqual(axe.violations.map(v => [v.id, v.nodes.map(n => n.target)]), []);
   await assertClean();
 };
+const backgroundAlpha = (locator) => locator.evaluate((el) => {
+  const color = getComputedStyle(el).backgroundColor;
+  const parts = color.match(/[\d.]+/g) || [];
+  return parts.length >= 4 ? Number(parts[3]) : 1;
+});
+const controlSpread = () => page.evaluate(() => {
+  const heights = ["#abrir-busqueda", "#acento", "#lente", ".segment"].map((selector) => {
+    return document.querySelector(selector).getBoundingClientRect().height;
+  });
+  return { heights, spread: Math.max(...heights) - Math.min(...heights) };
+});
 try {
   for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
@@ -59,11 +70,14 @@ try {
     assert.match(await page.locator("h1").evaluate(el => getComputedStyle(el).fontFamily), /Geist.*system-ui/);
     assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
     assert.equal(await page.evaluate(() => localStorage.length), 0);
+    assert.equal(await backgroundAlpha(page.locator(".docs-header")), 1, theme + " encabezado translúcido");
+    assert.equal(await backgroundAlpha(page.locator(".rail")), 1, theme + " riel translúcido");
     await axeClean();
 
     await page.goto(site.url + "/fundamentos.html");
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
+    assert.equal(await backgroundAlpha(page.locator(".chapter-title").first()), 1, theme + " título translúcido");
     assert.match(await page.locator("[data-hex]").first().textContent(), /^#[a-f0-9]{6}$/);
     await axeClean();
 
@@ -190,6 +204,7 @@ try {
   assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), "VisualManual");
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://visualmanual.alexendros.dev/");
   assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), "favicon.svg");
+  assert.equal(await page.locator("#abrir-busqueda").getAttribute("aria-keyshortcuts"), "Control+K");
   await page.locator(".code-block button").first().focus();
   await press("Enter");
   await page.waitForFunction(() => document.querySelector("#aviso-breve")?.textContent === "Copiado");
@@ -276,18 +291,21 @@ try {
   const desktopHeader = await page.locator(".docs-header").evaluate((el) => el.getBoundingClientRect().height);
   const desktopVar = await cssPx("--docs-header-height");
   assert(Math.abs(desktopHeader - desktopVar) <= 2, "Alto del encabezado de escritorio " + desktopHeader + " ≠ " + desktopVar);
+  const desktopControls = await controlSpread();
+  assert(desktopControls.spread <= 1, "El cromo mezcla alturas: " + desktopControls.heights.map((n) => n.toFixed(1)).join(", "));
   const heroMotion = await page.locator(".hero--lead").evaluate((el) => getComputedStyle(el).animationName);
   assert.equal(heroMotion, "docs-rise");
+  const chromeOf = () => page.evaluate(() => {
+    const paint = (selector) => {
+      const css = getComputedStyle(document.querySelector(selector));
+      return [css.color, css.backgroundColor, css.borderBottomColor, css.borderRightColor];
+    };
+    return { header: paint(".docs-header"), rail: paint(".rail"), segment: paint(".segment") };
+  });
   await page.locator("#acento").selectOption("violet");
-  const chromeViolet = await page.locator(".docs-header").evaluate((el) => {
-    const css = getComputedStyle(el);
-    return [css.color, css.backgroundColor, css.borderBottomColor];
-  });
+  const chromeViolet = await chromeOf();
   await page.locator("#acento").selectOption("");
-  const chromePlain = await page.locator(".docs-header").evaluate((el) => {
-    const css = getComputedStyle(el);
-    return [css.color, css.backgroundColor, css.borderBottomColor];
-  });
+  const chromePlain = await chromeOf();
   assert.deepEqual(chromeViolet, chromePlain, "El acento cambia el cromo");
 
   await page.keyboard.press("Control+k");
@@ -295,6 +313,7 @@ try {
   await page.locator("#buscar-resultados a.is-active").waitFor();
   assert.match(await page.locator("#buscar-estado").textContent(), /1 de \d+\. Botón/);
   assert.equal(await page.locator("#buscar-resultados a.is-active mark").textContent(), "Bot");
+  await axeClean();
   await page.keyboard.press("ArrowDown");
   assert.match(await page.locator("#buscar-estado").textContent(), /^2 de /);
   assert.equal(await focused(), "buscar");
@@ -394,6 +413,41 @@ try {
   await page.keyboard.press("Enter");
   assert.equal(await closedDetails.evaluate((el) => el.open), true);
 
+  await page.goto(site.url + "/componentes.html");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => !document.querySelector('.rail a[aria-current="location"]'));
+  assert.equal(await page.locator('.rail a[href="componentes.html"]').getAttribute("aria-current"), "page");
+  assert.equal(await backgroundAlpha(page.locator(".piece-copy h2").first()), 1, "El título de pieza deja ver el texto");
+  await page.evaluate(() => document.getElementById("revelar").scrollIntoView());
+  await page.waitForFunction(() => document.querySelector('.rail a[href="#revelar"]')?.getAttribute("aria-current") === "location");
+  assert.equal(await page.locator('.rail a[href="#boton"]').getAttribute("aria-current"), null);
+  assert.equal(await page.locator('.rail a[href="componentes.html"]').getAttribute("aria-current"), "page");
+  const railSees = await page.evaluate(() => {
+    const rail = document.querySelector(".rail");
+    const link = document.querySelector('.rail a[href="#revelar"]');
+    const railBox = rail.getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+    return box.top >= railBox.top - 1 && box.bottom <= railBox.bottom + 1;
+  });
+  assert.equal(railSees, true, "La sección actual queda fuera del riel");
+  const frames = await page.locator('[data-piece-preview="boton"] .preview-frame').evaluateAll((nodes) => nodes.map((frame) => ({
+    theme: frame.dataset.theme,
+    label: frame.querySelector(".preview-theme")?.textContent || "",
+    bg: getComputedStyle(frame).backgroundColor,
+  })));
+  assert.deepEqual(frames.map((frame) => frame.theme + ":" + frame.label), ["light:Claro", "dark:Oscuro"]);
+  assert.notEqual(frames[0].bg, frames[1].bg, "La muestra oscura repite el fondo claro");
+  await page.locator('[data-piece-id="boton"][data-piece-control="variant"]').selectOption("destructive");
+  const destructive = await page.locator('[data-piece-preview="boton"] [data-piece-live] .ds-button--destructive').evaluateAll((nodes) => {
+    return nodes.map((node) => getComputedStyle(node).backgroundColor);
+  });
+  assert.equal(destructive.length, 2);
+  assert.equal(destructive[0], destructive[1], "Eliminar cambia entre claro y oscuro");
+  assert.equal(await page.locator('[data-piece-preview="boton"] .preview-theme').count(), 2);
+  await page.goto(site.url + "/uso.html#glosario");
+  await page.waitForFunction(() => document.querySelector('.rail a[href="#glosario"]')?.getAttribute("aria-current") === "location");
+  assert.equal(await page.locator('.rail a[href="uso.html"]').getAttribute("aria-current"), "page");
+
   await page.goto(site.url + "/uso.html");
   await page.locator("#form-origen").scrollIntoViewIfNeeded();
   await page.locator("#formulario button[type=submit]").click();
@@ -415,6 +469,9 @@ try {
   const mobileVar = await cssPx("--docs-header-height");
   assert(Math.abs(mobileHeader - mobileVar) <= 2, "Alto del encabezado móvil " + mobileHeader + " ≠ " + mobileVar);
   assert(mobileHeader < 160, "El encabezado móvil sigue alto: " + mobileHeader);
+  const mobileControls = await controlSpread();
+  assert(mobileControls.spread <= 1, "El cromo móvil mezcla alturas: " + mobileControls.heights.map((n) => n.toFixed(1)).join(", "));
+  assert.equal(await backgroundAlpha(page.locator(".rail")), 1, "El riel móvil es translúcido");
   const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   assert.equal(mobileOverflow, false);
   await page.locator(".rail-menu > summary").click();

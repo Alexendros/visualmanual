@@ -5,7 +5,7 @@
 }
 
 html {
-  --docs-header-height: calc(var(--ds-space-1) * 2 + var(--ds-space-2) * 2 + var(--ds-control-height-sm) + 2px);
+  --docs-header-height: calc(var(--ds-space-1) * 2 + var(--ds-control-height-sm) + 1px);
   --docs-rail-width: 15rem;
   --docs-rail-bar: 0px;
   --docs-sticky-top: var(--docs-header-height);
@@ -106,9 +106,8 @@ textarea {
   gap: var(--ds-space-2) var(--ds-space-3);
   min-height: var(--docs-header-height);
   padding: var(--ds-space-1) var(--ds-space-5);
-  background: color-mix(in oklab, var(--ds-background) 88%, transparent);
+  background: var(--ds-background);
   border-bottom: 1px solid var(--ds-separator);
-  backdrop-filter: blur(8px);
 }
 
 .header-tools {
@@ -135,14 +134,17 @@ textarea {
 
 .segment {
   display: inline-flex;
+  align-items: stretch;
   border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius-pill);
-  padding: var(--ds-space-2);
+  padding: 0;
+  height: var(--ds-control-height-sm);
   background: var(--ds-background);
 }
 
 .segment button {
-  min-height: 2rem;
+  min-height: 0;
+  height: 100%;
   min-width: 2rem;
   padding: 0 var(--ds-space-3);
   border: 0;
@@ -162,7 +164,7 @@ textarea {
   top: var(--docs-header-height);
   z-index: 3;
   padding: var(--ds-space-3) var(--ds-space-6);
-  background: color-mix(in oklab, var(--ds-background) 92%, transparent);
+  background: var(--ds-background);
   border-bottom: 1px solid var(--ds-separator);
 }
 
@@ -285,8 +287,7 @@ h3[id] {
   z-index: 2;
   margin-top: 0;
   padding-block: var(--ds-space-3);
-  background: color-mix(in oklab, var(--ds-background) 92%, transparent);
-  backdrop-filter: blur(6px);
+  background: var(--ds-background);
 }
 
 .column ul,
@@ -522,6 +523,14 @@ a {
   overflow-x: auto;
 }
 
+.preview-theme {
+  margin: 0 0 var(--ds-space-3);
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-body);
+}
+
 .preview-frame > .cluster,
 .preview-frame > .stack,
 .preview-frame > .ds-card,
@@ -582,6 +591,7 @@ a {
 }
 
 .lens-field .ds-select {
+  height: var(--ds-control-height-sm);
   min-height: var(--ds-control-height-sm);
   font-size: var(--ds-text-sm);
 }
@@ -756,8 +766,7 @@ a {
   top: var(--docs-sticky-top);
   z-index: 2;
   padding-block: var(--ds-space-2);
-  background: color-mix(in oklab, var(--ds-background) 92%, transparent);
-  backdrop-filter: blur(6px);
+  background: var(--ds-background);
 }
 
 @media (min-width: 1100px) {
@@ -1142,6 +1151,12 @@ a {
     padding-top: var(--ds-space-2);
   }
 
+  .docs-header .header-tools > .ds-button,
+  .docs-header .lens-field .ds-select {
+    height: var(--ds-control-height-sm);
+    min-height: var(--ds-control-height-sm);
+  }
+
   .column {
     margin-inline: 0;
   }
@@ -1227,6 +1242,9 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
   .segment button[aria-pressed="true"] { border: 2px solid Highlight; text-decoration: underline; }
   .scale span[class^="muestra-space"] { border: 1px solid CanvasText; }
   :focus-visible, .is-focus { outline-color: Highlight; }
+  #buscar-resultados a.is-active::before,
+  .rail a[aria-current="page"]::before,
+  .rail a[aria-current="location"]::before { background: Highlight; }
 }
 
 .muestra-background-foreground { background: var(--ds-background); color: var(--ds-foreground); }
@@ -1665,12 +1683,27 @@ h3:hover .anchor,
 }
 
 #buscar-resultados a {
+  position: relative;
   display: flex;
   min-height: var(--ds-control-height);
   align-items: center;
-  padding-inline: var(--ds-space-3);
+  padding: var(--ds-space-2) var(--ds-space-3);
   border-radius: var(--ds-radius-sm);
+  line-height: var(--ds-leading-body);
+  overflow-wrap: anywhere;
   text-decoration: none;
+}
+
+#buscar-resultados a.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 1.1em;
+  border-radius: 1px;
+  background: var(--ds-foreground);
+  transform: translateY(-50%);
 }
 
 #buscar-resultados a.is-active {
@@ -1737,6 +1770,12 @@ h3:hover .anchor,
     flex: 1;
     min-height: 0;
     height: 100%;
+  }
+
+  .docs-header .header-tools > .ds-button,
+  .docs-header .header-tools .lens-field .ds-select {
+    height: var(--ds-control-height);
+    min-height: var(--ds-control-height);
   }
 
   .rail {

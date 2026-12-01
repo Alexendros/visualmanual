@@ -187,6 +187,32 @@ const VisualManualCatalog = (() => {
     return current;
   }
 
+  function activeSectionId(ids, tops, line) {
+    const edge = Number(line);
+    if (!Number.isFinite(edge)) return "";
+    const names = Array.isArray(ids) ? ids : [];
+    const offsets = Array.isArray(tops) ? tops : [];
+    let current = "";
+    for (let i = 0; i < names.length; i++) {
+      const top = Number(offsets[i]);
+      if (Number.isFinite(top) && top <= edge) current = String(names[i]);
+    }
+    return current;
+  }
+
+  function pageName(pathname) {
+    const file = String(pathname || "").split("/").filter(Boolean).pop();
+    if (!file || !file.endsWith(".html")) return "index.html";
+    return file;
+  }
+
+  function linkTargets(href, pathname, id) {
+    if (!id) return false;
+    const value = String(href || "").trim();
+    if (value === "#" + id) return true;
+    return value === pageName(pathname) + "#" + id;
+  }
+
   return {
     resolvedTheme,
     passLabel,
@@ -199,6 +225,9 @@ const VisualManualCatalog = (() => {
     searchResults,
     highlight,
     nextIndex,
+    activeSectionId,
+    pageName,
+    linkTargets,
   };
 })();
 
