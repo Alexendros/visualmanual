@@ -9,7 +9,7 @@ import { serve } from "./serve.mjs";
 
 const fixture = await mkdtemp(join(tmpdir(), "visualmanual-"));
 const pages = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
-for (const file of [...pages, "tokens.css", "components.css", "docs.css", "color.js", "catalog.js", "favicon.svg", "vercel.json"]) {
+for (const file of [...pages, "tokens.css", "components.css", "docs.css", "color.js", "catalog-logic.js", "catalog.js", "favicon.svg", "vercel.json"]) {
   await copyFile(file, join(fixture, file));
 }
 await cp("fonts", join(fixture, "fonts"), { recursive: true });
@@ -260,6 +260,168 @@ try {
   });
   assert.equal(smallTargets.length, 0, "Diana bajo 24 px: " + smallTargets.slice(0, 5).join(" · "));
 
+  const cssPx = (name) => page.evaluate((token) => {
+    const probe = document.createElement("div");
+    probe.style.width = getComputedStyle(document.documentElement).getPropertyValue(token);
+    probe.style.position = "absolute";
+    document.body.append(probe);
+    const width = probe.getBoundingClientRect().width;
+    probe.remove();
+    return width;
+  }, name);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference", forcedColors: "none" });
+  await page.goto(site.url + "/");
+  const desktopHeader = await page.locator(".docs-header").evaluate((el) => el.getBoundingClientRect().height);
+  const desktopVar = await cssPx("--docs-header-height");
+  assert(Math.abs(desktopHeader - desktopVar) <= 2, "Alto del encabezado de escritorio " + desktopHeader + " ≠ " + desktopVar);
+  const heroMotion = await page.locator(".hero--lead").evaluate((el) => getComputedStyle(el).animationName);
+  assert.equal(heroMotion, "docs-rise");
+  await page.locator("#acento").selectOption("violet");
+  const chromeViolet = await page.locator(".docs-header").evaluate((el) => {
+    const css = getComputedStyle(el);
+    return [css.color, css.backgroundColor, css.borderBottomColor];
+  });
+  await page.locator("#acento").selectOption("");
+  const chromePlain = await page.locator(".docs-header").evaluate((el) => {
+    const css = getComputedStyle(el);
+    return [css.color, css.backgroundColor, css.borderBottomColor];
+  });
+  assert.deepEqual(chromeViolet, chromePlain, "El acento cambia el cromo");
+
+  await page.keyboard.press("Control+k");
+  await page.locator("#buscar").fill("bot");
+  await page.locator("#buscar-resultados a.is-active").waitFor();
+  assert.match(await page.locator("#buscar-estado").textContent(), /1 de \d+\. Botón/);
+  assert.equal(await page.locator("#buscar-resultados a.is-active mark").textContent(), "Bot");
+  await page.keyboard.press("ArrowDown");
+  assert.match(await page.locator("#buscar-estado").textContent(), /^2 de /);
+  assert.equal(await focused(), "buscar");
+  await page.keyboard.press("Home");
+  assert.match(await page.locator("#buscar-estado").textContent(), /^1 de /);
+  await page.locator("#buscar").fill("zzzz-sin-pieza");
+  assert.equal(await page.locator("#buscar-resultados").textContent(), "Sin resultados");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#busqueda").evaluate((el) => el.open), false);
+  assert.equal(await focused(), "abrir-busqueda");
+
+  await page.keyboard.press("Control+k");
+  await page.locator("#buscar").fill("--ds-font-sans");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/fundamentos\.html#tokens/);
+  assert.equal(await page.locator("#busqueda").evaluate((el) => el.open), false);
+
+  await page.locator("#filtro-tokens").fill("zzzz-sin-token");
+  await page.locator("#tokens-vacios").waitFor();
+  assert.equal(await page.locator("#tokens-vacios").isVisible(), true);
+  await page.locator("#filtro-tokens").fill("");
+  assert.equal(await page.locator("#tokens-vacios").isHidden(), true);
+  await page.locator("#copiar-formato").selectOption("tailwind");
+  await page.locator('[data-copy-token="--ds-border"]').click();
+  await page.waitForFunction(() => document.querySelector("#aviso-breve")?.textContent === "Copiado");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "border");
+  assert.equal(await page.locator('[data-copy-token="--ds-border"]').evaluate((el) => el.classList.contains("is-copied")), true);
+
+  await page.locator("#medida-cuerpo").focus();
+  await page.keyboard.press("ArrowRight");
+  assert.match(await page.locator('output[for="medida-cuerpo"]').textContent(), /^\d+ caracteres$/);
+  await page.locator("#escala-tipo").fill("125");
+  assert.match(await page.locator('output[for="escala-tipo"]').textContent(), /^125% · \d+ px$/);
+  await page.locator("#ancho-rejilla").fill("370");
+  assert.equal(await page.locator("#ancho-rejilla-valor").textContent(), "360 px");
+
+  await page.locator("#lente").selectOption("motion");
+  assert.equal(await page.locator("html").getAttribute("data-lens"), "motion");
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--ds-duration-fast").trim()), "0.01ms");
+  await page.locator("#reproducir-movimiento").click();
+  const motionSeconds = await page.locator(".motion-fast").evaluate((el) => {
+    const value = getComputedStyle(el).transitionDuration;
+    return value.endsWith("ms") ? parseFloat(value) / 1000 : parseFloat(value);
+  });
+  assert(motionSeconds > 0 && motionSeconds <= 0.001, "La lente de movimiento no acorta la transición: " + motionSeconds);
+  await page.locator("#movimiento-reducido").check();
+  await page.locator("#reproducir-movimiento").click();
+  assert.equal(await page.locator("#muestra-movimiento").evaluate((el) => el.classList.contains("is-reduced")), true);
+  await page.locator("#lente").selectOption("normal");
+  assert.equal(await page.locator("html").getAttribute("data-lens"), null);
+
+  assert.equal(await page.locator(".ds-spin").evaluate((el) => getComputedStyle(el).animationName), "ds-spin");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(site.url + "/");
+  assert.equal(await page.locator(".hero--lead").evaluate((el) => getComputedStyle(el).animationName), "none");
+  await page.goto(site.url + "/fundamentos.html");
+  assert.equal(await page.locator(".ds-spin").evaluate((el) => getComputedStyle(el).animationName), "none");
+  await page.goto(site.url + "/fundamentos.html#color");
+  const landed = await page.locator("#color").evaluate((el) => el.getBoundingClientRect().top);
+  const stickyTop = await cssPx("--docs-sticky-top");
+  assert(landed + 1 >= stickyTop - 1, "El ancla #color queda bajo el cromo: " + landed + " < " + stickyTop);
+
+  await page.goto(site.url + "/componentes.html");
+  const pieceControls = await page.locator("[data-piece-control]").evaluateAll((nodes) => nodes.map((node) => ({
+    id: node.dataset.pieceId,
+    control: node.dataset.pieceControl,
+    options: [...node.options].map((option) => option.value),
+  })));
+  const chosen = {};
+  for (const control of pieceControls) {
+    chosen[control.id] ??= { variant: "", size: "", state: "" };
+    for (const value of control.options) {
+      chosen[control.id][control.control] = value;
+      await page.locator(`[data-piece-id="${control.id}"][data-piece-control="${control.control}"]`).selectOption(value);
+      const values = { ...chosen[control.id] };
+      const matches = await page.evaluate(({ id, values }) => {
+        const expected = VisualManualCatalog.pieceHtml(id, values.variant, values.size, values.state);
+        const probe = document.createElement("div");
+        probe.innerHTML = expected;
+        const host = document.querySelector(`[data-piece-preview="${id}"] .preview-frame[data-theme="light"] [data-piece-live]`);
+        return Boolean(host) && host.innerHTML === probe.innerHTML;
+      }, { id: control.id, values });
+      assert.equal(matches, true, control.id + " " + control.control + "=" + value);
+    }
+  }
+  const tablists = await page.locator("article.piece > .ds-tabs > [role='tablist']").count();
+  assert.equal(tablists, 13);
+  for (const id of ["boton", "campo", "eleccion", "insignia", "ficha", "confirmar", "vacio", "migas", "paginacion", "glosario-pieza", "menu", "progreso", "revelar"]) {
+    await page.locator("#" + id + "-html").click();
+    assert.equal(await page.locator("#" + id + "-panel-html").isVisible(), true);
+    assert.equal(await page.locator("#" + id + "-panel-vista").isHidden(), true);
+    await page.locator("#" + id + "-vista").click();
+    assert.equal(await page.locator("#" + id + "-panel-vista").isVisible(), true);
+  }
+  const closedDetails = page.locator("#revelar-panel-vista .state-grid details").first();
+  await closedDetails.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await closedDetails.evaluate((el) => el.open), true);
+
+  await page.goto(site.url + "/uso.html");
+  await page.locator("#form-origen").scrollIntoViewIfNeeded();
+  await page.locator("#formulario button[type=submit]").click();
+  assert.equal(await focused(), "form-origen");
+  assert.equal(await page.locator("#form-origen").getAttribute("aria-invalid"), "true");
+  assert.equal(await page.locator("#formulario .ds-error").first().isVisible(), true);
+  await page.locator("#form-origen").fill("teclado");
+  await page.locator("#form-nota").fill("una nota");
+  await page.locator("#formulario button[type=submit]").click();
+  assert.equal(await page.locator("#form-origen").getAttribute("aria-invalid"), null);
+  await page.locator('[data-open-dialog="patron-borrar"]').click();
+  assert.equal(await page.locator("#patron-borrar").evaluate((el) => el.open), true);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#patron-borrar").evaluate((el) => el.open), false);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(site.url + "/");
+  const mobileHeader = await page.locator(".docs-header").evaluate((el) => el.getBoundingClientRect().height);
+  const mobileVar = await cssPx("--docs-header-height");
+  assert(Math.abs(mobileHeader - mobileVar) <= 2, "Alto del encabezado móvil " + mobileHeader + " ≠ " + mobileVar);
+  assert(mobileHeader < 160, "El encabezado móvil sigue alto: " + mobileHeader);
+  const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+  assert.equal(mobileOverflow, false);
+  await page.locator(".rail-menu > summary").click();
+  assert.equal(await page.locator(".rail-sub").first().isVisible(), true);
+
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await page.goto(site.url + "/");
   await axeClean();
   console.log("Chromium", browser.version(), "OK · HTTP con CSP, archivo local y consumo aislado.");
 } finally {

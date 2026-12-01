@@ -1,0 +1,149 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import postcss from "postcss";
+import color from "../color.js";
+import catalog from "../catalog-logic.js";
+import { themes } from "./tokens.mjs";
+
+const read = (name) => readFileSync(new URL("../" + name, import.meta.url), "utf8");
+
+assert.equal(color.contrast("#000000", "#ffffff").toFixed(2), "21.00");
+assert.equal(color.contrast("#ffffff", "#000000").toFixed(2), "21.00");
+assert.equal(color.hex("oklch(0 0 0)"), "#000000");
+assert.equal(color.hex("#336699"), "#336699");
+assert.equal(color.hex("oklch(0.5 0 0 / 50%)").length, 9);
+assert.equal(color.passes(4.5, 4.5), true);
+assert.equal(color.passes(4.5 - 1e-6, 4.5), true);
+assert.equal(color.passes(4.5 - 2e-6, 4.5), false);
+assert.throws(() => color.hex("rojo"), /Color sin reconocer/);
+
+for (const key of ["--ds-destructive", "--ds-destructive-hover", "--ds-destructive-foreground"]) {
+  assert.equal(themes.light[key], themes.dark[key], key + " distinto en claro y oscuro");
+}
+
+for (const file of ["docs.css", "components.css"]) {
+  postcss.parse(read(file)).walkDecls("box-shadow", (decl) => {
+    assert.equal(decl.value, "var(--ds-shadow)", file + " " + decl.parent.selector);
+  });
+}
+
+const chrome = postcss.parse(read("docs.css"));
+chrome.walkRules((rule) => {
+  if (!/\.(?:docs-header|header-tools|mark|segment|rail)\b/.test(rule.selector)) return;
+  rule.walkDecls((decl) => {
+    assert.equal(decl.value.includes("--ds-accent"), false, rule.selector + " usa acento");
+  });
+});
+
+assert.equal(catalog.resolvedTheme("dark", false), "dark");
+assert.equal(catalog.resolvedTheme("light", true), "light");
+assert.equal(catalog.resolvedTheme("system", true), "dark");
+assert.equal(catalog.resolvedTheme("system", false), "light");
+assert.equal(catalog.resolvedTheme("otro", false), "light");
+
+const passes = (value, min) => value >= min;
+assert.equal(catalog.passLabel(4, 0, passes), "");
+assert.equal(catalog.passLabel(4.5, 4.5, passes), "pasa");
+assert.equal(catalog.passLabel(4.4, 4.5, passes), "no llega");
+
+assert.equal(catalog.classList("ds-button", false, "ds-button--sm"), "ds-button ds-button--sm");
+assert.equal(catalog.attr("disabled", true), " disabled");
+assert.equal(catalog.attr("disabled", false), "");
+
+assert.equal(catalog.sliderState("%", 61, 16).output, "61%");
+assert.deepEqual(catalog.sliderState("ch", 68, 16), { output: "68 caracteres", width: "68ch" });
+assert.equal(catalog.sliderState("scale", 100, 16).output, "100% · 16 px");
+assert.equal(catalog.sliderState("scale", 150, 20).output, "150% · 30 px");
+assert.equal(catalog.sliderState("grid", 370, 16).value, 360);
+assert.equal(catalog.sliderState("grid", 390, 16).value, 390);
+assert.equal(catalog.sliderState("grid", 790, 16).value, 800);
+assert.equal(catalog.sliderState("grid", 1100, 16).output, "1100 px");
+
+assert.equal(catalog.tokenCopyText("css", "--ds-border", "oklch(0 0 0)", "#000000"), "--ds-border");
+assert.equal(catalog.tokenCopyText("oklch", "--ds-border", "oklch(0 0 0)", "#000000"), "oklch(0 0 0)");
+assert.equal(catalog.tokenCopyText("hex", "--ds-border", "oklch(0 0 0)", "#000000"), "#000000");
+assert.equal(catalog.tokenCopyText("hex", "--ds-border", "oklch(0 0 0)", ""), "--ds-border");
+assert.equal(catalog.tokenCopyText("tailwind", "--ds-border", "oklch(0 0 0)", "#000000"), "border");
+assert.equal(catalog.tokenCopyText("json", "--ds-border", "oklch(0 0 0)", "#000000"), '{\n  "border": "oklch(0 0 0)"\n}');
+assert.equal(catalog.tokenCopyText("no", "--ds-border", "oklch(0 0 0)", "#000000"), "--ds-border");
+
+assert.equal(catalog.rowMatches({ hay: "--ds-border borde", rowGroup: "Bordes y foco", query: "borde", group: "", contrast: "", mark: "" }), true);
+assert.equal(catalog.rowMatches({ hay: "--ds-border", rowGroup: "Bordes y foco", query: "tipo", group: "", contrast: "", mark: "" }), false);
+assert.equal(catalog.rowMatches({ hay: "--ds-border", rowGroup: "Bordes y foco", query: "", group: "Tipo", contrast: "", mark: "" }), false);
+assert.equal(catalog.rowMatches({ hay: "--ds-border", rowGroup: "Bordes y foco", query: "", group: "", contrast: "pasa", mark: "no llega" }), false);
+assert.equal(catalog.rowMatches({ hay: "--ds-border", rowGroup: "Bordes y foco", query: "  BORDE ", group: "Bordes y foco", contrast: "pasa", mark: "pasa" }), true);
+
+const sample = [
+  ...Array.from({ length: 10 }, (_, i) => ({ title: "--ds-t" + i, href: "#t" + i, group: "Tokens", kind: "papel" })),
+  { title: "Botón", href: "componentes.html#boton", group: "Piezas", kind: "" },
+  { title: "Campo", href: "componentes.html#campo", group: "Piezas", kind: "" },
+  { title: "Botón", href: "componentes.html#boton", group: "Secciones", kind: "" },
+];
+const emptyQuery = catalog.searchResults(sample, "");
+assert.equal(emptyQuery.filter((block) => block.type === "item" && block.group === "Tokens").length, 8);
+assert.equal(emptyQuery[0], emptyQuery.find((block) => block.type === "group"));
+assert.equal(emptyQuery.find((block) => block.type === "group").title, "Tokens");
+const boton = catalog.searchResults(sample, "bot");
+assert.deepEqual(boton.filter((block) => block.type === "item").map((block) => block.group), ["Piezas", "Secciones"]);
+assert.equal(catalog.searchResults(sample, "zzzz").length, 0);
+assert.equal(catalog.searchResults(sample, "papel").some((block) => block.kind === "papel"), true);
+
+assert.deepEqual(catalog.highlight("Botón", ""), [{ text: "Botón", match: false }]);
+assert.deepEqual(catalog.highlight("Botón", "bot"), [{ text: "Bot", match: true }, { text: "ón", match: false }]);
+assert.deepEqual(catalog.highlight("--ds-border", "ds-"), [
+  { text: "--", match: false },
+  { text: "ds-", match: true },
+  { text: "border", match: false },
+]);
+
+assert.equal(catalog.nextIndex(-1, 3, "ArrowDown"), 0);
+assert.equal(catalog.nextIndex(0, 3, "ArrowDown"), 1);
+assert.equal(catalog.nextIndex(2, 3, "ArrowDown"), 0);
+assert.equal(catalog.nextIndex(0, 3, "ArrowUp"), 2);
+assert.equal(catalog.nextIndex(-1, 3, "ArrowUp"), 2);
+assert.equal(catalog.nextIndex(1, 3, "Home"), 0);
+assert.equal(catalog.nextIndex(0, 3, "End"), 2);
+assert.equal(catalog.nextIndex(0, 0, "ArrowDown"), -1);
+assert.equal(catalog.nextIndex(1, 3, "Enter"), 1);
+
+const html = read("componentes.html");
+const controls = new Map();
+for (const match of html.matchAll(/data-piece-id="([^"]+)" data-piece-control="([^"]+)"[^>]*>[\s\S]*?<\/select>/g)) {
+  const options = [...match[0].matchAll(/<option value="([^"]*)"/g)].map((item) => item[1]);
+  if (!controls.has(match[1])) controls.set(match[1], {});
+  controls.get(match[1])[match[2]] = options;
+}
+assert.equal(controls.size, 9, "Faltan controles de pieza");
+for (const [id, groups] of controls) {
+  const variants = groups.variant || [""];
+  const sizes = groups.size || [""];
+  const states = groups.state || [""];
+  for (const variant of variants) {
+    for (const size of sizes) {
+      for (const state of states) {
+        const markup = catalog.pieceHtml(id, variant, size, state);
+        assert.match(markup, /<[a-z]+/, id + " " + variant + " " + size + " " + state);
+        if (state === "disabled") assert.match(markup, /disabled/);
+        if (state === "busy") assert.match(markup, /aria-busy="true"/);
+        if (state === "error") assert.match(markup, /aria-invalid="true"/);
+        if (variant === "destructive") assert.match(markup, /ds-button--destructive/);
+        if (variant === "alert" && state === "danger") assert.match(markup, /role="alert"/);
+      }
+    }
+  }
+}
+for (const [id, needle] of [
+  ["glosario-pieza", "ds-button--link"],
+  ["menu", "ds-select"],
+  ["progreso", "ds-progress"],
+  ["revelar", "ds-details"],
+]) {
+  assert.match(catalog.pieceHtml(id), new RegExp(needle));
+  assert.match(html, new RegExp('id="' + id + '"[\\s\\S]*' + needle));
+}
+assert.equal(catalog.pieceHtml("ausente"), "");
+
+const exported = ["resolvedTheme", "passLabel", "classList", "attr", "pieceHtml", "sliderState", "tokenCopyText", "rowMatches", "searchResults", "highlight", "nextIndex"];
+for (const name of exported) assert.equal(typeof catalog[name], "function", name);
+
+console.log("Comportamiento OK · color, piezas, búsqueda, filtros, tema y sombra.");
