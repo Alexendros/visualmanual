@@ -29,7 +29,7 @@ for (const file of ["docs.css", "components.css"]) {
 
 const chrome = postcss.parse(read("docs.css"));
 chrome.walkRules((rule) => {
-  if (!/\.(?:docs-header|header-tools|mark|segment|rail|chapter-title|preview-theme|preview-frame)\b/.test(rule.selector)) return;
+  if (!/\.(?:docs-header|header-tools|mark|segment|rail|chapter-title|preview-theme|preview-frame|is-following)\b/.test(rule.selector)) return;
   rule.walkDecls((decl) => {
     assert.equal(decl.value.includes("--ds-accent"), false, rule.selector + " usa acento");
   });
@@ -167,6 +167,41 @@ assert.equal(
 assert.equal(catalog.pieceSummary(["Eliminar", "Pequeño", "Foco"], true), "Muestra: Eliminar, Pequeño, Foco.");
 assert.equal(catalog.pieceSummary(["Principal", "Normal", "Reposo"], false), "");
 assert.equal(catalog.pieceSummary(["", "Pequeño"], true), "Muestra: Pequeño.");
+assert.equal(catalog.pieceIsCustom({ variant: "destructive", size: "sm", state: "focus" }, botonDefaults), true);
+assert.equal(catalog.pieceIsCustom({ variant: "primary", size: "", state: "" }, botonDefaults), false);
+assert.equal(catalog.pieceIsCustom({ variant: "primary" }, botonDefaults), false);
+assert.equal(catalog.pieceIsCustom(null, { variant: "", size: "", state: "" }), false);
+assert.equal(catalog.pieceIsCustom(null, botonDefaults), true);
+assert.equal(catalog.formatPieceHtml(""), "");
+assert.equal(catalog.formatPieceHtml("  <button type=\"button\" class=\"ds-button\">Guardar</button>  "), "<button type=\"button\" class=\"ds-button\">Guardar</button>");
+assert.equal(
+  catalog.formatPieceHtml(catalog.pieceHtml("campo", "textarea", "", "error")),
+  [
+    "<label class=\"ds-field\">",
+    "  <span>Nota</span>",
+    "  <textarea class=\"ds-textarea\" aria-invalid=\"true\">Una línea de contexto.</textarea>",
+    "</label>",
+  ].join("\n"),
+);
+assert.equal(
+  catalog.formatPieceHtml(catalog.pieceHtml("campo", "input", "", "")),
+  [
+    "<label class=\"ds-field\">",
+    "  <span>Origen</span>",
+    "  <input class=\"ds-input\" type=\"text\">",
+    "</label>",
+  ].join("\n"),
+);
+assert.equal(
+  catalog.formatPieceHtml("<div class=\"ds-tabs\"><div role=\"tablist\"><button type=\"button\">Lista</button></div></div>"),
+  [
+    "<div class=\"ds-tabs\">",
+    "  <div role=\"tablist\">",
+    "    <button type=\"button\">Lista</button>",
+    "  </div>",
+    "</div>",
+  ].join("\n"),
+);
 
 for (const file of ["index.html", "fundamentos.html", "componentes.html", "uso.html"]) {
   assert.match(read(file), /id="abrir-busqueda"[^>]*aria-keyshortcuts="Control\+K"/);
@@ -209,7 +244,7 @@ for (const [id, needle] of [
 }
 assert.equal(catalog.pieceHtml("ausente"), "");
 
-const exported = ["resolvedTheme", "passLabel", "classList", "attr", "pieceHtml", "sliderState", "tokenCopyText", "rowMatches", "searchResults", "highlight", "nextIndex", "activeSectionId", "pageName", "linkTargets", "samePageId", "copyFace", "copyName", "collapseRail", "pieceSearch", "pieceFromSearch", "pieceSummary"];
+const exported = ["resolvedTheme", "passLabel", "classList", "attr", "pieceHtml", "sliderState", "tokenCopyText", "rowMatches", "searchResults", "highlight", "nextIndex", "activeSectionId", "pageName", "linkTargets", "samePageId", "copyFace", "copyName", "collapseRail", "pieceSearch", "pieceFromSearch", "pieceSummary", "pieceIsCustom", "formatPieceHtml"];
 for (const name of exported) assert.equal(typeof catalog[name], "function", name);
 
-console.log("Comportamiento OK · color, piezas, búsqueda, filtros, tema, riel, aterrizaje, copia y muestra.");
+console.log("Comportamiento OK · color, piezas, búsqueda, filtros, tema, riel, aterrizaje, copia, muestra y ficha.");

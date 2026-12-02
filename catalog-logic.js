@@ -283,6 +283,33 @@ const VisualManualCatalog = (() => {
     return "Muestra: " + parts.join(", ") + ".";
   }
 
+  function pieceIsCustom(values, defaults) {
+    const current = values || {};
+    const base = defaults || {};
+    return ["variant", "size", "state"].some((key) => String(current[key] ?? "") !== String(base[key] ?? ""));
+  }
+
+  function formatPieceHtml(html) {
+    const source = String(html || "").trim();
+    if (!source) return "";
+    const tokens = source.split(/(?<=>)(?=<)/);
+    if (tokens.length < 2) return source;
+    const voids = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+    let depth = 0;
+    const lines = [];
+    for (const token of tokens) {
+      if (/^<\//.test(token)) depth = Math.max(0, depth - 1);
+      lines.push("  ".repeat(depth) + token);
+      const open = token.match(/^<([A-Za-z][\w-]*)\b([^>]*)>/);
+      if (!open || voids.test(open[1]) || /\/\s*$/.test(open[2])) continue;
+      const name = open[1];
+      const opens = token.match(new RegExp("<" + name + "\\b", "gi")) || [];
+      const closes = token.match(new RegExp("</" + name + ">", "gi")) || [];
+      depth += Math.max(0, opens.length - closes.length);
+    }
+    return lines.join("\n");
+  }
+
   return {
     resolvedTheme,
     passLabel,
@@ -305,6 +332,8 @@ const VisualManualCatalog = (() => {
     pieceSearch,
     pieceFromSearch,
     pieceSummary,
+    pieceIsCustom,
+    formatPieceHtml,
   };
 })();
 
