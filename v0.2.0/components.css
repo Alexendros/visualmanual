@@ -219,10 +219,15 @@
 
 .ds-slider {
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-space-1);
 }
 
 .ds-slider input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   height: 1.5rem;
   accent-color: var(--ds-foreground);
 }
