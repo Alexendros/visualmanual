@@ -1527,8 +1527,10 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
 
 .code-block pre.ds-code code {
   display: block;
-  width: max-content;
-  max-width: none;
+  width: auto;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .piece .code-block pre.ds-code {
@@ -1634,6 +1636,7 @@ h3:focus-within .anchor,
 
 .ds-scroll {
   min-width: 0;
+  overflow-x: auto;
 }
 
 .state-grid figcaption {
