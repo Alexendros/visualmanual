@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import color from "../color.js";
 import { themes } from "./tokens.mjs";
 import { groupOrder, ratios, roles } from "./token-roles.mjs";
+import { manifiesto, piezasDeToken, usoGuia } from "./uso-tokens.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name, root), "utf8");
@@ -76,6 +77,14 @@ function maturity(name) {
   return `<span class="ds-badge">estable</span>`;
 }
 
+function usadoPor(name) {
+  if (roles[name].group === "Acento") return "Capa opcional. Ninguna pieza la usa.";
+  const piezas = piezasDeToken(name);
+  if (piezas.length > 5) return `Usan ${piezas.length} de ${manifiesto.piezas.length} piezas.`;
+  if (piezas.length) return "Usan: " + piezas.join(", ") + ".";
+  return usoGuia.has(name) ? "Solo la guía. Sin pieza que lo use." : "Sin uso.";
+}
+
 function hexCell(name, light) {
   if (!(isColor(light) && opaque(light))) return "—";
   const lightHex = color.hex(resolve(themes.light, name));
@@ -111,7 +120,7 @@ function row(name) {
   return `          <tr data-token="${name}" data-role="${esc(papel)}" data-group="${esc(group)}">
             <td>${sample}</td>
             <td><code>${name}</code> ${maturity(name)} <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="${name}">Copiar</button></td>
-            <td class="prose">${esc(papel)}</td>
+            <td class="prose">${esc(papel)}<br><span class="usedby">${esc(usadoPor(name))}</span></td>
             <td class="prose">${relation(name)}</td>
             <td><code>${esc(light)}</code></td>
             <td><code>${esc(dark)}</code></td>
@@ -170,7 +179,9 @@ function replace(file, start, end, body) {
   return full.replace(pattern, start + "\n" + body + "\n" + end);
 }
 
-const nextHtml = replace("fundamentos.html", "<!-- tokens:start -->", "<!-- tokens:end -->", table);
+const options = groupOrder.map(group => `                <option>${group}</option>`).join("\n");
+const withTable = replace("fundamentos.html", "<!-- tokens:start -->", "<!-- tokens:end -->", table);
+const nextHtml = withTable.replace(/<!-- grupos:start -->[\s\S]*?<!-- grupos:end -->/, "<!-- grupos:start -->\n" + options + "\n                <!-- grupos:end -->");
 const nextCss = replace("docs.css", "/* chips:start */", "/* chips:end */", chips);
 const nextJs = replace("catalog.js", "/* tokens-index:start */", "/* tokens-index:end */", index);
 

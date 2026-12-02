@@ -11,6 +11,10 @@
   <meta property="og:image" content="https://visualmanual.alexendros.dev/og.png">
   <meta property="og:url" content="https://visualmanual.alexendros.dev/">
   <meta name="color-scheme" content="light dark">
+  <!-- tema-color:start -->
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
+  <!-- tema-color:end -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
     (function () {
@@ -113,6 +117,7 @@
   <p id="tema-aviso" class="ds-vh" aria-live="polite"></p>
   <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
   <div class="shell">
+    <!-- rail:start -->
     <nav class="rail" aria-label="Secciones">
       <details class="rail-menu">
         <summary>Secciones</summary>
@@ -128,19 +133,20 @@
         <a class="rail-sub" href="fundamentos.html#rejilla">Rejilla</a>
         <a class="rail-sub" href="fundamentos.html#movimiento">Movimiento</a>
         <a href="componentes.html">Componentes</a>
+        <a class="rail-sub" href="componentes.html#mapa">Mapa de piezas</a>
         <a class="rail-sub" href="componentes.html#boton">Botón</a>
         <a class="rail-sub" href="componentes.html#campo">Campo</a>
         <a class="rail-sub" href="componentes.html#eleccion">Elección</a>
         <a class="rail-sub" href="componentes.html#insignia">Insignia y aviso</a>
-        <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
-        <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
+        <a class="rail-sub" href="componentes.html#progreso">Progreso</a>
         <a class="rail-sub" href="componentes.html#vacio">Vacío</a>
+        <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
+        <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
-        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
         <a class="rail-sub" href="componentes.html#menu">Menú</a>
-        <a class="rail-sub" href="componentes.html#progreso">Progreso</a>
-        <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
+        <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
+        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
         <a href="uso.html">Uso</a>
         <a class="rail-sub" href="uso.html#patrones">Patrones</a>
         <a class="rail-sub" href="uso.html#formulario">Formulario</a>
@@ -154,6 +160,7 @@
         </div>
       </details>
     </nav>
+    <!-- rail:end -->
     <main class="column" id="contenido">
         <section id="empieza" class="chapter">
           <div class="hero hero--lead">
@@ -178,7 +185,7 @@
             <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/tokens.css" integrity="sha384-pJ6BOCLay6MsGPhgyVoFre2UYxbcssEQlfHrF01jlPjfsd77anC82bNdmTx+IbfC" crossorigin="anonymous"&gt;
 &lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/components.css" integrity="sha384-mAh+imvvBXcDlHQMEM4WS460CEAPJomTjJwIB1VlDgSbvsTcU7hyMbQ6wqW13Flv" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
             <div class="hero-meta">
-              <p id="cifras" data-tokens="71" data-piezas="13">Incluye 71 tokens, 13 piezas, 2 temas y el contraste WCAG 2.2 AA.</p>
+              <p id="cifras" data-tokens="71" data-piezas="13" data-clases="33">Incluye 71 tokens, 13 piezas con 33 clases, 2 temas y el contraste WCAG 2.2 AA.</p>
               <p>Para quien construye o retoca una interfaz y busca el token, la pieza y la regla.</p>
               <article class="ds-card specimen" aria-label="Ficha de ejemplo">
                 <header>
@@ -267,6 +274,18 @@
         </section>
     </main>
   </div>
+  <!-- pie:start -->
+  <footer class="site-foot">
+    <p><strong>VisualManual</strong> <a href="uso.html#v0-2-0">v0.2.0</a> · 2026-12-01 · Manual de diseño de la flota de Alexendros.</p>
+    <ul>
+      <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
+      <li><a href="uso.html#cambios">Cambios</a></li>
+      <li><a href="tokens.json" download>tokens.json</a></li>
+      <li><a href="https://github.com/Alexendros/visualmanual/security/policy">Seguridad</a></li>
+      <li><a href="https://github.com/Alexendros/visualmanual/blob/main/LICENSE">Licencia MIT</a> · <a href="fonts/OFL.txt">Geist, SIL OFL</a></li>
+    </ul>
+  </footer>
+  <!-- pie:end -->
   <dialog class="ds-dialog" id="busqueda" aria-labelledby="busqueda-titulo">
     <h2 id="busqueda-titulo">Buscar</h2>
     <label class="ds-field">

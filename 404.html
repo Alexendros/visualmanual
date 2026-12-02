@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · VisualManual</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var choice = localStorage.getItem("visualmanual-theme") || "system";
+        var dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.themeChoice = choice;
+      } catch (e) {
+        delete document.documentElement.dataset.theme;
+        document.documentElement.dataset.themeChoice = "system";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/components.css">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body>
+  <main class="column" id="contenido">
+    <header class="page-lead">
+      <h1>No existe esa página</h1>
+      <p class="lede">La dirección no lleva a ninguna página de VisualManual. Puede que la sección haya cambiado de sitio.</p>
+    </header>
+    <ul>
+      <li><a href="/index.html">Empieza</a></li>
+      <li><a href="/fundamentos.html">Fundamentos</a></li>
+      <li><a href="/componentes.html">Componentes</a></li>
+      <li><a href="/uso.html">Uso</a></li>
+    </ul>
+  </main>
+</body>
+</html>

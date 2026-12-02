@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "paginas": [
+    {
+      "href": "index.html",
+      "nombre": "Empieza",
+      "secciones": [
+        {
+          "id": "principios",
+          "nombre": "Principios"
+        }
+      ]
+    },
+    {
+      "href": "fundamentos.html",
+      "nombre": "Fundamentos",
+      "secciones": [
+        {
+          "id": "tokens",
+          "nombre": "Tokens"
+        },
+        {
+          "id": "color",
+          "nombre": "Color"
+        },
+        {
+          "id": "tipo",
+          "nombre": "Tipo"
+        },
+        {
+          "id": "medida",
+          "nombre": "Medida"
+        },
+        {
+          "id": "iconos",
+          "nombre": "Iconos"
+        },
+        {
+          "id": "rejilla",
+          "nombre": "Rejilla"
+        },
+        {
+          "id": "movimiento",
+          "nombre": "Movimiento"
+        }
+      ]
+    },
+    {
+      "href": "componentes.html",
+      "nombre": "Componentes",
+      "secciones": "piezas"
+    },
+    {
+      "href": "uso.html",
+      "nombre": "Uso",
+      "secciones": [
+        {
+          "id": "patrones",
+          "nombre": "Patrones"
+        },
+        {
+          "id": "formulario",
+          "nombre": "Formulario"
+        },
+        {
+          "id": "paginas",
+          "nombre": "Páginas"
+        },
+        {
+          "id": "conjunto",
+          "nombre": "En conjunto"
+        },
+        {
+          "id": "escribir",
+          "nombre": "Escribir"
+        },
+        {
+          "id": "aplicar",
+          "nombre": "Aplicar"
+        },
+        {
+          "id": "cambios",
+          "nombre": "Cambios"
+        },
+        {
+          "id": "accesibilidad",
+          "nombre": "Accesibilidad"
+        },
+        {
+          "id": "glosario",
+          "nombre": "Glosario"
+        }
+      ]
+    }
+  ],
+  "seguridad": {
+    "correo": "operaciones@alexendros.dev",
+    "caduca": "2027-06-01T00:00:00Z"
+  }
+}
