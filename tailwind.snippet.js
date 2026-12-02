@@ -1,4 +1,4 @@
-/** VisualManual 0.2.0. Generado desde tokens.css. No editar. */
+/** VisualManual 0.3.0. Generado desde tokens.css. No editar. */
 export const theme = {
   colors: {
     "background": "var(--ds-background)",

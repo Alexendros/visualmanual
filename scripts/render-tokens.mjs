@@ -70,15 +70,14 @@ function relation(name) {
   return `igual a <code>${best}</code>`;
 }
 
-function maturity(name) {
-  const estado = (roles[name] && roles[name].estado) || "estable";
+function maturity(estado) {
+  if (estado === "estable") return "";
   const badge = {
-    estable: "ds-badge",
     opcional: "ds-badge ds-badge--info",
     reservado: "ds-badge ds-badge--warning",
     obsoleto: "ds-badge ds-badge--warning",
   }[estado];
-  return `<span class="${badge}">${estado}</span>`;
+  return ` <span class="${badge}">${estado}</span>`;
 }
 
 function usadoPor(name) {
@@ -116,14 +115,13 @@ function ratioCell(name) {
 }
 
 function row(name) {
-  const { papel } = roles[name];
+  const { papel, group, estado } = roles[name];
   const light = themes.light[name];
   const dark = themes.dark[name];
   const sample = isColor(light) ? `<span class="chip chip-${chipName(name)}"></span>` : "—";
-  const group = roles[name].group;
   return `          <tr data-token="${name}" data-role="${esc(papel)}" data-group="${esc(group)}">
             <td>${sample}</td>
-            <td><code>${name}</code> ${maturity(name)} <button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="${name}">Copiar</button></td>
+            <td><div class="token-name"><span><code>${name}</code>${maturity(estado)}</span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="${name}">Copiar</button></div></td>
             <td class="prose">${esc(papel)}<br><span class="usedby">${esc(usadoPor(name))}</span></td>
             <td class="prose">${relation(name)}</td>
             <td><code>${esc(light)}</code></td>

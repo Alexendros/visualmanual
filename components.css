@@ -5,6 +5,15 @@
   line-height: var(--ds-leading-body);
 }
 
+body.ds-starter {
+  margin: 0;
+  padding: var(--ds-space-5);
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+  font-family: var(--ds-font-sans);
+  line-height: var(--ds-leading-body);
+}
+
 /* PIEZA: boton · Acciones · desde 0.1.0 · clases: button, spin */
 .ds-button {
   display: inline-flex;
@@ -144,6 +153,12 @@
   color: var(--ds-foreground);
 }
 
+.ds-select--sm {
+  min-height: var(--ds-control-height-sm);
+  padding: 0 var(--ds-space-2);
+  font-size: var(--ds-text-sm);
+}
+
 .ds-textarea {
   min-height: 6.5rem;
   padding: var(--ds-space-2) var(--ds-space-3);
@@ -152,7 +167,8 @@
 }
 
 .ds-input[aria-invalid="true"],
-.ds-textarea[aria-invalid="true"] {
+.ds-textarea[aria-invalid="true"],
+.ds-select[aria-invalid="true"] {
   border-color: var(--ds-danger);
 }
 
@@ -199,10 +215,11 @@
 .ds-switch input::before {
   content: "";
   position: absolute;
-  top: 1px;
-  left: 1px;
-  width: 1.15rem;
-  height: 1.15rem;
+  top: 50%;
+  left: 2px;
+  width: 1.125rem;
+  height: 1.125rem;
+  transform: translateY(-50%);
   border-radius: 50%;
   background: var(--ds-foreground);
 }
@@ -213,7 +230,7 @@
 }
 
 .ds-switch input:checked::before {
-  transform: translateX(1.2rem);
+  transform: translate(1.25rem, -50%);
   background: var(--ds-primary-foreground);
 }
 
@@ -282,7 +299,7 @@
 
 .ds-alert {
   max-width: var(--ds-measure);
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
   padding: var(--ds-space-4);
   background: var(--ds-card);
@@ -369,7 +386,7 @@
 /* PIEZA: vacio · Estado y avance · desde 0.1.0 · clases: empty, skeleton, code, kbd, icon, vh */
 .ds-empty {
   max-width: 28rem;
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
   padding: var(--ds-space-5);
 }
@@ -378,7 +395,7 @@
   display: block;
   height: 0.75rem;
   border-radius: var(--ds-radius-pill);
-  background: var(--ds-border);
+  background: var(--ds-wash);
 }
 
 .ds-skeleton + .ds-skeleton {
@@ -452,7 +469,7 @@ pre.ds-code {
   color: var(--ds-card-foreground);
   max-width: 24rem;
   background: var(--ds-card);
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
   box-shadow: var(--ds-shadow);
   padding: var(--ds-space-5);
@@ -472,8 +489,9 @@ pre.ds-code {
   border-collapse: separate;
   border-spacing: 0;
   font-variant-numeric: tabular-nums;
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
+  overflow: hidden;
 }
 
 .ds-table th,
@@ -512,10 +530,11 @@ pre.ds-code {
   display: flex;
   gap: var(--ds-space-1);
   border-bottom: 1px solid var(--ds-separator);
-  padding-bottom: var(--ds-space-2);
 }
 
 .ds-tabs [role="tab"] {
+  position: relative;
+  inset-block-end: -1px; /* Superpone el indicador al divisor del tablist. */
   min-height: var(--ds-control-height);
   padding: 0 var(--ds-space-3);
   border: 0;
@@ -537,7 +556,7 @@ pre.ds-code {
 /* PIEZA: revelar · Contenido · desde 0.2.0 · clases: details */
 .ds-details {
   max-width: var(--ds-measure);
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
   padding: 0 var(--ds-space-4);
   background: var(--ds-card);
@@ -576,17 +595,27 @@ pre.ds-code {
 }
 
 /* PIEZA: paginacion · Navegación · desde 0.2.0 · clases: pagination */
-.ds-pagination a {
+.ds-pagination a,
+.ds-pagination [aria-current="page"] {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: var(--ds-control-height);
   min-height: var(--ds-control-height);
   padding: 0 var(--ds-space-3);
-  border: 1px solid var(--ds-border);
+  border: 1px solid transparent;
   border-radius: var(--ds-radius);
+}
+
+.ds-pagination a {
+  border-color: var(--ds-border);
   background: var(--ds-background);
   text-decoration: none;
+}
+
+.ds-pagination [aria-current="page"] {
+  font-weight: var(--ds-weight-semibold);
 }
 
 .ds-pagination a[aria-current="page"] {
@@ -595,19 +624,9 @@ pre.ds-code {
   border-color: transparent;
 }
 
-.ds-pagination [aria-current="page"] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--ds-target-min);
-  min-height: var(--ds-target-min);
-  padding: 0 var(--ds-space-2);
-  font-weight: var(--ds-weight-semibold);
-}
-
 /* PIEZA: confirmar · Superposiciones · desde 0.1.0 · clases: dialog, sheet, toast */
 .ds-dialog {
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
   background: var(--ds-popover);
   color: var(--ds-popover-foreground);
@@ -669,7 +688,7 @@ pre.ds-code {
 .ds-popover {
   max-width: min(20rem, calc(100vw - 2rem));
   padding: var(--ds-space-4);
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
   background: var(--ds-popover);
   color: var(--ds-popover-foreground);
@@ -677,8 +696,12 @@ pre.ds-code {
 }
 
 /* Reglas globales de foco, contraste forzado y movimiento */
-:where(.ds-button, .ds-input, .ds-textarea, .ds-select, .ds-scroll, .ds-check input, .ds-radio input, .ds-switch input, .ds-slider input, .ds-toast button, .ds-tabs [tabindex]):focus-visible,
-:where(.ds-button, .ds-input, .ds-textarea, .ds-select, .ds-scroll, .ds-check input, .ds-radio input, .ds-switch input, .ds-slider input, .ds-toast button, .ds-tabs [tabindex]).is-focus {
+:where(
+  .ds-button, .ds-input, .ds-textarea, .ds-select, .ds-scroll,
+  .ds-check input, .ds-radio input, .ds-switch input, .ds-slider input,
+  .ds-toast button, .ds-tabs [tabindex]
+):is(:focus-visible, .is-focus),
+:where(.ds-tabs [role="tab"], .ds-details summary, .ds-breadcrumbs a, .ds-pagination a):focus-visible {
   outline: var(--ds-focus-width) solid var(--ds-ring);
   outline-offset: var(--ds-focus-offset);
 }
@@ -688,7 +711,12 @@ pre.ds-code {
 }
 
 .ds-switch input:disabled,
-.ds-input:disabled {
+.ds-input:disabled,
+.ds-textarea:disabled,
+.ds-select:disabled,
+.ds-check input:disabled,
+.ds-radio input:disabled,
+.ds-slider input:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -713,6 +741,12 @@ pre.ds-code {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .ds-switch input::before {
+    transition:
+      transform var(--ds-duration-fast) var(--ds-ease-out),
+      background-color var(--ds-duration-fast) var(--ds-ease-out);
+  }
+
   .ds-button,
   .ds-input,
   .ds-textarea,

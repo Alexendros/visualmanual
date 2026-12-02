@@ -387,7 +387,7 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 
 ## Layout
 
-The shell is a sticky header (4rem) with the name and the theme segment. From 960px the body is a grid: a sticky rail about 14rem wide, then one column capped at 64rem. Below 960px the section list is a native disclosure, and it is not sticky. Section spacing uses the upper steps of the shared scale. At 800px the column padding tightens and the state samples stack. From 1100px a component piece places the copy beside the live sample. Below 1100px the sample stays under the copy.
+The shell has a sticky header with the name and theme controls. From 960px the body is a grid: a sticky rail 15rem wide, then one column capped at 64rem. Below 960px the section list is a native disclosure below the header. The sticky offsets follow the measured header height and account for the collapsed section list on mobile. Section spacing uses the upper steps of the shared scale. At 800px the column padding tightens and the state samples stack. From 1100px a component piece places the copy beside the live sample. Below 1100px the sample stays under the copy.
 
 The pages are Empieza, Fundamentos, Componentes, and Uso. Empieza holds the opening specimen and Principios. Fundamentos holds Color, Tipo, and Medida. Componentes holds each piece with its states and its keys. There is no separate states section. Uso holds Patrones, Escribir, Aplicar, Accesibilidad, and Glosario. Color is one generated table. Prose stays within the measure. Specimens stay within the column.
 

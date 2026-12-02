@@ -1,8 +1,12 @@
 # Cambios
 
-## Sin publicar
+## 0.3.0 · 2 dic 2026
 
-Orden de la guía: una fuente por dato. Sin cambios de clases ni de tokens.
+Orden de la guía: una fuente por dato.
+
+- Escala de tipografía y espacio restaurada y corregido el violeta en el tema oscuro del sistema.
+- Cabecera y anclas adaptadas a su altura real. Paginación, pestañas, interruptor y estados de formulario ajustados.
+- Bordes estructurales más suaves, tabla de tokens simplificada, plantilla con base optativa y página 404 con navegación y tema.
 
 - Grupos de tokens por rol: Tipografía, Control, Movimiento, Elevación, Tinta. Los fondos suaves pasan a Estados y el foco queda en un solo grupo.
 - Mapa de piezas con familias, y fichas ordenadas por familia. El estado y los tokens de cada ficha salen de `piezas.json` y de `components.css`.

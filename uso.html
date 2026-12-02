@@ -84,19 +84,19 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v0-2-0">v0.2.0</a>
+    <a class="ds-badge" href="uso.html#v0-3-0">v0.3.0</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
         <span class="ds-vh">Acento</span>
-        <select id="acento" class="ds-select" aria-label="Acento">
+        <select id="acento" class="ds-select">
           <option value="">Ninguno</option>
           <option value="violet">Violeta</option>
         </select>
       </label>
       <label class="ds-field lens-field">
         <span class="ds-vh">Lente</span>
-        <select id="lente" class="ds-select ds-select--sm" aria-label="Lente">
+        <select id="lente" class="ds-select ds-select--sm">
           <option value="normal">Normal</option>
           <option value="protanopia">Protanopia</option>
           <option value="deuteranopia">Deuteranopia</option>
@@ -316,12 +316,12 @@
           <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
           <p>Estos dos archivos son el sistema. Enlázalos en este orden.</p>
           <div class="cluster">
-            <a class="ds-button" href="v0.2.0/tokens.css" download>Descargar tokens.css</a>
-            <a class="ds-button ds-button--outline" href="v0.2.0/components.css" download>Descargar components.css</a>
+            <a class="ds-button" href="v0.3.0/tokens.css" download>Descargar tokens.css</a>
+            <a class="ds-button ds-button--outline" href="v0.3.0/components.css" download>Descargar components.css</a>
           </div>
           <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/tokens.css" integrity="sha384-61gs2sl/jLxzpxge+n4DXUjEwt3c/X0W6brHl4x1jaovVo+o5lFSgOMfprcweXbS" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/components.css" integrity="sha384-8vevYpTESfBMTE6qxvN/KOkHG8cZflXILxDOmFNfu6KuF/t55o652F583aOKWprW" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/components.css" integrity="sha384-/WFivcEnRjbG4EMpM/hzQayOH2mAaL4D5PwCyxZ6F1NwvWznjGbj9pepZ39o+0pu" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p><a class="ds-button ds-button--outline" href="starter.html" download>Descargar starter.html</a></p>
           <p>La plantilla lleva las dos hojas, el script de tema y un botón con un campo. Ábrela junto a las hojas: las rutas son relativas.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;!DOCTYPE html&gt;
@@ -330,7 +330,7 @@
   &lt;link rel="stylesheet" href="tokens.css"&gt;
   &lt;link rel="stylesheet" href="components.css"&gt;
 &lt;/head&gt;
-&lt;body&gt;
+&lt;body class="ds-starter"&gt;
   &lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
@@ -363,16 +363,19 @@
             <tbody><tr><td>Popover</td><td>114</td><td>125</td><td>17</td></tr></tbody>
           </table>
           <h3>Madurez</h3>
-          <p>La versión actual es v0.2.0. La URL de una versión no cambia. Un renombre de token o de clase sube de versión.</p>
+          <p>La versión actual es v0.3.0. La URL de una versión no cambia. Un renombre de token o de clase sube de versión.</p>
           <p>Una pieza nueva entra cuando una pantalla de la flota la necesita, o cuando esta guía la usa. Si se retira, la página nombra la sustituta antes de quitar la clase. El registro está en <a href="#cambios">Cambios</a>.</p>
           <p class="next"><a href="#escribir">Anterior: Escribir</a> · <a href="#cambios">Siguiente: Cambios</a></p>
         </section>
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
           <!-- cambios:start -->
-          <h3 id="sin-publicar">Sin publicar</h3>
-          <p>Orden de la guía: una fuente por dato. Sin cambios de clases ni de tokens.</p>
+          <h3 id="v0-3-0">0.3.0 · 2 dic 2026</h3>
+          <p>Orden de la guía: una fuente por dato.</p>
           <ul>
+            <li>Escala de tipografía y espacio restaurada y corregido el violeta en el tema oscuro del sistema.</li>
+            <li>Cabecera y anclas adaptadas a su altura real. Paginación, pestañas, interruptor y estados de formulario ajustados.</li>
+            <li>Bordes estructurales más suaves, tabla de tokens simplificada, plantilla con base optativa y página 404 con navegación y tema.</li>
             <li>Grupos de tokens por rol: Tipografía, Control, Movimiento, Elevación, Tinta. Los fondos suaves pasan a Estados y el foco queda en un solo grupo.</li>
             <li>Mapa de piezas con familias, y fichas ordenadas por familia. El estado y los tokens de cada ficha salen de <code>piezas.json</code> y de <code>components.css</code>.</li>
             <li>Navegación y enlaces Anterior/Siguiente generados. Se completa la cadena en Término del glosario, Menú y Progreso.</li>
@@ -448,7 +451,7 @@
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v0-2-0">v0.2.0</a> · 2026-12-01 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v0-3-0">v0.3.0</a> · 2026-12-02 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>
