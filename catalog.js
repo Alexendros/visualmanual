@@ -280,8 +280,14 @@
     { title: "--ds-text-sm", href: "fundamentos.html#tokens", kind: "Texto secundario" },
     { title: "--ds-text-base", href: "fundamentos.html#tokens", kind: "Cuerpo" },
     { title: "--ds-text-md", href: "fundamentos.html#tokens", kind: "Título de bloque" },
+    { title: "--ds-text-lg", href: "fundamentos.html#tokens", kind: "Subtítulo" },
+    { title: "--ds-text-xl", href: "fundamentos.html#tokens", kind: "Título de sección" },
+    { title: "--ds-text-2xl", href: "fundamentos.html#tokens", kind: "Escalón de la muestra tipográfica" },
+    { title: "--ds-text-3xl", href: "fundamentos.html#tokens", kind: "Título de página" },
     { title: "--ds-leading-body", href: "fundamentos.html#tokens", kind: "Interlineado de cuerpo" },
+    { title: "--ds-leading-heading", href: "fundamentos.html#tokens", kind: "Interlineado de títulos" },
     { title: "--ds-leading-mono", href: "fundamentos.html#tokens", kind: "Interlineado mono" },
+    { title: "--ds-weight-regular", href: "fundamentos.html#tokens", kind: "Peso 400" },
     { title: "--ds-weight-medium", href: "fundamentos.html#tokens", kind: "Peso 500" },
     { title: "--ds-weight-semibold", href: "fundamentos.html#tokens", kind: "Peso 600" },
     { title: "--ds-space-1", href: "fundamentos.html#tokens", kind: "0,25 rem" },
@@ -289,6 +295,9 @@
     { title: "--ds-space-3", href: "fundamentos.html#tokens", kind: "0,75 rem" },
     { title: "--ds-space-4", href: "fundamentos.html#tokens", kind: "1 rem" },
     { title: "--ds-space-5", href: "fundamentos.html#tokens", kind: "1,5 rem" },
+    { title: "--ds-space-6", href: "fundamentos.html#tokens", kind: "2 rem" },
+    { title: "--ds-space-8", href: "fundamentos.html#tokens", kind: "3 rem" },
+    { title: "--ds-space-10", href: "fundamentos.html#tokens", kind: "4,5 rem" },
     { title: "--ds-radius", href: "fundamentos.html#tokens", kind: "Canto de 8 px" },
     { title: "--ds-radius-sm", href: "fundamentos.html#tokens", kind: "Canto de 6 px" },
     { title: "--ds-radius-pill", href: "fundamentos.html#tokens", kind: "Píldora" },
@@ -897,6 +906,20 @@
       markSection();
     });
   }
+  const header = document.querySelector(".docs-header");
+  if (header && typeof ResizeObserver !== "undefined") {
+    let headerHeight = 0;
+    const syncHeaderHeight = () => {
+      const height = Math.ceil(header.getBoundingClientRect().height);
+      if (height === headerHeight) return;
+      headerHeight = height;
+      root.style.setProperty("--docs-header-height", `${height}px`);
+      scheduleMark(true);
+    };
+    syncHeaderHeight();
+    new ResizeObserver(syncHeaderHeight).observe(header);
+  }
+
   document.addEventListener("scroll", () => scheduleMark(false), { passive: true, capture: true });
   window.addEventListener("hashchange", () => {
     scheduleMark(false);

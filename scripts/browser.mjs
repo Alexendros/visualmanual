@@ -8,11 +8,13 @@ import AxeBuilder from "@axe-core/playwright";
 import { serve } from "./serve.mjs";
 
 const fixture = await mkdtemp(join(tmpdir(), "visualmanual-"));
+const version = "v" + (await readFile("VERSION", "utf8")).trim();
 const pages = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
-for (const file of [...pages, "tokens.css", "components.css", "docs.css", "color.js", "catalog-logic.js", "catalog.js", "favicon.svg", "vercel.json"]) {
+for (const file of [...pages, "404.html", "tokens.json", "tokens.css", "components.css", "docs.css", "color.js", "catalog-logic.js", "catalog.js", "favicon.svg", "vercel.json"]) {
   await copyFile(file, join(fixture, file));
 }
 await cp("fonts", join(fixture, "fonts"), { recursive: true });
+await cp(version, join(fixture, version), { recursive: true });
 const componentes = await readFile("componentes.html", "utf8");
 const fundamentos = await readFile("fundamentos.html", "utf8");
 const duplicate = `<div class="ds-tabs"><div role="tablist" aria-label="Otra vista">
@@ -27,6 +29,30 @@ await writeFile(join(fixture, "control.html"), consumer);
 const tokenCSS = await readFile("tokens.css", "utf8");
 await writeFile(join(fixture, "reserva.css"), tokenCSS.replaceAll("@supports not (color: oklch(0 0 0))", "@media all"));
 await writeFile(join(fixture, "reserva.html"), fundamentos.replace('href="tokens.css"', 'href="reserva.css"'));
+const violet = name => `<!doctype html><html lang="es" data-accent="violet">
+<meta charset="utf-8"><title>Acento violeta</title><link rel="stylesheet" href="${name}.css">
+<body>Acento violeta</body></html>`;
+for (const name of ["tokens", "reserva"]) {
+  await writeFile(join(fixture, `acento-${name}.html`), violet(name));
+}
+await writeFile(join(fixture, "controles.html"), `<!doctype html><html lang="es">
+<meta charset="utf-8"><title>Controles</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<body>
+  ${duplicate}
+  <nav class="ds-pagination" aria-label="Páginas"><a href="#uno">1</a><a href="#dos" aria-current="page">2</a><span aria-current="page">3</span></nav>
+  <nav class="ds-breadcrumbs" aria-label="Ruta"><a href="/">Inicio</a></nav>
+  <details class="ds-details"><summary>Detalles</summary></details>
+  <label class="ds-switch"><input type="checkbox">Interruptor</label>
+  <input class="ds-input" aria-label="Entrada" disabled>
+  <textarea class="ds-textarea" aria-label="Texto" disabled></textarea>
+  <select class="ds-select" aria-label="Selección" disabled><option>Opción</option></select>
+  <select class="ds-select ds-select--sm" aria-label="Selección compacta" aria-invalid="true"><option>Opción</option></select>
+  <label class="ds-check"><input type="checkbox" disabled>Casilla</label>
+  <label class="ds-radio"><input type="radio" disabled>Radio</label>
+  <label class="ds-switch"><input type="checkbox" disabled>Interruptor deshabilitado</label>
+  <label class="ds-slider"><input type="range" disabled>Rango</label>
+</body></html>`);
 const site = await serve(fixture);
 const browser = await chromium.launch();
 const errors = [];
@@ -61,6 +87,107 @@ const controlSpread = () => page.evaluate(() => {
   });
   return { heights, spread: Math.max(...heights) - Math.min(...heights) };
 });
+async function checkAutomaticViolet() {
+  for (const name of ["tokens", "reserva"]) {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto(site.url + `/acento-${name}.html`);
+    const palette = () => page.locator("html").evaluate(el => {
+      const css = getComputedStyle(el);
+      return ["--ds-accent", "--ds-accent-foreground", "--ds-accent-soft"].map(token => css.getPropertyValue(token).trim());
+    });
+    const automatic = await palette();
+    assert.match(automatic[0], name === "reserva" ? /^#[0-9a-f]{6}$/ : /^oklch/);
+    await page.locator("html").evaluate(el => el.dataset.theme = "dark");
+    assert.deepEqual(await palette(), automatic, "El violeta automático difiere del oscuro explícito");
+    await page.locator("html").evaluate(el => el.dataset.theme = "light");
+    const light = await palette();
+    assert.notDeepEqual(light, automatic);
+    await page.locator("html").evaluate(el => delete el.dataset.theme);
+    await page.emulateMedia({ colorScheme: "light" });
+    assert.deepEqual(await palette(), light, "El violeta automático difiere del claro explícito");
+  }
+}
+
+async function checkIsolatedControls() {
+  await page.goto(site.url + "/controles.html");
+  const sizes = await page.locator(".ds-pagination > *").evaluateAll(items =>
+    items.map(el => [el.getBoundingClientRect().width, el.getBoundingClientRect().height]));
+  assert(sizes.every(size => size[0] === sizes[0][0] && size[1] === sizes[0][1] && size[1] >= 36));
+  for (const selector of ['[role="tab"]', '.ds-pagination a', '.ds-breadcrumbs a', '.ds-details summary']) {
+    await press("Tab");
+    assert(await page.locator(selector).evaluateAll(items => items.some(el => {
+      const style = getComputedStyle(el);
+      return el.matches(":focus-visible") && style.outlineStyle === "solid" && style.outlineWidth === "2px";
+    })), "Falta foco visible por teclado en " + selector);
+    if (selector === ".ds-pagination a") await press("Tab");
+  }
+  assert(await page.locator('[aria-selected="true"]').evaluate(el =>
+    Math.abs(el.getBoundingClientRect().bottom - el.parentElement.getBoundingClientRect().bottom) <= 1));
+  const disabledControls = page.locator("input:disabled, textarea:disabled, select:disabled");
+  const disabledStyles = await disabledControls.evaluateAll(nodes => nodes.map(el => {
+    const { opacity, cursor } = getComputedStyle(el);
+    return { opacity, cursor };
+  }));
+  assert.equal(disabledStyles.length, 7);
+  for (const style of disabledStyles) {
+    assert.deepEqual(style, { opacity: "0.55", cursor: "not-allowed" }, "Estilo de control deshabilitado");
+  }
+  assert(await page.locator(".ds-select--sm").evaluate(el => {
+    const css = getComputedStyle(el);
+    const probe = document.createElement("span");
+    probe.style.color = "var(--ds-danger)";
+    el.after(probe);
+    return css.minHeight === "32px" && css.borderTopColor === getComputedStyle(probe).color;
+  }));
+  const thumb = () => page.locator(".ds-switch input").first().evaluate(el => {
+    const css = getComputedStyle(el, "::before");
+    const movement = new DOMMatrixReadOnly(css.transform);
+    return { top: css.top, halfHeight: parseFloat(css.height) / 2, x: movement.e, y: movement.f, transition: css.transitionProperty };
+  });
+  const off = await thumb();
+  await page.getByRole("checkbox", { name: "Interruptor", exact: true }).check();
+  const on = await thumb();
+  assert.equal(off.y, -off.halfHeight);
+  assert.equal(on.y, off.y);
+  assert.equal(parseFloat(on.top), parseFloat(off.top));
+  assert(on.x > off.x && !on.transition.includes("transform"));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.match((await thumb()).transition, /transform/);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await assertClean();
+}
+
+async function checkVersionedStarter() {
+  for (const colorScheme of ["dark", "light"]) {
+    await page.emulateMedia({ colorScheme });
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(site.url + `/${version}/starter.html`);
+    assert.equal(await page.locator("html").getAttribute("data-theme"), colorScheme);
+    assert(await page.locator("body").evaluate(el => {
+      const style = getComputedStyle(el);
+      const canvas = document.createElement("span");
+      canvas.style.backgroundColor = "var(--ds-background)";
+      el.append(canvas);
+      return style.fontFamily.startsWith("Geist") && style.margin === "0px" &&
+        style.padding === "24px" && style.backgroundColor === getComputedStyle(canvas).backgroundColor;
+    }));
+    await axeClean();
+  }
+}
+
+async function checkNested404() {
+  const missing = await page.goto(site.url + "/ruta/anidada/inexistente.html");
+  assert.equal(missing.status(), 404);
+  assert(await page.getByRole("heading", { name: "No existe esa página" }).isVisible());
+  await page.getByRole("button", { name: "Oscuro" }).click();
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  assert.equal(await page.locator(".site-foot a[download]").getAttribute("href"), "/tokens.json");
+  await axeClean();
+  await page.getByRole("link", { name: "VisualManual", exact: true }).click();
+  assert.equal(page.url(), site.url + "/");
+  await page.evaluate(() => localStorage.clear());
+}
+
 try {
   for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
@@ -200,11 +327,20 @@ try {
   assert.notDeepEqual(styled[4], plain[4]);
   await assertClean();
 
+  await checkAutomaticViolet();
+  await checkIsolatedControls();
+  await checkVersionedStarter();
+  await checkNested404();
+
   await page.goto(site.url + "/");
   assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), "VisualManual");
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://visualmanual.alexendros.dev/");
   assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), "favicon.svg");
   assert.equal(await page.locator("#abrir-busqueda").getAttribute("aria-keyshortcuts"), "Control+K");
+  for (const name of ["Acento", "Lente"]) {
+    assert(await page.getByRole("combobox", { name, exact: true }).isVisible());
+    assert.equal(await page.getByRole("combobox", { name, exact: true }).getAttribute("aria-label"), null);
+  }
   await page.locator(".code-block button").first().focus();
   await press("Enter");
   await page.waitForFunction(() => document.querySelector("#aviso-breve")?.textContent === "Copiado");
@@ -250,6 +386,14 @@ try {
     await page.goto(site.url + path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     assert.equal(overflow, false, "Reflow 320 px con desborde en " + path);
+    if (path === "/componentes.html") {
+      const scroll = page.locator(".ds-scroll").filter({ has: page.locator(".heat") });
+      assert(await scroll.evaluate(el => {
+        if (el.scrollWidth <= el.clientWidth) return false;
+        el.scrollLeft = el.scrollWidth;
+        return el.scrollLeft > 0;
+      }), "La tabla de piezas no se puede desplazar dentro de su contenedor");
+    }
   }
 
   await page.setViewportSize({ width: 1100, height: 800 });
@@ -336,6 +480,8 @@ try {
   assert.equal(await page.locator("#tokens-vacios").isVisible(), true);
   await page.locator("#filtro-tokens").fill("");
   assert.equal(await page.locator("#tokens-vacios").isHidden(), true);
+  assert.equal(await page.locator('[data-token="--ds-border"] .token-name .ds-badge').count(), 0);
+  assert.equal(await page.locator('[data-token="--ds-accent"] .token-name .ds-badge').textContent(), "opcional");
   await page.locator("#copiar-formato").selectOption("tailwind");
   await page.locator('[data-copy-token="--ds-border"]').click();
   await page.waitForFunction(() => document.querySelector("#aviso-breve")?.textContent === "Copiado");
@@ -620,8 +766,13 @@ try {
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("#patron-borrar").evaluate((el) => el.open), false);
 
-  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(site.url + "/");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.waitForFunction(() => {
+    const header = document.querySelector(".docs-header");
+    return Math.ceil(header.getBoundingClientRect().height) + "px" ===
+      document.documentElement.style.getPropertyValue("--docs-header-height");
+  });
   const mobileHeader = await page.locator(".docs-header").evaluate((el) => el.getBoundingClientRect().height);
   const mobileVar = await cssPx("--docs-header-height");
   assert(Math.abs(mobileHeader - mobileVar) <= 2, "Alto del encabezado móvil " + mobileHeader + " ≠ " + mobileVar);
@@ -642,6 +793,8 @@ try {
     return { id: el.closest("section")?.id || "", top: el.getBoundingClientRect().top };
   });
   assert.equal(principios.id, "principios");
+  const railTop = await page.locator(".rail").evaluate(el => el.getBoundingClientRect().top);
+  assert(Math.abs(railTop - mobileHeader) <= 2, "El riel móvil no queda bajo la cabecera");
   const principiosSticky = await cssPx("--docs-sticky-top");
   assert(principios.top + 1 >= principiosSticky - 1, "Principios queda bajo el cromo móvil: " + principios.top);
 

@@ -7,7 +7,7 @@ import postcss from "postcss";
 import parseSelectors from "postcss-selector-parser";
 import { themes } from "./tokens.mjs";
 import { pairs } from "./pairs.mjs";
-import { manifiesto, piezasDeToken } from "./uso-tokens.mjs";
+import { manifiesto, piezasDeToken, usoGuia } from "./uso-tokens.mjs";
 import { roles } from "./token-roles.mjs";
 
 const read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
@@ -29,6 +29,7 @@ for (const name of pages) {
   for (const href of pages) assert(page.includes(`href="${href}"`), name + " sin enlace a " + href);
 }
 assertThemeScript("starter.html");
+assertThemeScript("404.html");
 assert.match(csp, /(?:^|;)\s*style-src 'self'\s*(?:;|$)/);
 const documented = new Set(html.match(/--ds-[\w-]+/g));
 const defined = new Set(read("tokens.css").match(/--ds-[\w-]+/g));
@@ -167,6 +168,12 @@ assert.equal(Number(cifras[1]), defined.size, "La cifra de tokens no coincide");
 assert.equal(Number(cifras[2]), piezas.length, "La cifra de piezas no coincide");
 assert(read("index.html").includes(`Incluye ${cifras[1]} tokens, ${cifras[2]} piezas`), "El texto de cifras no coincide");
 
+const version = read("VERSION").trim();
+const versionPath = `/v${version}/`;
+const stylesheetNames = ["tokens.css", "components.css"];
+const sri = JSON.parse(read(`v${version}/sri.json`));
+assert.deepEqual(Object.keys(sri).sort(), [...stylesheetNames].sort(), "SRI de las hojas incompleto");
+const fontNames = readdirSync(new URL("../fonts", import.meta.url)).filter(name => name.endsWith(".woff2"));
 const site = await serve(fileURLToPath(new URL("..", import.meta.url)));
 try {
   const paths = [
@@ -176,12 +183,14 @@ try {
     "/v0.2.0/tokens.css",
     "/v0.2.0/components.css",
     "/v0.2.0/starter.html",
+    ...[...stylesheetNames, "starter.html", "sri.json"].map(file => versionPath + file),
     "/starter.html",
     "/lista-comprobacion.md",
     "/tokens.json",
     "/tailwind.snippet.js",
     "/og.png",
-    ...readdirSync(new URL("../fonts", import.meta.url)).filter(name => name.endsWith(".woff2")).map(name => "/v0.2.0/fonts/" + name),
+    ...fontNames.map(name => "/v0.2.0/fonts/" + name),
+    ...fontNames.map(name => versionPath + "fonts/" + name),
   ];
   assert(read("components.css").includes(".ds-icon"), "Falta la clase pública .ds-icon");
   assert(html.includes("palabra + icono + color"), "Falta la regla palabra + icono + color");
@@ -191,13 +200,21 @@ try {
   for (const path of paths) {
     const response = await fetch(site.url + path);
     assert.equal(response.status, 200, path + " no responde 200");
-    await response.arrayBuffer();
+    const body = await response.arrayBuffer();
+    if (path.startsWith(versionPath)) {
+      assert.match(response.headers.get("cache-control"), /immutable/);
+      assert.equal(response.headers.get("access-control-allow-origin"), "*");
+      const file = path.slice(versionPath.length);
+      if (stylesheetNames.includes(file)) {
+        const hash = createHash("sha384").update(new Uint8Array(body)).digest("base64");
+        assert.equal(sri[file], "sha384-" + hash, path + " no coincide con su SRI");
+      }
+    }
   }
 } finally {
   await site.close();
 }
 
-const version = read("VERSION").trim();
 const manifest = JSON.parse(read("content/manifest.json"));
 assert.equal(manifest.version, version, "manifest.version difiere de VERSION");
 // Nav cubre todas las páginas del sitio.
@@ -210,9 +227,13 @@ const idsManifest = new Set(manifest.piezas.map(p => p.id));
 const idsHtml = new Set(piezas.map(([, id]) => id));
 assert.deepEqual([...idsManifest].sort(), [...idsHtml].sort(), "manifest.piezas difiere de componentes.html");
 
-// Ningún token "estable" queda huérfano (sin pieza que lo use).
+// Cada token estable tiene uso en su ámbito documentado.
 for (const [name, rol] of Object.entries(roles)) {
   if (rol.estado !== "estable") continue;
+  if (rol.alcance === "guía") {
+    assert(usoGuia.has(name), "Token de guía huérfano: " + name);
+    continue;
+  }
   const usadas = piezasDeToken(name);
   assert(usadas.length > 0, "Token estable huérfano: " + name + " (no lo usa ninguna pieza)");
 }

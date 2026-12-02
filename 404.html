@@ -27,6 +27,16 @@
   <link rel="stylesheet" href="/docs.css">
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="docs-header docs-header--error">
+    <a class="mark" href="/">VisualManual</a>
+    <div class="segment" role="group" aria-label="Tema">
+      <button type="button" data-choice="light" aria-pressed="false">Claro</button>
+      <button type="button" data-choice="dark" aria-pressed="false">Oscuro</button>
+      <button type="button" data-choice="system" aria-pressed="false">Sistema</button>
+    </div>
+  </header>
+  <p id="tema-aviso" class="ds-vh" aria-live="polite"></p>
   <main class="column" id="contenido">
     <header class="page-lead">
       <h1>No existe esa página</h1>
@@ -39,5 +49,18 @@
       <li><a href="/uso.html">Uso</a></li>
     </ul>
   </main>
+  <footer class="site-foot">
+    <p><strong>VisualManual</strong> <a href="/uso.html#v0-3-0">v0.3.0</a> · 2026-12-02 · Manual de diseño de la flota de Alexendros.</p>
+    <ul>
+      <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
+      <li><a href="/uso.html#cambios">Cambios</a></li>
+      <li><a href="/tokens.json" download>tokens.json</a></li>
+      <li><a href="https://github.com/Alexendros/visualmanual/security/policy">Seguridad</a></li>
+      <li><a href="https://github.com/Alexendros/visualmanual/blob/main/LICENSE">Licencia MIT</a> · <a href="/fonts/OFL.txt">Geist, SIL OFL</a></li>
+    </ul>
+  </footer>
+  <script src="/color.js"></script>
+  <script src="/catalog-logic.js"></script>
+  <script src="/catalog.js"></script>
 </body>
 </html>

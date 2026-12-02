@@ -7,13 +7,13 @@ Manual de diseño de la flota de Alexendros. Sitio estático multipágina (Empie
 Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un renombre de token o de clase sube de versión):
 
 ```html
-<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/tokens.css" integrity="sha384-61gs2sl/jLxzpxge+n4DXUjEwt3c/X0W6brHl4x1jaovVo+o5lFSgOMfprcweXbS" crossorigin="anonymous">
-<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/components.css" integrity="sha384-y7BKTK5mcNpKSJhZ5wtLftAW+sYUDKvI9JjsUkNu0vcQ2FAl1UL58wae/4YL2bxl" crossorigin="anonymous">
+<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous">
+<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/components.css" integrity="sha384-/WFivcEnRjbG4EMpM/hzQayOH2mAaL4D5PwCyxZ6F1NwvWznjGbj9pepZ39o+0pu" crossorigin="anonymous">
 ```
 
-O copia `v0.2.0/tokens.css`, `v0.2.0/components.css` y `v0.2.0/fonts/` con su licencia (Geist y Geist Mono: SIL OFL en `fonts/OFL.txt`; el resto del repositorio: MIT). `starter.html` es la página mínima de consumo.
+O copia `v0.3.0/tokens.css`, `v0.3.0/components.css` y `v0.3.0/fonts/` con su licencia (Geist y Geist Mono: SIL OFL en `fonts/OFL.txt`; el resto del repositorio: MIT). `starter.html` muestra la base de página optativa con `body.ds-starter`.
 
-Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `v0.2.0`; la versión previa sigue inmutable.
+Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `v0.3.0`; las versiones previas siguen inmutables.
 
 ## Estructura del repositorio
 

@@ -57,14 +57,14 @@ function entradaHtml(entrada) {
 const rgb = tema => color.hex(themes[tema]["--ds-background"]);
 const themeColor = `<meta name="theme-color" content="${rgb("light")}" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="${rgb("dark")}" media="(prefers-color-scheme: dark)">`;
-const pie = `<footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#${entradas.find(e => e.version === version).id}">v${version}</a> · ${fechaVigente} · Manual de diseño de la flota de Alexendros.</p>
+const pie = (prefijo = "") => `<footer class="site-foot">
+    <p><strong>VisualManual</strong> <a href="${prefijo}uso.html#${entradas.find(e => e.version === version).id}">v${version}</a> · ${fechaVigente} · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="${repo}">Repositorio</a></li>
-      <li><a href="uso.html#cambios">Cambios</a></li>
-      <li><a href="tokens.json" download>tokens.json</a></li>
+      <li><a href="${prefijo}uso.html#cambios">Cambios</a></li>
+      <li><a href="${prefijo}tokens.json" download>tokens.json</a></li>
       <li><a href="${repo}/security/policy">Seguridad</a></li>
-      <li><a href="${repo}/blob/main/LICENSE">Licencia MIT</a> · <a href="fonts/OFL.txt">Geist, SIL OFL</a></li>
+      <li><a href="${repo}/blob/main/LICENSE">Licencia MIT</a> · <a href="${prefijo}fonts/OFL.txt">Geist, SIL OFL</a></li>
     </ul>
   </footer>`;
 
@@ -79,7 +79,7 @@ const archivos = {};
 for (const pagina of sitio.paginas) {
   let html = read(pagina.href);
   html = sustituir(html, "<!-- tema-color:start -->", "<!-- tema-color:end -->", themeColor);
-  html = sustituir(html, "<!-- pie:start -->", "<!-- pie:end -->", pie);
+  html = sustituir(html, "<!-- pie:start -->", "<!-- pie:end -->", pie());
   html = html.replace(/(<a class="ds-badge" href="uso\.html#)v[\d-]+(">)v[\d.]+(<\/a>)/, `$1v${version.replaceAll(".", "-")}$2v${version}$3`);
   if (pagina.href === "uso.html") {
     html = sustituir(html, "<!-- cambios:start -->", "<!-- cambios:end -->", entradas.map(entradaHtml).join("\n").trimStart(), "          ");
@@ -95,7 +95,17 @@ const caduca = sitio.seguridad.caduca;
 assert(/^\d{4}-\d{2}-\d{2}T00:00:00Z$/.test(caduca), "seguridad.caduca debe ser una fecha ISO UTC");
 archivos[".well-known/security.txt"] = `Contact: mailto:${sitio.seguridad.correo}\nContact: ${repo}/security/advisories/new\nExpires: ${caduca}\nPreferred-Languages: es, en\nCanonical: ${origen}/.well-known/security.txt\nPolicy: ${repo}/security/policy\n`;
 
-const script = read("index.html").match(/<script>[\s\S]*?<\/script>/)[0];
+const inicio = read("index.html");
+function fragmentoDeInicio(patron, nombre) {
+  const fragmento = inicio.match(patron);
+  assert(fragmento, `Falta ${nombre} en index.html`);
+  return fragmento[0];
+}
+const script = fragmentoDeInicio(/<script>[\s\S]*?<\/script>/, "el script de tema");
+const selectorTema = fragmentoDeInicio(/<div class="segment" role="group" aria-label="Tema">[\s\S]*?<\/div>/, "el selector de tema");
+const avisoTema = fragmentoDeInicio(/<p id="tema-aviso"[^>]*><\/p>/, "el anuncio de tema");
+const scriptsCatalogo = [...inicio.matchAll(/<script src="([^"]+)"><\/script>/g)]
+  .map(([, src]) => `  <script src="/${src}"></script>`).join("\n");
 archivos["404.html"] = `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -112,6 +122,12 @@ archivos["404.html"] = `<!DOCTYPE html>
   <link rel="stylesheet" href="/docs.css">
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="docs-header docs-header--error">
+    <a class="mark" href="/">VisualManual</a>
+    ${selectorTema.replace(/^ {2}/gm, "")}
+  </header>
+  ${avisoTema}
   <main class="column" id="contenido">
     <header class="page-lead">
       <h1>No existe esa página</h1>
@@ -121,6 +137,8 @@ archivos["404.html"] = `<!DOCTYPE html>
 ${sitio.paginas.map(p => `      <li><a href="/${p.href}">${p.nombre}</a></li>`).join("\n")}
     </ul>
   </main>
+  ${pie("/")}
+${scriptsCatalogo}
 </body>
 </html>
 `;

@@ -9,12 +9,12 @@ build:
 	$(MAKE) assets
 
 assets:
+	node scripts/assets.mjs --write
 	node scripts/render-tokens.mjs --write
 	node scripts/render-piezas.mjs --write
 	node scripts/render-sitio.mjs --write
 	node scripts/render-publicacion.mjs --write
 	node scripts/tokens-json.mjs --write
-	node scripts/assets.mjs --write
 
 contrast:
 	node scripts/contrast.mjs

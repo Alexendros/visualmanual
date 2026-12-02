@@ -15,12 +15,20 @@ export const groupOrder = [
 
 const row = (group, papel, estado = "estable") => ({ group, papel, estado });
 
+const guia = (group, papel) => ({ ...row(group, papel), alcance: "guía" });
+
 export const roles = {
   "--ds-font-sans": row("Tipografía", "Interfaz"),
   "--ds-font-mono": row("Tipografía", "Datos y código"),
   "--ds-text-sm": row("Tipografía", "Texto secundario"),
   "--ds-text-base": row("Tipografía", "Cuerpo"),
   "--ds-text-md": row("Tipografía", "Título de bloque"),
+  "--ds-text-lg": guia("Tipografía", "Subtítulo"),
+  "--ds-text-xl": guia("Tipografía", "Título de sección"),
+  "--ds-text-2xl": guia("Tipografía", "Escalón de la muestra tipográfica"),
+  "--ds-text-3xl": guia("Tipografía", "Título de página"),
+  "--ds-leading-heading": guia("Tipografía", "Interlineado de títulos"),
+  "--ds-weight-regular": guia("Tipografía", "Peso 400"),
   "--ds-leading-body": row("Tipografía", "Interlineado de cuerpo"),
   "--ds-leading-mono": row("Tipografía", "Interlineado mono"),
   "--ds-weight-medium": row("Tipografía", "Peso 500"),
@@ -31,6 +39,9 @@ export const roles = {
   "--ds-space-3": row("Espacio", "0,75 rem"),
   "--ds-space-4": row("Espacio", "1 rem"),
   "--ds-space-5": row("Espacio", "1,5 rem"),
+  "--ds-space-6": guia("Espacio", "2 rem"),
+  "--ds-space-8": guia("Espacio", "3 rem"),
+  "--ds-space-10": guia("Espacio", "4,5 rem"),
   "--ds-radius": row("Forma", "Canto de 8 px"),
   "--ds-radius-sm": row("Forma", "Canto de 6 px"),
   "--ds-radius-pill": row("Forma", "Píldora"),

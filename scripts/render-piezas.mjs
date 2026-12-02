@@ -27,7 +27,8 @@ for (const pieza of piezas) {
     assert(reclamadas.has(clase) || piezas.some(p => p.clases.includes(clase)), `${pieza.id} compone .ds-${clase}, que ninguna pieza declara`);
   }
 }
-const huerfanas = Object.keys(usoComponentes).filter(raiz => !piezas.some(p => p.clases.includes(raiz)));
+// La base optativa de página se documenta en starter.html y README.md.
+const huerfanas = Object.keys(usoComponentes).filter(raiz => raiz !== "starter" && !reclamadas.has(raiz));
 assert.deepEqual(huerfanas, [], "Clases .ds-* sin pieza en piezas.json: " + huerfanas.join(", "));
 
 // 2. Tokens de una ficha, agrupados por la taxonomía de token-roles.mjs.

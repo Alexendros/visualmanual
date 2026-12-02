@@ -29,14 +29,30 @@ function block(selector, props, hex) {
 }
 const indent = text => text.replace(/^./gm, "  $&");
 const system = values => "@media (prefers-color-scheme: dark) {\n" + indent(values) + "\n}";
+const systemRoot = ":root:not([data-theme])";
+const violet = '[data-accent="violet"]';
+const systemViolet = systemRoot + violet;
+const accentBlocks = hex => [
+  block(`[data-theme="light"]${violet},\n${systemViolet}`, accent.light, hex),
+  block(`[data-theme="dark"]${violet}`, accent.dark, hex),
+];
+const systemBlocks = hex => system([
+  block(systemRoot, dark, hex),
+  block(systemViolet, accent.dark, hex),
+].join("\n\n"));
 const fallback = [
   block(":root", { "--ds-scrim": shared["--ds-scrim"] }, true),
   block(':root, [data-theme="light"]', light, true),
   block('[data-theme="dark"]', dark, true),
-  system(block(":root:not([data-theme])", dark, true)),
+  ...accentBlocks(true),
+  systemBlocks(true),
 ].join("\n\n");
-const generated = source + "\n\n" + marker + "\n" + system(block(":root:not([data-theme])", dark, false)) +
-  "\n\n@supports not (color: oklch(0 0 0)) {\n" + indent(fallback) + "\n}\n";
+const generated = [
+  source,
+  marker + "\n" + accentBlocks(false).join("\n\n"),
+  systemBlocks(false),
+  "@supports not (color: oklch(0 0 0)) {\n" + indent(fallback) + "\n}\n",
+].join("\n\n");
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain && process.argv.includes("--write")) writeFileSync(file, generated);
 else if (isMain && full !== generated) throw Error("Reserva sRGB o tema del sistema desactualizado. Ejecuta make tokens.");

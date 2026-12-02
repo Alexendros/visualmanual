@@ -39,7 +39,9 @@ export async function serve(directory) {
       res.writeHead(cached ? 304 : 200, { ...headersFor(path), "Content-Type": type, "Last-Modified": stamp });
       res.end(cached ? undefined : data);
     } catch {
-      res.writeHead(404).end();
+      const fallback = await readFile(resolve(root, "404.html")).catch(() => undefined);
+      res.writeHead(404, { ...headersFor(path), "Content-Type": types[".html"] });
+      res.end(fallback);
     }
   });
   await new Promise((done, fail) => server.once("error", fail).listen(0, "127.0.0.1", done));
