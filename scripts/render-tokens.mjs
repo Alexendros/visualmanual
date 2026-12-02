@@ -71,10 +71,14 @@ function relation(name) {
 }
 
 function maturity(name) {
-  if (name === "--ds-text-xs") {
-    return `<span class="ds-badge ds-badge--warning">reservado</span>`;
-  }
-  return `<span class="ds-badge">estable</span>`;
+  const estado = (roles[name] && roles[name].estado) || "estable";
+  const badge = {
+    estable: "ds-badge",
+    opcional: "ds-badge ds-badge--info",
+    reservado: "ds-badge ds-badge--warning",
+    obsoleto: "ds-badge ds-badge--warning",
+  }[estado];
+  return `<span class="${badge}">${estado}</span>`;
 }
 
 function usadoPor(name) {

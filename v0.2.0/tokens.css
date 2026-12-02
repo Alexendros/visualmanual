@@ -19,18 +19,11 @@
 :root {
   --ds-font-sans: "Geist", system-ui, sans-serif;
   --ds-font-mono: "Geist Mono", ui-monospace, monospace;
-  --ds-text-xs: 0.64rem;
   --ds-text-sm: 0.8rem;
   --ds-text-base: 1rem;
   --ds-text-md: 1.25rem;
-  --ds-text-lg: 1.563rem;
-  --ds-text-xl: 1.953rem;
-  --ds-text-2xl: 2.441rem;
-  --ds-text-3xl: 3.052rem;
   --ds-leading-body: 1.5;
-  --ds-leading-heading: 1.25;
   --ds-leading-mono: 1.45;
-  --ds-weight-regular: 400;
   --ds-weight-medium: 500;
   --ds-weight-semibold: 600;
   --ds-space-1: 0.25rem;
@@ -38,9 +31,6 @@
   --ds-space-3: 0.75rem;
   --ds-space-4: 1rem;
   --ds-space-5: 1.5rem;
-  --ds-space-6: 2rem;
-  --ds-space-8: 3rem;
-  --ds-space-10: 4.5rem;
   --ds-radius: 0.5rem;
   --ds-radius-sm: 0.375rem;
   --ds-radius-pill: 999px;
@@ -73,7 +63,7 @@
   --ds-primary-foreground: oklch(0.985 0 0);
   --ds-secondary: oklch(0.967 0 0);
   --ds-secondary-foreground: oklch(0.141 0 0);
-  --ds-muted: oklch(0.967 0 0);
+  --ds-muted: var(--ds-secondary);
   --ds-muted-foreground: oklch(0.442 0 0);
   --ds-wash: oklch(0.94 0 0);
 
@@ -83,7 +73,7 @@
   --ds-border: oklch(0.552 0 0);
   --ds-input: var(--ds-border);
   --ds-separator: oklch(0.92 0 0);
-  --ds-ring: oklch(0.141 0 0);
+  --ds-ring: var(--ds-foreground);
   --ds-success: oklch(0.45 0.1 164);
   --ds-success-soft: oklch(0.96 0.02 164);
   --ds-warning: oklch(0.47 0.1 76);
@@ -108,7 +98,7 @@
   --ds-primary-foreground: oklch(0.141 0 0);
   --ds-secondary: oklch(0.274 0 0);
   --ds-secondary-foreground: oklch(0.985 0 0);
-  --ds-muted: oklch(0.274 0 0);
+  --ds-muted: var(--ds-secondary);
   --ds-muted-foreground: oklch(0.712 0 0);
   --ds-wash: oklch(0.32 0 0);
 
@@ -118,7 +108,7 @@
   --ds-border: oklch(0.712 0 0);
   --ds-input: var(--ds-border);
   --ds-separator: oklch(0.32 0 0);
-  --ds-ring: oklch(0.985 0 0);
+  --ds-ring: var(--ds-foreground);
   --ds-success: oklch(0.787 0.104 158);
   --ds-success-soft: oklch(0.28 0.04 158);
   --ds-warning: oklch(0.781 0.156 72);
@@ -182,7 +172,7 @@
     --ds-primary-foreground: oklch(0.141 0 0);
     --ds-secondary: oklch(0.274 0 0);
     --ds-secondary-foreground: oklch(0.985 0 0);
-    --ds-muted: oklch(0.274 0 0);
+    --ds-muted: var(--ds-secondary);
     --ds-muted-foreground: oklch(0.712 0 0);
     --ds-wash: oklch(0.32 0 0);
     --ds-destructive: oklch(0.577 0.215 27);
@@ -191,7 +181,7 @@
     --ds-border: oklch(0.712 0 0);
     --ds-input: var(--ds-border);
     --ds-separator: oklch(0.32 0 0);
-    --ds-ring: oklch(0.985 0 0);
+    --ds-ring: var(--ds-foreground);
     --ds-success: oklch(0.787 0.104 158);
     --ds-success-soft: oklch(0.28 0.04 158);
     --ds-warning: oklch(0.781 0.156 72);
@@ -222,7 +212,7 @@
     --ds-primary-foreground: #fafafa;
     --ds-secondary: #f4f4f4;
     --ds-secondary-foreground: #090909;
-    --ds-muted: #f4f4f4;
+    --ds-muted: var(--ds-secondary);
     --ds-muted-foreground: #535353;
     --ds-wash: #ebebeb;
     --ds-destructive: #dc2627;
@@ -231,7 +221,7 @@
     --ds-border: #727272;
     --ds-input: var(--ds-border);
     --ds-separator: #e4e4e4;
-    --ds-ring: #090909;
+    --ds-ring: var(--ds-foreground);
     --ds-success: #006646;
     --ds-success-soft: #e6f6ee;
     --ds-warning: #7a5200;
@@ -256,7 +246,7 @@
     --ds-primary-foreground: #090909;
     --ds-secondary: #272727;
     --ds-secondary-foreground: #fafafa;
-    --ds-muted: #272727;
+    --ds-muted: var(--ds-secondary);
     --ds-muted-foreground: #a2a2a2;
     --ds-wash: #333333;
     --ds-destructive: #dc2627;
@@ -265,7 +255,7 @@
     --ds-border: #a2a2a2;
     --ds-input: var(--ds-border);
     --ds-separator: #333333;
-    --ds-ring: #fafafa;
+    --ds-ring: var(--ds-foreground);
     --ds-success: #7dcea0;
     --ds-success-soft: #162f21;
     --ds-warning: #f4a52a;
@@ -291,7 +281,7 @@
       --ds-primary-foreground: #090909;
       --ds-secondary: #272727;
       --ds-secondary-foreground: #fafafa;
-      --ds-muted: #272727;
+      --ds-muted: var(--ds-secondary);
       --ds-muted-foreground: #a2a2a2;
       --ds-wash: #333333;
       --ds-destructive: #dc2627;
@@ -300,7 +290,7 @@
       --ds-border: #a2a2a2;
       --ds-input: var(--ds-border);
       --ds-separator: #333333;
-      --ds-ring: #fafafa;
+      --ds-ring: var(--ds-foreground);
       --ds-success: #7dcea0;
       --ds-success-soft: #162f21;
       --ds-warning: #f4a52a;

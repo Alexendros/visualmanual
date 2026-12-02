@@ -13,23 +13,16 @@ export const groupOrder = [
   "Bordes y foco",
 ];
 
-const row = (group, papel) => ({ group, papel });
+const row = (group, papel, estado = "estable") => ({ group, papel, estado });
 
 export const roles = {
   "--ds-font-sans": row("Tipografía", "Interfaz"),
   "--ds-font-mono": row("Tipografía", "Datos y código"),
-  "--ds-text-xs": row("Tipografía", "Reservado. Revisión 2027-05-30."),
   "--ds-text-sm": row("Tipografía", "Texto secundario"),
   "--ds-text-base": row("Tipografía", "Cuerpo"),
   "--ds-text-md": row("Tipografía", "Título de bloque"),
-  "--ds-text-lg": row("Tipografía", "Subtítulo"),
-  "--ds-text-xl": row("Tipografía", "Título de sección"),
-  "--ds-text-2xl": row("Tipografía", "Paso grande de la escala"),
-  "--ds-text-3xl": row("Tipografía", "Título de página"),
   "--ds-leading-body": row("Tipografía", "Interlineado de cuerpo"),
-  "--ds-leading-heading": row("Tipografía", "Interlineado de título"),
   "--ds-leading-mono": row("Tipografía", "Interlineado mono"),
-  "--ds-weight-regular": row("Tipografía", "Peso 400"),
   "--ds-weight-medium": row("Tipografía", "Peso 500"),
   "--ds-weight-semibold": row("Tipografía", "Peso 600"),
   "--ds-measure": row("Tipografía", "Medida del párrafo"),
@@ -38,9 +31,6 @@ export const roles = {
   "--ds-space-3": row("Espacio", "0,75 rem"),
   "--ds-space-4": row("Espacio", "1 rem"),
   "--ds-space-5": row("Espacio", "1,5 rem"),
-  "--ds-space-6": row("Espacio", "2 rem"),
-  "--ds-space-8": row("Espacio", "3 rem"),
-  "--ds-space-10": row("Espacio", "4,5 rem"),
   "--ds-radius": row("Forma", "Canto de 8 px"),
   "--ds-radius-sm": row("Forma", "Canto de 6 px"),
   "--ds-radius-pill": row("Forma", "Píldora"),
@@ -57,9 +47,8 @@ export const roles = {
   "--ds-background": row("Superficies", "Lienzo"),
   "--ds-card": row("Superficies", "Tarjeta"),
   "--ds-popover": row("Superficies", "Superficie del diálogo"),
-  "--ds-muted": row("Superficies", "Relleno apagado"),
-  "--ds-wash": row("Superficies", "Lavado del puntero"),
   "--ds-secondary": row("Superficies", "Relleno secundario"),
+  "--ds-wash": row("Superficies", "Lavado del puntero"),
   "--ds-success-soft": row("Estados", "Fondo suave de éxito"),
   "--ds-warning-soft": row("Estados", "Fondo suave de aviso"),
   "--ds-danger-soft": row("Estados", "Fondo suave de peligro"),
@@ -76,9 +65,9 @@ export const roles = {
   "--ds-primary-hover": row("Acciones", "Puntero del principal"),
   "--ds-destructive": row("Acciones", "Relleno de borrar"),
   "--ds-destructive-hover": row("Acciones", "Puntero de borrar"),
-  "--ds-accent": row("Acento", "Relleno del acento opcional. Solo con data-accent."),
-  "--ds-accent-foreground": row("Acento", "Tinta del acento opcional"),
-  "--ds-accent-soft": row("Acento", "Fondo suave del acento opcional"),
+  "--ds-accent": row("Acento", "Relleno del acento opcional. Solo con data-accent.", "opcional"),
+  "--ds-accent-foreground": row("Acento", "Tinta del acento opcional", "opcional"),
+  "--ds-accent-soft": row("Acento", "Fondo suave del acento opcional", "opcional"),
   "--ds-success": row("Estados", "Tinta de éxito"),
   "--ds-warning": row("Estados", "Tinta de aviso"),
   "--ds-danger": row("Estados", "Tinta de peligro"),
@@ -86,7 +75,8 @@ export const roles = {
   "--ds-border": row("Bordes y foco", "Borde de control"),
   "--ds-input": row("Bordes y foco", "Alias de --ds-border"),
   "--ds-separator": row("Bordes y foco", "Filete entre regiones. Puede quedar bajo 3:1."),
-  "--ds-ring": row("Bordes y foco", "Anillo de foco"),
+  "--ds-muted": row("Superficies", "Relleno apagado. Alias de --ds-secondary."),
+  "--ds-ring": row("Bordes y foco", "Anillo de foco. Alias de --ds-foreground."),
 };
 
 export const ratios = {
