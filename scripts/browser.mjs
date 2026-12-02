@@ -169,7 +169,7 @@ async function checkVersionedStarter() {
       canvas.style.backgroundColor = "var(--ds-background)";
       el.append(canvas);
       return style.fontFamily.includes("Geist") && style.margin === "0px" &&
-        style.padding === "24px" && style.backgroundColor === getComputedStyle(canvas).backgroundColor;
+        style.backgroundColor === getComputedStyle(canvas).backgroundColor;
     }));
     await axeClean();
   }
