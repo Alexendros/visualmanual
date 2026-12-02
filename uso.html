@@ -11,6 +11,10 @@
   <meta property="og:image" content="https://visualmanual.alexendros.dev/og.png">
   <meta property="og:url" content="https://visualmanual.alexendros.dev/uso.html">
   <meta name="color-scheme" content="light dark">
+  <!-- tema-color:start -->
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
+  <!-- tema-color:end -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
     (function () {
@@ -113,6 +117,7 @@
   <p id="tema-aviso" class="ds-vh" aria-live="polite"></p>
   <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
   <div class="shell">
+    <!-- rail:start -->
     <nav class="rail" aria-label="Secciones">
       <details class="rail-menu">
         <summary>Secciones</summary>
@@ -128,19 +133,20 @@
         <a class="rail-sub" href="fundamentos.html#rejilla">Rejilla</a>
         <a class="rail-sub" href="fundamentos.html#movimiento">Movimiento</a>
         <a href="componentes.html">Componentes</a>
+        <a class="rail-sub" href="componentes.html#mapa">Mapa de piezas</a>
         <a class="rail-sub" href="componentes.html#boton">Botón</a>
         <a class="rail-sub" href="componentes.html#campo">Campo</a>
         <a class="rail-sub" href="componentes.html#eleccion">Elección</a>
         <a class="rail-sub" href="componentes.html#insignia">Insignia y aviso</a>
-        <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
-        <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
+        <a class="rail-sub" href="componentes.html#progreso">Progreso</a>
         <a class="rail-sub" href="componentes.html#vacio">Vacío</a>
+        <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
+        <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
-        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
         <a class="rail-sub" href="componentes.html#menu">Menú</a>
-        <a class="rail-sub" href="componentes.html#progreso">Progreso</a>
-        <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
+        <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
+        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
         <a href="uso.html" aria-current="page">Uso</a>
         <a class="rail-sub" href="#patrones">Patrones</a>
         <a class="rail-sub" href="#formulario">Formulario</a>
@@ -154,6 +160,7 @@
         </div>
       </details>
     </nav>
+    <!-- rail:end -->
     <main class="column" id="contenido">
         <header class="page-lead">
           <h1>Uso</h1>
@@ -222,7 +229,7 @@
             <span>Registro guardado. Es un ejemplo de esta página.</span>
             <button type="button" data-close-toast>Cerrar</button>
           </div>
-          <p class="next"><a href="componentes.html#paginacion">Anterior: Paginación</a> · <a href="#formulario">Siguiente: Formulario</a></p>
+          <p class="next"><a href="componentes.html#glosario-pieza">Anterior: Término del glosario</a> · <a href="#formulario">Siguiente: Formulario</a></p>
         </section>
         <section id="formulario">
           <h2>Formulario<a class="anchor" href="#formulario" aria-label="Enlace a esta sección">#</a></h2>
@@ -362,19 +369,32 @@
         </section>
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
+          <!-- cambios:start -->
+          <h3 id="sin-publicar">Sin publicar</h3>
+          <p>Orden de la guía: una fuente por dato. Sin cambios de clases ni de tokens.</p>
+          <ul>
+            <li>Grupos de tokens por rol: Tipografía, Control, Movimiento, Elevación, Tinta. Los fondos suaves pasan a Estados y el foco queda en un solo grupo.</li>
+            <li>Mapa de piezas con familias, y fichas ordenadas por familia. El estado y los tokens de cada ficha salen de <code>piezas.json</code> y de <code>components.css</code>.</li>
+            <li>Navegación y enlaces Anterior/Siguiente generados. Se completa la cadena en Término del glosario, Menú y Progreso.</li>
+            <li>Cambios, pie, <code>sitemap.xml</code>, <code>robots.txt</code>, <code>404.html</code> y <code>security.txt</code> salen de <code>VERSION</code> y <code>CHANGELOG.md</code>.</li>
+          </ul>
           <h3 id="v0-2-0">0.2.0 · 1 dic 2026</h3>
+          <p>Guía viva sobre v0.2.0. Las apps de la flota aún no consumen las hojas.</p>
           <ul>
             <li>Iconos <code>.ds-icon</code>, lente de previsualización y fichas con tokens y «Por qué».</li>
             <li>Tabla de tokens con hex, ratio y relación horneados.</li>
             <li>Controles nativos por pieza y vista claro|oscuro en la muestra.</li>
           </ul>
+          <p>La URL <code>/v0.1.0/</code> sigue inmutable.</p>
           <h3 id="v0-1-0">0.1.0 · 30 nov 2026</h3>
           <p>Primera versión publicada. Las apps de la flota aún no consumen las hojas.</p>
+          <p>La URL de una versión no cambia. Un renombre de token o de clase sube de versión.</p>
           <ul>
             <li>Hojas versionadas, con integrity, plantilla y botón de copiar.</li>
             <li>Ficha común por pieza, mapa de tokens y pantalla de ingesta.</li>
           </ul>
           <p><a href="https://github.com/Alexendros/visualmanual/releases/tag/v0.1.0">Etiqueta v0.1.0</a></p>
+          <!-- cambios:end -->
           <p class="next"><a href="#aplicar">Anterior: Aplicar</a> · <a href="#accesibilidad">Siguiente: Accesibilidad</a></p>
         </section>
         <section id="accesibilidad">
@@ -396,26 +416,38 @@
         <section id="glosario">
           <h2>Glosario<a class="anchor" href="#glosario" aria-label="Enlace a esta sección">#</a></h2>
           <dl class="glossary">
-            <dt>Token</dt><dd>Decisión con nombre. <code>--ds-foreground</code> es la tinta. El tema cambia el valor y el nombre se queda.</dd>
-            <dt>Tema</dt><dd>Claro, oscuro o sistema. El sistema se resuelve a uno de los dos al cargar.</dd>
-            <dt>Pieza</dt><dd>Botón, campo, diálogo y el resto. Cada una trae la misma ficha.</dd>
-            <dt>Variante</dt><dd>Una forma prevista de la pieza: principal, secundario, contorno, fantasma, enlace o destructivo.</dd>
-            <dt>Estado</dt><dd>Reposo, puntero, foco, desactivado, cargando o error.</dd>
-            <dt>Patrón</dt><dd>Varias piezas juntas para un caso: formulario, borrado, lista o resultado.</dd>
-            <dt>Tinta invertida</dt><dd>El botón principal pinta el fondo con la tinta y la etiqueta con el lienzo.</dd>
-            <dt>Lienzo</dt><dd>El fondo de la página, <code>--ds-background</code>.</dd>
-            <dt>Filete</dt><dd>La línea que separa regiones, <code>--ds-separator</code>. Puede quedar por debajo de 3:1. <button type="button" class="ds-button ds-button--link" popovertarget="glos-filete">Abrir</button><div id="glos-filete" popover class="ds-popover">Filete: --ds-separator entre regiones.</div></dd>
-            <dt>Velo</dt><dd>La capa oscura detrás del diálogo, <code>--ds-scrim</code>. <button type="button" class="ds-button ds-button--link" popovertarget="glos-velo">Abrir</button><div id="glos-velo" popover class="ds-popover">Velo: --ds-scrim detrás del diálogo.</div></dd>
             <dt>Banda</dt><dd>Los destinos de la guía. En ancho, una columna al lado del texto. En estrecho, el menú Secciones.</dd>
             <dt>Cajón</dt><dd>El diálogo pegado al borde, para un detalle largo.</dd>
-            <dt>Ficha</dt><dd>La tarjeta que resume un registro. Lleva el borde de control.</dd>
-            <dt>Cromo</dt><dd>El marco neutro de la interfaz: cabecera, banda y bordes. <button type="button" class="ds-button ds-button--link" popovertarget="glos-cromo">Abrir</button><div id="glos-cromo" popover class="ds-popover">Cromo: marco neutro de la interfaz.</div></dd>
             <dt>Croma</dt><dd>La intensidad del color en OKLCH. En el neutro es 0. <button type="button" class="ds-button ds-button--link" popovertarget="glos-croma">Abrir</button><div id="glos-croma" popover class="ds-popover">Croma: intensidad del color en OKLCH. En el neutro es 0.</div></dd>
+            <dt>Cromo</dt><dd>El marco neutro de la interfaz: cabecera, banda y bordes. <button type="button" class="ds-button ds-button--link" popovertarget="glos-cromo">Abrir</button><div id="glos-cromo" popover class="ds-popover">Cromo: marco neutro de la interfaz.</div></dd>
+            <dt>Estado</dt><dd>Reposo, puntero, foco, desactivado, cargando o error.</dd>
+            <dt>Ficha</dt><dd>La tarjeta que resume un registro. Lleva el borde de control.</dd>
+            <dt>Filete</dt><dd>La línea que separa regiones, <code>--ds-separator</code>. Puede quedar por debajo de 3:1. <button type="button" class="ds-button ds-button--link" popovertarget="glos-filete">Abrir</button><div id="glos-filete" popover class="ds-popover">Filete: línea que separa regiones, --ds-separator.</div></dd>
+            <dt>Lienzo</dt><dd>El fondo de la página, <code>--ds-background</code>.</dd>
+            <dt>Patrón</dt><dd>Varias piezas juntas para un caso: formulario, borrado, lista o resultado.</dd>
+            <dt>Pieza</dt><dd>Botón, campo, diálogo y el resto. Cada una trae la misma ficha.</dd>
+            <dt>Tema</dt><dd>Claro, oscuro o sistema. El sistema se resuelve a uno de los dos al cargar.</dd>
+            <dt>Tinta invertida</dt><dd>El botón principal pinta el fondo con la tinta y la etiqueta con el lienzo.</dd>
+            <dt>Token</dt><dd>Decisión con nombre. <code>--ds-foreground</code> es la tinta. El tema cambia el valor y el nombre se queda.</dd>
+            <dt>Variante</dt><dd>Una forma prevista de la pieza: principal, secundario, contorno, fantasma, enlace o destructivo.</dd>
+            <dt>Velo</dt><dd>La capa oscura detrás del diálogo, <code>--ds-scrim</code>. <button type="button" class="ds-button ds-button--link" popovertarget="glos-velo">Abrir</button><div id="glos-velo" popover class="ds-popover">Velo: capa detrás del diálogo, --ds-scrim.</div></dd>
           </dl>
           <p class="next"><a href="#accesibilidad">Anterior: Accesibilidad</a> · <a href="index.html">Siguiente: Empieza</a></p>
         </section>
     </main>
   </div>
+  <!-- pie:start -->
+  <footer class="site-foot">
+    <p><strong>VisualManual</strong> <a href="uso.html#v0-2-0">v0.2.0</a> · 2026-12-01 · Manual de diseño de la flota de Alexendros.</p>
+    <ul>
+      <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
+      <li><a href="uso.html#cambios">Cambios</a></li>
+      <li><a href="tokens.json" download>tokens.json</a></li>
+      <li><a href="https://github.com/Alexendros/visualmanual/security/policy">Seguridad</a></li>
+      <li><a href="https://github.com/Alexendros/visualmanual/blob/main/LICENSE">Licencia MIT</a> · <a href="fonts/OFL.txt">Geist, SIL OFL</a></li>
+    </ul>
+  </footer>
+  <!-- pie:end -->
   <dialog class="ds-dialog" id="busqueda" aria-labelledby="busqueda-titulo">
     <h2 id="busqueda-titulo">Buscar</h2>
     <label class="ds-field">

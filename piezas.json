@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "familias": [
+    {
+      "id": "acciones",
+      "nombre": "Acciones",
+      "papel": "Lanzan algo que la pantalla pide ahora."
+    },
+    {
+      "id": "entradas",
+      "nombre": "Entradas",
+      "papel": "Piden un dato a quien usa la pantalla."
+    },
+    {
+      "id": "estado",
+      "nombre": "Estado y avance",
+      "papel": "Dicen qué pasa, qué falta o cuánto queda."
+    },
+    {
+      "id": "contenido",
+      "nombre": "Contenido",
+      "papel": "Agrupan y presentan información."
+    },
+    {
+      "id": "navegacion",
+      "nombre": "Navegación",
+      "papel": "Llevan a otra vista o a otra opción."
+    },
+    {
+      "id": "superposiciones",
+      "nombre": "Superposiciones",
+      "papel": "Se abren sobre la pantalla y devuelven el foco."
+    }
+  ],
+  "piezas": [
+    {
+      "id": "boton",
+      "nombre": "Botón",
+      "familia": "acciones",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "button",
+        "spin"
+      ]
+    },
+    {
+      "id": "campo",
+      "nombre": "Campo",
+      "familia": "entradas",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "field",
+        "input",
+        "textarea",
+        "select",
+        "error"
+      ]
+    },
+    {
+      "id": "eleccion",
+      "nombre": "Elección",
+      "familia": "entradas",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "check",
+        "radio",
+        "switch",
+        "slider"
+      ]
+    },
+    {
+      "id": "insignia",
+      "nombre": "Insignia y aviso",
+      "familia": "estado",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "badge",
+        "alert",
+        "dot",
+        "status"
+      ]
+    },
+    {
+      "id": "progreso",
+      "nombre": "Progreso",
+      "familia": "estado",
+      "estado": "estable",
+      "desde": "0.2.0",
+      "clases": [
+        "progress"
+      ]
+    },
+    {
+      "id": "vacio",
+      "nombre": "Vacío, carga, código y tecla",
+      "familia": "estado",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "empty",
+        "skeleton",
+        "code",
+        "kbd",
+        "icon",
+        "vh"
+      ],
+      "corto": "Vacío"
+    },
+    {
+      "id": "ficha",
+      "nombre": "Ficha, tabla y pestañas",
+      "familia": "contenido",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "card",
+        "table",
+        "tabs",
+        "scroll"
+      ],
+      "corto": "Ficha"
+    },
+    {
+      "id": "revelar",
+      "nombre": "Revelar",
+      "familia": "contenido",
+      "estado": "estable",
+      "desde": "0.2.0",
+      "clases": [
+        "details"
+      ]
+    },
+    {
+      "id": "migas",
+      "nombre": "Migas",
+      "familia": "navegacion",
+      "estado": "estable",
+      "desde": "0.2.0",
+      "clases": [
+        "breadcrumbs"
+      ]
+    },
+    {
+      "id": "paginacion",
+      "nombre": "Paginación",
+      "familia": "navegacion",
+      "estado": "estable",
+      "desde": "0.2.0",
+      "clases": [
+        "pagination"
+      ]
+    },
+    {
+      "id": "menu",
+      "nombre": "Menú",
+      "familia": "navegacion",
+      "estado": "estable",
+      "desde": "0.2.0",
+      "clases": [],
+      "compone": [
+        "popover",
+        "button"
+      ]
+    },
+    {
+      "id": "confirmar",
+      "nombre": "Diálogo, cajón y aviso breve",
+      "familia": "superposiciones",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "dialog",
+        "sheet",
+        "toast"
+      ],
+      "corto": "Diálogo"
+    },
+    {
+      "id": "glosario-pieza",
+      "nombre": "Término del glosario",
+      "familia": "superposiciones",
+      "estado": "estable",
+      "desde": "0.2.0",
+      "clases": [
+        "popover"
+      ]
+    }
+  ]
+}

@@ -1670,6 +1670,38 @@ h3:focus-within .anchor,
   border-radius: var(--ds-radius-sm);
 }
 
+.site-foot {
+  margin-top: var(--ds-space-10);
+  padding: var(--ds-space-6) var(--ds-space-5);
+  border-top: 1px solid var(--ds-separator);
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+}
+.site-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2) var(--ds-space-5);
+  margin: var(--ds-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heat td { text-align: center; font-variant-numeric: tabular-nums; }
+.heat-0 { color: var(--ds-muted-foreground); }
+.heat-1 { background: var(--ds-muted); }
+.heat-2 { background: var(--ds-wash); }
+.heat-3 { background: var(--ds-wash); font-weight: var(--ds-weight-semibold); }
+
+.piece-meta {
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+}
+
+.usedby {
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+}
+
 /* chips:start */
 .chip-scrim { background: var(--ds-scrim); }
 .chip-background { background: var(--ds-background); }

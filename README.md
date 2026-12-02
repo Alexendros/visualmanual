@@ -2,7 +2,21 @@
 
 Guía estática de diseño de Alexendros. Abre `index.html` desde disco o visita [VisualManual](https://visualmanual.alexendros.dev/).
 
-Para usar las piezas, enlaza `v0.1.0/tokens.css` y `v0.1.0/components.css`, o copia esas hojas y `fonts/` con su licencia. `starter.html` es la página mínima. La cabecera, la navegación y las muestras de la guía viven en `docs.css`. La URL de una versión no cambia.
+Para usar las piezas, enlaza `v<versión>/tokens.css` y `v<versión>/components.css`, con la versión que marca `VERSION`, o copia esas hojas y `fonts/` con su licencia. `starter.html` es la página mínima. La cabecera, la navegación y las muestras de la guía viven en `docs.css`. La URL de una versión no cambia.
+
+## Fuentes y generadores
+
+Cada dato vive en un solo sitio. Lo demás se genera, y `make check` falla si algo generado difiere de su fuente.
+
+| Fuente | Genera | Script |
+| --- | --- | --- |
+| `tokens.css` (valores) | Reglas de tema del sistema, reserva sRGB | `scripts/tokens.mjs` |
+| `tokens.css` y `scripts/token-roles.mjs` (grupo y papel) | Tabla y filtro de tokens, índice de búsqueda, `tokens.json`, snippet de Tailwind | `scripts/render-tokens.mjs`, `scripts/tokens-json.mjs` |
+| `piezas.json` y `components.css` | Mapa de piezas, estado, familia y tokens de cada ficha, cifras de la portada | `scripts/render-piezas.mjs` |
+| `sitio.json` y `piezas.json` | Navegación lateral y enlaces Anterior/Siguiente | `scripts/render-sitio.mjs` |
+| `VERSION` y `CHANGELOG.md` | Sección Cambios, insignia de versión, pie, `theme-color`, `sitemap.xml`, `robots.txt`, `404.html`, `.well-known/security.txt` | `scripts/render-publicacion.mjs` |
+
+Los tokens que usa cada pieza se derivan de `components.css`, no se escriben a mano. Una clase `.ds-*` nueva exige entrada en `piezas.json`.
 
 ## Verificación
 
@@ -17,7 +31,7 @@ make check-browser
 
 `make check` valida el HTML, el hash CSP (también en `starter.html`), la paridad con la paleta de DESIGN.md, los selectores públicos, el espaciado y la cobertura de pares de color en ambos temas. También exige la ficha de cada pieza, la tabla de tokens, el botón de copiar, `tokens.json`, las descargas en local y el título de cada diálogo. Los mínimos son 4,5:1 para texto y 3:1 para bordes de control y foco. El contraste de tarjeta contra lienzo se informa por separado.
 
-`make assets` regenera la tabla de tokens, `tokens.json`, el snippet de Tailwind y la copia inmutable en `v0.1.0/`.
+`make assets` regenera la tabla de tokens, `tokens.json`, el snippet de Tailwind y la copia inmutable en `v<versión>/`.
 
 Edita los valores de origen al principio de `tokens.css` y ejecuta `make tokens` para actualizar las reglas de tema del sistema y la reserva sRGB, incluidas sus transparencias. La página y el CI comparten la conversión y el umbral en `color.js`.
 
