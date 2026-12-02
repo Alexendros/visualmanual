@@ -498,6 +498,34 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 - **Don't** specify GTK widgets or a terminal theme as components of this system. They are later translations.
 - **Don't** treat this sheet as already in use on an application. iLutex 3.1.1 uses native GTK4 and libadwaita controls.
 
+## Principios
+
+Cada «Por qué» de las piezas cita el principio que lo justifica.
+
+### p1 — Controles nativos primero
+El control nativo manda. Solo se añade capa propia cuando el nativo no alcanza: select para listas cerradas, details para pliegues, diálogo para confirmaciones. El error se lee en el sitio, no se disfraza.
+
+### p2 — Tinta invertida y cromático-0
+Neutrals en chroma 0, en ambos temas. La acción principal se pinta con tinta invertida. Oscuro es el campo de referencia; claro se resuelve sobre él.
+
+### p3 — Un principal por pantalla
+Una sola acción principal por vista, en tinta invertida, sin competir con secundarios ni con el acento opcional.
+
+### p4 — Los huecos son estados de primera clase
+Vacío, carga, código y tecla son estados, no omisiones. Tienen ficha propia y diana de 24 px.
+
+### p5 — La profundidad es la tarjeta sobre el lienzo
+La tarjeta se lee sobre el fondo, no como un segundo cromo. Sombra corta y borde suave definen el borde.
+
+### p6 — El camino es un nav corto
+Las migas son un nav corto hacia atrás, no un segundo menú ni un select disfrazado.
+
+### p7 — Cada salto es un enlace real
+La paginación son enlaces reales con diana de 24 px, no un control inventado.
+
+### p8 — El avance se lee sin inventar
+El progreso se comunica sin inventar una barra propia; el control nativo basta.
+
 ## Documentation
 
 The catalog is four static pages, in Spanish. It opens from disk. The specimens stay synthetic.
