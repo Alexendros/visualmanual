@@ -83,6 +83,10 @@
           "nombre": "Cambios"
         },
         {
+          "id": "compatibilidad",
+          "nombre": "Compatibilidad"
+        },
+        {
           "id": "accesibilidad",
           "nombre": "Accesibilidad"
         },

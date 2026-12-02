@@ -63,6 +63,7 @@
       { "pagina": "uso.html", "ancla": "escribir", "label": "Escribir" },
       { "pagina": "uso.html", "ancla": "aplicar", "label": "Aplicar" },
       { "pagina": "uso.html", "ancla": "cambios", "label": "Cambios" },
+      { "pagina": "uso.html", "ancla": "compatibilidad", "label": "Compatibilidad" },
       { "pagina": "uso.html", "ancla": "accesibilidad", "label": "Accesibilidad" },
       { "pagina": "uso.html", "ancla": "glosario", "label": "Glosario" }
     ]}
