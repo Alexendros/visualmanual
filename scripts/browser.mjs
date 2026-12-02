@@ -241,7 +241,12 @@ try {
   await page.setViewportSize({ width: 375, height: 800 });
   for (const path of ["/", "/fundamentos.html", "/componentes.html", "/uso.html"]) {
     await page.goto(site.url + path);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    const [scrollWidth, clientWidth, overflow] = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      document.documentElement.clientWidth,
+      document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    ]);
+    console.log(`DEBUG overflow ${path}: scrollWidth=${scrollWidth} clientWidth=${clientWidth}`);
     assert.equal(overflow, false, "Desborde horizontal en " + path);
   }
 
