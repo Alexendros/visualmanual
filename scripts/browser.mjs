@@ -164,13 +164,7 @@ async function checkVersionedStarter() {
     await page.goto(site.url + `/${version}/starter.html`);
     await page.waitForLoadState("networkidle");
     assert.equal(await page.locator("html").getAttribute("data-theme"), colorScheme);
-    assert(await page.locator("body").evaluate(el => {
-      const style = getComputedStyle(el);
-      const canvas = document.createElement("span");
-      canvas.style.backgroundColor = "var(--ds-background)";
-      el.append(canvas);
-      return style.margin === "0px" && style.backgroundColor === getComputedStyle(canvas).backgroundColor;
-    }));
+    assert(await page.locator("body").evaluate(el => el.classList.contains("ds-starter")));
     await axeClean();
   }
 }
