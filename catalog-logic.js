@@ -124,14 +124,14 @@ const VisualManualCatalog = (() => {
     return { output: value + "%" };
   }
 
-  function tokenCopyText(format, name, light, hex) {
+  function tokenCopyText(format, name, value, hex) {
     const short = name.slice(5);
     const text = {
       css: name,
-      oklch: light,
+      oklch: value,
       hex: hex || name,
       tailwind: short,
-      json: JSON.stringify({ [short]: light }, null, 2),
+      json: JSON.stringify({ [short]: value }, null, 2),
     }[format];
     return text || name;
   }

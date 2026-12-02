@@ -176,15 +176,42 @@ async function checkVersionedStarter() {
 }
 
 async function checkNested404() {
+  await page.goto(site.url + "/");
+  await page.locator("#acento").selectOption("violet");
+  await page.locator("#lente").selectOption("text");
+  for (const path of ["/fundamentos.html", "/componentes.html", "/uso.html"]) {
+    await page.goto(site.url + path);
+    assert.deepEqual(await page.locator("#acento, #lente").evaluateAll(controls => controls.map(control => control.value)), ["violet", "text"]);
+    assert.equal(await page.locator("html").getAttribute("data-accent"), "violet");
+    assert.equal(await page.locator("html").getAttribute("data-lens"), "text");
+  }
+  await page.locator("#lente").selectOption("grayscale");
+  await page.goBack();
+  await page.waitForFunction(() => document.getElementById("lente").value === "grayscale");
+  assert.equal(await page.locator("html").getAttribute("data-lens"), "grayscale");
+  await page.locator("#lente").selectOption("text");
+
   const missing = await page.goto(site.url + "/ruta/anidada/inexistente.html");
   assert.equal(missing.status(), 404);
   assert(await page.getByRole("heading", { name: "No existe esa página" }).isVisible());
+  const targets = await page.locator("main li a").evaluateAll(links => links.map(link => {
+    const { width, height } = link.getBoundingClientRect();
+    return width >= 24 && height >= 24;
+  }));
+  assert.deepEqual(targets, [true, true, true, true]);
   await page.getByRole("button", { name: "Oscuro" }).click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   assert.equal(await page.locator(".site-foot a[download]").getAttribute("href"), "/tokens.json");
   await axeClean();
   await page.getByRole("link", { name: "VisualManual", exact: true }).click();
   assert.equal(page.url(), site.url + "/");
+  assert.equal(await page.locator("#acento").inputValue(), "violet");
+  assert.equal(await page.locator("#lente").inputValue(), "text");
+  await page.locator("#acento").selectOption("");
+  await page.locator("#lente").selectOption("normal");
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("data-accent"), null);
+  assert.equal(await page.locator("html").getAttribute("data-lens"), null);
   await page.evaluate(() => localStorage.clear());
 }
 
@@ -248,6 +275,15 @@ try {
     await press("Enter");
     assert(await page.locator("#" + dialog).evaluate(el => el.open && el.contains(document.activeElement)));
     await press("Escape");
+    assert.equal(await focused(), opener);
+    await press("Enter");
+    const modal = page.locator("#" + dialog);
+    const box = await modal.boundingBox();
+    assert.equal(await modal.evaluate(el => getComputedStyle(el).overscrollBehavior), "contain");
+    await page.mouse.click(box.x + 5, box.y + 5);
+    assert(await modal.isVisible(), "Pulsar dentro del diálogo no lo cierra");
+    await page.mouse.click(box.x / 2, box.y + box.height / 2);
+    assert(await modal.isHidden(), "Pulsar el fondo cierra el diálogo");
     assert.equal(await focused(), opener);
   }
   await page.locator("#ejemplo-nombre button").focus();
@@ -332,7 +368,52 @@ try {
   await checkVersionedStarter();
   await checkNested404();
 
+  for (const [path, anchor, title] of [
+    ["/", "#principios", "Principios"],
+    ["/fundamentos.html", "#tokens", "Tokens"],
+    ["/componentes.html", "#mapa", "Mapa de piezas"],
+    ["/uso.html", "#v0-3-0", /^Enlace a 0\.3\.0/],
+  ]) {
+    await page.goto(site.url + path);
+    const link = page.locator(`a.anchor[href="${anchor}"]`);
+    assert.equal(await link.count(), 1);
+    const name = await link.getAttribute("aria-label");
+    if (typeof title === "string") assert.equal(name, "Enlace a " + title);
+    else assert.match(name, title);
+  }
+
   await page.goto(site.url + "/");
+  const searchButton = page.locator("#abrir-busqueda");
+  const scrollBehavior = () => page.locator("html").evaluate(el => getComputedStyle(el).scrollBehavior);
+  const pressedTransform = async () => {
+    await searchButton.hover();
+    await page.mouse.down();
+    const transform = await searchButton.evaluate(el => getComputedStyle(el).transform);
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+    return transform;
+  };
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.equal(await scrollBehavior(), "smooth");
+  assert.equal(await pressedTransform(), "matrix(1, 0, 0, 1, 0, 1)");
+  await page.locator("#lente").selectOption("motion");
+  assert.equal(await scrollBehavior(), "auto");
+  assert.equal(await pressedTransform(), "none");
+  await page.locator("#lente").selectOption("normal");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await scrollBehavior(), "auto");
+  assert.equal(await pressedTransform(), "none");
+  await searchButton.click();
+  const searchField = page.locator("#buscar");
+  await searchField.fill("menú");
+  assert.equal(await page.locator('#buscar-resultados a[href$="componentes.html#menu"]').count(), 0);
+  await press("Escape");
+  await searchButton.click();
+  assert.equal(await searchField.inputValue(), "");
+  assert.equal(await focused(), "buscar");
+  assert(await page.locator("#buscar-resultados a").count() > 0);
+  await press("Escape");
+
   assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), "VisualManual");
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://visualmanual.alexendros.dev/");
   assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), "favicon.svg");
@@ -454,19 +535,37 @@ try {
 
   await page.keyboard.press("Control+k");
   await page.locator("#buscar").fill("bot");
+  const resultInput = page.getByRole("combobox", { name: "Texto" });
+  const resultList = page.getByRole("listbox");
+  const resultOptions = resultList.getByRole("option");
+  const selectedResult = resultList.getByRole("option", { selected: true });
+  assert.equal(await resultInput.getAttribute("aria-expanded"), "true");
+  assert.equal(await resultInput.getAttribute("aria-activedescendant"), await resultOptions.first().getAttribute("id"));
   await page.locator("#buscar-resultados a.is-active").waitFor();
-  assert.match(await page.locator("#buscar-estado").textContent(), /1 de \d+\. Botón/);
+  assert.match(await selectedResult.textContent(), /^Botón/);
   assert.equal(await page.locator("#buscar-resultados a.is-active mark").textContent(), "Bot");
   await axeClean();
   await page.keyboard.press("ArrowDown");
-  assert.match(await page.locator("#buscar-estado").textContent(), /^2 de /);
+  assert.equal(await resultInput.getAttribute("aria-activedescendant"), await resultOptions.nth(1).getAttribute("id"));
   assert.equal(await focused(), "buscar");
   await page.keyboard.press("Home");
-  assert.match(await page.locator("#buscar-estado").textContent(), /^1 de /);
+  assert.equal(await resultInput.getAttribute("aria-activedescendant"), await resultOptions.first().getAttribute("id"));
   await page.locator("#buscar").fill("zzzz-sin-pieza");
-  assert.equal(await page.locator("#buscar-resultados").textContent(), "Sin resultados");
+  assert.equal(await page.locator("#buscar-estado").textContent(), "Sin resultados");
+  assert.equal(await resultInput.getAttribute("aria-activedescendant"), null);
+  assert.equal(await resultInput.getAttribute("aria-expanded"), "false");
+  await axeClean();
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("#busqueda").evaluate((el) => el.open), false);
+  assert.equal(await focused(), "abrir-busqueda");
+
+  await page.keyboard.press("Control+k");
+  await page.locator("#buscar").fill("bot");
+  await page.getByRole("button", { name: "Cerrar" }).click();
+  await page.waitForFunction(() => {
+    const input = document.getElementById("buscar");
+    return input.getAttribute("aria-expanded") === "false" && !input.hasAttribute("aria-activedescendant");
+  });
   assert.equal(await focused(), "abrir-busqueda");
 
   await page.keyboard.press("Control+k");
@@ -482,9 +581,24 @@ try {
   assert.equal(await page.locator("#tokens-vacios").isHidden(), true);
   assert.equal(await page.locator('[data-token="--ds-border"] .token-name .ds-badge').count(), 0);
   assert.equal(await page.locator('[data-token="--ds-accent"] .token-name .ds-badge').textContent(), "opcional");
+  const background = page.locator('[data-token="--ds-background"]');
+  const lightValue = await background.locator("td:nth-child(5) code").textContent();
+  const darkValue = await background.locator("td:nth-child(6) code").textContent();
+  const lightHex = await background.locator('[data-hex][data-theme="light"]').textContent();
+  const darkHex = await background.locator('[data-hex][data-theme="dark"]').textContent();
+  assert.notEqual(lightValue, darkValue);
+  assert.notEqual(lightHex, darkHex);
+  await page.locator("#filtro-tema").selectOption("dark");
+  for (const [format, expected] of [["oklch", darkValue], ["hex", darkHex], ["json", JSON.stringify({ background: darkValue }, null, 2)]]) {
+    await page.locator("#copiar-formato").selectOption(format);
+    await background.getByRole("button").click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+  }
+  assert.equal(await page.locator("#aviso-breve").textContent(), "Copiado: --ds-background");
+  await page.locator("#filtro-tema").selectOption("light");
   await page.locator("#copiar-formato").selectOption("tailwind");
   await page.locator('[data-copy-token="--ds-border"]').click();
-  await page.waitForFunction(() => document.querySelector("#aviso-breve")?.textContent === "Copiado");
+  await page.waitForFunction(() => document.querySelector("#aviso-breve")?.textContent === "Copiado: --ds-border");
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "border");
   assert.equal(await page.locator('[data-copy-token="--ds-border"]').evaluate((el) => el.classList.contains("is-copied")), true);
   assert.equal(await page.locator('[data-copy-token="--ds-border"]').textContent(), "Copiado");
