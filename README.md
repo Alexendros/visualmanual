@@ -8,7 +8,7 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 
 ```html
 <link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous">
-<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/components.css" integrity="sha384-/WFivcEnRjbG4EMpM/hzQayOH2mAaL4D5PwCyxZ6F1NwvWznjGbj9pepZ39o+0pu" crossorigin="anonymous">
+<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/components.css" integrity="sha384-JsN/TGu4fARL2G5RKdWNRaczum48W5vtx90+yF932Ukwkjm2rwfCBLfx94kMSKn7" crossorigin="anonymous">
 ```
 
 O copia `v0.3.0/tokens.css`, `v0.3.0/components.css` y `v0.3.0/fonts/` con su licencia (Geist y Geist Mono: SIL OFL en `fonts/OFL.txt`; el resto del repositorio: MIT). `starter.html` muestra la base de página optativa con `body.ds-starter`.
@@ -44,7 +44,7 @@ Los tokens que usa cada pieza se derivan de `components.css`, no se escriben a m
 
 ## Verificación
 
-Con Node 22.22 o posterior de la serie 22, instala las herramientas de desarrollo y ejecuta las dos comprobaciones de CI.
+Con Node 24, instala las herramientas de desarrollo y ejecuta las dos comprobaciones de CI.
 
 ```sh
 npm ci

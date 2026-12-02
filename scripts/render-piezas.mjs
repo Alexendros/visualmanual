@@ -77,7 +77,7 @@ ${piezas.map(pieza => `            <tr><th scope="row"><a href="#${pieza.id}">${
           </div>`;
 const total = piezas.reduce((n, p) => n + p.clases.length, 0);
 const mapa = `<section class="piece-map" id="mapa" aria-labelledby="mapa-titulo">
-          <h2 id="mapa-titulo">Mapa de piezas<a class="anchor" href="#mapa" aria-label="Enlace a esta sección">#</a></h2>
+          <h2 id="mapa-titulo">Mapa de piezas<a class="anchor" href="#mapa" aria-label="Enlace a Mapa de piezas">#</a></h2>
           <p>${piezas.length} fichas, ${total} clases raíz <code>.ds-*</code> y ${familias.length} familias. Cada clase pertenece a una sola ficha. Todas usan la escala común de espacio y tipo; la columna cuenta los demás tokens que usa cada pieza.</p>
 ${familias.map(familia => `          <h3>${esc(familia.nombre)}</h3>
           <p>${esc(familia.papel)}</p>

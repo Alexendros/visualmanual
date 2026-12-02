@@ -33,23 +33,36 @@
     button.addEventListener("click", () => paint(button.dataset.choice, true));
   });
 
-  const lens = document.getElementById("lente");
-  function applyLens() {
-    const value = lens?.value || "normal";
-    if (value === "normal") delete root.dataset.lens;
-    else root.dataset.lens = value;
-  }
-  lens?.addEventListener("change", applyLens);
-  applyLens();
+  function wirePreference(id, attribute, defaultValue) {
+    const control = document.getElementById(id);
+    if (!control) return;
+    const key = "visualmanual-" + attribute;
+    function apply() {
+      if (control.value === defaultValue) delete root.dataset[attribute];
+      else root.dataset[attribute] = control.value;
+    }
 
-  const accent = document.getElementById("acento");
-  function applyAccent() {
-    const value = accent?.value || "";
-    if (!value) delete root.dataset.accent;
-    else root.dataset.accent = value;
+    function restore() {
+      try {
+        const saved = sessionStorage.getItem(key);
+        if ([...control.options].some(option => option.value === saved)) control.value = saved;
+      } catch {}
+      apply();
+    }
+
+    control.addEventListener("change", () => {
+      apply();
+      try { sessionStorage.setItem(key, control.value); } catch {}
+    });
+    window.addEventListener("pageshow", () => {
+      // Deja que el navegador restaure primero el estado del formulario.
+      window.setTimeout(restore, 0);
+    });
+    restore();
   }
-  accent?.addEventListener("change", applyAccent);
-  applyAccent();
+
+  wirePreference("lente", "lens", "normal");
+  wirePreference("acento", "accent", "");
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
     if (root.dataset.themeChoice === "system") paint("system", false);
   });
@@ -154,10 +167,35 @@
 
   document.querySelectorAll("[data-open-dialog]").forEach(opener => {
     const dialog = document.getElementById(opener.dataset.openDialog);
-    if (dialog?.showModal) opener.addEventListener("click", () => dialog.showModal());
+    if (!dialog?.showModal) return;
+    opener.addEventListener("click", () => {
+      if (dialog.id === "busqueda") {
+        openSearch();
+      } else {
+        opener.focus();
+        dialog.showModal();
+      }
+    });
   });
   document.querySelectorAll("[data-close-dialog]").forEach(close => {
     close.addEventListener("click", () => close.closest("dialog")?.close());
+  });
+
+  document.querySelectorAll("dialog.ds-dialog").forEach((dialog) => {
+    function isBackdrop(event) {
+      if (event.target !== dialog) return false;
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+    }
+
+    let startedOutside = false;
+    dialog.addEventListener("pointerdown", (event) => {
+      startedOutside = isBackdrop(event);
+    });
+    dialog.addEventListener("click", (event) => {
+      if (startedOutside && isBackdrop(event)) dialog.close();
+      startedOutside = false;
+    });
   });
 
   function wireToast(toast) {
@@ -352,10 +390,9 @@
   let briefTimer = 0;
   function say(text) {
     if (!brief) return;
-    brief.hidden = false;
     brief.textContent = text;
     window.clearTimeout(briefTimer);
-    briefTimer = window.setTimeout(() => { brief.hidden = true; }, 2000);
+    briefTimer = window.setTimeout(() => { brief.textContent = ""; }, 2000);
   }
 
   function paintCopied(button, copied, named) {
@@ -475,9 +512,11 @@
   function copyToken(name) {
     const format = document.getElementById("copiar-formato")?.value || "css";
     const row = document.querySelector(`#tokens tr[data-token="${name}"]`);
-    const light = row?.querySelector("td:nth-child(5) code")?.textContent?.trim() || "";
-    const hex = row?.querySelector('[data-hex][data-theme="light"]')?.textContent?.trim() || "";
-    return navigator.clipboard.writeText(VisualManualCatalog.tokenCopyText(format, name, light, hex));
+    const theme = document.getElementById("filtro-tema")?.value || "light";
+    const column = theme === "dark" ? 6 : 5;
+    const value = row?.querySelector(`td:nth-child(${column}) code`)?.textContent?.trim() || "";
+    const hex = row?.querySelector(`[data-hex][data-theme="${theme}"]`)?.textContent?.trim() || "";
+    return navigator.clipboard.writeText(VisualManualCatalog.tokenCopyText(format, name, value, hex));
   }
   document.querySelectorAll("[data-copy-token]").forEach((button) => {
     let copiedTimer = 0;
@@ -487,7 +526,7 @@
         paintCopied(button, true, false);
         window.clearTimeout(copiedTimer);
         copiedTimer = window.setTimeout(() => paintCopied(button, false, false), 1200);
-        say("Copiado");
+        say("Copiado: " + button.dataset.copyToken);
       } catch {
         paintCopied(button, false, false);
         say("No se pudo copiar");
@@ -498,6 +537,7 @@
   const searchDialog = document.getElementById("busqueda");
   const searchInput = document.getElementById("buscar");
   const searchList = document.getElementById("buscar-resultados");
+  const searchStatus = document.getElementById("buscar-estado");
   const searchOpener = document.getElementById("abrir-busqueda");
   const pieceCatalog = [
     ["boton", "Botón"],
@@ -510,7 +550,6 @@
     ["migas", "Migas"],
     ["paginacion", "Paginación"],
     ["glosario-pieza", "Término del glosario"],
-    ["menu", "Menú"],
     ["progreso", "Progreso"],
     ["revelar", "Revelar"],
   ];
@@ -542,71 +581,91 @@
   function setActive(index) {
     const links = resultLinks();
     activeIndex = links.length ? Math.max(0, Math.min(index, links.length - 1)) : -1;
-    links.forEach((link, i) => link.classList.toggle("is-active", i === activeIndex));
-    const status = document.getElementById("buscar-estado");
-    if (status) {
-      status.textContent = links.length
-        ? (activeIndex + 1) + " de " + links.length + ". " + links[activeIndex].textContent
-        : "Sin resultados";
-    }
+    links.forEach((link, i) => {
+      const selected = i === activeIndex;
+      link.classList.toggle("is-active", selected);
+      link.setAttribute("aria-selected", String(selected));
+    });
     const link = links[activeIndex];
-    if (link) link.scrollIntoView({ block: "nearest" });
+    if (link) {
+      searchInput.setAttribute("aria-activedescendant", link.id);
+      link.scrollIntoView({ block: "nearest", behavior: "instant" });
+    } else {
+      searchInput.removeAttribute("aria-activedescendant");
+    }
   }
+
   function renderSearch(query) {
     if (!searchList) return;
     const blocks = VisualManualCatalog.searchResults(searchItems(), query);
+    searchInput.removeAttribute("aria-activedescendant");
     searchList.replaceChildren();
-    const items = blocks.filter((block) => block.type === "item");
-    if (!items.length) {
-      const empty = document.createElement("li");
-      empty.textContent = "Sin resultados";
-      searchList.append(empty);
-      setActive(-1);
-      return;
-    }
+    searchList.hidden = blocks.length === 0;
+    searchInput.setAttribute("aria-expanded", String(!searchList.hidden));
+    searchStatus.textContent = blocks.length ? "" : "Sin resultados";
+
+    let group;
+    let index = 0;
     for (const block of blocks) {
       if (block.type === "group") {
-        const heading = document.createElement("li");
+        const section = document.createElement("li");
+        section.setAttribute("role", "group");
+        section.setAttribute("aria-label", block.title);
+        const heading = document.createElement("div");
         heading.className = "search-group";
         heading.textContent = block.title;
-        searchList.append(heading);
+        heading.setAttribute("aria-hidden", "true");
+        group = document.createElement("ul");
+        group.setAttribute("role", "presentation");
+        section.append(heading, group);
+        searchList.append(section);
         continue;
       }
       const li = document.createElement("li");
+      li.setAttribute("role", "presentation");
       const link = document.createElement("a");
+      link.id = "buscar-opcion-" + index++;
       link.href = block.href;
+      link.tabIndex = -1;
+      link.setAttribute("role", "option");
       const label = block.kind ? block.title + " · " + block.kind : block.title;
+      const text = document.createElement("span");
       for (const part of VisualManualCatalog.highlight(label, query)) {
         if (part.match) {
           const mark = document.createElement("mark");
           mark.textContent = part.text;
-          link.append(mark);
+          text.append(mark);
         } else if (part.text) {
-          link.append(part.text);
+          text.append(part.text);
         }
       }
+      link.append(text);
       link.addEventListener("click", () => searchDialog.close());
       li.append(link);
-      searchList.append(li);
+      group.append(li);
     }
     setActive(0);
   }
   function openSearch() {
     if (!searchDialog?.showModal) return;
-    renderSearch("");
-    if (searchInput) searchInput.value = "";
+    searchInput.value = "";
     if (!searchDialog.open) {
       searchOpener?.focus();
       searchDialog.showModal();
     }
-    searchInput?.focus();
+    renderSearch(searchInput.value);
+    searchInput.focus();
   }
-  searchOpener?.addEventListener("click", () => {
-    renderSearch("");
-    searchInput?.focus();
+  searchDialog?.addEventListener("close", () => {
+    if (searchDialog.open) return;
+    searchList.hidden = true;
+    searchInput.setAttribute("aria-expanded", "false");
+    searchInput.removeAttribute("aria-activedescendant");
+    searchStatus.textContent = "";
   });
   searchInput?.addEventListener("input", () => renderSearch(searchInput.value));
   searchDialog?.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
     if (event.key === "Escape") {
       event.preventDefault();
       searchDialog.close();
@@ -620,7 +679,9 @@
       link.click();
       return;
     }
-    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    if (event.target !== searchInput || !links.length ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     setActive(VisualManualCatalog.nextIndex(activeIndex, links.length, event.key));
   });
@@ -646,7 +707,7 @@
     const link = document.createElement("a");
     link.className = "anchor";
     link.href = "#" + id;
-    link.setAttribute("aria-label", "Enlace a esta sección");
+    link.setAttribute("aria-label", "Enlace a " + heading.textContent.trim());
     link.textContent = "#";
     heading.append(link);
   }

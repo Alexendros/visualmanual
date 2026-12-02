@@ -133,7 +133,7 @@ archivos["404.html"] = `<!DOCTYPE html>
       <h1>No existe esa página</h1>
       <p class="lede">La dirección no lleva a ninguna página de VisualManual. Puede que la sección haya cambiado de sitio.</p>
     </header>
-    <ul>
+    <ul class="error-links">
 ${sitio.paginas.map(p => `      <li><a href="/${p.href}">${p.nombre}</a></li>`).join("\n")}
     </ul>
   </main>
