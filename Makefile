@@ -1,7 +1,12 @@
-.PHONY: contrast check tokens assets check-browser
+.PHONY: contrast check tokens assets build check-browser
 
 tokens:
 	node scripts/tokens.mjs --write
+
+build:
+	node scripts/build.mjs --write
+	node scripts/tokens.mjs --write
+	$(MAKE) assets
 
 assets:
 	node scripts/render-tokens.mjs --write
@@ -14,14 +19,7 @@ assets:
 contrast:
 	node scripts/contrast.mjs
 
-check: contrast
-	node scripts/tokens.mjs
-	node scripts/render-tokens.mjs
-	node scripts/render-piezas.mjs
-	node scripts/render-sitio.mjs
-	node scripts/render-publicacion.mjs
-	node scripts/tokens-json.mjs
-	node scripts/assets.mjs
+check: build contrast
 	node scripts/check-catalog.mjs
 	node scripts/check-behavior.mjs
 	node scripts/check-glosario.mjs

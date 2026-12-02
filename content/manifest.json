@@ -1,0 +1,72 @@
+{
+  "version": "0.2.0",
+  "sitio": {
+    "nombre": "VisualManual",
+    "descripcion": "Manual de diseño de la flota de Alexendros",
+    "url": "https://visualmanual.alexendros.dev"
+  },
+  "familias": [
+    { "id": "acciones", "nombre": "Acciones", "papel": "Lanzan algo que la pantalla pide ahora." },
+    { "id": "entradas", "nombre": "Entradas", "papel": "Piden un dato a quien usa la pantalla." },
+    { "id": "estado", "nombre": "Estado y avance", "papel": "Dicen qué pasa, qué falta o cuánto queda." },
+    { "id": "contenido", "nombre": "Contenido", "papel": "Agrupan y presentan información." },
+    { "id": "navegacion", "nombre": "Navegación", "papel": "Llevan a otra vista o a otra opción." },
+    { "id": "superposiciones", "nombre": "Superposiciones", "papel": "Se abren sobre la pantalla y devuelven el foco." }
+  ],
+  "piezas": [
+    { "id": "boton", "nombre": "Botón", "familia": "acciones", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["button", "spin"], "compose": null, "corto": null },
+    { "id": "campo", "nombre": "Campo", "familia": "entradas", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["field", "input", "textarea", "select", "error"], "compose": null, "corto": null },
+    { "id": "eleccion", "nombre": "Elección", "familia": "entradas", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["check", "radio", "switch", "slider"], "compose": null, "corto": null },
+    { "id": "insignia", "nombre": "Insignia y aviso", "familia": "estado", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["badge", "alert", "dot", "status"], "compose": null, "corto": null },
+    { "id": "progreso", "nombre": "Progreso", "familia": "estado", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["progress"], "compose": null, "corto": null },
+    { "id": "vacio", "nombre": "Vacío, carga, código y tecla", "familia": "estado", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["empty", "skeleton", "code", "kbd", "icon", "vh"], "compose": null, "corto": "Vacío" },
+    { "id": "ficha", "nombre": "Ficha, tabla y pestañas", "familia": "contenido", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["card", "table", "tabs", "scroll"], "compose": null, "corto": "Ficha" },
+    { "id": "revelar", "nombre": "Revelar", "familia": "contenido", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["details"], "compose": null, "corto": null },
+    { "id": "migas", "nombre": "Migas", "familia": "navegacion", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["breadcrumbs"], "compose": null, "corto": null },
+    { "id": "paginacion", "nombre": "Paginación", "familia": "navegacion", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["pagination"], "compose": null, "corto": null },
+    { "id": "menu", "nombre": "Menú", "familia": "navegacion", "estado": "estable", "desde": "0.2.0", "until": null, "clases": [], "compose": ["popover", "button"], "corto": null },
+    { "id": "confirmar", "nombre": "Diálogo, cajón y aviso breve", "familia": "superposiciones", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["dialog", "sheet", "toast"], "compose": null, "corto": "Diálogo" },
+    { "id": "glosario-pieza", "nombre": "Término del glosario", "familia": "superposiciones", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["popover"], "compose": null, "corto": null }
+  ],
+  "nav": [
+    { "page": "index.html", "label": "Empieza", "sub": [
+      { "pagina": "index.html", "ancla": "principios", "label": "Principios" }
+    ]},
+    { "page": "fundamentos.html", "label": "Fundamentos", "sub": [
+      { "pagina": "fundamentos.html", "ancla": "tokens", "label": "Tokens" },
+      { "pagina": "fundamentos.html", "ancla": "color", "label": "Color" },
+      { "pagina": "fundamentos.html", "ancla": "tipo", "label": "Tipo" },
+      { "pagina": "fundamentos.html", "ancla": "medida", "label": "Medida" },
+      { "pagina": "fundamentos.html", "ancla": "iconos", "label": "Iconos" },
+      { "pagina": "fundamentos.html", "ancla": "rejilla", "label": "Rejilla" },
+      { "pagina": "fundamentos.html", "ancla": "movimiento", "label": "Movimiento" }
+    ]},
+    { "page": "componentes.html", "label": "Componentes", "sub": [
+      { "pagina": "componentes.html", "ancla": "mapa", "label": "Mapa de piezas" },
+      { "pagina": "componentes.html", "ancla": "boton", "label": "Botón" },
+      { "pagina": "componentes.html", "ancla": "campo", "label": "Campo" },
+      { "pagina": "componentes.html", "ancla": "eleccion", "label": "Elección" },
+      { "pagina": "componentes.html", "ancla": "insignia", "label": "Insignia y aviso" },
+      { "pagina": "componentes.html", "ancla": "progreso", "label": "Progreso" },
+      { "pagina": "componentes.html", "ancla": "vacio", "label": "Vacío" },
+      { "pagina": "componentes.html", "ancla": "ficha", "label": "Ficha" },
+      { "pagina": "componentes.html", "ancla": "revelar", "label": "Revelar" },
+      { "pagina": "componentes.html", "ancla": "migas", "label": "Migas" },
+      { "pagina": "componentes.html", "ancla": "paginacion", "label": "Paginación" },
+      { "pagina": "componentes.html", "ancla": "menu", "label": "Menú" },
+      { "pagina": "componentes.html", "ancla": "confirmar", "label": "Diálogo" },
+      { "pagina": "componentes.html", "ancla": "glosario-pieza", "label": "Término del glosario" }
+    ]},
+    { "page": "uso.html", "label": "Uso", "sub": [
+      { "pagina": "uso.html", "ancla": "patrones", "label": "Patrones" },
+      { "pagina": "uso.html", "ancla": "formulario", "label": "Formulario" },
+      { "pagina": "uso.html", "ancla": "paginas", "label": "Páginas" },
+      { "pagina": "uso.html", "ancla": "conjunto", "label": "En conjunto" },
+      { "pagina": "uso.html", "ancla": "escribir", "label": "Escribir" },
+      { "pagina": "uso.html", "ancla": "aplicar", "label": "Aplicar" },
+      { "pagina": "uso.html", "ancla": "cambios", "label": "Cambios" },
+      { "pagina": "uso.html", "ancla": "accesibilidad", "label": "Accesibilidad" },
+      { "pagina": "uso.html", "ancla": "glosario", "label": "Glosario" }
+    ]}
+  ]
+}
