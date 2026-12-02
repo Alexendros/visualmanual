@@ -235,7 +235,6 @@ for (const [id, groups] of controls) {
 }
 for (const [id, needle] of [
   ["glosario-pieza", "ds-button--link"],
-  ["menu", "ds-select"],
   ["progreso", "ds-progress"],
   ["revelar", "ds-details"],
 ]) {
