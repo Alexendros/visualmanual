@@ -624,6 +624,7 @@ pre.ds-code {
 
 /* PIEZA: confirmar · Superposiciones · desde 0.1.0 · clases: dialog, sheet, toast */
 .ds-dialog {
+  overscroll-behavior: contain;
   border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
   background: var(--ds-popover);
@@ -739,6 +740,10 @@ pre.ds-code {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .ds-button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
   .ds-switch input::before {
     transition:
       transform var(--ds-duration-fast) var(--ds-ease-out),
