@@ -169,6 +169,22 @@
         <section id="tokens" class="chapter">
           <h2 class="chapter-title">Tokens<a class="anchor" href="#tokens" aria-label="Enlace a esta sección">#</a></h2>
           <p>El catálogo completo. Hex, ratio y relación van en el HTML. Un nombre, dos valores.</p>
+          <h3 id="nombres">Cómo se nombran</h3>
+          <p>Todo nombre sigue <code>--ds-familia[-variante]</code>. El sufijo dice qué lleva el token.</p>
+          <div class="ds-scroll" tabindex="0" aria-label="Convención de nombres, se desplaza de lado">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Forma</th><th scope="col">Qué es</th><th scope="col">Ejemplo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sin sufijo, en Superficies y Acciones</th><td>El relleno.</td><td><code>--ds-primary</code>, <code>--ds-card</code></td></tr>
+              <tr><th scope="row">Sin sufijo, en Estados</th><td>La tinta del estado, sobre su fondo suave.</td><td><code>--ds-success</code></td></tr>
+              <tr><th scope="row"><code>-foreground</code></th><td>La tinta que va sobre ese relleno.</td><td><code>--ds-primary-foreground</code></td></tr>
+              <tr><th scope="row"><code>-soft</code></th><td>El fondo suave de un estado o del acento.</td><td><code>--ds-danger-soft</code></td></tr>
+              <tr><th scope="row"><code>-hover</code></th><td>El relleno con el puntero encima.</td><td><code>--ds-primary-hover</code></td></tr>
+              <tr><th scope="row"><code>-sm</code>, <code>-lg</code>, <code>-pill</code></th><td>Tamaño o forma de la misma familia.</td><td><code>--ds-control-height-lg</code></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="note">Peligro y borrar son dos tokens. <code>--ds-danger</code> es la tinta de un estado y cambia con el tema. <code>--ds-destructive</code> es el relleno de la acción y es el mismo en claro y oscuro.</p>
           <div class="token-filters">
             <label class="ds-field">
               <span>Filtrar por nombre, papel o valor</span>
