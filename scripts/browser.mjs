@@ -385,20 +385,28 @@ try {
     control: node.dataset.pieceControl,
     options: [...node.options].map((option) => option.value),
   })));
-  const chosen = {};
   for (const control of pieceControls) {
-    chosen[control.id] ??= { variant: "", size: "", state: "" };
     for (const value of control.options) {
-      chosen[control.id][control.control] = value;
       await page.locator(`[data-piece-id="${control.id}"][data-piece-control="${control.control}"]`).selectOption(value);
-      const values = { ...chosen[control.id] };
-      const matches = await page.evaluate(({ id, values }) => {
+      const matches = await page.evaluate((id) => {
+        const values = { variant: "", size: "", state: "" };
+        const defaults = { variant: "", size: "", state: "" };
+        document.querySelectorAll(`[data-piece-id="${id}"]`).forEach((node) => {
+          const key = node.dataset.pieceControl;
+          if (!(key in values)) return;
+          values[key] = node.value;
+          defaults[key] = node.options[0]?.value || "";
+        });
+        const custom = VisualManualCatalog.pieceIsCustom(values, defaults);
+        const frame = document.querySelector(`[data-piece-preview="${id}"] .preview-frame[data-theme="light"]`);
+        const host = frame.querySelector("[data-piece-live]");
+        const catalog = [...frame.children].filter((child) => !child.classList.contains("preview-theme") && child !== host);
+        if (!custom) return catalog.some((child) => !child.hidden) && (!host || host.hidden);
         const expected = VisualManualCatalog.pieceHtml(id, values.variant, values.size, values.state);
         const probe = document.createElement("div");
         probe.innerHTML = expected;
-        const host = document.querySelector(`[data-piece-preview="${id}"] .preview-frame[data-theme="light"] [data-piece-live]`);
-        return Boolean(host) && host.innerHTML === probe.innerHTML;
-      }, { id: control.id, values });
+        return Boolean(host) && !host.hidden && host.innerHTML === probe.innerHTML && catalog.every((child) => child.hidden);
+      }, control.id);
       assert.equal(matches, true, control.id + " " + control.control + "=" + value);
     }
   }
@@ -493,6 +501,10 @@ try {
   const variant = page.locator('[data-piece-id="boton"][data-piece-control="variant"]');
   const size = page.locator('[data-piece-id="boton"][data-piece-control="size"]');
   const state = page.locator('[data-piece-id="boton"][data-piece-control="state"]');
+  const documentedButton = await page.locator("#boton-panel-html code").textContent();
+  assert.match(documentedButton, /Cancelar/);
+  assert.equal(await page.locator('[data-piece-preview="boton"] .preview-frame > .cluster:visible').count(), 4);
+  assert.equal(await page.locator("#boton-html").evaluate((el) => el.classList.contains("is-following")), false);
   await variant.selectOption("destructive");
   await size.selectOption("sm");
   await state.selectOption("focus");
@@ -504,16 +516,35 @@ try {
   assert.equal(await variant.evaluate((el) => el.classList.contains("is-custom")), true);
   assert.equal(await size.evaluate((el) => el.classList.contains("is-custom")), true);
   assert.equal(await state.evaluate((el) => getComputedStyle(el).borderTopColor), await page.locator("h1").evaluate((el) => getComputedStyle(el).color));
-  assert.match(await page.locator("#boton-panel-html code").textContent(), /ds-button--destructive/);
-  assert.match(await page.locator("#boton-panel-html code").textContent(), /ds-button--sm/);
-  assert.match(await page.locator("#boton-panel-html code").textContent(), /is-focus/);
+  const followedButton = await page.locator("#boton-panel-html code").textContent();
+  assert.match(followedButton, /ds-button--destructive/);
+  assert.match(followedButton, /ds-button--sm/);
+  assert.match(followedButton, /is-focus/);
+  assert.equal(followedButton.includes("Cancelar"), false);
+  assert.equal(followedButton.includes("\n"), false);
+  await page.locator("#boton-html").click();
+  const codeFit = await page.locator("#boton-panel-html pre.ds-code").evaluate((el) => ({
+    client: el.clientWidth,
+    scroll: el.scrollWidth,
+  }));
+  assert(codeFit.client > 0 && codeFit.scroll <= codeFit.client + 1, "El HTML de la muestra se sale del bloque: " + codeFit.scroll + " / " + codeFit.client);
+  await page.locator("#boton-vista").click();
+  assert.equal(await page.locator("#boton-html").evaluate((el) => el.classList.contains("is-following")), true);
+  assert.match(await page.locator("#boton-html").innerText(), /sigue a la muestra/);
+  const followDot = await page.locator("#boton-html").evaluate((el) => {
+    const mark = getComputedStyle(el, "::after");
+    return { content: mark.content, width: parseFloat(mark.width), color: mark.backgroundColor };
+  });
+  assert.equal(followDot.content, "\"\"");
+  assert(followDot.width >= 4, "La pestaña HTML no marca que sigue a la muestra");
+  assert.equal(followDot.color, await page.locator("h1").evaluate((el) => getComputedStyle(el).color));
   const liveButtons = await page.locator('[data-piece-preview="boton"] [data-piece-live] .ds-button--destructive.ds-button--sm.is-focus').count();
   assert.equal(liveButtons, 2);
   assert.equal(await page.locator('[data-piece-preview="boton"] .preview-frame button:visible').count(), 2);
   assert.equal(await page.locator('[data-piece-preview="boton"] .preview-frame > .cluster').evaluateAll((nodes) => {
     return nodes.length === 4 && nodes.every((node) => getComputedStyle(node).display === "none");
   }), true);
-  const specimenAxe = await new AxeBuilder({ page }).include("#boton-muestra").include(".piece-toolbar").withTags(axeTags).analyze();
+  const specimenAxe = await new AxeBuilder({ page }).include("#boton-muestra").include(".piece-toolbar").include("#boton-html").withTags(axeTags).analyze();
   assert.deepEqual(specimenAxe.violations.map((item) => [item.id, item.nodes.map((node) => node.target)]), []);
   await page.reload();
   assert.equal(await variant.inputValue(), "destructive");
@@ -529,6 +560,11 @@ try {
   assert.equal(await page.locator("#boton-muestra").textContent(), "");
   assert.equal(await page.locator("#boton-muestra").isHidden(), true);
   assert.equal(await variant.evaluate((el) => el.classList.contains("is-custom")), false);
+  assert.equal(await page.locator('[data-piece-preview="boton"] .preview-frame > .cluster:visible').count(), 4);
+  assert.equal(await page.locator('[data-piece-preview="boton"] [data-piece-live]:visible').count(), 0);
+  assert.equal(await page.locator("#boton-panel-html code").textContent(), documentedButton);
+  assert.equal(await page.locator("#boton-html").evaluate((el) => el.classList.contains("is-following")), false);
+  assert.equal((await page.locator("#boton-html").innerText()).trim(), "HTML");
 
   await page.goto(site.url + "/componentes.html?pieza=boton&variante=no-existe&estado=disabled#boton");
   assert.equal(await variant.inputValue(), "primary");
@@ -546,7 +582,24 @@ try {
   assert.equal(new URL(page.url()).hash, "#campo");
   assert.equal(await page.locator("#campo-muestra").textContent(), "Muestra: Párrafo, Error.");
   assert.equal(await page.locator('[data-piece-preview="campo"] [data-piece-live] textarea[aria-invalid="true"]').count(), 2);
-  assert.match(await page.locator("#campo-panel-html code").textContent(), /ds-textarea/);
+  assert.match(await page.locator("#campo-panel-html code").textContent(), /<label class="ds-field">\n {2}<span>Nota<\/span>/);
+  assert.equal(await page.locator("#campo-html").evaluate((el) => el.classList.contains("is-following")), true);
+  const fieldFit = await page.locator('[data-piece-preview="campo"] .preview-frame[data-theme="light"]').evaluate((frame) => {
+    const host = frame.querySelector("[data-piece-live]");
+    const field = host.querySelector(".ds-field");
+    return {
+      display: getComputedStyle(host).display,
+      host: host.getBoundingClientRect().width,
+      field: field.getBoundingClientRect().width,
+    };
+  });
+  assert.equal(fieldFit.display, "block");
+  assert(fieldFit.field > fieldFit.host * 0.9, "El párrafo no ocupa el marco: " + fieldFit.field + " / " + fieldFit.host);
+  await page.locator('[data-piece-id="campo"][data-piece-control="variant"]').selectOption("input");
+  await page.locator('[data-piece-id="campo"][data-piece-control="state"]').selectOption("");
+  assert.equal(new URL(page.url()).search, "");
+  assert.equal(await page.locator('[data-piece-preview="campo"] .preview-frame > .stack:visible').count(), 2);
+  assert.equal(await page.locator("#campo-html").evaluate((el) => el.classList.contains("is-following")), false);
 
   await page.goto(site.url + "/uso.html#glosario");
   await page.waitForFunction(() => document.querySelector('.rail a[href="#glosario"]')?.getAttribute("aria-current") === "location");

@@ -702,18 +702,46 @@
     });
   }
 
+  const documentedHtml = new WeakMap();
+
   function renderPiece(id) {
     const values = pieceValues(id);
+    const custom = VisualManualCatalog.pieceIsCustom(values, pieceDefaults(id));
     const html = VisualManualCatalog.pieceHtml(id, values.variant, values.size, values.state);
-    if (!html) return;
+    if (custom && !html) return;
     const pair = document.querySelector(`[data-piece-preview="${id}"]`);
     pair?.querySelectorAll(".preview-frame").forEach((frame, index) => {
-      const host = ensureLiveHost(frame);
+      const host = custom ? ensureLiveHost(frame) : frame.querySelector("[data-piece-live]");
+      [...frame.children].forEach((child) => {
+        if (child.classList.contains("preview-theme") || child === host) return;
+        child.hidden = custom;
+      });
+      if (!host) return;
+      host.hidden = !custom;
+      if (!custom) {
+        host.replaceChildren();
+        return;
+      }
       host.innerHTML = html;
       if (index === 1) stripIdentity(host);
     });
     const code = document.querySelector(`#${id}-panel-html code`);
-    if (code) code.textContent = html;
+    if (code) {
+      if (!documentedHtml.has(code)) documentedHtml.set(code, code.textContent);
+      code.textContent = custom ? VisualManualCatalog.formatPieceHtml(html) : documentedHtml.get(code);
+    }
+    const tab = document.getElementById(id + "-html");
+    if (!tab) return;
+    tab.classList.toggle("is-following", custom);
+    let note = tab.querySelector("[data-piece-follow]");
+    if (!note) {
+      note = document.createElement("span");
+      note.className = "ds-vh";
+      note.dataset.pieceFollow = "true";
+      tab.append(note);
+    }
+    note.textContent = ", sigue a la muestra";
+    note.hidden = !custom;
   }
 
   function labelFrame(frame) {
@@ -781,15 +809,13 @@
     const values = pieceValues(id);
     const defaults = pieceDefaults(id);
     const labels = [];
-    let custom = false;
     ["variant", "size", "state"].forEach((key) => {
       const control = document.querySelector(`[data-piece-id="${id}"][data-piece-control="${key}"]`);
       if (!control) return;
-      const changed = values[key] !== defaults[key];
-      control.classList.toggle("is-custom", changed);
-      if (changed) custom = true;
+      control.classList.toggle("is-custom", values[key] !== defaults[key]);
       labels.push(control.selectedOptions[0]?.textContent?.trim() || "");
     });
+    const custom = VisualManualCatalog.pieceIsCustom(values, defaults);
     status.textContent = VisualManualCatalog.pieceSummary(labels, custom);
   }
 
