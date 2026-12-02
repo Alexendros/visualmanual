@@ -7,6 +7,8 @@ import postcss from "postcss";
 import parseSelectors from "postcss-selector-parser";
 import { themes } from "./tokens.mjs";
 import { pairs } from "./pairs.mjs";
+import { manifiesto, piezasDeToken } from "./uso-tokens.mjs";
+import { roles } from "./token-roles.mjs";
 
 const read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
 const pages = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
@@ -193,6 +195,26 @@ try {
   }
 } finally {
   await site.close();
+}
+
+const version = read("VERSION").trim();
+const manifest = JSON.parse(read("content/manifest.json"));
+assert.equal(manifest.version, version, "manifest.version difiere de VERSION");
+// Nav cubre todas las páginas del sitio.
+const paginasSitio = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
+for (const pagina of paginasSitio) {
+  assert(manifest.nav.some(s => s.page === pagina), "manifest.nav sin la página " + pagina);
+}
+// Piezas del manifest coinciden con las del catálogo.
+const idsManifest = new Set(manifest.piezas.map(p => p.id));
+const idsHtml = new Set(piezas.map(([, id]) => id));
+assert.deepEqual([...idsManifest].sort(), [...idsHtml].sort(), "manifest.piezas difiere de componentes.html");
+
+// Ningún token "estable" queda huérfano (sin pieza que lo use).
+for (const [name, rol] of Object.entries(roles)) {
+  if (rol.estado !== "estable") continue;
+  const usadas = piezasDeToken(name);
+  assert(usadas.length > 0, "Token estable huérfano: " + name + " (no lo usa ninguna pieza)");
 }
 
 console.log("Catálogo OK · " + defined.size + " tokens documentados, paridad de color, CSP, componentes y espaciado.");
