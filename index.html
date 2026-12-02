@@ -84,7 +84,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v0-3-0">v0.3.0</a>
+    <a class="ds-badge" href="uso.html#v1-0-0">v1.0.0</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -115,7 +115,7 @@
     </div>
   </header>
   <p id="tema-aviso" class="ds-vh" aria-live="polite"></p>
-  <p id="aviso-breve" class="ds-toast" role="status"></p>
+  <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
   <div class="shell">
     <!-- rail:start -->
     <nav class="rail" aria-label="Secciones">
@@ -165,11 +165,11 @@
         <section id="empieza" class="chapter">
           <div class="hero hero--lead">
             <p class="hero-kicker">Manual de la flota</p>
-            <h1 class="hero-brand">VisualManual<a class="anchor" href="#empieza" aria-label="Enlace a VisualManual">#</a></h1>
+            <h1 class="hero-brand">VisualManual<a class="anchor" href="#empieza" aria-label="Enlace a esta sección">#</a></h1>
             <p class="lede">Tokens, piezas y reglas para que las interfaces se vean de la misma familia.</p>
             <div class="cluster hero-cta">
-              <a class="ds-button" href="v0.3.0/tokens.css" download>Descargar tokens.css</a>
-              <a class="ds-button ds-button--outline" href="v0.3.0/components.css" download>Descargar components.css</a>
+              <a class="ds-button" href="v1.0.0/tokens.css" download>Descargar tokens.css</a>
+              <a class="ds-button ds-button--outline" href="v1.0.0/components.css" download>Descargar components.css</a>
               <a class="ds-button ds-button--ghost" href="https://github.com/Alexendros/visualmanual">GitHub</a>
             </div>
           </div>
@@ -182,10 +182,10 @@
               <li>Ejecuta <code>node scripts/contrast.mjs</code>.</li>
               <li>Recorre la <a href="lista-comprobacion.md" download>lista de comprobación</a>.</li>
             </ol>
-            <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/components.css" integrity="sha384-JsN/TGu4fARL2G5RKdWNRaczum48W5vtx90+yF932Ukwkjm2rwfCBLfx94kMSKn7" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+            <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.0/components.css" integrity="sha384-0d1Dnvbrk3HAfRSpcTXI23szOv2hLwMB5gkmGIO+UOZB4SoOxi1jqK7z3HkCMNL1" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
             <div class="hero-meta">
-              <p id="cifras" data-tokens="70" data-piezas="12" data-clases="33">Incluye 70 tokens, 12 piezas con 33 clases, 2 temas y el contraste WCAG 2.2 AA.</p>
+              <p id="cifras" data-tokens="70" data-piezas="12" data-clases="32">Incluye 70 tokens, 12 piezas con 32 clases, 2 temas y el contraste WCAG 2.2 AA.</p>
               <p>Para quien construye o retoca una interfaz y busca el token, la pieza y la regla.</p>
               <article class="ds-card specimen" aria-label="Ficha de ejemplo">
                 <header>
@@ -211,7 +211,7 @@
           <p class="next"><a href="#principios">Siguiente: Principios</a></p>
         </section>
         <section id="principios" class="chapter">
-          <h2 class="chapter-title">Principios<a class="anchor" href="#principios" aria-label="Enlace a Principios">#</a></h2>
+          <h2 class="chapter-title">Principios<a class="anchor" href="#principios" aria-label="Enlace a esta sección">#</a></h2>
           <p>El oscuro es la referencia de diseño. El valor por defecto sigue al sistema.</p>
           <h3>Un principal</h3>
           <p>En una pantalla hay un botón principal; el resto baja de rango.</p>
@@ -276,7 +276,7 @@
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v0-3-0">v0.3.0</a> · 2026-12-02 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-0">v1.0.0</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>
@@ -290,11 +290,10 @@
     <h2 id="busqueda-titulo">Buscar</h2>
     <label class="ds-field">
       <span>Texto</span>
-      <input class="ds-input" id="buscar" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="buscar-resultados">
+      <input class="ds-input" id="buscar" type="search" autocomplete="off" aria-controls="buscar-resultados">
     </label>
-    <p id="buscar-estado" role="status"></p>
-    <!-- [html-validate-disable-next prefer-native-element -- Las opciones enlazan a secciones del manual.] -->
-    <ul id="buscar-resultados" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
+    <p id="buscar-estado" class="ds-vh" aria-live="polite"></p>
+    <ul id="buscar-resultados"></ul>
     <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cerrar</button>
   </dialog>
   <script src="color.js"></script>

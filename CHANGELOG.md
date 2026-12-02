@@ -1,5 +1,22 @@
 # Cambios
 
+## 1.0.0 · 3 dic 2026
+
+Contrato público estable (ruptura controlada): retirados los alias obsoletos `.ds-vh` (`.ds-sr-only`), `.ds-check` (`.ds-checkbox`), `.ds-spin` (`.ds-spinner`), `.ds-table .time` (`.ds-table__time`) y `.ds-dialog.ds-sheet` (`.ds-dialog--sheet`). Todos los selectores de `components.css` usan prefijo `ds-` y BEM estricto.
+
+## 0.5.0 · 3 dic 2026
+
+Familias canónicas (7): `actions`, `inputs`, `feedback`, `data-display`, `navigation`, `overlays`, `utilities` en inglés en `content/manifest.json` y `piezas.json`.
+`ds-scroll` pasa a `utilities` y se declara en `table` mediante `compose: ["scroll"]`.
+`check-catalog.mjs` usa `manifest.piezas.length` en lugar del número mágico 12.
+
+## 0.4.0 · 2 dic 2026
+
+Alias retrocompatibles (cero rupturas): `.ds-sr-only` (`.ds-vh`), `.ds-checkbox` (`.ds-check`), `.ds-spinner` (`.ds-spin`), `.ds-dialog--sheet` (`.ds-dialog.ds-sheet`), `.ds-table__time` (`.ds-table .time`).
+Estados con prefijo: `.ds-is-hover`, `.ds-is-focus`, `.ds-is-settling`.
+`body.ds-starter` movido de `components.css` a un `<style>` en `starter.html`.
+`content/manifest.json` y `piezas.json` con arrays `aliases` y `until: "1.0.0"` para las clases en desuso.
+
 ## 0.3.0 · 2 dic 2026
 
 Orden de la guía: una fuente por dato.

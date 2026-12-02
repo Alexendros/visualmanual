@@ -78,7 +78,7 @@ for (const file of ["components.css", "docs.css"]) {
       assert(!d.value.includes("oklch("), "Color literal en " + rule.selector);
       if (/^(?:(?:padding|margin)(?:-[\w-]+)?|(?:row-|column-)?gap)$/.test(d.prop)) {
         for (const unit of d.value.split(/\s+/)) {
-          if (rule.selector === ".ds-vh" && d.prop === "margin" && unit === "-1px") continue;
+          if (rule.selector === ".ds-sr-only" && d.prop === "margin" && unit === "-1px") continue;
           assert(/^(?:0|auto|var\(--ds-space-\d+\))$/.test(unit), d.prop + " fuera de escala en " + rule.selector);
         }
       }
@@ -94,8 +94,10 @@ assert(!html.includes("sin papel"), "Queda un token sin papel");
 assert(html.includes("Reservado. Revisión 2027-05-30."), "Falta la fecha de revisión de --ds-text-xs");
 assert(html.includes("Alias de --ds-border"), "Falta el alias documentado de --ds-input");
 
+const manifest = JSON.parse(read("content/manifest.json"));
+
 const piezas = [...read("componentes.html").matchAll(/<article class="piece" id="([^"]+)">([\s\S]*?)<\/article>/g)];
-assert.equal(piezas.length, 12, "El catálogo debe tener 12 piezas");
+assert.equal(piezas.length, manifest.piezas.length, "El catálogo debe tener " + manifest.piezas.length + " piezas");
 const huecos = ["Por qué", 'class="decide"', "Cuándo", "Cuándo no", "Alternativa", "<h3>Estados</h3>", "-panel-html", "<h3>Anatomía</h3>", "<h3>Tokens</h3>", "<h3>Teclado</h3>", "<h3>Accesibilidad</h3>"];
 for (const [, id, body] of piezas) {
   assert(body.includes('class="decide"'), id + " sin .decide");
@@ -215,7 +217,6 @@ try {
   await site.close();
 }
 
-const manifest = JSON.parse(read("content/manifest.json"));
 assert.equal(manifest.version, version, "manifest.version difiere de VERSION");
 // Nav cubre todas las páginas del sitio.
 const paginasSitio = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
