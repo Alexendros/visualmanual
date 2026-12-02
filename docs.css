@@ -11,6 +11,7 @@ html {
   --docs-sticky-top: var(--docs-header-height);
   background: var(--ds-background);
   color: var(--ds-foreground);
+  overflow-x: hidden;
 }
 
 body {
