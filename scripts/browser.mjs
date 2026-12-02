@@ -162,6 +162,7 @@ async function checkVersionedStarter() {
     await page.emulateMedia({ colorScheme });
     await page.evaluate(() => localStorage.clear());
     await page.goto(site.url + `/${version}/starter.html`);
+    await page.waitForLoadState("networkidle");
     assert.equal(await page.locator("html").getAttribute("data-theme"), colorScheme);
     assert(await page.locator("body").evaluate(el => {
       const style = getComputedStyle(el);
