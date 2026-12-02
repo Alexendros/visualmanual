@@ -1843,6 +1843,7 @@ h3:focus-within .anchor,
     gap: var(--ds-space-2);
     height: var(--docs-header-height);
     min-height: var(--docs-header-height);
+    overflow: hidden;
     padding: var(--ds-space-2) var(--ds-space-4);
   }
 
