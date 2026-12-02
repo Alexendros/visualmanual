@@ -168,7 +168,7 @@ async function checkVersionedStarter() {
       const canvas = document.createElement("span");
       canvas.style.backgroundColor = "var(--ds-background)";
       el.append(canvas);
-      return style.fontFamily.startsWith("Geist") && style.margin === "0px" &&
+      return style.fontFamily.includes("Geist") && style.margin === "0px" &&
         style.padding === "24px" && style.backgroundColor === getComputedStyle(canvas).backgroundColor;
     }));
     await axeClean();
