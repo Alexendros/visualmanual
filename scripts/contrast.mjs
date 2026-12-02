@@ -10,6 +10,14 @@ const accentPairs = [
 
 const { light, dark } = themes;
 let failed = 0;
+
+// Resuelve alias var(--ds-X) recursivamente contra el tema actual.
+function resolve(value, props) {
+  const alias = String(value).match(/^var\((--ds-[\w-]+)\)$/);
+  if (!alias) return value;
+  return resolve(props[alias[1]], props);
+}
+
 for (const theme of [
   ["claro", light],
   ["oscuro", dark],
@@ -17,12 +25,14 @@ for (const theme of [
   const [name, props] = theme;
   console.log(`\n${name}`);
   for (const [fg, bg, min, label, gate] of [...pairs, ...accentPairs]) {
-    const ratio = color.contrast(props[fg], props[bg]);
+    const fgResolved = resolve(props[fg], props);
+    const bgResolved = resolve(props[bg], props);
+    const ratio = color.contrast(fgResolved, bgResolved);
     const ok = color.passes(ratio, min);
     if (gate && !ok) failed += 1;
     const mark = !gate ? "nota" : ok ? "ok" : "NO";
     console.log(
-      `${mark}  ${ratio.toFixed(2)}  (mín ${min})  ${label}  ${color.hex(props[fg])} sobre ${color.hex(props[bg])}`,
+      `${mark}  ${ratio.toFixed(2)}  (mín ${min})  ${label}  ${color.hex(fgResolved)} sobre ${color.hex(bgResolved)}`,
     );
   }
 }

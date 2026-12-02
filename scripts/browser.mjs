@@ -411,8 +411,8 @@ try {
     }
   }
   const tablists = await page.locator("article.piece > .ds-tabs > [role='tablist']").count();
-  assert.equal(tablists, 13);
-  for (const id of ["boton", "campo", "eleccion", "insignia", "ficha", "confirmar", "vacio", "migas", "paginacion", "glosario-pieza", "menu", "progreso", "revelar"]) {
+  assert.equal(tablists, 12);
+  for (const id of ["boton", "campo", "eleccion", "insignia", "ficha", "confirmar", "vacio", "migas", "paginacion", "glosario-pieza", "progreso", "revelar"]) {
     await page.locator("#" + id + "-html").click();
     assert.equal(await page.locator("#" + id + "-panel-html").isVisible(), true);
     assert.equal(await page.locator("#" + id + "-panel-vista").isHidden(), true);

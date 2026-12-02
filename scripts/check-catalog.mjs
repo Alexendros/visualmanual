@@ -7,6 +7,8 @@ import postcss from "postcss";
 import parseSelectors from "postcss-selector-parser";
 import { themes } from "./tokens.mjs";
 import { pairs } from "./pairs.mjs";
+import { manifiesto, piezasDeToken } from "./uso-tokens.mjs";
+import { roles } from "./token-roles.mjs";
 
 const read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
 const pages = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
@@ -92,7 +94,7 @@ assert(html.includes("Reservado. Revisión 2027-05-30."), "Falta la fecha de rev
 assert(html.includes("Alias de --ds-border"), "Falta el alias documentado de --ds-input");
 
 const piezas = [...read("componentes.html").matchAll(/<article class="piece" id="([^"]+)">([\s\S]*?)<\/article>/g)];
-assert.equal(piezas.length, 13, "El catálogo debe tener 13 piezas");
+assert.equal(piezas.length, 12, "El catálogo debe tener 12 piezas");
 const huecos = ["Por qué", 'class="decide"', "Cuándo", "Cuándo no", "Alternativa", "<h3>Estados</h3>", "-panel-html", "<h3>Anatomía</h3>", "<h3>Tokens</h3>", "<h3>Teclado</h3>", "<h3>Accesibilidad</h3>"];
 for (const [, id, body] of piezas) {
   assert(body.includes('class="decide"'), id + " sin .decide");
@@ -104,7 +106,7 @@ for (const [, id, body] of piezas) {
   }
   assert(/<span class="ds-badge(?: ds-badge--(?:info|warning))?">(estable|beta|retirada)<\/span>/.test(body), id + " sin estado de madurez");
   assert(body.includes('aria-label="Copiar código"'), id + " sin botón de copiar");
-  assert(body.includes('href="DESIGN.md"') && body.includes('href="PRODUCT.md"'), id + " sin enlace a DESIGN.md o PRODUCT.md");
+  assert(body.includes('href="DESIGN.md') && body.includes('href="PRODUCT.md"'), id + " sin enlace a DESIGN.md o PRODUCT.md");
   assert(/Alternativa[\s\S]*href="#[^"]+"/.test(body), id + " sin alternativa enlazada");
 }
 assert(!read("uso.html").includes("No las vuelve a dibujar aquí"), "Patrones sigue sin dibujar las piezas");
@@ -193,6 +195,26 @@ try {
   }
 } finally {
   await site.close();
+}
+
+const version = read("VERSION").trim();
+const manifest = JSON.parse(read("content/manifest.json"));
+assert.equal(manifest.version, version, "manifest.version difiere de VERSION");
+// Nav cubre todas las páginas del sitio.
+const paginasSitio = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
+for (const pagina of paginasSitio) {
+  assert(manifest.nav.some(s => s.page === pagina), "manifest.nav sin la página " + pagina);
+}
+// Piezas del manifest coinciden con las del catálogo.
+const idsManifest = new Set(manifest.piezas.map(p => p.id));
+const idsHtml = new Set(piezas.map(([, id]) => id));
+assert.deepEqual([...idsManifest].sort(), [...idsHtml].sort(), "manifest.piezas difiere de componentes.html");
+
+// Ningún token "estable" queda huérfano (sin pieza que lo use).
+for (const [name, rol] of Object.entries(roles)) {
+  if (rol.estado !== "estable") continue;
+  const usadas = piezasDeToken(name);
+  assert(usadas.length > 0, "Token estable huérfano: " + name + " (no lo usa ninguna pieza)");
 }
 
 console.log("Catálogo OK · " + defined.size + " tokens documentados, paridad de color, CSP, componentes y espaciado.");

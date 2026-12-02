@@ -11,6 +11,7 @@ html {
   --docs-sticky-top: var(--docs-header-height);
   background: var(--ds-background);
   color: var(--ds-foreground);
+  overflow-x: hidden;
 }
 
 body {
@@ -1155,13 +1156,13 @@ a {
 
   .ds-scroll .docs-table {
     table-layout: auto;
-    width: max-content;
+    width: 100%;
     min-width: 100%;
   }
 
   .ds-scroll .docs-table th,
   .ds-scroll .docs-table td {
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
   }
 
   .route { grid-template-columns: 1fr; }
@@ -1842,6 +1843,7 @@ h3:focus-within .anchor,
     gap: var(--ds-space-2);
     height: var(--docs-header-height);
     min-height: var(--docs-header-height);
+    overflow: hidden;
     padding: var(--ds-space-2) var(--ds-space-4);
   }
 

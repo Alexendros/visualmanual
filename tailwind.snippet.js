@@ -4,9 +4,8 @@ export const theme = {
     "background": "var(--ds-background)",
     "card": "var(--ds-card)",
     "popover": "var(--ds-popover)",
-    "muted": "var(--ds-muted)",
-    "wash": "var(--ds-wash)",
     "secondary": "var(--ds-secondary)",
+    "wash": "var(--ds-wash)",
     "success-soft": "var(--ds-success-soft)",
     "warning-soft": "var(--ds-warning-soft)",
     "danger-soft": "var(--ds-danger-soft)",
@@ -33,6 +32,7 @@ export const theme = {
     "border": "var(--ds-border)",
     "input": "var(--ds-input)",
     "separator": "var(--ds-separator)",
+    "muted": "var(--ds-muted)",
     "ring": "var(--ds-ring)",
   },
   fontFamily: {

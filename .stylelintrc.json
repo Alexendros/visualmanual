@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "block-no-empty": true,
+    "declaration-no-important": true,
+    "font-family-no-duplicate-names": true,
+    "no-invalid-position-at-import-rule": true,
+    "no-unknown-animations": true,
+    "property-no-unknown": true,
+    "selector-pseudo-class-no-unknown": true,
+    "selector-pseudo-element-no-unknown": true,
+    "shorthand-property-no-redundant-values": true,
+    "string-no-newline": true,
+    "unit-no-unknown": true,
+    "value-no-vendor-prefix": true
+  }
+}

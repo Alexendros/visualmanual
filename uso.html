@@ -144,7 +144,6 @@
         <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
-        <a class="rail-sub" href="componentes.html#menu">Menú</a>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
         <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
         <a href="uso.html" aria-current="page">Uso</a>
@@ -155,6 +154,7 @@
         <a class="rail-sub" href="#escribir">Escribir</a>
         <a class="rail-sub" href="#aplicar">Aplicar</a>
         <a class="rail-sub" href="#cambios">Cambios</a>
+        <a class="rail-sub" href="#compatibilidad">Compatibilidad</a>
         <a class="rail-sub" href="#accesibilidad">Accesibilidad</a>
         <a class="rail-sub" href="#glosario">Glosario</a>
         </div>
@@ -320,8 +320,8 @@
             <a class="ds-button ds-button--outline" href="v0.2.0/components.css" download>Descargar components.css</a>
           </div>
           <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/tokens.css" integrity="sha384-pJ6BOCLay6MsGPhgyVoFre2UYxbcssEQlfHrF01jlPjfsd77anC82bNdmTx+IbfC" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/components.css" integrity="sha384-mAh+imvvBXcDlHQMEM4WS460CEAPJomTjJwIB1VlDgSbvsTcU7hyMbQ6wqW13Flv" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/tokens.css" integrity="sha384-61gs2sl/jLxzpxge+n4DXUjEwt3c/X0W6brHl4x1jaovVo+o5lFSgOMfprcweXbS" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.2.0/components.css" integrity="sha384-KO0sKM7mJtZ/Xi4mTxYqD9KkcxaiNbl6qoy9WZKLft4aQ3clShvLGCPjpPLu4NM9" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p><a class="ds-button ds-button--outline" href="starter.html" download>Descargar starter.html</a></p>
           <p>La plantilla lleva las dos hojas, el script de tema y un botón con un campo. Ábrela junto a las hojas: las rutas son relativas.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;!DOCTYPE html&gt;
@@ -347,7 +347,7 @@
               <tr><td>&lt;dialog&gt;</td><td>37</td><td>98</td><td>15.4</td><td class="prose">El diálogo y el cajón no se abren.</td></tr>
             </tbody>
           </table>
-          <p>Edge sigue a Chrome. La prueba con WebKitGTK 2.54.3 cubrió tema, diálogo, aviso y deslizador. iLutex 3.1.1 sigue en GTK4 y libadwaita.</p>
+          <p>Edge sigue a Chrome. La prueba con WebKitGTK 2.54.3 cubrió tema, diálogo, aviso y deslizador. Véase <a href="#compatibilidad">Compatibilidad</a>.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>.panel {
   background: var(--ds-card);
   color: var(--ds-card-foreground);
@@ -395,11 +395,21 @@
           </ul>
           <p><a href="https://github.com/Alexendros/visualmanual/releases/tag/v0.1.0">Etiqueta v0.1.0</a></p>
           <!-- cambios:end -->
-          <p class="next"><a href="#aplicar">Anterior: Aplicar</a> · <a href="#accesibilidad">Siguiente: Accesibilidad</a></p>
+          <p class="next"><a href="#aplicar">Anterior: Aplicar</a> · <a href="#compatibilidad">Siguiente: Compatibilidad</a></p>
+        </section>
+        <section id="compatibilidad">
+          <h2>Compatibilidad<a class="anchor" href="#compatibilidad" aria-label="Enlace a esta sección">#</a></h2>
+          <p>Las apps de la flota aún no consumen las hojas (<code>tokens.css</code>, <code>components.css</code>). Esa adopción es el siguiente hito (véase <a href="ROADMAP.md">ROADMAP.md</a>).</p>
+          <ul>
+            <li><strong>iLutex 3.1.1</strong>: mesa de luz instalada con GTK4 y libadwaita. Carece de un visor HTML donde cargar estas hojas.</li>
+            <li><strong>WebKitGTK 2.54.3</strong>: se comprobaron tema oscuro, muestra de color, diálogo, retorno de foco del aviso y etiqueta del deslizador en una ventana GTK4 con WebView.</li>
+            <li><strong>EN 301 549</strong>: la barra del sitio cumple WCAG 2.2 AA, el mismo marco que usa iLutex.</li>
+          </ul>
+          <p class="next"><a href="#cambios">Anterior: Cambios</a> · <a href="#accesibilidad">Siguiente: Accesibilidad</a></p>
         </section>
         <section id="accesibilidad">
           <h2>Accesibilidad<a class="anchor" href="#accesibilidad" aria-label="Enlace a esta sección">#</a></h2>
-          <p>La barra es WCAG 2.2 AA, la misma de EN 301 549 que ya usa iLutex.</p>
+          <p>La barra es WCAG 2.2 AA, la misma de EN 301 549. Véase <a href="#compatibilidad">Compatibilidad</a>.</p>
           <ul>
             <li>Texto normal 4.5:1. Texto grande 3:1. Borde de control y foco 3:1.</li>
             <li>El ratio se calcula en sRGB aunque el token esté en OKLCH.</li>
