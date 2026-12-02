@@ -1156,13 +1156,13 @@ a {
 
   .ds-scroll .docs-table {
     table-layout: auto;
-    width: max-content;
+    width: 100%;
     min-width: 100%;
   }
 
   .ds-scroll .docs-table th,
   .ds-scroll .docs-table td {
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
   }
 
   .route { grid-template-columns: 1fr; }
