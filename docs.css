@@ -2086,9 +2086,48 @@ h3[id],
     display: block !important;
   }
 
+  .piece {
+    display: block !important;
+  }
+
+  .piece > .ds-tabs,
+  .piece > .ds-tabs [role="tabpanel"] {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .piece-copy,
+  .piece > .ds-tabs,
+  .state-grid,
+  .preview-pair,
+  .ds-scroll {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .state-grid,
+  .preview-pair {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ds-scroll {
+    overflow: visible !important;
+  }
+
+  .docs-table {
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+
   .column a[href]::after {
     content: " (" attr(href) ")";
     font-size: var(--ds-text-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .column {
+    overflow-wrap: anywhere;
   }
 
   body {

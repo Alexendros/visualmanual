@@ -352,6 +352,23 @@ async function checkRailStability() {
   console.log("Riel estable OK · sin salto bajo la cabecera ni invasión del pie.");
 }
 
+async function checkPrint() {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const route of ["/", "/fundamentos.html", "/componentes.html", "/uso.html"]) {
+    await page.goto(site.url + route);
+    await page.emulateMedia({ media: "print", colorScheme: "light", reducedMotion: "reduce" });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert(overflow <= 1, "Impresión desborda " + overflow + " px en " + route);
+    for (const selector of [".docs-header", ".rail", "#busqueda", ".code-block .ds-button"]) {
+      if (!(await page.locator(selector).count())) continue;
+      assert.equal(await page.locator(selector).first().evaluate((el) => getComputedStyle(el).display), "none", "Impresión muestra " + selector + " en " + route);
+    }
+    assert(await page.locator("main").isVisible(), "Impresión sin contenido en " + route);
+  }
+  await page.emulateMedia({ media: "screen" });
+  console.log("Impresión OK · sin desborde y sin cromo en las cuatro páginas.");
+}
+
 async function checkRedirects() {
   for (const [from, to] of [["/tokens.css", `/${version}/tokens.css`], ["/components.css", `/${version}/components.css`]]) {
     const response = await fetch(site.url + from, { redirect: "manual" });
@@ -521,6 +538,7 @@ try {
   await checkNested404();
   await checkReleaseContent();
   await checkRailStability();
+  await checkPrint();
   await checkRedirects();
 
   for (const [path, anchor, title] of [

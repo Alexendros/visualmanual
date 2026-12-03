@@ -1,6 +1,6 @@
 # Cambios
 
-## 1.0.2 · 3 dic 2026
+## 1.0.2 · 4 dic 2026
 
 La guía y el consumo quedan alineados: el script de tema no fuerza claro cuando `localStorage` falla, el snippet se divide en script y enlaces, y la densidad documenta la sombra y la tabla compacta.
 
