@@ -290,10 +290,11 @@
     <h2 id="busqueda-titulo">Buscar</h2>
     <label class="ds-field">
       <span>Texto</span>
-      <input class="ds-input" id="buscar" type="search" autocomplete="off" aria-controls="buscar-resultados">
+      <input class="ds-input" id="buscar" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="buscar-resultados">
     </label>
     <p id="buscar-estado" class="ds-vh" aria-live="polite"></p>
-    <ul id="buscar-resultados"></ul>
+    <!-- [html-validate-disable-next prefer-native-element -- Las opciones enlazan a secciones del manual.] -->
+    <ul id="buscar-resultados" role="listbox" aria-label="Resultados de búsqueda"></ul>
     <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cerrar</button>
   </dialog>
   <script src="color.js"></script>
