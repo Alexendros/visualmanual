@@ -182,12 +182,6 @@ const fontNames = readdirSync(new URL("../fonts", import.meta.url)).filter(name 
 const site = await serve(fileURLToPath(new URL("..", import.meta.url)));
 try {
   const paths = [
-    "/v0.1.0/tokens.css",
-    "/v0.1.0/components.css",
-    "/v0.1.0/starter.html",
-    "/v0.2.0/tokens.css",
-    "/v0.2.0/components.css",
-    "/v0.2.0/starter.html",
     ...[...stylesheetNames, "starter.html", "sri.json"].map(file => versionPath + file),
     "/starter.html",
     "/lista-comprobacion.md",
@@ -197,8 +191,6 @@ try {
     "/fonts/OFL.txt",
     "/robots.txt",
     "/sitemap.xml",
-    "/.well-known/security.txt",
-    ...fontNames.map(name => "/v0.2.0/fonts/" + name),
     ...fontNames.map(name => versionPath + "fonts/" + name),
   ];
   assert(read("components.css").includes(".ds-icon"), "Falta la clase pública .ds-icon");

@@ -1,5 +1,5 @@
 // Genera lo que depende de VERSION y CHANGELOG.md: la sección Cambios, la insignia
-// de versión, el pie, theme-color, sitemap.xml, robots.txt, 404.html y security.txt.
+// de versión, el pie, theme-color, sitemap.xml, robots.txt y 404.html.
 // También comprueba que la versión sea coherente en todo el repositorio.
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -91,7 +91,6 @@ archivos["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns
 archivos["robots.txt"] = `User-agent: *\nAllow: /\n\nSitemap: ${origen}/sitemap.xml\n`;
 const caduca = sitio.seguridad.caduca;
 assert(/^\d{4}-\d{2}-\d{2}T00:00:00Z$/.test(caduca), "seguridad.caduca debe ser una fecha ISO UTC");
-archivos[".well-known/security.txt"] = `Contact: mailto:${sitio.seguridad.correo}\nContact: ${repo}/security/advisories/new\nExpires: ${caduca}\nPreferred-Languages: es, en\nCanonical: ${origen}/.well-known/security.txt\nPolicy: ${repo}/security/policy\n`;
 
 const inicio = read("index.html");
 function fragmentoDeInicio(patron, nombre) {
@@ -151,7 +150,6 @@ for (const [, otra] of readme.matchAll(/\bv(\d+\.\d+\.\d+)\b/g)) {
 }
 
 if (process.argv.includes("--write")) {
-  mkdirSync(new URL(".well-known/", root), { recursive: true });
   for (const [nombre, contenido] of Object.entries(archivos)) writeFileSync(new URL(nombre, root), contenido);
 } else {
   for (const [nombre, contenido] of Object.entries(archivos)) {
