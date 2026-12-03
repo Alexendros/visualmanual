@@ -1,31 +1,32 @@
 {
-  "version": "0.3.0",
+  "version": "1.0.0",
   "sitio": {
     "nombre": "VisualManual",
     "descripcion": "Manual de diseño de la flota de Alexendros",
     "url": "https://visualmanual.alexendros.dev"
   },
   "familias": [
-    { "id": "acciones", "nombre": "Acciones", "papel": "Lanzan algo que la pantalla pide ahora." },
-    { "id": "entradas", "nombre": "Entradas", "papel": "Piden un dato a quien usa la pantalla." },
-    { "id": "estado", "nombre": "Estado y avance", "papel": "Dicen qué pasa, qué falta o cuánto queda." },
-    { "id": "contenido", "nombre": "Contenido", "papel": "Agrupan y presentan información." },
-    { "id": "navegacion", "nombre": "Navegación", "papel": "Llevan a otra vista o a otra opción." },
-    { "id": "superposiciones", "nombre": "Superposiciones", "papel": "Se abren sobre la pantalla y devuelven el foco." }
+    { "id": "actions", "nombre": "Acciones", "papel": "Disparan comandos o navegación de acción (button)." },
+    { "id": "inputs", "nombre": "Entradas", "papel": "Recogen datos o selecciones (field, input, textarea, select, checkbox, radio, switch, slider)." },
+    { "id": "feedback", "nombre": "Estado y retroalimentación", "papel": "Comunican estado, progreso o carga (badge, alert, status, dot, progress, spinner, skeleton, empty, toast)." },
+    { "id": "data-display", "nombre": "Datos y contenido", "papel": "Estructuran y muestran información (card, table, details, code, kbd, icon)." },
+    { "id": "navigation", "nombre": "Navegación", "papel": "Orientan o cambian de vista/sección (tabs, breadcrumbs, pagination)." },
+    { "id": "overlays", "nombre": "Superposiciones", "papel": "Capas sobre el lienzo que gestionan el foco (dialog, popover)." },
+    { "id": "utilities", "nombre": "Utilidades", "papel": "Primitivos transversales de accesibilidad y layout (sr-only, scroll)." }
   ],
   "piezas": [
-    { "id": "boton", "nombre": "Botón", "familia": "acciones", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["button", "spin"], "compose": null, "corto": null },
-    { "id": "campo", "nombre": "Campo", "familia": "entradas", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["field", "input", "textarea", "select", "error"], "compose": null, "corto": null },
-    { "id": "eleccion", "nombre": "Elección", "familia": "entradas", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["check", "radio", "switch", "slider"], "compose": null, "corto": null },
-    { "id": "insignia", "nombre": "Insignia y aviso", "familia": "estado", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["badge", "alert", "dot", "status"], "compose": null, "corto": null },
-    { "id": "progreso", "nombre": "Progreso", "familia": "estado", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["progress"], "compose": null, "corto": null },
-    { "id": "vacio", "nombre": "Vacío, carga, código y tecla", "familia": "estado", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["empty", "skeleton", "code", "kbd", "icon", "vh"], "compose": null, "corto": "Vacío" },
-    { "id": "ficha", "nombre": "Ficha, tabla y pestañas", "familia": "contenido", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["card", "table", "tabs", "scroll"], "compose": null, "corto": "Ficha" },
-    { "id": "revelar", "nombre": "Revelar", "familia": "contenido", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["details"], "compose": null, "corto": null },
-    { "id": "migas", "nombre": "Migas", "familia": "navegacion", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["breadcrumbs"], "compose": null, "corto": null },
-    { "id": "paginacion", "nombre": "Paginación", "familia": "navegacion", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["pagination"], "compose": null, "corto": null },
-    { "id": "confirmar", "nombre": "Diálogo, cajón y aviso breve", "familia": "superposiciones", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["dialog", "sheet", "toast"], "compose": null, "corto": "Diálogo" },
-    { "id": "glosario-pieza", "nombre": "Término del glosario", "familia": "superposiciones", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["popover"], "compose": null, "corto": null }
+    { "id": "boton", "nombre": "Botón", "familia": "actions", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["button", "spinner"], "compose": null, "corto": null },
+    { "id": "campo", "nombre": "Campo", "familia": "inputs", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["field", "input", "textarea", "select", "error"], "compose": null, "corto": null },
+    { "id": "eleccion", "nombre": "Elección", "familia": "inputs", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["checkbox", "radio", "switch", "slider"], "compose": null, "corto": null },
+    { "id": "insignia", "nombre": "Insignia y aviso", "familia": "feedback", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["badge", "alert", "dot", "status"], "compose": null, "corto": null },
+    { "id": "progreso", "nombre": "Progreso", "familia": "feedback", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["progress"], "compose": null, "corto": null },
+    { "id": "vacio", "nombre": "Vacío, carga, código y tecla", "familia": "feedback", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["empty", "skeleton", "code", "kbd", "icon", "sr-only"], "compose": null, "corto": "Vacío" },
+    { "id": "ficha", "nombre": "Ficha, tabla y pestañas", "familia": "data-display", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["card", "table", "tabs", "scroll"], "compose": ["scroll"], "corto": "Ficha" },
+    { "id": "revelar", "nombre": "Revelar", "familia": "data-display", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["details"], "compose": null, "corto": null },
+    { "id": "migas", "nombre": "Migas", "familia": "navigation", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["breadcrumbs"], "compose": null, "corto": null },
+    { "id": "paginacion", "nombre": "Paginación", "familia": "navigation", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["pagination"], "compose": null, "corto": null },
+    { "id": "confirmar", "nombre": "Diálogo, cajón y aviso breve", "familia": "overlays", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["dialog", "toast"], "compose": null, "corto": "Diálogo" },
+    { "id": "glosario-pieza", "nombre": "Término del glosario", "familia": "overlays", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["popover"], "compose": null, "corto": null }
   ],
   "nav": [
     { "page": "index.html", "label": "Empieza", "sub": [

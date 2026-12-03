@@ -84,7 +84,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v0-3-0">v0.3.0</a>
+    <a class="ds-badge" href="uso.html#v1-0-0">v1.0.0</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -115,7 +115,7 @@
     </div>
   </header>
   <p id="tema-aviso" class="ds-vh" aria-live="polite"></p>
-  <p id="aviso-breve" class="ds-toast" role="status"></p>
+  <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
   <div class="shell">
     <!-- rail:start -->
     <nav class="rail" aria-label="Secciones">
@@ -167,7 +167,7 @@
           <p class="lede">Cómo se juntan las piezas, cómo se escribe y cómo se enlazan las dos hojas.</p>
         </header>
         <section id="patrones" class="chapter">
-          <h2 class="chapter-title">Patrones<a class="anchor" href="#patrones" aria-label="Enlace a Patrones">#</a></h2>
+          <h2 class="chapter-title">Patrones<a class="anchor" href="#patrones" aria-label="Enlace a esta sección">#</a></h2>
           <p>Cada patrón junta piezas de <a href="componentes.html">Componentes</a> y las dibuja aquí.</p>
           <h3>Formulario corto</h3>
           <p>Un campo, un principal y cancelar en contorno. Vive en <a href="componentes.html#campo">Campo</a>.</p>
@@ -232,7 +232,7 @@
           <p class="next"><a href="componentes.html#glosario-pieza">Anterior: Término del glosario</a> · <a href="#formulario">Siguiente: Formulario</a></p>
         </section>
         <section id="formulario">
-          <h2>Formulario<a class="anchor" href="#formulario" aria-label="Enlace a Formulario">#</a></h2>
+          <h2>Formulario<a class="anchor" href="#formulario" aria-label="Enlace a esta sección">#</a></h2>
           <p>Varios campos. Al enviar, el foco va al primer inválido. El error dice qué falla y qué hacer.</p>
           <form class="stack" data-check novalidate>
             <div class="ds-field">
@@ -253,7 +253,7 @@
           <p class="next"><a href="#patrones">Anterior: Patrones</a> · <a href="#paginas">Siguiente: Páginas</a></p>
         </section>
         <section id="paginas">
-          <h2>Páginas<a class="anchor" href="#paginas" aria-label="Enlace a Páginas">#</a></h2>
+          <h2>Páginas<a class="anchor" href="#paginas" aria-label="Enlace a esta sección">#</a></h2>
           <p>Tres huecos. Cada uno usa el vacío y, si hace falta, el aviso de peligro.</p>
           <h3>No encontrada</h3>
           <div class="ds-empty"><h3>Esta página no está</h3><p>La dirección no coincide con ninguna vista.</p><a class="ds-button" href="index.html">Volver a Empieza</a></div>
@@ -266,7 +266,7 @@
           <p class="next"><a href="#formulario">Anterior: Formulario</a> · <a href="#conjunto">Siguiente: En conjunto</a></p>
         </section>
         <section id="conjunto">
-          <h2>En conjunto<a class="anchor" href="#conjunto" aria-label="Enlace a En conjunto">#</a></h2>
+          <h2>En conjunto<a class="anchor" href="#conjunto" aria-label="Enlace a esta sección">#</a></h2>
           <p>Una pantalla de ingesta, solo con piezas del catálogo. El tema de la cabecera también cambia esta vista.</p>
           <div class="conjunto" data-lens-target>
             <header class="cluster">
@@ -300,7 +300,7 @@
           <p class="next"><a href="#paginas">Anterior: Páginas</a> · <a href="#escribir">Siguiente: Escribir</a></p>
         </section>
         <section id="escribir">
-          <h2>Escribir<a class="anchor" href="#escribir" aria-label="Enlace a Escribir">#</a></h2>
+          <h2>Escribir<a class="anchor" href="#escribir" aria-label="Enlace a esta sección">#</a></h2>
           <p>El texto es parte de la pieza. Se escribe en español, en frase corta, con la mayúscula de una frase.</p>
           <ul>
             <li><strong>Botón.</strong> Un verbo: Guardar, Cancelar, Eliminar. El de icono lleva nombre accesible.</li>
@@ -313,15 +313,15 @@
           <p class="next"><a href="#conjunto">Anterior: En conjunto</a> · <a href="#aplicar">Siguiente: Aplicar</a></p>
         </section>
         <section id="aplicar">
-          <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a Aplicar">#</a></h2>
+          <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
           <p>Estos dos archivos son el sistema. Enlázalos en este orden.</p>
           <div class="cluster">
-            <a class="ds-button" href="v0.3.0/tokens.css" download>Descargar tokens.css</a>
-            <a class="ds-button ds-button--outline" href="v0.3.0/components.css" download>Descargar components.css</a>
+            <a class="ds-button" href="v1.0.0/tokens.css" download>Descargar tokens.css</a>
+            <a class="ds-button ds-button--outline" href="v1.0.0/components.css" download>Descargar components.css</a>
           </div>
           <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v0.3.0/components.css" integrity="sha384-JsN/TGu4fARL2G5RKdWNRaczum48W5vtx90+yF932Ukwkjm2rwfCBLfx94kMSKn7" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.0/components.css" integrity="sha384-N9OJFZ+E0SCo9EvYMDvL39GkbO02VHgqSjvdC4i4dFCsYOn/MdBmHqcvKmn2jcrW" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p><a class="ds-button ds-button--outline" href="starter.html" download>Descargar starter.html</a></p>
           <p>La plantilla lleva las dos hojas, el script de tema y un botón con un campo. Ábrela junto a las hojas: las rutas son relativas.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;!DOCTYPE html&gt;
@@ -368,9 +368,20 @@
           <p class="next"><a href="#escribir">Anterior: Escribir</a> · <a href="#cambios">Siguiente: Cambios</a></p>
         </section>
         <section id="cambios">
-          <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a Cambios">#</a></h2>
+          <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
           <!-- cambios:start -->
-          <h3 id="v0-3-0">0.3.0 · 2 dic 2026</h3>
+          <h3 id="v1-0-0">1.0.0 · 3 dic 2026<a class="anchor" href="#v1-0-0" aria-label="Enlace a 1.0.0 · 3 dic 2026">#</a></h3>
+          <p>Contrato público estable (ruptura controlada): retirados los alias obsoletos <code>.ds-vh</code> (<code>.ds-sr-only</code>), <code>.ds-check</code> (<code>.ds-checkbox</code>), <code>.ds-spin</code> (<code>.ds-spinner</code>), <code>.ds-table .time</code> (<code>.ds-table__time</code>) y <code>.ds-dialog.ds-sheet</code> (<code>.ds-dialog--sheet</code>). Todos los selectores de <code>components.css</code> usan prefijo <code>ds-</code> y BEM estricto.</p>
+          <h3 id="v0-5-0">0.5.0 · 3 dic 2026<a class="anchor" href="#v0-5-0" aria-label="Enlace a 0.5.0 · 3 dic 2026">#</a></h3>
+          <p>Familias canónicas (7): <code>actions</code>, <code>inputs</code>, <code>feedback</code>, <code>data-display</code>, <code>navigation</code>, <code>overlays</code>, <code>utilities</code> en inglés en <code>content/manifest.json</code> y <code>piezas.json</code>.</p>
+          <p><code>ds-scroll</code> pasa a <code>utilities</code> y se declara en <code>table</code> mediante <code>compose: ["scroll"]</code>.</p>
+          <p><code>check-catalog.mjs</code> usa <code>manifest.piezas.length</code> en lugar del número mágico 12.</p>
+          <h3 id="v0-4-0">0.4.0 · 2 dic 2026<a class="anchor" href="#v0-4-0" aria-label="Enlace a 0.4.0 · 2 dic 2026">#</a></h3>
+          <p>Alias retrocompatibles (cero rupturas): <code>.ds-sr-only</code> (<code>.ds-vh</code>), <code>.ds-checkbox</code> (<code>.ds-check</code>), <code>.ds-spinner</code> (<code>.ds-spin</code>), <code>.ds-dialog--sheet</code> (<code>.ds-dialog.ds-sheet</code>), <code>.ds-table__time</code> (<code>.ds-table .time</code>).</p>
+          <p>Estados con prefijo: <code>.ds-is-hover</code>, <code>.ds-is-focus</code>, <code>.ds-is-settling</code>.</p>
+          <p><code>body.ds-starter</code> movido de <code>components.css</code> a un <code>&lt;style&gt;</code> en <code>starter.html</code>.</p>
+          <p><code>content/manifest.json</code> y <code>piezas.json</code> con arrays <code>aliases</code> y <code>until: "1.0.0"</code> para las clases en desuso.</p>
+          <h3 id="v0-3-0">0.3.0 · 2 dic 2026<a class="anchor" href="#v0-3-0" aria-label="Enlace a 0.3.0 · 2 dic 2026">#</a></h3>
           <p>Orden de la guía: una fuente por dato.</p>
           <ul>
             <li>Escala de tipografía y espacio restaurada y corregido el violeta en el tema oscuro del sistema.</li>
@@ -381,7 +392,7 @@
             <li>Navegación y enlaces Anterior/Siguiente generados. Se completa la cadena en Término del glosario, Menú y Progreso.</li>
             <li>Cambios, pie, <code>sitemap.xml</code>, <code>robots.txt</code>, <code>404.html</code> y <code>security.txt</code> salen de <code>VERSION</code> y <code>CHANGELOG.md</code>.</li>
           </ul>
-          <h3 id="v0-2-0">0.2.0 · 1 dic 2026</h3>
+          <h3 id="v0-2-0">0.2.0 · 1 dic 2026<a class="anchor" href="#v0-2-0" aria-label="Enlace a 0.2.0 · 1 dic 2026">#</a></h3>
           <p>Guía viva sobre v0.2.0. Las apps de la flota aún no consumen las hojas.</p>
           <ul>
             <li>Iconos <code>.ds-icon</code>, lente de previsualización y fichas con tokens y «Por qué».</li>
@@ -389,7 +400,7 @@
             <li>Controles nativos por pieza y vista claro|oscuro en la muestra.</li>
           </ul>
           <p>La URL <code>/v0.1.0/</code> sigue inmutable.</p>
-          <h3 id="v0-1-0">0.1.0 · 30 nov 2026</h3>
+          <h3 id="v0-1-0">0.1.0 · 30 nov 2026<a class="anchor" href="#v0-1-0" aria-label="Enlace a 0.1.0 · 30 nov 2026">#</a></h3>
           <p>Primera versión publicada. Las apps de la flota aún no consumen las hojas.</p>
           <p>La URL de una versión no cambia. Un renombre de token o de clase sube de versión.</p>
           <ul>
@@ -401,7 +412,7 @@
           <p class="next"><a href="#aplicar">Anterior: Aplicar</a> · <a href="#compatibilidad">Siguiente: Compatibilidad</a></p>
         </section>
         <section id="compatibilidad">
-          <h2>Compatibilidad<a class="anchor" href="#compatibilidad" aria-label="Enlace a Compatibilidad">#</a></h2>
+          <h2>Compatibilidad<a class="anchor" href="#compatibilidad" aria-label="Enlace a esta sección">#</a></h2>
           <p>Las apps de la flota aún no consumen las hojas (<code>tokens.css</code>, <code>components.css</code>). Esa adopción es el siguiente hito (véase <a href="ROADMAP.md">ROADMAP.md</a>).</p>
           <ul>
             <li><strong>iLutex 3.1.1</strong>: mesa de luz instalada con GTK4 y libadwaita. Carece de un visor HTML donde cargar estas hojas.</li>
@@ -411,7 +422,7 @@
           <p class="next"><a href="#cambios">Anterior: Cambios</a> · <a href="#accesibilidad">Siguiente: Accesibilidad</a></p>
         </section>
         <section id="accesibilidad">
-          <h2>Accesibilidad<a class="anchor" href="#accesibilidad" aria-label="Enlace a Accesibilidad">#</a></h2>
+          <h2>Accesibilidad<a class="anchor" href="#accesibilidad" aria-label="Enlace a esta sección">#</a></h2>
           <p>La barra es WCAG 2.2 AA, la misma de EN 301 549. Véase <a href="#compatibilidad">Compatibilidad</a>.</p>
           <ul>
             <li>Texto normal 4.5:1. Texto grande 3:1. Borde de control y foco 3:1.</li>
@@ -427,7 +438,7 @@
           <p class="next"><a href="#cambios">Anterior: Cambios</a> · <a href="#glosario">Siguiente: Glosario</a></p>
         </section>
         <section id="glosario">
-          <h2>Glosario<a class="anchor" href="#glosario" aria-label="Enlace a Glosario">#</a></h2>
+          <h2>Glosario<a class="anchor" href="#glosario" aria-label="Enlace a esta sección">#</a></h2>
           <dl class="glossary">
             <dt>Banda</dt><dd>Los destinos de la guía. En ancho, una columna al lado del texto. En estrecho, el menú Secciones.</dd>
             <dt>Cajón</dt><dd>El diálogo pegado al borde, para un detalle largo.</dd>
@@ -451,7 +462,7 @@
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v0-3-0">v0.3.0</a> · 2026-12-02 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-0">v1.0.0</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>
@@ -465,11 +476,10 @@
     <h2 id="busqueda-titulo">Buscar</h2>
     <label class="ds-field">
       <span>Texto</span>
-      <input class="ds-input" id="buscar" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="buscar-resultados">
+      <input class="ds-input" id="buscar" type="search" autocomplete="off" aria-controls="buscar-resultados">
     </label>
-    <p id="buscar-estado" role="status"></p>
-    <!-- [html-validate-disable-next prefer-native-element -- Las opciones enlazan a secciones del manual.] -->
-    <ul id="buscar-resultados" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
+    <p id="buscar-estado" class="ds-vh" aria-live="polite"></p>
+    <ul id="buscar-resultados"></ul>
     <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cerrar</button>
   </dialog>
   <script src="color.js"></script>

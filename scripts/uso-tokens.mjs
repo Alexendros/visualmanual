@@ -11,7 +11,8 @@ export const manifiesto = JSON.parse(read("piezas.json"));
 function usoPorRaiz(css) {
   const uso = {};
   postcss.parse(css).walkRules(rule => {
-    const raices = [...new Set([...rule.selector.matchAll(/\.ds-([a-z0-9]+)/g)].map(m => m[1]))];
+    const raices = [...new Set([...rule.selector.matchAll(/\.ds-([a-z0-9-]+)/g)].map(m => m[1]))]
+      .filter(raiz => !raiz.startsWith("is") && !raiz.includes("--") && !raiz.includes("__")); // raíces de estado y modificadores/elementos BEM no son clases de pieza
     const tokens = [];
     rule.walkDecls(decl => {
       for (const m of decl.value.matchAll(/var\((--ds-[\w-]+)/g)) tokens.push(m[1]);
@@ -19,6 +20,12 @@ function usoPorRaiz(css) {
     for (const raiz of raices) {
       uso[raiz] ??= new Set();
       tokens.forEach(token => uso[raiz].add(token));
+    }
+    // Propagar tokens de variantes BEM (.ds-button--sm -> button) a su clase base.
+    const variantes = [...new Set([...rule.selector.matchAll(/\.ds-([a-z0-9]+)--[a-z0-9-]+/g)].map(m => m[1]))];
+    for (const base of variantes) {
+      uso[base] ??= new Set();
+      tokens.forEach(token => uso[base].add(token));
     }
   });
   return uso;

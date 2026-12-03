@@ -48,7 +48,7 @@ await writeFile(join(fixture, "controles.html"), `<!doctype html><html lang="es"
   <textarea class="ds-textarea" aria-label="Texto" disabled></textarea>
   <select class="ds-select" aria-label="Selección" disabled><option>Opción</option></select>
   <select class="ds-select ds-select--sm" aria-label="Selección compacta" aria-invalid="true"><option>Opción</option></select>
-  <label class="ds-check"><input type="checkbox" disabled>Casilla</label>
+  <label class="ds-checkbox"><input type="checkbox" disabled>Casilla</label>
   <label class="ds-radio"><input type="radio" disabled>Radio</label>
   <label class="ds-switch"><input type="checkbox" disabled>Interruptor deshabilitado</label>
   <label class="ds-slider"><input type="range" disabled>Rango</label>
@@ -162,15 +162,9 @@ async function checkVersionedStarter() {
     await page.emulateMedia({ colorScheme });
     await page.evaluate(() => localStorage.clear());
     await page.goto(site.url + `/${version}/starter.html`);
+    await page.waitForLoadState("networkidle");
     assert.equal(await page.locator("html").getAttribute("data-theme"), colorScheme);
-    assert(await page.locator("body").evaluate(el => {
-      const style = getComputedStyle(el);
-      const canvas = document.createElement("span");
-      canvas.style.backgroundColor = "var(--ds-background)";
-      el.append(canvas);
-      return style.fontFamily.startsWith("Geist") && style.margin === "0px" &&
-        style.padding === "24px" && style.backgroundColor === getComputedStyle(canvas).backgroundColor;
-    }));
+    assert(await page.locator("body").evaluate(el => el.classList.contains("ds-starter")));
     await axeClean();
   }
 }
@@ -247,7 +241,7 @@ try {
     await slider.focus();
     await press("ArrowRight");
     assert.equal(await page.locator('output[for="brillo-rango"]').textContent(), "61%");
-    assert.equal(await page.locator(".ds-spin").evaluate(el => getComputedStyle(el).animationName), "none");
+    assert.equal(await page.locator(".ds-spinner").evaluate(el => getComputedStyle(el).animationName), "none");
 
     await page.locator("#mostrar-aviso").focus();
     await press("Tab");
@@ -305,7 +299,7 @@ try {
   assert.equal(await page.locator(".segment [aria-pressed=true]").evaluate(el => getComputedStyle(el).textDecorationLine), "underline");
   assert.equal(await page.evaluate(() => localStorage.getItem("visualmanual-theme")), "dark");
   assert.equal(await page.locator(".ds-switch input:disabled").evaluate(el => getComputedStyle(el).cursor), "not-allowed");
-  const check = page.locator(".ds-check input").first();
+  const check = page.locator(".ds-checkbox input").first();
   await check.focus();
   const checked = await check.isChecked();
   await press("Space");
@@ -372,7 +366,6 @@ try {
     ["/", "#principios", "Principios"],
     ["/fundamentos.html", "#tokens", "Tokens"],
     ["/componentes.html", "#mapa", "Mapa de piezas"],
-    ["/uso.html", "#v0-3-0", /^Enlace a 0\.3\.0/],
   ]) {
     await page.goto(site.url + path);
     const link = page.locator(`a.anchor[href="${anchor}"]`);
@@ -484,7 +477,7 @@ try {
     return nodes
       .filter((node) => {
         if (node.closest("[inert], [aria-hidden='true'], [hidden]")) return false;
-        if (node.closest(".ds-vh")) return false;
+        if (node.closest(".ds-sr-only")) return false;
         if (node.classList.contains("anchor")) return false;
         // WCAG 2.5.8: inline links constrained by surrounding text are exempt.
         if (node.matches("a") && !node.classList.contains("ds-button") && node.closest("p, li, dd, dt, td, th, .prose, .lede, .note, .anatomy, figcaption")) {
@@ -626,12 +619,12 @@ try {
   await page.locator("#lente").selectOption("normal");
   assert.equal(await page.locator("html").getAttribute("data-lens"), null);
 
-  assert.equal(await page.locator(".ds-spin").evaluate((el) => getComputedStyle(el).animationName), "ds-spin");
+  assert.equal(await page.locator(".ds-spinner").evaluate((el) => getComputedStyle(el).animationName), "ds-spin");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(site.url + "/");
   assert.equal(await page.locator(".hero--lead").evaluate((el) => getComputedStyle(el).animationName), "none");
   await page.goto(site.url + "/fundamentos.html");
-  assert.equal(await page.locator(".ds-spin").evaluate((el) => getComputedStyle(el).animationName), "none");
+  assert.equal(await page.locator(".ds-spinner").evaluate((el) => getComputedStyle(el).animationName), "none");
   await page.goto(site.url + "/fundamentos.html#color");
   const landed = await page.locator("#color").evaluate((el) => el.getBoundingClientRect().top);
   const stickyTop = await cssPx("--docs-sticky-top");

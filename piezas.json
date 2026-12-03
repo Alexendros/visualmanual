@@ -2,52 +2,57 @@
   "version": 1,
   "familias": [
     {
-      "id": "acciones",
+      "id": "actions",
       "nombre": "Acciones",
-      "papel": "Lanzan algo que la pantalla pide ahora."
+      "papel": "Disparan comandos o navegación de acción (button)."
     },
     {
-      "id": "entradas",
+      "id": "inputs",
       "nombre": "Entradas",
-      "papel": "Piden un dato a quien usa la pantalla."
+      "papel": "Recogen datos o selecciones (field, input, textarea, select, checkbox, radio, switch, slider)."
     },
     {
-      "id": "estado",
-      "nombre": "Estado y avance",
-      "papel": "Dicen qué pasa, qué falta o cuánto queda."
+      "id": "feedback",
+      "nombre": "Estado y retroalimentación",
+      "papel": "Comunican estado, progreso o carga (badge, alert, status, dot, progress, spinner, skeleton, empty, toast)."
     },
     {
-      "id": "contenido",
-      "nombre": "Contenido",
-      "papel": "Agrupan y presentan información."
+      "id": "data-display",
+      "nombre": "Datos y contenido",
+      "papel": "Estructuran y muestran información (card, table, details, code, kbd, icon)."
     },
     {
-      "id": "navegacion",
+      "id": "navigation",
       "nombre": "Navegación",
-      "papel": "Llevan a otra vista o a otra opción."
+      "papel": "Orientan o cambian de vista/sección (tabs, breadcrumbs, pagination)."
     },
     {
-      "id": "superposiciones",
+      "id": "overlays",
       "nombre": "Superposiciones",
-      "papel": "Se abren sobre la pantalla y devuelven el foco."
+      "papel": "Capas sobre el lienzo que gestionan el foco (dialog, popover)."
+    },
+    {
+      "id": "utilities",
+      "nombre": "Utilidades",
+      "papel": "Primitivos transversales de accesibilidad y layout (sr-only, scroll)."
     }
   ],
   "piezas": [
     {
       "id": "boton",
       "nombre": "Botón",
-      "familia": "acciones",
+      "familia": "actions",
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
         "button",
-        "spin"
+        "spinner"
       ]
     },
     {
       "id": "campo",
       "nombre": "Campo",
-      "familia": "entradas",
+      "familia": "inputs",
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
@@ -61,11 +66,11 @@
     {
       "id": "eleccion",
       "nombre": "Elección",
-      "familia": "entradas",
+      "familia": "inputs",
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
-        "check",
+        "checkbox",
         "radio",
         "switch",
         "slider"
@@ -74,7 +79,7 @@
     {
       "id": "insignia",
       "nombre": "Insignia y aviso",
-      "familia": "estado",
+      "familia": "feedback",
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
@@ -87,7 +92,7 @@
     {
       "id": "progreso",
       "nombre": "Progreso",
-      "familia": "estado",
+      "familia": "feedback",
       "estado": "estable",
       "desde": "0.2.0",
       "clases": [
@@ -97,7 +102,7 @@
     {
       "id": "vacio",
       "nombre": "Vacío, carga, código y tecla",
-      "familia": "estado",
+      "familia": "feedback",
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
@@ -106,14 +111,14 @@
         "code",
         "kbd",
         "icon",
-        "vh"
+        "sr-only"
       ],
       "corto": "Vacío"
     },
     {
       "id": "ficha",
       "nombre": "Ficha, tabla y pestañas",
-      "familia": "contenido",
+      "familia": "data-display",
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
@@ -122,12 +127,13 @@
         "tabs",
         "scroll"
       ],
-      "corto": "Ficha"
+      "corto": "Ficha",
+      "compose": ["scroll"]
     },
     {
       "id": "revelar",
       "nombre": "Revelar",
-      "familia": "contenido",
+      "familia": "data-display",
       "estado": "estable",
       "desde": "0.2.0",
       "clases": [
@@ -137,7 +143,7 @@
     {
       "id": "migas",
       "nombre": "Migas",
-      "familia": "navegacion",
+      "familia": "navigation",
       "estado": "estable",
       "desde": "0.2.0",
       "clases": [
@@ -147,7 +153,7 @@
     {
       "id": "paginacion",
       "nombre": "Paginación",
-      "familia": "navegacion",
+      "familia": "navigation",
       "estado": "estable",
       "desde": "0.2.0",
       "clases": [
@@ -157,12 +163,11 @@
     {
       "id": "confirmar",
       "nombre": "Diálogo, cajón y aviso breve",
-      "familia": "superposiciones",
+      "familia": "overlays",
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
         "dialog",
-        "sheet",
         "toast"
       ],
       "corto": "Diálogo"
@@ -170,7 +175,7 @@
     {
       "id": "glosario-pieza",
       "nombre": "Término del glosario",
-      "familia": "superposiciones",
+      "familia": "overlays",
       "estado": "estable",
       "desde": "0.2.0",
       "clases": [

@@ -5,15 +5,6 @@
   line-height: var(--ds-leading-body);
 }
 
-body.ds-starter {
-  margin: 0;
-  padding: var(--ds-space-5);
-  background: var(--ds-background);
-  color: var(--ds-foreground);
-  font-family: var(--ds-font-sans);
-  line-height: var(--ds-leading-body);
-}
-
 /* PIEZA: boton · Acciones · desde 0.1.0 · clases: button, spin */
 .ds-button {
   display: inline-flex;
@@ -33,7 +24,8 @@ body.ds-starter {
 }
 
 .ds-button:hover,
-.ds-button.is-hover {
+.ds-button.is-hover,
+.ds-button.ds-is-hover {
   background: var(--ds-primary-hover);
 }
 
@@ -53,7 +45,8 @@ body.ds-starter {
 }
 
 .ds-button--secondary:hover,
-.ds-button--secondary.is-hover {
+.ds-button--secondary.is-hover,
+.ds-button--secondary.ds-is-hover {
   background: var(--ds-wash);
 }
 
@@ -70,13 +63,16 @@ body.ds-starter {
 
 .ds-button--outline:hover,
 .ds-button--outline.is-hover,
+.ds-button--outline.ds-is-hover,
 .ds-button--ghost:hover,
-.ds-button--ghost.is-hover {
+.ds-button--ghost.is-hover,
+.ds-button--ghost.ds-is-hover {
   background: var(--ds-wash);
 }
 
 .ds-button--link:hover,
-.ds-button--link.is-hover {
+.ds-button--link.is-hover,
+.ds-button--link.ds-is-hover {
   background: transparent;
   color: var(--ds-foreground);
 }
@@ -110,11 +106,13 @@ body.ds-starter {
 }
 
 .ds-button--destructive:hover,
-.ds-button--destructive.is-hover {
+.ds-button--destructive.is-hover,
+.ds-button--destructive.ds-is-hover {
   background: var(--ds-destructive-hover);
 }
 
-.ds-spin {
+.ds-spin,
+.ds-spinner {
   animation: ds-spin 700ms linear infinite;
 }
 
@@ -180,6 +178,7 @@ body.ds-starter {
 
 /* PIEZA: eleccion · Entradas · desde 0.1.0 · clases: check, radio, switch, slider */
 .ds-check,
+.ds-checkbox,
 .ds-radio,
 .ds-switch {
   display: flex;
@@ -253,7 +252,8 @@ body.ds-starter {
   display: inline-block;
 }
 
-.ds-slider output.is-settling {
+.ds-slider output.is-settling,
+.ds-slider output.ds-is-settling {
   animation: ds-settle var(--ds-duration-base) var(--ds-ease-out);
 }
 
@@ -452,7 +452,8 @@ pre.ds-code {
   stroke-linejoin: round;
 }
 
-.ds-vh {
+.ds-vh,
+.ds-sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -511,7 +512,8 @@ pre.ds-code {
   font-weight: var(--ds-weight-semibold);
 }
 
-.ds-table .time {
+.ds-table .time,
+.ds-table__time {
   font-family: var(--ds-font-mono);
   font-size: var(--ds-text-md);
   font-weight: var(--ds-weight-medium);
@@ -640,7 +642,8 @@ pre.ds-code {
   background: var(--ds-scrim);
 }
 
-.ds-dialog.ds-sheet {
+.ds-dialog.ds-sheet,
+.ds-dialog--sheet {
   margin: 0 0 0 auto;
   height: 100%;
   max-height: 100%;
@@ -768,7 +771,9 @@ pre.ds-code {
 
 @media (prefers-reduced-motion: reduce) {
   .ds-spin,
-  .ds-slider output.is-settling {
+  .ds-spinner,
+  .ds-slider output.is-settling,
+  .ds-slider output.ds-is-settling {
     animation: none;
   }
 }

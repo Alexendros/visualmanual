@@ -84,18 +84,18 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v0-3-0">v0.3.0</a>
+    <a class="ds-badge" href="uso.html#v1-0-0">v1.0.0</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
-        <span class="ds-vh">Acento</span>
+        <span class="ds-sr-only">Acento</span>
         <select id="acento" class="ds-select">
           <option value="">Ninguno</option>
           <option value="violet">Violeta</option>
         </select>
       </label>
       <label class="ds-field lens-field">
-        <span class="ds-vh">Lente</span>
+        <span class="ds-sr-only">Lente</span>
         <select id="lente" class="ds-select ds-select--sm">
           <option value="normal">Normal</option>
           <option value="protanopia">Protanopia</option>
@@ -114,8 +114,8 @@
       </div>
     </div>
   </header>
-  <p id="tema-aviso" class="ds-vh" aria-live="polite"></p>
-  <p id="aviso-breve" class="ds-toast" role="status"></p>
+  <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
+  <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
   <div class="shell">
     <!-- rail:start -->
     <nav class="rail" aria-label="Secciones">
@@ -169,16 +169,16 @@
         <!-- piezas:start -->
         <section class="piece-map" id="mapa" aria-labelledby="mapa-titulo">
           <h2 id="mapa-titulo">Mapa de piezas<a class="anchor" href="#mapa" aria-label="Enlace a Mapa de piezas">#</a></h2>
-          <p>12 fichas, 33 clases raíz <code>.ds-*</code> y 6 familias. Cada clase pertenece a una sola ficha. Todas usan la escala común de espacio y tipo; la columna cuenta los demás tokens que usa cada pieza.</p>
+          <p>12 fichas, 32 clases raíz <code>.ds-*</code> y 7 familias. Cada clase pertenece a una sola ficha. Todas usan la escala común de espacio y tipo; la columna cuenta los demás tokens que usa cada pieza.</p>
           <h3>Acciones</h3>
-          <p>Lanzan algo que la pantalla pide ahora.</p>
+          <p>Disparan comandos o navegación de acción (button).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Acciones, se desplaza de lado">
           <table class="docs-table">
             <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
             <tr>
               <th scope="row"><a href="#boton">Botón</a></th>
-              <td><code>.ds-button</code> <code>.ds-spin</code></td>
+              <td><code>.ds-button</code> <code>.ds-spinner</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
               <td>29</td>
@@ -187,7 +187,7 @@
           </table>
           </div>
           <h3>Entradas</h3>
-          <p>Piden un dato a quien usa la pantalla.</p>
+          <p>Recogen datos o selecciones (field, input, textarea, select, checkbox, radio, switch, slider).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Entradas, se desplaza de lado">
           <table class="docs-table">
             <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
@@ -201,7 +201,7 @@
             </tr>
             <tr>
               <th scope="row"><a href="#eleccion">Elección</a></th>
-              <td><code>.ds-check</code> <code>.ds-radio</code> <code>.ds-switch</code> <code>.ds-slider</code></td>
+              <td><code>.ds-checkbox</code> <code>.ds-radio</code> <code>.ds-switch</code> <code>.ds-slider</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
               <td>20</td>
@@ -209,9 +209,9 @@
             </tbody>
           </table>
           </div>
-          <h3>Estado y avance</h3>
-          <p>Dicen qué pasa, qué falta o cuánto queda.</p>
-          <div class="ds-scroll" tabindex="0" aria-label="Piezas de Estado y avance, se desplaza de lado">
+          <h3>Estado y retroalimentación</h3>
+          <p>Comunican estado, progreso o carga (badge, alert, status, dot, progress, spinner, skeleton, empty, toast).</p>
+          <div class="ds-scroll" tabindex="0" aria-label="Piezas de Estado y retroalimentación, se desplaza de lado">
           <table class="docs-table">
             <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
@@ -231,7 +231,7 @@
             </tr>
             <tr>
               <th scope="row"><a href="#vacio">Vacío, carga, código y tecla</a></th>
-              <td><code>.ds-empty</code> <code>.ds-skeleton</code> <code>.ds-code</code> <code>.ds-kbd</code> <code>.ds-icon</code> <code>.ds-vh</code></td>
+              <td><code>.ds-empty</code> <code>.ds-skeleton</code> <code>.ds-code</code> <code>.ds-kbd</code> <code>.ds-icon</code> <code>.ds-sr-only</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
               <td>17</td>
@@ -239,9 +239,9 @@
             </tbody>
           </table>
           </div>
-          <h3>Contenido</h3>
-          <p>Agrupan y presentan información.</p>
-          <div class="ds-scroll" tabindex="0" aria-label="Piezas de Contenido, se desplaza de lado">
+          <h3>Datos y contenido</h3>
+          <p>Estructuran y muestran información (card, table, details, code, kbd, icon).</p>
+          <div class="ds-scroll" tabindex="0" aria-label="Piezas de Datos y contenido, se desplaza de lado">
           <table class="docs-table">
             <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
@@ -263,7 +263,7 @@
           </table>
           </div>
           <h3>Navegación</h3>
-          <p>Llevan a otra vista o a otra opción.</p>
+          <p>Orientan o cambian de vista/sección (tabs, breadcrumbs, pagination).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Navegación, se desplaza de lado">
           <table class="docs-table">
             <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
@@ -286,14 +286,14 @@
           </table>
           </div>
           <h3>Superposiciones</h3>
-          <p>Se abren sobre la pantalla y devuelven el foco.</p>
+          <p>Capas sobre el lienzo que gestionan el foco (dialog, popover).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Superposiciones, se desplaza de lado">
           <table class="docs-table">
             <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
             <tr>
               <th scope="row"><a href="#confirmar">Diálogo, cajón y aviso breve</a></th>
-              <td><code>.ds-dialog</code> <code>.ds-sheet</code> <code>.ds-toast</code></td>
+              <td><code>.ds-dialog</code> <code>.ds-toast</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
               <td>18</td>
@@ -305,6 +305,16 @@
               <td>0.2.0</td>
               <td>9</td>
             </tr>
+            </tbody>
+          </table>
+          </div>
+          <h3>Utilidades</h3>
+          <p>Primitivos transversales de accesibilidad y layout (sr-only, scroll).</p>
+          <div class="ds-scroll" tabindex="0" aria-label="Piezas de Utilidades, se desplaza de lado">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
+            <tbody>
+
             </tbody>
           </table>
           </div>
@@ -333,7 +343,7 @@
         <!-- piezas:end -->
         <article class="piece" id="boton">
           <div class="piece-copy">
-            <h2>Botón<a class="anchor" href="#boton" aria-label="Enlace a Botón">#</a></h2>
+            <h2>Botón<a class="anchor" href="#boton" aria-label="Enlace a esta sección">#</a></h2>
             <p><span class="ds-badge">estable</span> <span class="piece-meta">Acciones · desde 0.1.0</span></p>
             <p>Lanza la acción de la pantalla. El principal va en tinta invertida y borrar lleva el rojo.</p>
             <p><strong>Por qué.</strong> Un principal por pantalla, en tinta invertida: <a href="DESIGN.md#p3">DESIGN.md#p3</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
@@ -393,7 +403,7 @@
                   <div class="cluster"><button type="button" class="ds-button">Principal</button><button type="button" class="ds-button ds-button--secondary">Secundario</button><button type="button" class="ds-button ds-button--outline">Contorno</button><button type="button" class="ds-button ds-button--ghost">Fantasma</button><button type="button" class="ds-button ds-button--link">Enlace</button><button type="button" class="ds-button ds-button--destructive">Eliminar</button></div><div class="cluster"><button type="button" class="ds-button ds-button--sm">Pequeño</button><button type="button" class="ds-button">Normal</button><button type="button" class="ds-button ds-button--lg">Grande</button><button type="button" class="ds-button ds-button--icon" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg></button></div>
                 </div>
               </div>
-              <h3>Estados</h3><div class="state-grid"><figure><button type="button" class="ds-button" tabindex="-1">Reposo</button><figcaption>Reposo</figcaption></figure><figure><button type="button" class="ds-button is-hover" tabindex="-1">Puntero</button><figcaption>Puntero</figcaption></figure><figure><button type="button" class="ds-button is-focus" tabindex="-1">Foco</button><figcaption>Foco</figcaption></figure><figure><button type="button" class="ds-button" disabled>Desactivado</button><figcaption>Desactivado</figcaption></figure><figure><button type="button" class="ds-button" id="guardando" aria-disabled="true" aria-busy="true"><svg class="ds-spin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" opacity="0.35"></circle><path d="M12 4a8 8 0 0 1 8 8"></path></svg> Guardando…</button><figcaption>Guardando</figcaption></figure></div>
+              <h3>Estados</h3><div class="state-grid"><figure><button type="button" class="ds-button" tabindex="-1">Reposo</button><figcaption>Reposo</figcaption></figure><figure><button type="button" class="ds-button is-hover" tabindex="-1">Puntero</button><figcaption>Puntero</figcaption></figure><figure><button type="button" class="ds-button is-focus" tabindex="-1">Foco</button><figcaption>Foco</figcaption></figure><figure><button type="button" class="ds-button" disabled>Desactivado</button><figcaption>Desactivado</figcaption></figure><figure><button type="button" class="ds-button" id="guardando" aria-disabled="true" aria-busy="true"><svg class="ds-spinner" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" opacity="0.35"></circle><path d="M12 4a8 8 0 0 1 8 8"></path></svg> Guardando…</button><figcaption>Guardando</figcaption></figure></div>
             </div>
             <div role="tabpanel" id="boton-panel-html" aria-labelledby="boton-html" hidden>
               <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
@@ -421,7 +431,7 @@
 
         <article class="piece" id="campo">
           <div class="piece-copy">
-            <h2>Campo<a class="anchor" href="#campo" aria-label="Enlace a Campo">#</a></h2>
+            <h2>Campo<a class="anchor" href="#campo" aria-label="Enlace a esta sección">#</a></h2>
             <p><span class="ds-badge">estable</span> <span class="piece-meta">Entradas · desde 0.1.0</span></p>
             <p>Pide un dato en una línea, en un párrafo o en una lista corta.</p>
             <p><strong>Por qué.</strong> El control nativo manda y el error se lee en el sitio: <a href="DESIGN.md#p1">DESIGN.md#p1</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
@@ -499,7 +509,7 @@
 
         <article class="piece" id="eleccion">
           <div class="piece-copy">
-            <h2>Elección<a class="anchor" href="#eleccion" aria-label="Enlace a Elección">#</a></h2>
+            <h2>Elección<a class="anchor" href="#eleccion" aria-label="Enlace a esta sección">#</a></h2>
             <p><span class="ds-badge">estable</span> <span class="piece-meta">Entradas · desde 0.1.0</span></p>
             <p>Marca una opción, elige una dentro del grupo, sigue un ajuste o mueve un valor.</p>
             <p><strong>Por qué.</strong> La respuesta ya está en pantalla; el control nativo basta: <a href="DESIGN.md#p1">DESIGN.md#p1</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
@@ -545,13 +555,13 @@
 
               <div class="preview-pair" data-piece-preview="eleccion">
                 <div class="preview-frame" data-theme="light">
-                  <div class="stack"><label class="ds-check"><input type="checkbox" checked> Conservar el original</label><label class="ds-radio"><input type="radio" name="vista" checked> Lista</label><label class="ds-radio"><input type="radio" name="vista"> Detalle</label><label class="ds-switch"><input type="checkbox" role="switch"> Seguir al sistema</label><div class="ds-slider"><label for="brillo-rango">Brillo</label> <output for="brillo-rango" aria-live="off">60%</output><input id="brillo-rango" type="range" min="0" max="100" value="60"></div></div>
+                  <div class="stack"><label class="ds-checkbox"><input type="checkbox" checked> Conservar el original</label><label class="ds-radio"><input type="radio" name="vista" checked> Lista</label><label class="ds-radio"><input type="radio" name="vista"> Detalle</label><label class="ds-switch"><input type="checkbox" role="switch"> Seguir al sistema</label><div class="ds-slider"><label for="brillo-rango">Brillo</label> <output for="brillo-rango" aria-live="off">60%</output><input id="brillo-rango" type="range" min="0" max="100" value="60"></div></div>
                 </div>
               </div>
-              <h3>Estados</h3><div class="state-grid"><figure><label class="ds-check"><input class="is-focus" type="checkbox" checked tabindex="-1"> Casilla con foco</label><figcaption>Foco</figcaption></figure><figure><label class="ds-check"><input type="checkbox" disabled> Casilla desactivada</label><figcaption>Desactivado</figcaption></figure><figure><label class="ds-radio"><input type="radio" name="vista-fija" disabled> Radio desactivado</label><figcaption>Radio</figcaption></figure><figure><label class="ds-switch"><input type="checkbox" role="switch" disabled> Interruptor desactivado</label><figcaption>Interruptor</figcaption></figure><figure><div class="ds-slider"><label for="brillo-rango-desactivado">Brillo desactivado</label> <output for="brillo-rango-desactivado" aria-live="off">60%</output><input id="brillo-rango-desactivado" type="range" min="0" max="100" value="60" disabled></div><figcaption>Deslizador</figcaption></figure></div>
+              <h3>Estados</h3><div class="state-grid"><figure><label class="ds-checkbox"><input class="is-focus" type="checkbox" checked tabindex="-1"> Casilla con foco</label><figcaption>Foco</figcaption></figure><figure><label class="ds-checkbox"><input type="checkbox" disabled> Casilla desactivada</label><figcaption>Desactivado</figcaption></figure><figure><label class="ds-radio"><input type="radio" name="vista-fija" disabled> Radio desactivado</label><figcaption>Radio</figcaption></figure><figure><label class="ds-switch"><input type="checkbox" role="switch" disabled> Interruptor desactivado</label><figcaption>Interruptor</figcaption></figure><figure><div class="ds-slider"><label for="brillo-rango-desactivado">Brillo desactivado</label> <output for="brillo-rango-desactivado" aria-live="off">60%</output><input id="brillo-rango-desactivado" type="range" min="0" max="100" value="60" disabled></div><figcaption>Deslizador</figcaption></figure></div>
             </div>
             <div role="tabpanel" id="eleccion-panel-html" aria-labelledby="eleccion-html" hidden>
-              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;label class="ds-check"&gt;&lt;input type="checkbox"&gt; Conservar el original&lt;/label&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;label class="ds-checkbox"&gt;&lt;input type="checkbox"&gt; Conservar el original&lt;/label&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
             </div>
             <div role="tabpanel" id="eleccion-panel-notas" aria-labelledby="eleccion-notas" hidden>
               <h3>Anatomía</h3>
@@ -559,7 +569,7 @@
               <h3>Tokens</h3>
               <p>Bordes y foco: <code>--ds-border</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>. Control: <code>--ds-control-height</code>. Movimiento: <code>--ds-duration-base</code>, <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>. Tinta: <code>--ds-foreground</code>, <code>--ds-primary-foreground</code>. Superficies: <code>--ds-muted</code>. Acciones: <code>--ds-primary</code>. Forma: <code>--ds-radius-pill</code>.</p>
               <h3>Variantes</h3>
-              <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-check</td><td class="prose">Varias opciones</td></tr><tr><td>ds-radio</td><td class="prose">Una del grupo</td></tr><tr><td>ds-switch</td><td class="prose">Un ajuste</td></tr><tr><td>ds-slider</td><td class="prose">Un rango</td></tr></tbody></table>
+              <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-checkbox</td><td class="prose">Varias opciones</td></tr><tr><td>ds-radio</td><td class="prose">Una del grupo</td></tr><tr><td>ds-switch</td><td class="prose">Un ajuste</td></tr><tr><td>ds-slider</td><td class="prose">Un rango</td></tr></tbody></table>
               <h3>Teclado</h3>
               <table class="docs-table"><caption>Teclado</caption><thead><tr><th scope="col">Tecla</th><th scope="col">Efecto</th></tr></thead><tbody><tr><td>Espacio</td><td class="prose">Marca la casilla y el interruptor.</td></tr><tr><td>Flechas</td><td class="prose">Mueven el grupo de radios y el deslizador.</td></tr></tbody></table>
               <h3>Accesibilidad</h3>
@@ -574,8 +584,8 @@
 
         <article class="piece" id="insignia">
           <div class="piece-copy">
-            <h2>Insignia y aviso<a class="anchor" href="#insignia" aria-label="Enlace a Insignia y aviso">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y avance · desde 0.1.0</span></p>
+            <h2>Insignia y aviso<a class="anchor" href="#insignia" aria-label="Enlace a esta sección">#</a></h2>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y retroalimentación · desde 0.1.0</span></p>
             <p>La insignia resume un estado con una palabra. El aviso lo explica en una frase.</p>
             <p><strong>Por qué.</strong> El color nombra el estado y la palabra va siempre con él: <a href="DESIGN.md#p2">DESIGN.md#p2</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -653,8 +663,8 @@
 
         <article class="piece" id="progreso">
           <div class="piece-copy">
-            <h2>Progreso<a class="anchor" href="#progreso" aria-label="Enlace a Progreso">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y avance · desde 0.2.0</span></p>
+            <h2>Progreso<a class="anchor" href="#progreso" aria-label="Enlace a esta sección">#</a></h2>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y retroalimentación · desde 0.2.0</span></p>
             <p>Muestra un avance determinado con el progress nativo.</p>
             <p><strong>Por qué.</strong> El avance se lee sin inventar una barra: <a href="DESIGN.md#p8">DESIGN.md#p8</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -710,8 +720,8 @@
 
         <article class="piece" id="vacio">
           <div class="piece-copy">
-            <h2>Vacío, carga, código y tecla<a class="anchor" href="#vacio" aria-label="Enlace a Vacío, carga, código y tecla">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y avance · desde 0.1.0</span></p>
+            <h2>Vacío, carga, código y tecla<a class="anchor" href="#vacio" aria-label="Enlace a esta sección">#</a></h2>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y retroalimentación · desde 0.1.0</span></p>
             <p>El vacío dice que la lista espera la primera fila. La carga tiene un nombre. El código y la tecla enseñan un dato o un atajo.</p>
             <p><strong>Por qué.</strong> Los huecos son estados de primera clase, no un hueco en blanco: <a href="DESIGN.md#p4">DESIGN.md#p4</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -748,7 +758,7 @@
 
               <div class="preview-pair" data-piece-preview="vacio">
                 <div class="preview-frame" data-theme="light">
-                  <div class="ds-empty"><svg class="ds-icon empty-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-empty"></use></svg><h3>No hay registros en este origen</h3><p>Cuando llegue el primero, aparecerá en la lista.</p><button type="button" class="ds-button">Crear registro</button></div><div id="esqueleto" role="group" aria-busy="true" aria-labelledby="cargando"><span class="ds-skeleton" aria-hidden="true"></span><span class="ds-skeleton" aria-hidden="true"></span><span class="ds-skeleton" aria-hidden="true"></span><span id="cargando" class="ds-vh">Cargando el listado</span></div><p class="keyline"><kbd class="ds-kbd">Ctrl</kbd> <kbd class="ds-kbd">K</kbd> <span class="note">Abre la búsqueda de esta guía.</span></p>
+                  <div class="ds-empty"><svg class="ds-icon empty-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-empty"></use></svg><h3>No hay registros en este origen</h3><p>Cuando llegue el primero, aparecerá en la lista.</p><button type="button" class="ds-button">Crear registro</button></div><div id="esqueleto" role="group" aria-busy="true" aria-labelledby="cargando"><span class="ds-skeleton" aria-hidden="true"></span><span class="ds-skeleton" aria-hidden="true"></span><span class="ds-skeleton" aria-hidden="true"></span><span id="cargando" class="ds-sr-only">Cargando el listado</span></div><p class="keyline"><kbd class="ds-kbd">Ctrl</kbd> <kbd class="ds-kbd">K</kbd> <span class="note">Abre la búsqueda de esta guía.</span></p>
                 </div>
               </div>
               <h3>Estados</h3><div class="state-grid"><figure><p>Vacío es la lista sin filas.</p><figcaption>Vacío</figcaption></figure><figure><p>La carga es el listado que aún no llega.</p><figcaption>Carga</figcaption></figure></div>
@@ -781,8 +791,8 @@
 
         <article class="piece" id="ficha">
           <div class="piece-copy">
-            <h2>Ficha, tabla y pestañas<a class="anchor" href="#ficha" aria-label="Enlace a Ficha, tabla y pestañas">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Contenido · desde 0.1.0</span></p>
+            <h2>Ficha, tabla y pestañas<a class="anchor" href="#ficha" aria-label="Enlace a esta sección">#</a></h2>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Datos y contenido · desde 0.1.0</span></p>
             <p>La ficha resume un registro, la tabla compara filas y las pestañas cambian la vista en la misma página.</p>
             <p><strong>Por qué.</strong> La profundidad es la tarjeta sobre el lienzo, no un segundo cromo: <a href="DESIGN.md#p5">DESIGN.md#p5</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -851,8 +861,8 @@
 
         <article class="piece" id="revelar">
           <div class="piece-copy">
-            <h2>Revelar<a class="anchor" href="#revelar" aria-label="Enlace a Revelar">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Contenido · desde 0.2.0</span></p>
+            <h2>Revelar<a class="anchor" href="#revelar" aria-label="Enlace a esta sección">#</a></h2>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Datos y contenido · desde 0.2.0</span></p>
             <p>Muestra u oculta un bloque con details nativo.</p>
             <p><strong>Por qué.</strong> El pliegue es el control nativo: <a href="DESIGN.md#p1">DESIGN.md#p1</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -911,7 +921,7 @@
 
         <article class="piece" id="migas">
           <div class="piece-copy">
-            <h2>Migas<a class="anchor" href="#migas" aria-label="Enlace a Migas">#</a></h2>
+            <h2>Migas<a class="anchor" href="#migas" aria-label="Enlace a esta sección">#</a></h2>
             <p><span class="ds-badge">estable</span> <span class="piece-meta">Navegación · desde 0.2.0</span></p>
             <p>Dicen dónde está la página dentro de un recorrido corto.</p>
             <p><strong>Por qué.</strong> El camino es un nav corto, no un segundo menú: <a href="DESIGN.md#p6">DESIGN.md#p6</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
@@ -980,7 +990,7 @@
 
         <article class="piece" id="paginacion">
           <div class="piece-copy">
-            <h2>Paginación<a class="anchor" href="#paginacion" aria-label="Enlace a Paginación">#</a></h2>
+            <h2>Paginación<a class="anchor" href="#paginacion" aria-label="Enlace a esta sección">#</a></h2>
             <p><span class="ds-badge">estable</span> <span class="piece-meta">Navegación · desde 0.2.0</span></p>
             <p>Pasa de una página de resultados a otra.</p>
             <p><strong>Por qué.</strong> Cada salto es un enlace real con diana de 24 px: <a href="DESIGN.md#p7">DESIGN.md#p7</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
@@ -1053,7 +1063,7 @@
 
         <article class="piece" id="confirmar">
           <div class="piece-copy">
-            <h2>Diálogo, cajón y aviso breve<a class="anchor" href="#confirmar" aria-label="Enlace a Diálogo, cajón y aviso breve">#</a></h2>
+            <h2>Diálogo, cajón y aviso breve<a class="anchor" href="#confirmar" aria-label="Enlace a esta sección">#</a></h2>
             <p><span class="ds-badge">estable</span> <span class="piece-meta">Superposiciones · desde 0.1.0</span></p>
             <p>El diálogo pide confirmación, el cajón muestra un detalle al borde y el aviso breve confirma lo que acaba de pasar.</p>
             <p><strong>Por qué.</strong> Confirmar no se disfraza: el control nativo y el velo bastan: <a href="DESIGN.md#p1">DESIGN.md#p1</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
@@ -1127,7 +1137,7 @@
 
         <article class="piece" id="glosario-pieza">
           <div class="piece-copy">
-            <h2>Término del glosario<a class="anchor" href="#glosario-pieza" aria-label="Enlace a Término del glosario">#</a></h2>
+            <h2>Término del glosario<a class="anchor" href="#glosario-pieza" aria-label="Enlace a esta sección">#</a></h2>
             <p><span class="ds-badge">estable</span> <span class="piece-meta">Superposiciones · desde 0.2.0</span></p>
             <p>Abre la definición de Croma, Filete, Velo o Cromo sin salir de la página.</p>
             <p><strong>Por qué.</strong> La definición vive junto a la palabra, con el popover nativo: <a href="DESIGN.md#p1">DESIGN.md#p1</a>, <a href="PRODUCT.md">PRODUCT.md</a>.</p>
@@ -1191,7 +1201,7 @@
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v0-3-0">v0.3.0</a> · 2026-12-02 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-0">v1.0.0</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>
@@ -1205,11 +1215,10 @@
     <h2 id="busqueda-titulo">Buscar</h2>
     <label class="ds-field">
       <span>Texto</span>
-      <input class="ds-input" id="buscar" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="buscar-resultados">
+      <input class="ds-input" id="buscar" type="search" autocomplete="off" aria-controls="buscar-resultados">
     </label>
-    <p id="buscar-estado" role="status"></p>
-    <!-- [html-validate-disable-next prefer-native-element -- Las opciones enlazan a secciones del manual.] -->
-    <ul id="buscar-resultados" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
+    <p id="buscar-estado" class="ds-sr-only" aria-live="polite"></p>
+    <ul id="buscar-resultados"></ul>
     <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cerrar</button>
   </dialog>
   <script src="color.js"></script>
