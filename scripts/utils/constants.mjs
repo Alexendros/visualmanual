@@ -44,10 +44,10 @@ export const PATHS = {
 };
 
 export const CSP = {
-  INLINE_SCRIPT_HASH: "sha256-d53bWF8P/lLk0nghsB9wyMbDoxUEEBtWt2K4spC5wc4=",
+  INLINE_SCRIPT_HASH: "sha256-qBv2jJbMl6MNo6hKIqF0V4+extg0P9hsQFYLjit5q5w=",
   STYLE_HASH_STARTER: "sha256-251szCVs9aNoEPB1j7A+RtdbhEBSX3QlrDTdhNtjSFY=",
-  POLICY_BASE: "default-src 'self'; script-src 'self' 'sha256-d53bWF8P/lLk0nghsB9wyMbDoxUEEBtWt2K4spC5wc4='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
-  POLICY_STARTER: "default-src 'self'; script-src 'self' 'sha256-d53bWF8P/lLk0nghsB9wyMbDoxUEEBtWt2K4spC5wc4='; style-src 'self' 'sha256-251szCVs9aNoEPB1j7A+RtdbhEBSX3QlrDTdhNtjSFY='; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+  POLICY_BASE: "default-src 'self'; script-src 'self' 'sha256-qBv2jJbMl6MNo6hKIqF0V4+extg0P9hsQFYLjit5q5w='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+  POLICY_STARTER: "default-src 'self'; script-src 'self' 'sha256-qBv2jJbMl6MNo6hKIqF0V4+extg0P9hsQFYLjit5q5w='; style-src 'self' 'sha256-251szCVs9aNoEPB1j7A+RtdbhEBSX3QlrDTdhNtjSFY='; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
 };
 
 export const MARKERS = {

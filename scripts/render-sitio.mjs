@@ -34,6 +34,19 @@ ${enlaces.join("\n")}
 const cadena = sitio.paginas.flatMap(pagina =>
   secciones(pagina).map(s => ({ ...s, pagina: pagina.href })));
 const destino = (de, a) => (a.pagina === de ? "" : a.pagina) + "#" + a.id;
+const paginaDe = (href) => sitio.paginas.find(pagina => pagina.href === href);
+const primeraSeccion = (destino) => secciones(paginaDe(destino.pagina))[0]?.id === destino.id;
+const ultimaSeccion = (destino) => {
+  const lista = secciones(paginaDe(destino.pagina));
+  return lista[lista.length - 1]?.id === destino.id;
+};
+function destinoVisible(de, a, dir) {
+  if (a.pagina !== de && ((dir > 0 && primeraSeccion(a)) || (dir < 0 && ultimaSeccion(a)))) {
+    const pagina = paginaDe(a.pagina);
+    return { href: pagina.href, nombre: pagina.nombre };
+  }
+  return { href: destino(de, a), nombre: a.nombre };
+}
 
 function sustituir(texto, inicio, fin, cuerpo, sangria = "    ") {
   const e = v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -54,7 +67,9 @@ for (const pagina of sitio.paginas) {
       const i = cadena.findIndex(c => c.pagina === "componentes.html" && c.id === pieza.id);
       const antes = cadena[i - 1];
       const despues = cadena[i + 1];
-      const par = `<p class="next"><a href="${destino("componentes.html", antes)}" rel="prev" aria-label="Anterior: ${antes.nombre}">Anterior: ${antes.nombre}</a>${despues ? ` <span aria-hidden="true">·</span> <a href="${destino("componentes.html", despues)}" rel="next" aria-label="Siguiente: ${despues.nombre}">Siguiente: ${despues.nombre}</a>` : ""}</p>`;
+      const antesVisible = destinoVisible("componentes.html", antes, -1);
+      const despuesVisible = despues ? destinoVisible("componentes.html", despues, 1) : null;
+      const par = `<p class="next"><a href="${antesVisible.href}" rel="prev" aria-label="Anterior: ${antesVisible.nombre}">Anterior: ${antesVisible.nombre}</a>${despuesVisible ? ` <span aria-hidden="true">·</span> <a href="${despuesVisible.href}" rel="next" aria-label="Siguiente: ${despuesVisible.nombre}">Siguiente: ${despuesVisible.nombre}</a>` : ""}</p>`;
       const abre = html.indexOf(`<article class="piece" id="${pieza.id}"`);
       const cierre = html.indexOf("</article>", abre);
       assert(abre >= 0 && cierre >= 0, `Falta la ficha de ${pieza.id}`);
@@ -73,14 +88,15 @@ const vecino = (pagina, id, dir) => {
 function reenlazar(pagina, id, dir) {
   const otro = vecino(pagina, id, dir);
   const etiqueta = dir < 0 ? "Anterior" : "Siguiente";
-  const patron = new RegExp(`<a href="[^"]*">${etiqueta}: [^<]*</a>`);
+  const patron = new RegExp(`<a href="[^"]*"[^>]*>${etiqueta}: [^<]*</a>`);
   const html = cambios[pagina];
   const abre = html.search(new RegExp(`<(?:section|article)[^>]*id="${id}"`));
   assert(abre >= 0, `No hay sección ${id} en ${pagina}`);
   const resto = html.slice(abre);
   const rel = dir < 0 ? 'rel="prev"' : 'rel="next"';
-  const aria = `aria-label="${etiqueta}: ${otro.nombre}"`;
-  const nuevo = resto.replace(patron, `<a href="${destino(pagina, otro)}" ${rel} ${aria}>${etiqueta}: ${otro.nombre}</a>`);
+  const visible = destinoVisible(pagina, otro, dir);
+  const aria = `aria-label="${etiqueta}: ${visible.nombre}"`;
+  const nuevo = resto.replace(patron, `<a href="${visible.href}" ${rel} ${aria}>${etiqueta}: ${visible.nombre}</a>`);
   cambios[pagina] = html.slice(0, abre) + nuevo;
 }
 reenlazar("fundamentos.html", "movimiento", 1);

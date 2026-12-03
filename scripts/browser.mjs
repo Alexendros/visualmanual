@@ -205,6 +205,117 @@ async function checkNested404() {
   await page.evaluate(() => localStorage.clear());
 }
 
+async function checkReleaseContent() {
+  await page.goto(site.url + "/");
+  await page.evaluate(() => document.fonts.ready);
+
+  const scriptBlock = page.locator(".code-block").filter({ has: page.locator('[aria-describedby="snippet-script"]') });
+  const linkBlock = page.locator(".code-block").filter({ has: page.locator('[aria-describedby="snippet-links"]') });
+  assert.equal(await scriptBlock.count(), 1, "Falta el bloque del script de tema");
+  assert.equal(await linkBlock.count(), 1, "Falta el bloque de enlaces de hojas");
+  assert(await scriptBlock.locator("button").isVisible(), "El botón del script no se ve");
+  assert(await linkBlock.locator("button").isVisible(), "El botón de los enlaces no se ve");
+
+  const scriptText = await scriptBlock.locator("code").textContent();
+  const linkText = await linkBlock.locator("code").textContent();
+  assert(scriptText.includes("<script>"), "El bloque del script no contiene el script");
+  assert(!scriptText.includes("themeChoice"), "El snippet de consumo escribe themeChoice");
+  assert(!linkText.includes("<script>") && linkText.includes("tokens.css"), "El bloque de enlaces mezcla el script");
+
+  await scriptBlock.locator("button").click();
+  await page.waitForFunction(() => document.querySelector("#aviso-breve")?.textContent === "Copiado");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), scriptText, "El botón del script copia otro texto");
+  await linkBlock.locator("button").click();
+  await page.waitForFunction(() => document.querySelector("#aviso-breve")?.textContent === "Copiado");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), linkText, "El botón de enlaces copia otro texto");
+
+  const principals = await page.locator("#principios").textContent();
+  assert(principals.includes("Solo color para quien ve"), "Falta la frase corregida de color");
+  assert(principals.includes("Cualquier variante de tarjeta sin borde"), "Falta la cláusula de tarjeta sin borde");
+  for (const token of ["--ds-shadow", "--ds-control-height-sm", "--ds-control-height-lg", "ds-table--compact"]) {
+    assert(principals.includes(token), "La densidad no documenta " + token);
+  }
+  const values = page.locator("#principios .pair details .token-value");
+  assert((await values.count()) >= 8, "Faltan valores de token en los ejemplos");
+  assert(await values.evaluateAll((nodes) => nodes.every((node) => node.textContent.trim().length > 0)), "Hay un valor de token vacío");
+  const colorBad = page.locator("#la-palabra-va-con-el-color + p + .pair figure").nth(1);
+  assert.match(await colorBad.textContent(), /Solo color para quien ve/, "La frase corregida no está en el ejemplo");
+  assert.match(await colorBad.ariaSnapshot(), /éxito/, "El lector no recibe la palabra éxito del ejemplo sr-only");
+
+  const heroNext = page.locator('section#empieza p.next a[rel="next"]');
+  assert.equal(await heroNext.getAttribute("href"), "#principios");
+  assert.match(await heroNext.textContent(), /Siguiente en esta página: Principios/);
+  const pageNext = page.locator('section#principios p.next a[rel="next"]');
+  assert.equal(await pageNext.getAttribute("href"), "fundamentos.html");
+  assert.match(await pageNext.textContent(), /Siguiente página: Fundamentos/);
+  assert.equal(await page.locator('section#principios p.next a[rel="next"]').textContent(), "Siguiente página: Fundamentos");
+
+  await page.goto(site.url + "/fundamentos.html");
+  assert.match(await page.locator("section#movimiento p.next a[rel='next']").textContent(), /Siguiente: Componentes/);
+  assert.equal(await page.locator("section#movimiento p.next a[rel='next']").getAttribute("href"), "componentes.html");
+  await page.goto(site.url + "/uso.html");
+  assert.match(await page.locator("#patrones p.next a[rel='prev']").textContent(), /Anterior: Componentes/);
+  assert.equal(await page.locator("#patrones p.next a[rel='prev']").getAttribute("href"), "componentes.html");
+  assert.match(await page.locator("#aplicar").textContent(), /1\.0\.0 no cumple/);
+  await page.goto(site.url + "/componentes.html");
+  assert.match(await page.locator("article#glosario-pieza + p.next a[rel='next']").textContent(), /Siguiente: Uso/);
+  assert.equal(await page.locator("article#glosario-pieza + p.next a[rel='next']").getAttribute("href"), "uso.html");
+
+  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/uso.html"]) {
+    await page.goto(site.url + path);
+    assert.equal(await page.locator(".docs-header a.ds-badge").textContent(), "v1.0.2", "Insignia de versión en " + path);
+    assert.match(await page.locator(".site-foot").textContent(), /v1\.0\.2/, "Pie de versión en " + path);
+    assert(await page.locator(".docs-header").isVisible(), "Falta cabecera en " + path);
+    assert(await page.locator(".rail").isVisible(), "Falta menú en " + path);
+    assert(await page.locator(".site-foot").isVisible(), "Falta pie en " + path);
+    assert(await page.locator("#abrir-busqueda").isVisible(), "Falta buscador en " + path);
+    assert(await page.locator(".segment").isVisible(), "Falta conmutador de tema en " + path);
+  }
+
+  await page.goto(site.url + "/");
+  const compact = page.locator(".snippet").first();
+  await compact.locator("summary").click();
+  assert(await compact.locator(".ds-table--compact").isVisible(), "El ejemplo de tabla compacta no se abre");
+  const rowHeight = await compact.locator(".ds-table--compact tr").first().evaluate((el) => el.getBoundingClientRect().height);
+  assert(Math.abs(rowHeight - 32) <= 1, "La tabla compacta no mide 32 px: " + rowHeight);
+
+  const fallback = await browser.newContext({ colorScheme: "dark", reducedMotion: "reduce" });
+  try {
+    await fallback.addInitScript(() => {
+      const original = Storage.prototype.getItem;
+      Storage.prototype.getItem = function (key) {
+        if (key === "visualmanual-theme") throw new Error("almacenamiento bloqueado");
+        return original.call(this, key);
+      };
+    });
+    const fallbackPage = await fallback.newPage();
+    await fallbackPage.goto(site.url + "/");
+    assert.equal(await fallbackPage.locator("html").getAttribute("data-theme"), "dark", "El catch fuerza claro con sistema oscuro");
+    assert.equal(await fallbackPage.locator("html").getAttribute("data-theme-choice"), "system");
+    await fallbackPage.close();
+  } finally {
+    await fallback.close();
+  }
+
+  await assertClean();
+  console.log("Contenido de lanzamiento OK · fragmentos, copia, tokens, densidad, paginación, versión y fallback.");
+}
+
+async function checkRedirects() {
+  for (const [from, to] of [["/tokens.css", `/${version}/tokens.css`], ["/components.css", `/${version}/components.css`]]) {
+    const response = await fetch(site.url + from, { redirect: "manual" });
+    assert.equal(response.status, 307, from + " no responde 307");
+    assert.equal(response.headers.get("location"), to, from + " redirige a otro destino");
+  }
+  const versioned = await fetch(site.url + `/${version}/tokens.css`);
+  assert.equal(versioned.status, 200);
+  assert.match(versioned.headers.get("cache-control"), /immutable/, "La versión vigente no es inmutable");
+  const old = await fetch(site.url + "/v1.0.0/tokens.css");
+  assert.equal(old.status, 200, "v1.0.0 debe seguir sirviéndose sin redirección");
+  assert.match(old.headers.get("cache-control"), /immutable/, "v1.0.0 no conserva caché inmutable");
+  console.log("Redirecciones OK · raíz 307, versión vigente inmutable y v1.0.0 intacta.");
+}
+
 try {
   for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
@@ -357,6 +468,8 @@ try {
   await checkIsolatedControls();
   await checkVersionedStarter();
   await checkNested404();
+  await checkReleaseContent();
+  await checkRedirects();
 
   for (const [path, anchor, title] of [
     ["/", "#principios", "Principios"],

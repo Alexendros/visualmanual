@@ -1,5 +1,18 @@
 # Cambios
 
+## 1.0.2 · 3 dic 2026
+
+La guía y el consumo quedan alineados: el script de tema no fuerza claro cuando `localStorage` falla, el snippet se divide en script y enlaces, y la densidad documenta la sombra y la tabla compacta.
+
+- El `catch` del script de tema intenta `matchMedia` y solo cae a claro si tampoco hay sistema. Un usuario oscuro en modo privado ya no recibe claro.
+- El snippet de consumo separa el script de los `<link>`, cada bloque tiene su botón de copiar y el script de consumo deja de escribir `data-theme-choice`, que solo usa el conmutador interno de la guía.
+- Corregida la frase de «Así no» en «La palabra va con el color»: el lector sí oye la palabra por `sr-only`; lo que falta es la etiqueta visible.
+- Cada «Ver código y token» muestra el valor del token, no solo el componente. «Una densidad» documenta `--ds-shadow`, los escalones de 32 y 44 px y la excepción de tabla compacta con `.ds-table--compact`.
+- La portada añade la cláusula de tarjeta sin borde y la paginación distingue el salto de sección del salto de página; el destino entre páginas usa el nombre de la página.
+- Las redirecciones de `vercel.json` salen de `VERSION` mediante `scripts/update-vercel-redirects.mjs`; `make check` falla si se quedan atrás y `make release-assets` las regenera.
+- README: se documenta `catalog.js` frente a `catalog-logic.js`, la raíz frente a `vX.Y.Z/`, el matiz de abrir desde disco y la comprobación de borde de tarjeta. La lista de comprobación distingue mínimo 24 px y control normal 36 px.
+- Aviso de deprecación: la versión 1.0.0 no cumple borde de tarjeta ≥3:1. Usa 1.0.1 o superior.
+
 ## 1.0.1 · 3 dic 2026
 
 La tarjeta se distingue por su borde: `.ds-card` usa `--ds-border` (≥3:1 contra el lienzo en ambos temas) en lugar del filete sutil `--ds-separator`. El fondo sigue siendo suave.
@@ -8,6 +21,8 @@ La tarjeta se distingue por su borde: `.ds-card` usa `--ds-border` (≥3:1 contr
 - Unificada la estrategia de versión: tarjeta, `starter.html` y redirecciones viven en una sola sección canónica. La raíz redirige `/tokens.css` y `/components.css` a la versión inmutable con 302/307 y revalidación obligatoria.
 - El script de tema valida `light`, `dark` y `system`, tolera la falta de `matchMedia` y deja un fallback claro sin JavaScript. El consejo de SRI pasa a recalcular el hash de la copia propia, no a quitar `integrity`.
 - `LICENSE.md` se elimina para que GitHub detecte MIT desde el único `LICENSE`.
+
+Nota de mantenimiento: la etiqueta de esta versión se realineó de `ac645c2` a `b9caca6` para incluir la licencia MIT. A partir de aquí las etiquetas no se mueven.
 
 Etiqueta: https://github.com/Alexendros/visualmanual/releases/tag/v1.0.1
 

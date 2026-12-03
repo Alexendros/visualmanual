@@ -20,17 +20,18 @@
   <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <script>
     (function () {
+      function systemDark() {
+        return typeof matchMedia === "function" &&
+          matchMedia("(prefers-color-scheme: dark)").matches;
+      }
       try {
         var raw = localStorage.getItem("visualmanual-theme");
         var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
-        var dark = choice === "dark" ||
-          (choice === "system" &&
-           typeof matchMedia === "function" &&
-           matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.theme =
+          choice === "dark" || (choice === "system" && systemDark()) ? "dark" : "light";
         document.documentElement.dataset.themeChoice = choice;
       } catch (e) {
-        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.theme = systemDark() ? "dark" : "light";
         document.documentElement.dataset.themeChoice = "system";
       }
     })();
@@ -90,7 +91,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v1-0-1">v1.0.1</a>
+    <a class="ds-badge" href="uso.html#v1-0-2">v1.0.2</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -547,7 +548,7 @@
           <tr data-token="--ds-control-height-sm" data-role="Control pequeño, 32 px" data-group="Control">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-control-height-sm</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-control-height-sm">Copiar</button></div></td>
-            <td class="prose">Control pequeño, 32 px<br><span class="usedby">Usan: Botón, Campo.</span></td>
+            <td class="prose">Control pequeño, 32 px<br><span class="usedby">Usan: Botón, Campo, Ficha, tabla y pestañas.</span></td>
             <td class="prose">—</td>
             <td><code>2rem</code></td>
             <td><code>2rem</code></td>
@@ -1265,13 +1266,13 @@
             <p>Base · 250 ms</p>
             <div class="motion-track"><span class="motion-dot motion-base"></span></div>
           </div>
-          <p class="next"><a href="#rejilla">Anterior: Rejilla</a> · <a href="componentes.html#mapa" rel="next" aria-label="Siguiente: Mapa de piezas">Siguiente: Mapa de piezas</a></p>
+          <p class="next"><a href="#rejilla">Anterior: Rejilla</a> · <a href="componentes.html" rel="next" aria-label="Siguiente: Componentes">Siguiente: Componentes</a></p>
         </section>
     </main>
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-1">v1.0.1</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-2">v1.0.2</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>
