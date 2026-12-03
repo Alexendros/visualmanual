@@ -165,17 +165,17 @@
     }
   });
 
-  document.querySelectorAll("[data-open-dialog]").forEach(opener => {
+  document.addEventListener("click", event => {
+    const opener = event.target.closest("[data-open-dialog]");
+    if (!opener) return;
     const dialog = document.getElementById(opener.dataset.openDialog);
     if (!dialog?.showModal) return;
-    opener.addEventListener("click", () => {
-      if (dialog.id === "busqueda") {
-        openSearch();
-      } else {
-        opener.focus();
-        dialog.showModal();
-      }
-    });
+    if (dialog.id === "busqueda") {
+      openSearch();
+    } else {
+      opener.focus();
+      dialog.showModal();
+    }
   });
   document.querySelectorAll("[data-close-dialog]").forEach(close => {
     close.addEventListener("click", () => close.closest("dialog")?.close());
@@ -229,8 +229,8 @@
       toastTimer = window.setTimeout(hideToast, toastLeft);
     }
 
-    function showToast(event) {
-      opener = event.currentTarget;
+    function showToast(trigger) {
+      opener = trigger;
       window.clearTimeout(toastTimer);
       toastHolds = 0;
       toastLeft = toastMs;
@@ -255,8 +255,9 @@
       if (toastHolds === 0) armToast();
     }
 
-    document.querySelectorAll("[data-open-toast]").forEach(trigger => {
-      if (trigger.dataset.openToast === toast.id) trigger.addEventListener("click", showToast);
+    document.addEventListener("click", event => {
+      const trigger = event.target.closest("[data-open-toast]");
+      if (trigger?.dataset.openToast === toast.id) showToast(trigger);
     });
     close.addEventListener("click", hideToast);
     toast.addEventListener("mouseenter", holdToast);
@@ -280,7 +281,7 @@
     if (invalid) invalid.focus();
   });
 
-  document.querySelectorAll(".ds-slider").forEach(slider => {
+  function wireSlider(slider) {
     const range = slider.querySelector('input[type="range"]');
     const output = slider.querySelector("output");
     if (!range || !output) return;
@@ -309,7 +310,8 @@
     };
     range.addEventListener("input", () => paint(true));
     if (unit === "ch" || unit === "scale" || unit === "grid") paint(false);
-  });
+  }
+  document.querySelectorAll(".ds-slider").forEach(wireSlider);
 
   const tokenIndex = [
 /* tokens-index:start */
@@ -744,13 +746,6 @@
     return host;
   }
 
-  function stripIdentity(root) {
-    root.querySelectorAll("[id], [name]").forEach((node) => {
-      node.removeAttribute("id");
-      node.removeAttribute("name");
-    });
-  }
-
   function stripCloneRefs(root) {
     root.querySelectorAll("[id], [name], [for], [aria-labelledby], [aria-controls], [aria-describedby]").forEach((node) => {
       node.removeAttribute("id");
@@ -783,7 +778,8 @@
         return;
       }
       host.innerHTML = html;
-      if (index === 1) stripIdentity(host);
+      if (index === 0) host.querySelectorAll(".ds-slider").forEach(wireSlider);
+      else stripCloneRefs(host);
     });
     const code = document.querySelector(`#${id}-panel-html code`);
     if (code) {
@@ -796,7 +792,7 @@
     let note = tab.querySelector("[data-piece-follow]");
     if (!note) {
       note = document.createElement("span");
-      note.className = "ds-vh";
+      note.className = "ds-sr-only";
       note.dataset.pieceFollow = "true";
       tab.append(note);
     }

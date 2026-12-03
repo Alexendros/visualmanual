@@ -18,33 +18,32 @@ Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `v1.0.0`;
 ## Estructura del repositorio
 
 ```
-content/manifest.json   # fuente única: piezas, familias, estados, desde/hasta, nav
-DESIGN.md               # principios p1..pn con anclas citables
-tokens.css              # primitivos y semánticos --ds-* (claro/oscuro; alias con var())
-components.css          # librería, 1 sección por ficha, orden = mapa de piezas
-docs.css                # chrome de documentación (lente, búsqueda), --vm-*
-catalog.js              # script de tema y búsqueda de la documentación
-pages/                  # plantillas (futuro)
-scripts/                # build, contrast, check-*, release
-dist/vX.Y.Z/            # inmutable: tokens.css, components.css, tokens.json, SRI
-CHANGELOG.md            # fuente única; la página Cambios se renderiza desde aquí
+sitio.json              # páginas, secciones y datos de security.txt
+piezas.json             # fichas, familias, estados y clases
+VERSION                 # versión de la biblioteca
+content/manifest.json   # exportación de navegación y catálogo
+DESIGN.md               # reglas de diseño y principios citables
+tokens.css              # valores de origen y reglas de tema generadas
+components.css          # biblioteca de componentes
+docs.css, catalog.js   # estilos e interacciones de la guía
+icons.svg               # fuente de los símbolos embebidos
+scripts/                # generación y verificaciones
+vX.Y.Z/                 # hojas, fuentes, plantilla y SRI de cada versión
+CHANGELOG.md            # fuente de la sección Cambios
 ```
 
-Cada dato vive en un solo sitio. Lo demás se genera, y `make check` falla si algo generado difiere de su fuente.
+| Fuente | Salida |
+| --- | --- |
+| `tokens.css` y `scripts/token-roles.mjs` | Temas, reserva sRGB, tabla e índice de tokens, `tokens.json` y snippet de Tailwind |
+| `piezas.json` y `components.css` | Mapa, metadatos y tokens de cada ficha, cifras de portada |
+| `sitio.json`, `piezas.json` e `icons.svg` | Menú, enlaces entre fichas, manifiesto y símbolos embebidos |
+| `VERSION` y `CHANGELOG.md` | Cambios, insignia, pie, sitemap, robots, 404 y security.txt |
 
-| Fuente | Genera | Script |
-| --- | --- | --- |
-| `tokens.css` (valores) | Reglas de tema del sistema, reserva sRGB | `scripts/tokens.mjs` |
-| `tokens.css` y `scripts/token-roles.mjs` (grupo y papel) | Tabla y filtro de tokens, índice de búsqueda, `tokens.json`, snippet de Tailwind | `scripts/render-tokens.mjs`, `scripts/tokens-json.mjs` |
-| `piezas.json` y `components.css` | Mapa de piezas, estado, familia y tokens de cada ficha, cifras de la portada | `scripts/render-piezas.mjs` |
-| `content/manifest.json` | Navegación lateral (única, generada) | `scripts/build.mjs` |
-| `VERSION` y `CHANGELOG.md` | Sección Cambios, insignia de versión, pie, `theme-color`, `sitemap.xml`, `robots.txt`, `404.html`, `.well-known/security.txt` | `scripts/render-publicacion.mjs` |
-
-Los tokens que usa cada pieza se derivan de `components.css`, no se escriben a mano. Una clase `.ds-*` nueva exige entrada en `piezas.json` y en `content/manifest.json`.
+Los tokens de cada pieza se derivan de `components.css`. Una clase raíz `.ds-*` nueva exige una entrada en `piezas.json`.
 
 ## Verificación
 
-Con Node 22.22 o posterior de la serie 22, instala las herramientas de desarrollo y ejecuta las dos comprobaciones de CI.
+Usa Node 24, la serie declarada en `.nvmrc`, y ejecuta las comprobaciones de CI.
 
 ```sh
 npm ci
@@ -55,7 +54,7 @@ make check-browser
 
 `make check` valida el HTML, el hash CSP (también en `starter.html`), la paridad con la paleta de DESIGN.md, los selectores públicos, el espaciado y la cobertura de pares de color en ambos temas. También exige la ficha de cada pieza, la tabla de tokens, el botón de copiar, `tokens.json`, las descargas en local y el título de cada diálogo. Los mínimos son 4,5:1 para texto y 3:1 para bordes de control y foco. El contraste de tarjeta contra lienzo se informa por separado.
 
-`make assets` regenera la tabla de tokens, `tokens.json`, el snippet de Tailwind y la copia inmutable en `v<versión>/`.
+`make check` verifica las salidas generadas en modo lectura. `make build` las actualiza a partir de sus fuentes. Para preparar una nueva versión de la biblioteca, actualiza `VERSION` y ejecuta `make release-assets`. El comando crea una copia nueva y rechaza los directorios ya existentes.
 
 Edita los valores de origen al principio de `tokens.css` y ejecuta `make tokens` para actualizar las reglas de tema del sistema y la reserva sRGB, incluidas sus transparencias. La página y el CI comparten la conversión y el umbral en `color.js`.
 
@@ -68,4 +67,4 @@ Edita los valores de origen al principio de `tokens.css` y ejecuta `make tokens`
 
 `node scripts/font-check.mjs` mide el desplazamiento de diseño y las transferencias de fuentes al abrir y recargar la guía en un servidor local. Admite como argumento otra copia del sitio para comparar revisiones.
 
-Las apps de la flota aún no consumen las hojas; esa adopción es el siguiente hito (véase `ROADMAP.md`). iLutex, Zedazo, loghub y machineroom aún no consumen las hojas. Las decisiones de diseño y producto se mantienen en `DESIGN.md` y `PRODUCT.md`.
+La adopción de las hojas por las apps de la flota es el siguiente hito (véase `ROADMAP.md`). Las decisiones de diseño y producto se mantienen en `DESIGN.md` y `PRODUCT.md`.

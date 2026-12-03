@@ -502,26 +502,42 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 
 Cada «Por qué» de las piezas cita el principio que lo justifica.
 
+<a name="p1"></a>
+
 ### p1 — Controles nativos primero
 El control nativo manda. Solo se añade capa propia cuando el nativo no alcanza: select para listas cerradas, details para pliegues, diálogo para confirmaciones. El error se lee en el sitio, no se disfraza.
+
+<a name="p2"></a>
 
 ### p2 — Tinta invertida y cromático-0
 Neutrals en chroma 0, en ambos temas. La acción principal se pinta con tinta invertida. Oscuro es el campo de referencia; claro se resuelve sobre él.
 
+<a name="p3"></a>
+
 ### p3 — Un principal por pantalla
 Una sola acción principal por vista, en tinta invertida, sin competir con secundarios ni con el acento opcional.
+
+<a name="p4"></a>
 
 ### p4 — Los huecos son estados de primera clase
 Vacío, carga, código y tecla son estados, no omisiones. Tienen ficha propia y diana de 24 px.
 
+<a name="p5"></a>
+
 ### p5 — La profundidad es la tarjeta sobre el lienzo
 La tarjeta se lee sobre el fondo, no como un segundo cromo. Sombra corta y borde suave definen el borde.
+
+<a name="p6"></a>
 
 ### p6 — El camino es un nav corto
 Las migas son un nav corto hacia atrás, no un segundo menú ni un select disfrazado.
 
+<a name="p7"></a>
+
 ### p7 — Cada salto es un enlace real
 La paginación son enlaces reales con diana de 24 px, no un control inventado.
+
+<a name="p8"></a>
 
 ### p8 — El avance se lee sin inventar
 El progreso se comunica sin inventar una barra propia; el control nativo basta.

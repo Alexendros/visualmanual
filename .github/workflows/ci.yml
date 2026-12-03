@@ -27,6 +27,7 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci
       - run: make check
+      - run: make build
       - run: git diff --exit-code
         name: árbol limpio tras build (idempotencia)
       - run: npx playwright install --with-deps chromium

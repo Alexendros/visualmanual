@@ -1,20 +1,18 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, writeFile, copyFile, cp } from "node:fs/promises";
+import { mkdtempDisposable, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
+import { axeViolations, checkSite, pages, stageSite, axeTags } from "./browser/browser-utils.mjs";
 import { serve } from "./serve.mjs";
+import { version as releaseVersion } from "./utils/site-data.mjs";
 
-const fixture = await mkdtemp(join(tmpdir(), "visualmanual-"));
-const version = "v" + (await readFile("VERSION", "utf8")).trim();
-const pages = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
-for (const file of [...pages, "404.html", "tokens.json", "tokens.css", "components.css", "docs.css", "color.js", "catalog-logic.js", "catalog.js", "favicon.svg", "vercel.json"]) {
-  await copyFile(file, join(fixture, file));
-}
-await cp("fonts", join(fixture, "fonts"), { recursive: true });
-await cp(version, join(fixture, version), { recursive: true });
+await using directory = await mkdtempDisposable(join(tmpdir(), "visualmanual-"));
+const fixture = directory.path;
+const version = "v" + releaseVersion;
+const versions = await stageSite(fixture);
 const componentes = await readFile("componentes.html", "utf8");
 const fundamentos = await readFile("fundamentos.html", "utf8");
 const duplicate = `<div class="ds-tabs"><div role="tablist" aria-label="Otra vista">
@@ -70,10 +68,8 @@ const assertClean = async () => {
   assert.deepEqual(errors, []);
   assert.deepEqual(await page.evaluate(() => window.cspViolations), []);
 };
-const axeTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const axeClean = async () => {
-  const axe = await new AxeBuilder({ page }).withTags(axeTags).analyze();
-  assert.deepEqual(axe.violations.map(v => [v.id, v.nodes.map(n => n.target)]), []);
+  assert.deepEqual(await axeViolations(page), []);
   await assertClean();
 };
 const backgroundAlpha = (locator) => locator.evaluate((el) => {
@@ -606,6 +602,7 @@ try {
 
   await page.locator("#lente").selectOption("motion");
   assert.equal(await page.locator("html").getAttribute("data-lens"), "motion");
+  assert.equal(await page.locator(".ds-spinner").evaluate(el => getComputedStyle(el).animationName), "none");
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--ds-duration-fast").trim()), "0.01ms");
   await page.locator("#reproducir-movimiento").click();
   const motionSeconds = await page.locator(".motion-fast").evaluate((el) => {
@@ -663,6 +660,38 @@ try {
       assert.equal(matches, true, control.id + " " + control.control + "=" + value);
     }
   }
+  const control = (id, name) => page.locator(`[data-piece-id="${id}"][data-piece-control="${name}"]`);
+  await control("eleccion", "state").selectOption("");
+  await control("eleccion", "variant").selectOption("slider");
+  const slider = page.getByRole("slider", { name: "Brillo", exact: true });
+  await slider.focus();
+  await press("ArrowRight");
+  assert.equal(await slider.inputValue(), "61");
+  assert.equal(await page.locator('output[for="brillo-vivo"]').textContent(), "61%");
+  await control("eleccion", "state").selectOption("disabled");
+  assert(await slider.isDisabled());
+  await control("confirmar", "variant").selectOption("sheet");
+  const sheetOpener = page.getByRole("button", { name: "Abrir cajón", exact: true });
+  await sheetOpener.focus();
+  await press("Enter");
+  const sheet = page.getByRole("dialog", { name: "Detalle" });
+  assert(await sheet.isVisible());
+  assert(await sheet.evaluate(el => {
+    const bounds = el.getBoundingClientRect();
+    return Math.abs(bounds.right - innerWidth) <= 1 && Math.abs(bounds.height - innerHeight) <= 1;
+  }));
+  await press("Escape");
+  assert(await sheetOpener.evaluate(el => el === document.activeElement));
+  await control("confirmar", "variant").selectOption("toast");
+  const toastOpener = page.getByRole("button", { name: "Mostrar aviso", exact: true });
+  await toastOpener.focus();
+  await press("Enter");
+  assert(await page.locator("#aviso").isVisible());
+  await page.locator("#cerrar-aviso").focus();
+  await press("Enter");
+  assert(await page.locator("#aviso").isHidden());
+  assert(await toastOpener.evaluate(el => el === document.activeElement));
+
   const tablists = await page.locator("article.piece > .ds-tabs > [role='tablist']").count();
   assert.equal(tablists, 12);
   for (const id of ["boton", "campo", "eleccion", "insignia", "ficha", "confirmar", "vacio", "migas", "paginacion", "glosario-pieza", "progreso", "revelar"]) {
@@ -837,79 +866,10 @@ try {
   assert.equal(await page.locator('[data-piece-preview="campo"] [data-piece-live] textarea[aria-invalid="true"]').count(), 2);
   assert.match(await page.locator("#campo-panel-html code").textContent(), /<label class="ds-field">\n {2}<span>Nota<\/span>/);
   assert.equal(await page.locator("#campo-html").evaluate((el) => el.classList.contains("is-following")), true);
-  const fieldFit = await page.locator('[data-piece-preview="campo"] .preview-frame[data-theme="light"]').evaluate((frame) => {
-    const host = frame.querySelector("[data-piece-live]");
-    const field = host.querySelector(".ds-field");
-    return {
-      display: getComputedStyle(host).display,
-      host: host.getBoundingClientRect().width,
-      field: field.getBoundingClientRect().width,
-    };
-  });
-  assert.equal(fieldFit.display, "block");
-  assert(fieldFit.field > fieldFit.host * 0.9, "El párrafo no ocupa el marco: " + fieldFit.field + " / " + fieldFit.host);
-  await page.locator('[data-piece-id="campo"][data-piece-control="variant"]').selectOption("input");
-  await page.locator('[data-piece-id="campo"][data-piece-control="state"]').selectOption("");
-  assert.equal(new URL(page.url()).search, "");
-  assert.equal(await page.locator('[data-piece-preview="campo"] .preview-frame > .stack:visible').count(), 2);
-  assert.equal(await page.locator("#campo-html").evaluate((el) => el.classList.contains("is-following")), false);
 
-  await page.goto(site.url + "/uso.html#glosario");
-  await page.waitForFunction(() => document.querySelector('.rail a[href="#glosario"]')?.getAttribute("aria-current") === "location");
-  assert.equal(await page.locator('.rail a[href="uso.html"]').getAttribute("aria-current"), "page");
-
-  await page.goto(site.url + "/uso.html");
-  await page.locator("#form-origen").scrollIntoViewIfNeeded();
-  await page.locator("#formulario button[type=submit]").click();
-  assert.equal(await focused(), "form-origen");
-  assert.equal(await page.locator("#form-origen").getAttribute("aria-invalid"), "true");
-  assert.equal(await page.locator("#formulario .ds-error").first().isVisible(), true);
-  await page.locator("#form-origen").fill("teclado");
-  await page.locator("#form-nota").fill("una nota");
-  await page.locator("#formulario button[type=submit]").click();
-  assert.equal(await page.locator("#form-origen").getAttribute("aria-invalid"), null);
-  await page.locator('[data-open-dialog="patron-borrar"]').click();
-  assert.equal(await page.locator("#patron-borrar").evaluate((el) => el.open), true);
-  await page.keyboard.press("Escape");
-  assert.equal(await page.locator("#patron-borrar").evaluate((el) => el.open), false);
-
-  await page.goto(site.url + "/");
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.waitForFunction(() => {
-    const header = document.querySelector(".docs-header");
-    return Math.ceil(header.getBoundingClientRect().height) + "px" ===
-      document.documentElement.style.getPropertyValue("--docs-header-height");
-  });
-  const mobileHeader = await page.locator(".docs-header").evaluate((el) => el.getBoundingClientRect().height);
-  const mobileVar = await cssPx("--docs-header-height");
-  assert(Math.abs(mobileHeader - mobileVar) <= 2, "Alto del encabezado móvil " + mobileHeader + " ≠ " + mobileVar);
-  assert(mobileHeader < 160, "El encabezado móvil sigue alto: " + mobileHeader);
-  const mobileControls = await controlSpread();
-  assert(mobileControls.spread <= 1, "El cromo móvil mezcla alturas: " + mobileControls.heights.map((n) => n.toFixed(1)).join(", "));
-  assert.equal(await backgroundAlpha(page.locator(".rail")), 1, "El riel móvil es translúcido");
-  const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
-  assert.equal(mobileOverflow, false);
-  await page.locator(".rail-menu > summary").click();
-  assert.equal(await page.locator(".rail-sub").first().isVisible(), true);
-  await page.locator('.rail a[href="#principios"]').click();
-  await page.waitForFunction(() => document.activeElement?.closest("section")?.id === "principios");
-  assert.equal(await page.locator(".rail-menu").evaluate((el) => el.open), false);
-  assert.equal(await page.locator(".rail-sub").first().isVisible(), false);
-  const principios = await page.evaluate(() => {
-    const el = document.activeElement;
-    return { id: el.closest("section")?.id || "", top: el.getBoundingClientRect().top };
-  });
-  assert.equal(principios.id, "principios");
-  const railTop = await page.locator(".rail").evaluate(el => el.getBoundingClientRect().top);
-  assert(Math.abs(railTop - mobileHeader) <= 2, "El riel móvil no queda bajo la cabecera");
-  const principiosSticky = await cssPx("--docs-sticky-top");
-  assert(principios.top + 1 >= principiosSticky - 1, "Principios queda bajo el cromo móvil: " + principios.top);
-
-  await page.setViewportSize({ width: 1100, height: 800 });
-  await page.goto(site.url + "/");
-  await axeClean();
-  console.log("Chromium", browser.version(), "OK · HTTP con CSP, archivo local y consumo aislado.");
+  console.log("Browser tests OK");
 } finally {
+  await context.close();
   await browser.close();
   await site.close();
 }

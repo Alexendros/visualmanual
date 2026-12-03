@@ -2,12 +2,12 @@
 
 ## Decidido (v0.2.0, publicado)
 
-- Sitio estático multipágina (Empieza, Fundamentos, Componentes, Uso) con navegación única generada desde `content/manifest.json`.
+- Sitio estático multipágina (Empieza, Fundamentos, Componentes, Uso) con navegación única generada desde `sitio.json` y `piezas.json`.
 - Hojas versionadas e inmunes en `/vX.Y.Z/` con SRI (`/v0.1.0/` y `/v0.2.0/`).
 - Capa de tokens `--ds/*` (claro/oscuro) con alias `var()` para duplicados de valor (`--ds-muted`, `--ds-ring`).
 - Acento opcional (`data-accent`, `--ds-accent*`, estado `opcional`, sin consumidor de librería).
 - 12 piezas con ficha propia, estado de madurez y «Por qué» citable a ancla (`DESIGN.md#p1..#p8`).
-- Puerta de calidad: `make check` (contraste AA, CSP en todas las páginas, html-validate, manifest, tokens estables no huérfanos) e idempotencia (`make check && git diff --exit-code`) en CI.
+- Puerta de calidad: `make check` (contraste AA, CSP en todas las páginas, html-validate, manifest, tokens estables no huérfanos) e idempotencia (`make build && git diff --exit-code`) en CI.
 - Release `v0.2.0` publicada en GitHub.
 
 ## Siguiente hito

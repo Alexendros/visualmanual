@@ -11,14 +11,14 @@ VisualManual es el manual de diseño de la flota de Alexendros. Este documento e
 
 1. Crea una rama desde `main`.
 2. Haz tus cambios.
-3. Ejecuta `make check` desde la raíz del repositorio. Debe salir limpio e idempotente (`make check && git diff --exit-code`).
-4. Abre un pull request. Las GitHub Actions ejecutarán `make check` en cada PR.
+3. Ejecuta `make build` si has cambiado una fuente de generación. Valida con `make check` y `make check-browser`. Incluye las salidas generadas en el mismo cambio.
+4. Abre un pull request. La CI verifica las salidas, la idempotencia de la generación y el sitio en Chromium.
 
 ## Convenciones de commits
 
 Usa [Conventional Commits](https://www.conventionalcommits.org/):
 
-- `build:` cambios en el generador (`scripts/build.mjs`, `Makefile`)
+- `build:` cambios en el generador (`scripts/`, `Makefile`)
 - `refactor(tokens):` cambios en `tokens.css` o `token-roles.mjs`
 - `refactor(components):` cambios en `components.css` o taxonomía de piezas
 - `chore:` tareas de mantenimiento (SRI, whitelist, scripts de check)
@@ -26,29 +26,21 @@ Usa [Conventional Commits](https://www.conventionalcommits.org/):
 
 Cada commit debe limitarse a los cambios que correspondan al encargo.
 
-## Estructura del repositorio
-
-```
-tokens/          # (futuro) core.css + semantic.css
-src/components.css  # librería, 1 sección por ficha
-site.css            # ex docs.css, solo documentación
-site.js             # ex catalog.js, solo documentación
-content/manifest.json # fuente única: piezas, familias, estados, nav
-pages/              # plantillas (futuro)
-scripts/            # build, contrast, check-*, release
-dist/vX.Y.Z/        # inmutable: tokens.css, components.css, tokens.json, SRI
-```
-
 ## Verificación
 
+```sh
+make build          # actualiza las salidas generadas
+make check          # verifica las salidas y los contratos en modo lectura
+make check-browser  # prueba el sitio por HTTP y desde disco
 ```
-make check        # ejecuta build, contraste, catálogo, comportamiento, glosario, html-validate
-make build        # genera nav y tokens desde content/manifest.json
-```
+
+La tabla de fuentes y salidas está en [README.md](README.md#estructura-del-repositorio).
 
 ## Versiones
 
-La política de versiones está en el `CHANGELOG.md` y en `USO` → "Aplicar". Un renombre de token o de clase sube de versión.
+La política de versiones está en [CHANGELOG.md](CHANGELOG.md) y en [Uso](uso.html#aplicar). Un renombre de token o clase sube de versión. `make release-assets` crea el directorio correspondiente a `VERSION` y falla si ese directorio ya existe.
+
+El SRI histórico de `v0.3.0/components.css` que figura en su `sri.json` difiere del hash de la hoja publicada. Para nuevas integraciones, usa los enlaces con SRI de la versión vigente que muestra la guía.
 
 ## Contacto
 

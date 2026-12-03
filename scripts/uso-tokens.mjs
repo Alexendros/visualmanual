@@ -2,11 +2,12 @@
 // Fuente de verdad: el CSS. Las fichas y la tabla de tokens se generan desde aquí.
 import { readFileSync } from "node:fs";
 import postcss from "postcss";
+import { catalogo } from "./utils/site-data.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name, root), "utf8");
 
-export const manifiesto = JSON.parse(read("piezas.json"));
+export const manifiesto = catalogo;
 
 function usoPorRaiz(css) {
   const uso = {};
@@ -37,7 +38,7 @@ export const usoGuia = new Set(read("docs.css").match(/--ds-[\w-]+/g));
 
 /** Tokens que usan las clases de una pieza (más las que compone). */
 export function tokensDePieza(pieza) {
-  const raices = [...pieza.clases, ...(pieza.compone ?? [])];
+  const raices = [...pieza.clases, ...(pieza.compose ?? [])];
   return new Set(raices.flatMap(raiz => [...(usoComponentes[raiz] ?? [])]));
 }
 

@@ -4,6 +4,7 @@ import postcss from "postcss";
 import color from "../color.js";
 import catalog from "../catalog-logic.js";
 import { themes } from "./tokens.mjs";
+import { THRESHOLDS, REGEX, PATHS } from "./utils/constants.mjs";
 
 const read = (name) => readFileSync(new URL("../" + name, import.meta.url), "utf8");
 
@@ -12,9 +13,9 @@ assert.equal(color.contrast("#ffffff", "#000000").toFixed(2), "21.00");
 assert.equal(color.hex("oklch(0 0 0)"), "#000000");
 assert.equal(color.hex("#336699"), "#336699");
 assert.equal(color.hex("oklch(0.5 0 0 / 50%)").length, 9);
-assert.equal(color.passes(4.5, 4.5), true);
-assert.equal(color.passes(4.5 - 1e-6, 4.5), true);
-assert.equal(color.passes(4.5 - 2e-6, 4.5), false);
+assert.equal(color.passes(THRESHOLDS.CONTRAST_TEXT, THRESHOLDS.CONTRAST_TEXT), true);
+assert.equal(color.passes(THRESHOLDS.CONTRAST_TEXT - 1e-6, THRESHOLDS.CONTRAST_TEXT), true);
+assert.equal(color.passes(THRESHOLDS.CONTRAST_TEXT - 2e-6, THRESHOLDS.CONTRAST_TEXT), false);
 assert.throws(() => color.hex("rojo"), /Color sin reconocer/);
 
 for (const key of ["--ds-destructive", "--ds-destructive-hover", "--ds-destructive-foreground"]) {
@@ -43,8 +44,8 @@ assert.equal(catalog.resolvedTheme("otro", false), "light");
 
 const passes = (value, min) => value >= min;
 assert.equal(catalog.passLabel(4, 0, passes), "");
-assert.equal(catalog.passLabel(4.5, 4.5, passes), "pasa");
-assert.equal(catalog.passLabel(4.4, 4.5, passes), "no llega");
+assert.equal(catalog.passLabel(THRESHOLDS.CONTRAST_TEXT, THRESHOLDS.CONTRAST_TEXT, passes), "pasa");
+assert.equal(catalog.passLabel(4.4, THRESHOLDS.CONTRAST_TEXT, passes), "no llega");
 
 assert.equal(catalog.classList("ds-button", false, "ds-button--sm"), "ds-button ds-button--sm");
 assert.equal(catalog.attr("disabled", true), " disabled");
@@ -203,7 +204,7 @@ assert.equal(
   ].join("\n"),
 );
 
-for (const file of ["index.html", "fundamentos.html", "componentes.html", "uso.html"]) {
+for (const file of PATHS.PAGES) {
   assert.match(read(file), /id="abrir-busqueda"[^>]*aria-keyshortcuts="Control\+K"/);
 }
 
