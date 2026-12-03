@@ -6,6 +6,7 @@ export async function serve(directory) {
   const root = resolve(directory);
   const config = JSON.parse(await readFile(resolve(root, "vercel.json")));
   const matches = (source, path) => {
+    if (!source.endsWith("/(.*)")) return source === path;
     const prefix = source.replace(/\/\(\.\*\)$/, "");
     return prefix === "" || path === prefix || path.startsWith(prefix + "/");
   };
@@ -26,6 +27,8 @@ export async function serve(directory) {
     ".json": "application/json",
     ".md": "text/markdown; charset=utf-8",
     ".png": "image/png",
+    ".txt": "text/plain; charset=utf-8",
+    ".xml": "application/xml",
   };
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, "http://localhost").pathname;

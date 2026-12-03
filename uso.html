@@ -88,14 +88,14 @@
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
-        <span class="ds-vh">Acento</span>
+        <span class="ds-sr-only">Acento</span>
         <select id="acento" class="ds-select">
           <option value="">Ninguno</option>
           <option value="violet">Violeta</option>
         </select>
       </label>
       <label class="ds-field lens-field">
-        <span class="ds-vh">Lente</span>
+        <span class="ds-sr-only">Lente</span>
         <select id="lente" class="ds-select ds-select--sm">
           <option value="normal">Normal</option>
           <option value="protanopia">Protanopia</option>
@@ -114,7 +114,7 @@
       </div>
     </div>
   </header>
-  <p id="tema-aviso" class="ds-vh" aria-live="polite"></p>
+  <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
   <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
   <div class="shell">
     <!-- rail:start -->
@@ -478,7 +478,7 @@
       <span>Texto</span>
       <input class="ds-input" id="buscar" type="search" autocomplete="off" aria-controls="buscar-resultados">
     </label>
-    <p id="buscar-estado" class="ds-vh" aria-live="polite"></p>
+    <p id="buscar-estado" class="ds-sr-only" aria-live="polite"></p>
     <ul id="buscar-resultados"></ul>
     <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cerrar</button>
   </dialog>

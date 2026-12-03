@@ -53,8 +53,8 @@ const VisualManualCatalog = (() => {
       const focus = state === "focus" ? " is-focus" : "";
       if (variant === "radio") return `<label class="ds-radio"><input class="${focus.trim()}" type="radio" name="pieza-radio" checked${disabled}> Lista</label>`;
       if (variant === "switch") return `<label class="ds-switch"><input type="checkbox" role="switch"${disabled}> Seguir al sistema</label>`;
-      if (variant === "slider") return `<div class="ds-slider"><label>Brillo</label><input type="range" min="0" max="100" value="60"${disabled}></div>`;
-      return `<label class="ds-check"><input class="${focus.trim()}" type="checkbox" checked${disabled}> Conservar el original</label>`;
+      if (variant === "slider") return `<div class="ds-slider"><label for="brillo-vivo">Brillo</label><input id="brillo-vivo" type="range"${focus ? ' class="is-focus"' : ""} min="0" max="100" value="60"${disabled}><output for="brillo-vivo" aria-hidden="true">60%</output></div>`;
+      return `<label class="ds-checkbox"><input class="${focus.trim()}" type="checkbox" checked${disabled}> Conservar el original</label>`;
     },
     insignia(variant, _size, state) {
       const tone = state || "neutral";
@@ -71,9 +71,9 @@ const VisualManualCatalog = (() => {
       return `<div class="ds-card"><h3>ingesta-2026-11-26</h3><p>Ejemplo de ficha.</p></div>`;
     },
     confirmar(variant) {
-      if (variant === "sheet") return `<button type="button" class="ds-button ds-button--outline">Abrir cajón</button>`;
-      if (variant === "toast") return `<button type="button" class="ds-button ds-button--secondary">Mostrar aviso</button>`;
-      return `<button type="button" class="ds-button ds-button--outline">Abrir diálogo</button>`;
+      if (variant === "sheet") return `<button type="button" class="ds-button ds-button--outline" data-open-dialog="cajon">Abrir cajón</button>`;
+      if (variant === "toast") return `<button type="button" class="ds-button ds-button--secondary" data-open-toast="aviso">Mostrar aviso</button>`;
+      return `<button type="button" class="ds-button ds-button--outline" data-open-dialog="dialogo">Abrir diálogo</button>`;
     },
     vacio(variant) {
       if (variant === "skeleton") return `<span class="ds-skeleton" aria-hidden="true"></span>`;

@@ -705,7 +705,7 @@ a {
   --ds-duration-base: 0.01ms;
 }
 
-[data-lens="motion"] .ds-spin,
+[data-lens="motion"] .ds-spinner,
 [data-lens="motion"] .hero--lead,
 [data-lens="motion"] .motion-dot {
   animation: none;

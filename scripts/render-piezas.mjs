@@ -23,7 +23,7 @@ for (const pieza of piezas) {
     assert(!reclamadas.has(clase), `.ds-${clase} está en ${reclamadas.get(clase)} y en ${pieza.id}`);
     reclamadas.set(clase, pieza.id);
   }
-  for (const clase of pieza.compone ?? []) {
+  for (const clase of pieza.compose ?? []) {
     assert(reclamadas.has(clase) || piezas.some(p => p.clases.includes(clase)), `${pieza.id} compone .ds-${clase}, que ninguna pieza declara`);
   }
 }
@@ -49,7 +49,7 @@ function tokensHtml(pieza) {
 const nTokens = pieza => [...tokensDePieza(pieza)].length;
 const clases = pieza => pieza.clases.length
   ? pieza.clases.map(c => `<code>.ds-${c}</code>`).join(" ")
-  : `Compone ${pieza.compone.map(c => `<code>.ds-${c}</code>`).join(" y ")}`;
+  : `Compone ${pieza.compose.map(c => `<code>.ds-${c}</code>`).join(" y ")}`;
 const filas = familia => piezas.filter(p => p.familia === familia.id).map(pieza => `            <tr>
               <th scope="row"><a href="#${pieza.id}">${esc(pieza.nombre)}</a></th>
               <td>${clases(pieza)}</td>
