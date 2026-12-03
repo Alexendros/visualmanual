@@ -9,11 +9,13 @@ import { themes } from "./tokens.mjs";
 import { pairs } from "./pairs.mjs";
 import { manifiesto, piezasDeToken, usoGuia } from "./uso-tokens.mjs";
 import { roles } from "./token-roles.mjs";
+import { PATHS, REGEX, CSP, THRESHOLDS } from "./utils/constants.mjs";
 
 const read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
-const pages = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
+const pages = PATHS.PAGES;
 const html = pages.map(read).join("\n");
 const csp = JSON.parse(read("vercel.json")).headers[0].headers.find(h => h.key === "Content-Security-Policy").value;
+
 function assertThemeScript(name) {
   const page = read(name);
   const scripts = [...page.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
@@ -31,8 +33,9 @@ for (const name of pages) {
 assertThemeScript("starter.html");
 assertThemeScript("404.html");
 assert.match(csp, /(?:^|;)\s*style-src 'self'\s*(?:;|$)/);
-const documented = new Set(html.match(/--ds-[\w-]+/g));
-const defined = new Set(read("tokens.css").match(/--ds-[\w-]+/g));
+
+const documented = new Set(html.match(REGEX.TOKEN));
+const defined = new Set(read("tokens.css").match(REGEX.TOKEN));
 for (const name of defined) assert(documented.has(name), "Token sin documentar: " + name);
 
 const expected = {};
@@ -63,7 +66,7 @@ function isScoped(selector) {
   return scoped;
 }
 
-const textPairs = new Set(pairs.filter(([, , min]) => min >= 4.5).map(([fg, bg]) => fg + "/" + bg));
+const textPairs = new Set(pairs.filter(([, , min]) => min >= THRESHOLDS.CONTRAST_TEXT).map(([fg, bg]) => fg + "/" + bg));
 for (const file of ["components.css", "docs.css"]) {
   const sheet = postcss.parse(read(file));
   sheet.walkRules(rule => {
@@ -109,7 +112,7 @@ for (const [, id, body] of piezas) {
   }
   assert(/<span class="ds-badge(?: ds-badge--(?:info|warning))?">(estable|beta|retirada)<\/span>/.test(body), id + " sin estado de madurez");
   assert(body.includes('aria-label="Copiar código"'), id + " sin botón de copiar");
-  assert(body.includes('href="DESIGN.md') && body.includes('href="PRODUCT.md"'), id + " sin enlace a DESIGN.md o PRODUCT.md");
+  assert(body.includes('href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md') && body.includes('href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md"'), id + " sin enlace a DESIGN.md o PRODUCT.md");
   assert(/Alternativa[\s\S]*href="#[^"]+"/.test(body), id + " sin alternativa enlazada");
 }
 assert(!read("uso.html").includes("No las vuelve a dibujar aquí"), "Patrones sigue sin dibujar las piezas");
@@ -191,6 +194,10 @@ try {
     "/tokens.json",
     "/tailwind.snippet.js",
     "/og.png",
+    "/fonts/OFL.txt",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/.well-known/security.txt",
     ...fontNames.map(name => "/v0.2.0/fonts/" + name),
     ...fontNames.map(name => versionPath + "fonts/" + name),
   ];

@@ -5,12 +5,10 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import color from "../color.js";
 import { themes } from "./tokens.mjs";
+import { origen, sitio, version } from "./utils/site-data.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name, root), "utf8");
-const sitio = JSON.parse(read("sitio.json"));
-const version = read("VERSION").trim();
-const origen = "https://visualmanual.alexendros.dev";
 const repo = "https://github.com/Alexendros/visualmanual";
 const esc = v => v.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const inline = v => esc(v).replace(/`([^`]+)`/g, "<code>$1</code>");

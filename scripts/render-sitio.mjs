@@ -2,15 +2,15 @@
 // y los enlaces Anterior/Siguiente de las fichas. Una sola fuente, cero copias a mano.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
+import { catalogo, origen, secciones, sitio, version } from "./utils/site-data.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name, root), "utf8");
-const sitio = JSON.parse(read("sitio.json"));
-const { piezas } = JSON.parse(read("piezas.json"));
-
-const secciones = pagina => pagina.secciones === "piezas"
-  ? [{ id: "mapa", nombre: "Mapa de piezas" }, ...piezas.map(p => ({ id: p.id, nombre: p.corto ?? p.nombre }))]
-  : pagina.secciones;
+const { familias, piezas } = catalogo;
+const sprite = read("icons.svg").trim().replace(
+  'style="display:none"', 'aria-hidden="true" focusable="false" width="0" height="0"',
+);
+assert(sprite.startsWith('<svg xmlns=') && !sprite.includes('style="display:none"'), "Sprite SVG inesperado");
 
 function rail(actual) {
   const enlaces = sitio.paginas.flatMap(pagina => {
@@ -35,16 +35,17 @@ const cadena = sitio.paginas.flatMap(pagina =>
   secciones(pagina).map(s => ({ ...s, pagina: pagina.href })));
 const destino = (de, a) => (a.pagina === de ? "" : a.pagina) + "#" + a.id;
 
-function sustituir(texto, inicio, fin, cuerpo) {
+function sustituir(texto, inicio, fin, cuerpo, sangria = "    ") {
   const e = v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const patron = new RegExp(e(inicio) + "[\\s\\S]*?" + e(fin));
   assert(patron.test(texto), "Falta la marca " + inicio);
-  return texto.replace(patron, () => inicio + "\n    " + cuerpo + "\n    " + fin);
+  return texto.replace(patron, () => inicio + "\n" + sangria + cuerpo + "\n" + sangria + fin);
 }
 
 const cambios = {};
 for (const pagina of sitio.paginas) {
   let html = read(pagina.href);
+  html = sustituir(html, "<!-- icons-sprite -->", "<!-- /icons-sprite -->", sprite + "\n", "  ");
   html = sustituir(html, "<!-- rail:start -->", "<!-- rail:end -->", rail(pagina.href));
   if (pagina.href === "componentes.html") {
     // Enlaces tras cada ficha: se quitan y se regeneran desde la cadena.
@@ -55,7 +56,9 @@ for (const pagina of sitio.paginas) {
       const despues = cadena[i + 1];
       const par = `<p class="next"><a href="${destino("componentes.html", antes)}">Anterior: ${antes.nombre}</a>${despues ? ` · <a href="${destino("componentes.html", despues)}">Siguiente: ${despues.nombre}</a>` : ""}</p>`;
       const abre = html.indexOf(`<article class="piece" id="${pieza.id}"`);
-      const cierra = html.indexOf("</article>", abre) + "</article>".length;
+      const cierre = html.indexOf("</article>", abre);
+      assert(abre >= 0 && cierre >= 0, `Falta la ficha de ${pieza.id}`);
+      const cierra = cierre + "</article>".length;
       html = html.slice(0, cierra) + "\n        " + par + html.slice(cierra);
     }
   }
@@ -81,10 +84,50 @@ function reenlazar(pagina, id, dir) {
 reenlazar("fundamentos.html", "movimiento", 1);
 reenlazar("uso.html", "patrones", -1);
 
-if (process.argv.includes("--write")) {
-  for (const [pagina, html] of Object.entries(cambios)) writeFileSync(new URL(pagina, root), html);
-} else {
-  for (const [pagina, html] of Object.entries(cambios)) {
-    if (html !== read(pagina)) throw Error(`Navegación de ${pagina} desactualizada. Ejecuta node scripts/render-sitio.mjs --write`);
-  }
+// Mantiene el formato de datos publicado, derivado del mismo catálogo y menú.
+const manifiesto = {
+  version,
+  sitio: { nombre: "VisualManual", descripcion: "Manual de diseño de la flota de Alexendros", url: origen },
+  familias,
+  piezas: piezas.map(pieza => ({
+    id: pieza.id, nombre: pieza.nombre, familia: pieza.familia, estado: pieza.estado,
+    desde: pieza.desde, until: pieza.until ?? null, clases: pieza.clases,
+    compose: pieza.compose ?? null, corto: pieza.corto ?? null,
+  })),
+  nav: sitio.paginas.map(pagina => ({
+    page: pagina.href, label: pagina.nombre,
+    sub: secciones(pagina).map(seccion => ({ pagina: pagina.href, ancla: seccion.id, label: seccion.nombre })),
+  })),
+};
+const linea = datos => "{ " + Object.entries(datos).map(([clave, valor]) =>
+  JSON.stringify(clave) + ": " + (Array.isArray(valor)
+    ? "[" + valor.map(elemento => JSON.stringify(elemento)).join(", ") + "]"
+    : JSON.stringify(valor)),
+).join(", ") + " }";
+const lista = (entradas, sangria) => entradas.map(entrada => sangria + linea(entrada)).join(",\n");
+const nav = manifiesto.nav.map(({ page, label, sub }) =>
+  `    { "page": ${JSON.stringify(page)}, "label": ${JSON.stringify(label)}, "sub": [
+${lista(sub, "      ")}
+    ]}`,
+).join(",\n");
+cambios["content/manifest.json"] = `{
+  "version": ${JSON.stringify(manifiesto.version)},
+  "sitio": ${JSON.stringify(manifiesto.sitio, null, 2).replaceAll("\n", "\n  ")},
+  "familias": [
+${lista(manifiesto.familias, "    ")}
+  ],
+  "piezas": [
+${lista(manifiesto.piezas, "    ")}
+  ],
+  "nav": [
+${nav}
+  ]
+}
+`;
+
+const escribir = process.argv.includes("--write");
+for (const [archivo, contenido] of Object.entries(cambios)) {
+  if (contenido === read(archivo)) continue;
+  assert(escribir, `${archivo} desactualizado. Ejecuta make build.`);
+  writeFileSync(new URL(archivo, root), contenido);
 }
