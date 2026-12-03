@@ -20,17 +20,18 @@
   <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <script>
     (function () {
+      function systemDark() {
+        return typeof matchMedia === "function" &&
+          matchMedia("(prefers-color-scheme: dark)").matches;
+      }
       try {
         var raw = localStorage.getItem("visualmanual-theme");
         var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
-        var dark = choice === "dark" ||
-          (choice === "system" &&
-           typeof matchMedia === "function" &&
-           matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.theme =
+          choice === "dark" || (choice === "system" && systemDark()) ? "dark" : "light";
         document.documentElement.dataset.themeChoice = choice;
       } catch (e) {
-        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.theme = systemDark() ? "dark" : "light";
         document.documentElement.dataset.themeChoice = "system";
       }
     })();
@@ -41,7 +42,7 @@
 </head>
 <body>
   <!-- icons-sprite -->
-  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="ds-icon-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M20 6 9 17l-5-5"/>
   </symbol>
@@ -90,7 +91,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v1-0-1">v1.0.1</a>
+    <a class="ds-badge" href="uso.html#v1-0-2">v1.0.2</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -174,8 +175,8 @@
             <h1 class="hero-brand">VisualManual<a class="anchor" href="#empieza" aria-label="Enlace a esta sección">#</a></h1>
             <p class="lede">Tokens, piezas y reglas para que las interfaces se vean de la misma familia.</p>
             <div class="cluster hero-cta">
-              <a class="ds-button" href="v1.0.1/tokens.css" download>Descargar tokens.css</a>
-              <a class="ds-button ds-button--outline" href="v1.0.1/components.css" download>Descargar components.css</a>
+              <a class="ds-button" href="v1.0.2/tokens.css" download>Descargar tokens.css</a>
+              <a class="ds-button ds-button--outline" href="v1.0.2/components.css" download>Descargar components.css</a>
               <a class="ds-button ds-button--ghost" href="https://github.com/Alexendros/visualmanual">GitHub</a>
             </div>
           </div>
@@ -185,36 +186,37 @@
               <h3>Consumir en 2 minutos</h3>
               <ol>
                 <li>Enlaza <code>tokens.css</code> y <code>components.css</code> en este orden. Los componentes usan tokens, así que el orden importa.</li>
-                <li>Copia el script de tema <strong>antes</strong> de las hojas. Evita destello (FOUC), respeta tu elección guardada o el sistema, y elige claro u oscuro con igual exigencia de contraste.</li>
+                <li>Copia el script de tema <strong>antes</strong> de las hojas. Evita destello (FOUC), respeta tu elección guardada o el sistema, y elige claro u oscuro con igual exigencia de contraste. El script y los enlaces van en bloques separados: copia solo lo que necesites.</li>
                 <li>Usa las clases <code>ds-*</code>. Empieza por <a href="componentes.html#boton"><code>.ds-button</code></a>, <a href="componentes.html#campo"><code>.ds-field</code>/<code>.ds-input</code></a> y <a href="componentes.html#eleccion"><code>.ds-checkbox</code>/<code>.ds-radio</code></a>.</li>
               </ol>
+              <p class="code-label" id="snippet-script">Script de tema, antes de las hojas</p>
               <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;script&gt;
   (function () {
+    function systemDark() {
+      return typeof matchMedia === "function" &amp;&amp;
+        matchMedia("(prefers-color-scheme: dark)").matches;
+    }
     try {
       var raw = localStorage.getItem("visualmanual-theme");
       var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
-      var dark = choice === "dark" ||
-        (choice === "system" &amp;&amp;
-         typeof matchMedia === "function" &amp;&amp;
-         matchMedia("(prefers-color-scheme: dark)").matches);
-      document.documentElement.dataset.theme = dark ? "dark" : "light";
-      document.documentElement.dataset.themeChoice = choice;
+      document.documentElement.dataset.theme =
+        choice === "dark" || (choice === "system" &amp;&amp; systemDark()) ? "dark" : "light";
     } catch (e) {
-      document.documentElement.dataset.theme = "light";
-      document.documentElement.dataset.themeChoice = "system";
+      document.documentElement.dataset.theme = systemDark() ? "dark" : "light";
     }
   })();
-&lt;/script&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.1/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.1/components.css" integrity="sha384-6jUWnNnhrxnlDS15TuInmZbYzkf83hYmwNtkIAdnCWTNMZ7XQGNW5WUTpkF7MyJ+" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+&lt;/script&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-script">Copiar</button></div>
+              <p class="code-label" id="snippet-links">Enlaces de hojas, después del script</p>
+              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.2/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.2/components.css" integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-links">Copiar</button></div>
               <p class="note">Si sirves tu copia, recalcula <code>integrity</code> para esos bytes exactos; no copies el hash de aquí. Si el SRI falla, el navegador bloquea la hoja. Ejemplo: <code>openssl dgst -sha384 -binary tokens.css | openssl base64 -A</code>.</p>
-              <p class="note">La clave de consumidor es <code>visualmanual-theme</code> con los valores <code>light</code>, <code>dark</code> o <code>system</code>. Sin JavaScript, el CSS aplica el tema del sistema con <code>@media (prefers-color-scheme: dark)</code>; el script solo evita el destello y respeta la elección guardada.</p>
+              <p class="note">La clave de consumidor es <code>visualmanual-theme</code> con los valores <code>light</code>, <code>dark</code> o <code>system</code>. Sin JavaScript, el CSS aplica el tema del sistema con <code>@media (prefers-color-scheme: dark)</code>; el script solo evita el destello y respeta la elección guardada. El snippet escribe <code>data-theme</code>; si añades un conmutador, guarda la misma clave y actualiza ese atributo. La guía usa además <code>data-theme-choice</code> para su control interno, pero el snippet de consumo no lo necesita.</p>
             </section>
             <section class="onboard-path">
               <h3>Contribuir / Verificar en local</h3>
               <ol start="4">
-                <li>Ejecuta <code>node scripts/contrast.mjs</code>. Valida pares de color en claro y oscuro (mínimo 4.5:1 texto, 3:1 bordes y foco).</li>
-                <li>Recorre la <a href="uso.html#accesibilidad">lista de comprobación</a>. Foco visible, un principal, palabra con color, diana 24 px, español.</li>
+                <li>Ejecuta <code>node scripts/contrast.mjs</code>. Valida pares de color en claro y oscuro (mínimo 4.5:1 texto, 3:1 bordes y foco, y borde de tarjeta ≥3:1 contra el lienzo).</li>
+                <li>Recorre la <a href="uso.html#accesibilidad">lista de comprobación</a>. Foco visible, un principal, palabra con color, diana mínima 24 px, control normal 36 px, español.</li>
               </ol>
               <div class="code-block"><pre class="ds-code" tabindex="0"><code>npm ci
 make check
@@ -245,23 +247,23 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
               <a href="uso.html"><strong>Uso</strong><span>Patrones, la pantalla completa y la CSS.</span></a>
             </nav>
           </div>
-          <p class="next"><a href="#principios" rel="next" aria-label="Siguiente: Principios">Siguiente: Principios</a></p>
+          <p class="next"><a href="#principios" rel="next" aria-label="Siguiente en esta página: Principios">Siguiente en esta página: Principios</a></p>
         </section>
         <section id="principios" class="chapter">
           <h2 class="chapter-title">Principios<a class="anchor" href="#principios" aria-label="Enlace a Principios">#</a></h2>
-          <p>Ambos temas son de referencia con igual exigencia de contraste (texto 4.5:1, bordes 3:1, tarjeta contra lienzo ≥3:1). El valor por defecto sigue al sistema hasta que elijas uno.</p>
+          <p>Ambos temas son de referencia con igual exigencia de contraste (texto 4.5:1, bordes 3:1, tarjeta contra lienzo ≥3:1). El valor por defecto sigue al sistema hasta que elijas uno en el conmutador Claro/Oscuro/Sistema de la cabecera.</p>
           <h3 id="un-principal">Un principal</h3>
           <p>En una pantalla hay un botón principal; el resto baja de rango. <strong>Token:</strong> <code>--ds-primary</code> / <code>--ds-secondary</code>. <strong>Roto por:</strong> destacar más de una acción a la vez.</p>
           <div class="pair">
             <figure>
               <p class="pair-label">Así</p>
               <div><button type="button" class="ds-button">Guardar</button></div>
-              <figcaption>Un principal. <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              <figcaption>Un principal. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.141 0 0)</code> · oscuro <code>oklch(0.985 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
             <figure>
               <p class="pair-label">Así no</p>
               <div class="cluster"><button type="button" class="ds-button">Guardar</button><button type="button" class="ds-button">Publicar</button></div>
-              <figcaption>Dos principales. <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
+              <figcaption>Dos principales. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.141 0 0)</code> · oscuro <code>oklch(0.985 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
 &lt;button type="button" class="ds-button"&gt;Publicar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
           </div>
@@ -271,12 +273,12 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
             <figure>
               <p class="pair-label">Así</p>
               <div><span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</span></div>
-              <figcaption>Punto con palabra "éxito". <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-status"&gt;&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt; éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              <figcaption>Punto con palabra "éxito". <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-success</code>: claro <code>oklch(0.45 0.1 164)</code> · oscuro <code>oklch(0.787 0.104 158)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-status"&gt;&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt; éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
             <figure>
               <p class="pair-label">Así no</p>
               <div><span class="ds-dot" aria-hidden="true"></span><span class="ds-sr-only">éxito</span></div>
-              <figcaption>Solo color (el lector no oye el punto). <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ds-sr-only"&gt;éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              <figcaption>Solo color para quien ve. La palabra está oculta visualmente en <code>sr-only</code>, así que no sirve como etiqueta visible. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-success</code>: claro <code>oklch(0.45 0.1 164)</code> · oscuro <code>oklch(0.787 0.104 158)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ds-sr-only"&gt;éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
           </div>
           <h3 id="el-control-nativo-manda">El control nativo manda</h3>
@@ -285,38 +287,52 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
             <figure>
               <p class="pair-label">Así</p>
               <div><button type="button" class="ds-button ds-button--outline">Cancelar</button></div>
-              <figcaption>Cancelar es un botón real: foco, Enter y Espacio. <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button ds-button--outline"&gt;Cancelar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              <figcaption>Cancelar es un botón real: foco, Enter y Espacio. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height</code>: <code>2.25rem</code> (36 px).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button ds-button--outline"&gt;Cancelar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
             <figure>
               <p class="pair-label">Así no</p>
               <div><span class="ds-badge">Cancelar</span></div>
-              <figcaption>Una insignia no se pulsa. Usa <code>&lt;button&gt;</code> para acciones. <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-badge"&gt;Cancelar&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              <figcaption>Una insignia no se pulsa. Usa <code>&lt;button&gt;</code> para acciones. <details><summary>Ver código y token</summary><p class="token-value">Sin token de control: una insignia no es interactiva.</p><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-badge"&gt;Cancelar&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
           </div>
           <h3 id="una-densidad">Una densidad</h3>
-          <p>Una sola densidad, un solo canto y una sola sombra. <strong>Token:</strong> <code>--ds-control-height</code> (normal), <code>--ds-radius</code> (canto). <strong>Roto por:</strong> mezclar tamaños sin motivo.</p>
+          <p>Una sola densidad, un solo canto y una sola sombra. <strong>Tokens:</strong> <code>--ds-control-height</code> (36 px), <code>--ds-control-height-sm</code> (32 px, solo tabla compacta y controles secundarios) y <code>--ds-control-height-lg</code> (44 px, solo acciones de énfasis); <code>--ds-radius</code> (8 px) y <code>--ds-shadow</code> (una sola sombra por tema). <strong>Roto por:</strong> mezclar tamaños sin motivo o inventar una segunda sombra.</p>
           <div class="pair">
             <figure>
               <p class="pair-label">Así</p>
               <div><button type="button" class="ds-button">Guardar</button></div>
-              <figcaption>Tamaño normal (36 px). <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              <figcaption>Tamaño normal (36 px). <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height</code>: <code>2.25rem</code> (36 px) · <code>--ds-radius</code>: <code>0.5rem</code> (8 px) · <code>--ds-shadow</code>: <code>0 1px 2px</code> (alfa por tema).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
             <figure>
               <p class="pair-label">Así no</p>
               <div class="cluster"><button type="button" class="ds-button ds-button--sm">Guardar</button><button type="button" class="ds-button ds-button--lg">Guardar</button></div>
-              <figcaption>Mezclar tamaños sin motivo. <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button ds-button--sm"&gt;Guardar&lt;/button&gt;
+              <figcaption>Mezclar tamaños sin motivo. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height-sm</code>: <code>2rem</code> (32 px) · <code>--ds-control-height-lg</code>: <code>2.75rem</code> (44 px).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button ds-button--sm"&gt;Guardar&lt;/button&gt;
 &lt;button type="button" class="ds-button ds-button--lg"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
           </div>
+          <p class="note">Excepción única: la tabla compacta usa <code>--ds-control-height-sm</code> (32 px) en sus filas para ganar densidad. No es una segunda escala: es el mismo sistema en su escalón pequeño y no autoriza mezclar 32, 36 y 44 px en la misma pantalla.</p>
+          <details class="ds-details snippet">
+            <summary>Ver ejemplo de tabla compacta</summary>
+            <table class="ds-table ds-table--compact">
+              <caption>Tabla compacta: la única excepción de densidad.</caption>
+              <thead><tr><th scope="col">Origen</th><th scope="col">Estado</th></tr></thead>
+              <tbody><tr><td>teclado</td><td>éxito</td></tr><tr><td>red</td><td>aviso</td></tr></tbody>
+            </table>
+            <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;table class="ds-table ds-table--compact"&gt;
+  &lt;caption&gt;Últimas tres ejecuciones&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Origen&lt;/th&gt;&lt;th scope="col"&gt;Estado&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;teclado&lt;/td&gt;&lt;td&gt;éxito&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          </details>
           <p>Si dos reglas chocan, ganan el control nativo y el contraste.</p>
-          <p class="note">Requisito de contraste: el borde de la tarjeta (<code>--ds-border</code>) contra el lienzo debe ser ≥3:1 en ambos temas (4.81:1 en claro y 7.78:1 en oscuro). El fondo de la tarjeta puede seguir siendo sutil (1.04:1 y 1.12:1).</p>
-          <p class="next"><a href="#empieza" rel="prev" aria-label="Anterior: Empieza">Anterior: Empieza</a> <span aria-hidden="true">·</span> <a href="fundamentos.html#tokens" rel="next" aria-label="Siguiente: Tokens">Siguiente: Tokens</a></p>
+          <p class="note">Requisito de contraste: el borde de la tarjeta (<code>--ds-border</code>) contra el lienzo debe ser ≥3:1 en ambos temas (4.81:1 en claro y 7.78:1 en oscuro). El fondo de la tarjeta puede seguir siendo sutil (1.04:1 y 1.12:1). Cualquier variante de tarjeta sin borde debe cumplir fondo ≥3:1 o no existir. Las tarjetas anidadas conservan su borde propio.</p>
+          <p class="next"><a href="#empieza" rel="prev" aria-label="Anterior en esta página: Empieza">Anterior en esta página: Empieza</a> <span aria-hidden="true">·</span> <a href="fundamentos.html" rel="next" aria-label="Siguiente página: Fundamentos">Siguiente página: Fundamentos</a></p>
         </section>
     </main>
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-1">v1.0.1</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-2">v1.0.2</a> · 2026-12-04 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>

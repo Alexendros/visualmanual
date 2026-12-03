@@ -20,17 +20,18 @@
   <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <script>
     (function () {
+      function systemDark() {
+        return typeof matchMedia === "function" &&
+          matchMedia("(prefers-color-scheme: dark)").matches;
+      }
       try {
         var raw = localStorage.getItem("visualmanual-theme");
         var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
-        var dark = choice === "dark" ||
-          (choice === "system" &&
-           typeof matchMedia === "function" &&
-           matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.theme =
+          choice === "dark" || (choice === "system" && systemDark()) ? "dark" : "light";
         document.documentElement.dataset.themeChoice = choice;
       } catch (e) {
-        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.theme = systemDark() ? "dark" : "light";
         document.documentElement.dataset.themeChoice = "system";
       }
     })();
@@ -41,7 +42,7 @@
 </head>
 <body>
   <!-- icons-sprite -->
-  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="ds-icon-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M20 6 9 17l-5-5"/>
   </symbol>
@@ -90,7 +91,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v1-0-1">v1.0.1</a>
+    <a class="ds-badge" href="uso.html#v1-0-2">v1.0.2</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -256,7 +257,7 @@
               <td><code>.ds-card</code> <code>.ds-table</code> <code>.ds-tabs</code> <code>.ds-scroll</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>26</td>
+              <td>27</td>
             </tr>
             <tr>
               <th scope="row"><a href="#revelar">Revelar</a></th>
@@ -336,7 +337,7 @@
             <tr><th scope="row"><a href="#insignia">Insignia y aviso</a></th><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-3">8</td><td class="heat-1">1</td></tr>
             <tr><th scope="row"><a href="#progreso">Progreso</a></th><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-1">1</td></tr>
             <tr><th scope="row"><a href="#vacio">Vacío</a></th><td class="heat-2">3</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">2</td></tr>
-            <tr><th scope="row"><a href="#ficha">Ficha</a></th><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-2">3</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-2">5</td></tr>
+            <tr><th scope="row"><a href="#ficha">Ficha</a></th><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-2">3</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-2">5</td></tr>
             <tr><th scope="row"><a href="#revelar">Revelar</a></th><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-2">4</td></tr>
             <tr><th scope="row"><a href="#migas">Migas</a></th><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-2">3</td></tr>
             <tr><th scope="row"><a href="#paginacion">Paginación</a></th><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-2">4</td></tr>
@@ -850,7 +851,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Nombre del registro</li><li>Cuerpo</li><li>Acción</li></ol>
               <h3>Tokens</h3>
-              <p>Bordes y foco: <code>--ds-border</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>, <code>--ds-separator</code>. Superficies: <code>--ds-card</code>. Tinta: <code>--ds-card-foreground</code>, <code>--ds-foreground</code>, <code>--ds-muted-foreground</code>. Control: <code>--ds-control-height</code>. Movimiento: <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>. Forma: <code>--ds-radius</code>. Elevación: <code>--ds-shadow</code>.</p>
+              <p>Bordes y foco: <code>--ds-border</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>, <code>--ds-separator</code>. Superficies: <code>--ds-card</code>. Tinta: <code>--ds-card-foreground</code>, <code>--ds-foreground</code>, <code>--ds-muted-foreground</code>. Control: <code>--ds-control-height</code>, <code>--ds-control-height-sm</code>. Movimiento: <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>. Forma: <code>--ds-radius</code>. Elevación: <code>--ds-shadow</code>.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-card</td><td class="prose">Ficha</td></tr><tr><td>ds-table</td><td class="prose">Tabla</td></tr><tr><td>ds-tabs</td><td class="prose">Pestañas</td></tr><tr><td>ds-scroll</td><td class="prose">Tabla que se desplaza de lado</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1202,13 +1203,13 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#confirmar" rel="prev" aria-label="Anterior: Diálogo">Anterior: Diálogo</a> <span aria-hidden="true">·</span> <a href="uso.html#patrones" rel="next" aria-label="Siguiente: Patrones">Siguiente: Patrones</a></p>
+        <p class="next"><a href="#confirmar" rel="prev" aria-label="Anterior: Diálogo">Anterior: Diálogo</a> <span aria-hidden="true">·</span> <a href="uso.html" rel="next" aria-label="Siguiente: Uso">Siguiente: Uso</a></p>
 
     </main>
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-1">v1.0.1</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-2">v1.0.2</a> · 2026-12-04 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>

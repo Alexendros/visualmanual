@@ -11,3 +11,8 @@ scripts
 node_modules
 package*.json
 .github
+# La raíz redirige a la versión vigente. Las hojas fuente no se sirven desde /.
+tokens.css
+components.css
+!/v*/tokens.css
+!/v*/components.css

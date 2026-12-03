@@ -518,6 +518,15 @@ pre.ds-code {
   font-weight: var(--ds-weight-semibold);
 }
 
+.ds-table--compact tr {
+  height: var(--ds-control-height-sm);
+}
+
+.ds-table--compact th,
+.ds-table--compact td {
+  padding-block: var(--ds-space-1);
+}
+
 .ds-table__time {
   font-family: var(--ds-font-mono);
   font-size: var(--ds-text-md);

@@ -1,19 +1,19 @@
 # VisualManual
 
-Manual de diseño de la flota de Alexendros. Sitio estático multipágina (Empieza, Fundamentos, Componentes, Uso). Abre `index.html` desde disco o visita [VisualManual](https://visualmanual.alexendros.dev/).
+Manual de diseño de la flota de Alexendros. Sitio estático multipágina (Empieza, Fundamentos, Componentes, Uso). Para leer, abre `index.html` desde disco; para verificar producción (CSP, rutas y SRI), usa el servidor local con `make check-browser`. Visita [VisualManual](https://visualmanual.alexendros.dev/).
 
 ## Consumo
 
 Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un renombre de token o de clase sube de versión):
 
 ```html
-<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.1/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous">
-<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.1/components.css" integrity="sha384-6jUWnNnhrxnlDS15TuInmZbYzkf83hYmwNtkIAdnCWTNMZ7XQGNW5WUTpkF7MyJ+" crossorigin="anonymous">
+<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.2/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous">
+<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.2/components.css" integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6" crossorigin="anonymous">
 ```
 
-O copia `v1.0.1/tokens.css`, `v1.0.1/components.css` y `v1.0.1/fonts/` con su licencia (Geist y Geist Mono: SIL OFL en `fonts/OFL.txt`; el resto del repositorio: MIT). `starter.html` muestra la base de página optativa con `body.ds-starter`.
+O copia `v1.0.2/tokens.css`, `v1.0.2/components.css` y `v1.0.2/fonts/` con su licencia (Geist y Geist Mono: SIL OFL en `fonts/OFL.txt`; el resto del repositorio: MIT). `starter.html` muestra la base de página optativa con `body.ds-starter`.
 
-Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `1.0.1`; las versiones previas siguen inmutables.
+Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `1.0.2`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
 
 El script de tema usa la clave `visualmanual-theme` con los valores `light`, `dark` o `system`. Sin JavaScript, el CSS aplica el tema del sistema con `@media (prefers-color-scheme: dark)`; el script solo evita el destello y respeta la elección guardada.
 
@@ -42,7 +42,7 @@ El hash se calcula sobre los bytes exactos que sirves. Si tu CDN minifica, compr
 
 **Redirecciones:** `/tokens.css` → `/vX.Y.Z/tokens.css`, `/components.css` → `/vX.Y.Z/components.css`. Redirección temporal 302/307. Vercel no aplica cabeceras personalizadas a las redirecciones: sirve `Cache-Control: public, max-age=0, must-revalidate`, que obliga a revalidar en cada uso (equivalente a `no-cache`). Los ficheros en `/vX.Y.Z/` son inmutables y se enlazan en producción siempre con SRI. Nunca enlazar la raíz en producción. `/starter.html` en raíz es fuente, no artefacto de consumo: no redirige.
 
-Al publicar una versión nueva, actualiza el destino de las redirecciones en `vercel.json`.
+El destino de las redirecciones sale de `VERSION`: `make check` falla si `vercel.json` no coincide y `make release-assets` lo regenera con `scripts/update-vercel-redirects.mjs`. No edites las redirecciones a mano.
 
 ## Estructura del repositorio
 
@@ -52,14 +52,18 @@ piezas.json             # fichas, familias, estados y clases
 VERSION                 # versión de la biblioteca
 content/manifest.json   # exportación de navegación y catálogo
 DESIGN.md               # reglas de diseño y principios citables
-tokens.css              # valores de origen y reglas de tema generadas
+tokens.css              # fuente de verdad de tokens y reglas de tema
 components.css          # biblioteca de componentes
-docs.css, catalog.js   # estilos e interacciones de la guía
+docs.css                # estilos de la guía
+catalog.js              # efectos de la guía: DOM, tema, búsqueda y copia
+catalog-logic.js        # lógica pura y comprobable del catálogo
 icons.svg               # fuente de los símbolos embebidos
 scripts/                # generación y verificaciones
-vX.Y.Z/                 # hojas, fuentes, plantilla y SRI de cada versión
+vX.Y.Z/                 # artefacto inmutable: hojas, fuentes, plantilla y SRI
 CHANGELOG.md            # fuente de la sección Cambios
 ```
+
+`tokens.css` en la raíz es la fuente que se edita; `vX.Y.Z/tokens.css` es el artefacto inmutable que se publica y se enlaza con SRI. `catalog-logic.js` concentra la lógica sin DOM y `catalog.js` solo aplica efectos; la guía carga primero la lógica y después los efectos.
 
 | Fuente | Salida |
 | --- | --- |
@@ -81,20 +85,23 @@ npx playwright install --with-deps chromium
 make check-browser
 ```
 
-`make check` valida el HTML, el hash CSP (también en `starter.html`), la paridad con la paleta de DESIGN.md, los selectores públicos, el espaciado y la cobertura de pares de color en ambos temas. También exige la ficha de cada pieza, la tabla de tokens, el botón de copiar, `tokens.json`, las descargas en local y el título de cada diálogo. Los mínimos son 4,5:1 para texto y 3:1 para bordes de control y foco.
+`make check` valida el HTML, el hash CSP (también en `starter.html`), la paridad con la paleta de DESIGN.md, los selectores públicos, el espaciado y la cobertura de pares de color en ambos temas. También exige la ficha de cada pieza, la tabla de tokens, el botón de copiar, `tokens.json`, las descargas en local y el título de cada diálogo. Los mínimos son 4,5:1 para texto, 3:1 para bordes de control y foco, y 3:1 para el borde de tarjeta contra el lienzo.
 
-**Contraste de tarjeta, `starter.html` y redirecciones:** ver “Estrategia de versión”. El contraste de tarjeta es requisito, no informe. `starter.html` es aviso solo para la copia 1.0.0 inmutable y bloqueante desde `1.0.1`. Las redirecciones son temporales y están listadas en “Estrategia de versión”.
+**Contraste de tarjeta, `starter.html` y redirecciones:** ver “Estrategia de versión”. El contraste de tarjeta es requisito, no informe. `starter.html` es aviso solo para la copia 1.0.0 inmutable y bloqueante desde `1.0.1`. Las redirecciones son temporales y están listadas en “Estrategia de versión”; su destino se sincroniza desde `VERSION` y `make check` falla si `vercel.json` se queda atrás.
 
 `make check` verifica las salidas generadas en modo lectura. `make build` las actualiza a partir de sus fuentes. Para preparar una nueva versión de la biblioteca, actualiza `VERSION` y ejecuta `make release-assets`. El comando crea una copia nueva y rechaza los directorios ya existentes.
 
 Edita los valores de origen al principio de `tokens.css` y ejecuta `make tokens` para actualizar las reglas de tema del sistema y la reserva sRGB, incluidas sus transparencias. La página y el CI comparten la conversión y el umbral en `color.js`.
 
+Última pasada: 2026-12-04. Las filas de Chromium 149 y Orca 51.2 se conservan como registro histórico; la pasada actual usó Chromium 159.0.8154.6 con Playwright 1.65.1.
+
 | Entorno | Comprobación |
 | --- | --- |
-| Chromium 149.0.7827.55 por HTTP local | CSP de Vercel, claro y oscuro, axe, teclado, foco, colores forzados y movimiento reducido |
-| Chromium 149.0.7827.55 desde disco | Catálogo, diálogo y página consumidora. Tema del sistema con JavaScript desactivado |
-| Orca 51.2 y Chromium 149.0.7827.55 | Al enfocar se anunció «Brillo», el rol y el valor inicial. Flecha derecha cambió de 60 a 61 y produjo un único «61» en la salida de voz. |
-| WebKitGTK 2.54.3 desde disco | En una ventana GTK4 con WebView se comprobaron tema oscuro, muestra de color, diálogo, retorno de foco del aviso y etiqueta del deslizador. |
+| Chromium 159.0.8154.6 y Playwright 1.65.1 (2026-12-04) | `make check`, `make check-browser`, axe, reflow 320 px, foco, tema, copia y CLS 0 |
+| Chromium 149.0.7827.55 por HTTP local (histórico) | CSP de Vercel, claro y oscuro, axe, teclado, foco, colores forzados y movimiento reducido |
+| Chromium 149.0.7827.55 desde disco (histórico) | Catálogo, diálogo y página consumidora. Tema del sistema con JavaScript desactivado |
+| Orca 51.2 y Chromium 149.0.7827.55 (histórico) | Al enfocar se anunció «Brillo», el rol y el valor inicial. Flecha derecha cambió de 60 a 61 y produjo un único «61» en la salida de voz. |
+| WebKitGTK 2.54.3 desde disco (histórico) | En una ventana GTK4 con WebView se comprobaron tema oscuro, muestra de color, diálogo, retorno de foco del aviso y etiqueta del deslizador. |
 
 `node scripts/font-check.mjs` mide el desplazamiento de diseño y las transferencias de fuentes al abrir y recargar la guía en un servidor local. Admite como argumento otra copia del sitio para comparar revisiones.
 

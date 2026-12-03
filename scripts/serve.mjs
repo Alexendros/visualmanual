@@ -32,6 +32,15 @@ export async function serve(directory) {
   };
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, "http://localhost").pathname;
+    const redirect = (config.redirects || []).find((item) => item.source === path);
+    if (redirect) {
+      res.writeHead(redirect.permanent ? 308 : 307, {
+        Location: redirect.destination,
+        "Cache-Control": "public, max-age=0, must-revalidate",
+      });
+      res.end();
+      return;
+    }
     const file = resolve(root, "." + (path === "/" ? "/index.html" : path));
     const type = types[extname(file)];
     try {

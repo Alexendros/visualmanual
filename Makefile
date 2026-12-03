@@ -16,6 +16,7 @@ assets:
 
 release-assets: tokens
 	node scripts/assets.mjs --create
+	node scripts/update-vercel-redirects.mjs --write
 
 verify-generated:
 	node scripts/tokens.mjs
@@ -25,6 +26,7 @@ verify-generated:
 	node scripts/render-sitio.mjs
 	node scripts/render-publicacion.mjs
 	node scripts/tokens-json.mjs
+	node scripts/update-vercel-redirects.mjs
 
 contrast:
 	node scripts/contrast.mjs

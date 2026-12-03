@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plantilla · VisualManual</title>
+  <meta name="description" content="Página mínima con las dos hojas de VisualManual.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      function systemDark() {
+        return typeof matchMedia === "function" &&
+          matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+      try {
+        var raw = localStorage.getItem("visualmanual-theme");
+        var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
+        document.documentElement.dataset.theme =
+          choice === "dark" || (choice === "system" && systemDark()) ? "dark" : "light";
+        document.documentElement.dataset.themeChoice = choice;
+      } catch (e) {
+        document.documentElement.dataset.theme = systemDark() ? "dark" : "light";
+        document.documentElement.dataset.themeChoice = "system";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body class="ds-starter">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="docs-header">
+    <a class="mark" href="index.html">VisualManual</a>
+    <a class="ds-badge" href="uso.html#v1-0-2">v1.0.2</a>
+    <div class="header-tools">
+      <div class="segment" role="group" aria-label="Tema">
+        <button type="button" data-choice="light" aria-pressed="false">Claro</button>
+        <button type="button" data-choice="dark" aria-pressed="false">Oscuro</button>
+        <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
+      </div>
+    </div>
+  </header>
+  <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
+  <main class="column" id="contenido">
+    <h1>Plantilla</h1>
+    <p>Copia esta base para empezar. Las rutas son relativas: abre este archivo junto a <code>tokens.css</code> y <code>components.css</code>.</p>
+    <label class="ds-field">
+      <span>Origen</span>
+      <input class="ds-input" type="text" autocomplete="off">
+    </label>
+    <div class="cluster">
+      <button type="button" class="ds-button">Guardar</button>
+      <button type="button" class="ds-button ds-button--outline">Cancelar</button>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-2">v1.0.2</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
+    <ul>
+      <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
+      <li><a href="https://github.com/Alexendros/visualmanual/blob/main/LICENSE">Licencia MIT</a> · <a href="fonts/OFL.txt">Geist, SIL OFL</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
