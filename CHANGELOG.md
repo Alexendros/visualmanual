@@ -10,6 +10,7 @@ La guía y el consumo quedan alineados: el script de tema no fuerza claro cuando
 - Cada «Ver código y token» muestra el valor del token, no solo el componente. «Una densidad» documenta `--ds-shadow`, los escalones de 32 y 44 px y la excepción de tabla compacta con `.ds-table--compact`.
 - La portada añade la cláusula de tarjeta sin borde y la paginación distingue el salto de sección del salto de página; el destino entre páginas usa el nombre de la página.
 - El riel descuenta la altura real del pie, se mantiene bajo la cabecera al final del documento y conserva visible el resumen del menú móvil. El sprite SVG sale del flujo y elimina el desfase de 24 px de la cabecera.
+- Impresión sin desborde horizontal: la ficha pasa a bloque, las rejillas a una columna y las tablas a ancho fijo; las URLs impresas rompen línea.
 - Las redirecciones de `vercel.json` salen de `VERSION` mediante `scripts/update-vercel-redirects.mjs`; `make check` falla si se quedan atrás y `make release-assets` las regenera.
 - README: se documenta `catalog.js` frente a `catalog-logic.js`, la raíz frente a `vX.Y.Z/`, el matiz de abrir desde disco y la comprobación de borde de tarjeta. La lista de comprobación distingue mínimo 24 px y control normal 36 px.
 - Aviso de deprecación: la versión 1.0.0 no cumple borde de tarjeta ≥3:1. Usa 1.0.1 o superior.

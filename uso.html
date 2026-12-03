@@ -387,6 +387,7 @@
             <li>Cada «Ver código y token» muestra el valor del token, no solo el componente. «Una densidad» documenta <code>--ds-shadow</code>, los escalones de 32 y 44 px y la excepción de tabla compacta con <code>.ds-table--compact</code>.</li>
             <li>La portada añade la cláusula de tarjeta sin borde y la paginación distingue el salto de sección del salto de página; el destino entre páginas usa el nombre de la página.</li>
             <li>El riel descuenta la altura real del pie, se mantiene bajo la cabecera al final del documento y conserva visible el resumen del menú móvil. El sprite SVG sale del flujo y elimina el desfase de 24 px de la cabecera.</li>
+            <li>Impresión sin desborde horizontal: la ficha pasa a bloque, las rejillas a una columna y las tablas a ancho fijo; las URLs impresas rompen línea.</li>
             <li>Las redirecciones de <code>vercel.json</code> salen de <code>VERSION</code> mediante <code>scripts/update-vercel-redirects.mjs</code>; <code>make check</code> falla si se quedan atrás y <code>make release-assets</code> las regenera.</li>
             <li>README: se documenta <code>catalog.js</code> frente a <code>catalog-logic.js</code>, la raíz frente a <code>vX.Y.Z/</code>, el matiz de abrir desde disco y la comprobación de borde de tarjeta. La lista de comprobación distingue mínimo 24 px y control normal 36 px.</li>
             <li>Aviso de deprecación: la versión 1.0.0 no cumple borde de tarjeta ≥3:1. Usa 1.0.1 o superior.</li>
