@@ -54,7 +54,7 @@ for (const pagina of sitio.paginas) {
       const i = cadena.findIndex(c => c.pagina === "componentes.html" && c.id === pieza.id);
       const antes = cadena[i - 1];
       const despues = cadena[i + 1];
-      const par = `<p class="next"><a href="${destino("componentes.html", antes)}">Anterior: ${antes.nombre}</a>${despues ? ` · <a href="${destino("componentes.html", despues)}">Siguiente: ${despues.nombre}</a>` : ""}</p>`;
+      const par = `<p class="next"><a href="${destino("componentes.html", antes)}" rel="prev" aria-label="Anterior: ${antes.nombre}">Anterior: ${antes.nombre}</a>${despues ? ` <span aria-hidden="true">·</span> <a href="${destino("componentes.html", despues)}" rel="next" aria-label="Siguiente: ${despues.nombre}">Siguiente: ${despues.nombre}</a>` : ""}</p>`;
       const abre = html.indexOf(`<article class="piece" id="${pieza.id}"`);
       const cierre = html.indexOf("</article>", abre);
       assert(abre >= 0 && cierre >= 0, `Falta la ficha de ${pieza.id}`);
@@ -78,7 +78,9 @@ function reenlazar(pagina, id, dir) {
   const abre = html.search(new RegExp(`<(?:section|article)[^>]*id="${id}"`));
   assert(abre >= 0, `No hay sección ${id} en ${pagina}`);
   const resto = html.slice(abre);
-  const nuevo = resto.replace(patron, `<a href="${destino(pagina, otro)}">${etiqueta}: ${otro.nombre}</a>`);
+  const rel = dir < 0 ? 'rel="prev"' : 'rel="next"';
+  const aria = `aria-label="${etiqueta}: ${otro.nombre}"`;
+  const nuevo = resto.replace(patron, `<a href="${destino(pagina, otro)}" ${rel} ${aria}>${etiqueta}: ${otro.nombre}</a>`);
   cambios[pagina] = html.slice(0, abre) + nuevo;
 }
 reenlazar("fundamentos.html", "movimiento", 1);

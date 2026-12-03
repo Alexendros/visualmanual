@@ -16,6 +16,8 @@
   <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
   <!-- tema-color:end -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <script>
     (function () {
       try {
@@ -229,7 +231,7 @@
             <span>Registro guardado. Es un ejemplo de esta página.</span>
             <button type="button" data-close-toast>Cerrar</button>
           </div>
-          <p class="next"><a href="componentes.html#glosario-pieza">Anterior: Término del glosario</a> · <a href="#formulario">Siguiente: Formulario</a></p>
+          <p class="next"><a href="componentes.html#glosario-pieza" rel="prev" aria-label="Anterior: Término del glosario">Anterior: Término del glosario</a> <span aria-hidden="true">·</span> <a href="#formulario" rel="next" aria-label="Siguiente: Formulario">Siguiente: Formulario</a></p>
         </section>
         <section id="formulario">
           <h2>Formulario<a class="anchor" href="#formulario" aria-label="Enlace a esta sección">#</a></h2>
@@ -250,7 +252,7 @@
               <button type="button" class="ds-button ds-button--outline">Cancelar</button>
             </div>
           </form>
-          <p class="next"><a href="#patrones">Anterior: Patrones</a> · <a href="#paginas">Siguiente: Páginas</a></p>
+          <p class="next"><a href="#patrones" rel="prev" aria-label="Anterior: Patrones">Anterior: Patrones</a> <span aria-hidden="true">·</span> <a href="#paginas" rel="next" aria-label="Siguiente: Páginas">Siguiente: Páginas</a></p>
         </section>
         <section id="paginas">
           <h2>Páginas<a class="anchor" href="#paginas" aria-label="Enlace a esta sección">#</a></h2>
@@ -263,7 +265,7 @@
           <h3>Error de carga</h3>
           <div class="ds-alert ds-alert--danger" role="alert"><strong>No se pudo cargar.</strong><p>El listado no llegó. Vuelve a intentarlo.</p></div>
           <div class="ds-empty"><svg class="ds-icon empty-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-error"></use></svg><h3>El listado no llegó</h3><p>La página sigue aquí. El siguiente paso es reintentar.</p><button type="button" class="ds-button">Reintentar</button></div>
-          <p class="next"><a href="#formulario">Anterior: Formulario</a> · <a href="#conjunto">Siguiente: En conjunto</a></p>
+          <p class="next"><a href="#formulario" rel="prev" aria-label="Anterior: Formulario">Anterior: Formulario</a> <span aria-hidden="true">·</span> <a href="#conjunto" rel="next" aria-label="Siguiente: En conjunto">Siguiente: En conjunto</a></p>
         </section>
         <section id="conjunto">
           <h2>En conjunto<a class="anchor" href="#conjunto" aria-label="Enlace a esta sección">#</a></h2>
@@ -297,7 +299,7 @@
               <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cancelar</button>
             </div>
           </dialog>
-          <p class="next"><a href="#paginas">Anterior: Páginas</a> · <a href="#escribir">Siguiente: Escribir</a></p>
+          <p class="next"><a href="#paginas" rel="prev" aria-label="Anterior: Páginas">Anterior: Páginas</a> <span aria-hidden="true">·</span> <a href="#escribir" rel="next" aria-label="Siguiente: Escribir">Siguiente: Escribir</a></p>
         </section>
         <section id="escribir">
           <h2>Escribir<a class="anchor" href="#escribir" aria-label="Enlace a esta sección">#</a></h2>
@@ -310,7 +312,7 @@
             <li><strong>Vacío.</strong> Dice qué falta y ofrece el siguiente paso.</li>
             <li><strong>Borrar.</strong> El diálogo nombra el objeto. El botón dice Eliminar.</li>
           </ul>
-          <p class="next"><a href="#conjunto">Anterior: En conjunto</a> · <a href="#aplicar">Siguiente: Aplicar</a></p>
+          <p class="next"><a href="#conjunto" rel="prev" aria-label="Anterior: En conjunto">Anterior: En conjunto</a> <span aria-hidden="true">·</span> <a href="#aplicar" rel="next" aria-label="Siguiente: Aplicar">Siguiente: Aplicar</a></p>
         </section>
         <section id="aplicar">
           <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
@@ -365,7 +367,7 @@
           <h3>Madurez</h3>
           <p>La versión actual es v0.3.0. La URL de una versión no cambia. Un renombre de token o de clase sube de versión.</p>
           <p>Una pieza nueva entra cuando una pantalla de la flota la necesita, o cuando esta guía la usa. Si se retira, la página nombra la sustituta antes de quitar la clase. El registro está en <a href="#cambios">Cambios</a>.</p>
-          <p class="next"><a href="#escribir">Anterior: Escribir</a> · <a href="#cambios">Siguiente: Cambios</a></p>
+          <p class="next"><a href="#escribir" rel="prev" aria-label="Anterior: Escribir">Anterior: Escribir</a> <span aria-hidden="true">·</span> <a href="#cambios" rel="next" aria-label="Siguiente: Cambios">Siguiente: Cambios</a></p>
         </section>
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
@@ -409,7 +411,7 @@
           </ul>
           <p><a href="https://github.com/Alexendros/visualmanual/releases/tag/v0.1.0">Etiqueta v0.1.0</a></p>
           <!-- cambios:end -->
-          <p class="next"><a href="#aplicar">Anterior: Aplicar</a> · <a href="#compatibilidad">Siguiente: Compatibilidad</a></p>
+          <p class="next"><a href="#aplicar" rel="prev" aria-label="Anterior: Aplicar">Anterior: Aplicar</a> <span aria-hidden="true">·</span> <a href="#compatibilidad" rel="next" aria-label="Siguiente: Compatibilidad">Siguiente: Compatibilidad</a></p>
         </section>
         <section id="compatibilidad">
           <h2>Compatibilidad<a class="anchor" href="#compatibilidad" aria-label="Enlace a esta sección">#</a></h2>
@@ -419,7 +421,7 @@
             <li><strong>WebKitGTK 2.54.3</strong>: se comprobaron tema oscuro, muestra de color, diálogo, retorno de foco del aviso y etiqueta del deslizador en una ventana GTK4 con WebView.</li>
             <li><strong>EN 301 549</strong>: la barra del sitio cumple WCAG 2.2 AA, el mismo marco que usa iLutex.</li>
           </ul>
-          <p class="next"><a href="#cambios">Anterior: Cambios</a> · <a href="#accesibilidad">Siguiente: Accesibilidad</a></p>
+          <p class="next"><a href="#cambios" rel="prev" aria-label="Anterior: Cambios">Anterior: Cambios</a> <span aria-hidden="true">·</span> <a href="#accesibilidad" rel="next" aria-label="Siguiente: Accesibilidad">Siguiente: Accesibilidad</a></p>
         </section>
         <section id="accesibilidad">
           <h2>Accesibilidad<a class="anchor" href="#accesibilidad" aria-label="Enlace a esta sección">#</a></h2>
@@ -435,7 +437,7 @@
           <p>Cada pieza declara el rol ARIA del control, qué anuncia el lector (nombre, rol y estado) y que el foco sigue el orden del DOM. La tabla tecla → acción vive en la ficha. Al cerrar un diálogo o un aviso, el foco vuelve a quien lo abrió.</p>
           <p>Antes de publicar una pantalla, recorre la <a href="lista-comprobacion.md">lista de comprobación</a>. El CI comprueba reflow a 320 px y diana de 24 px con <code>make check-browser</code>.</p>
           <p class="note">Comprueba los pares con <code>node scripts/contrast.mjs</code>. Si un par no llega, el script sale con error.</p>
-          <p class="next"><a href="#cambios">Anterior: Cambios</a> · <a href="#glosario">Siguiente: Glosario</a></p>
+          <p class="next"><a href="#cambios" rel="prev" aria-label="Anterior: Cambios">Anterior: Cambios</a> <span aria-hidden="true">·</span> <a href="#glosario" rel="next" aria-label="Siguiente: Glosario">Siguiente: Glosario</a></p>
         </section>
         <section id="glosario">
           <h2>Glosario<a class="anchor" href="#glosario" aria-label="Enlace a esta sección">#</a></h2>
@@ -456,7 +458,7 @@
             <dt>Variante</dt><dd>Una forma prevista de la pieza: principal, secundario, contorno, fantasma, enlace o destructivo.</dd>
             <dt>Velo</dt><dd>La capa oscura detrás del diálogo, <code>--ds-scrim</code>. <button type="button" class="ds-button ds-button--link" popovertarget="glos-velo">Abrir</button><div id="glos-velo" popover class="ds-popover">Velo: capa detrás del diálogo, --ds-scrim.</div></dd>
           </dl>
-          <p class="next"><a href="#accesibilidad">Anterior: Accesibilidad</a> · <a href="index.html">Siguiente: Empieza</a></p>
+          <p class="next"><a href="#accesibilidad" rel="prev" aria-label="Anterior: Accesibilidad">Anterior: Accesibilidad</a> <span aria-hidden="true">·</span> <a href="index.html" rel="next" aria-label="Siguiente: Empieza">Siguiente: Empieza</a></p>
         </section>
     </main>
   </div>
