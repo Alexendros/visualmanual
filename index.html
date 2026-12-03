@@ -181,7 +181,7 @@
               <h3>Consumir en 2 minutos</h3>
               <ol>
                 <li>Enlaza <code>tokens.css</code> y <code>components.css</code> en este orden. Los componentes usan tokens, así que el orden importa.</li>
-                <li>Copia el script de tema <strong>antes</strong> de las hojas. Evita destello (FOUC) y respeta tu elección guardada o el sistema.</li>
+                <li>Copia el script de tema <strong>antes</strong> de las hojas. Evita destello (FOUC), respeta tu elección guardada o el sistema, y elige claro u oscuro con igual exigencia de contraste.</li>
                 <li>Usa las clases <code>ds-*</code>. Empieza por <a href="componentes.html#boton"><code>.ds-button</code></a>, <a href="componentes.html#campo"><code>.ds-field</code>/<code>.ds-input</code></a> y <a href="componentes.html#eleccion"><code>.ds-checkbox</code>/<code>.ds-radio</code></a>.</li>
               </ol>
               <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;script&gt;
@@ -240,7 +240,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
         </section>
         <section id="principios" class="chapter">
           <h2 class="chapter-title">Principios<a class="anchor" href="#principios" aria-label="Enlace a Principios">#</a></h2>
-          <p>El oscuro es la referencia de diseño. El valor por defecto sigue al sistema.</p>
+          <p>Ambos temas son de referencia con igual exigencia de contraste (texto 4.5:1, bordes 3:1, tarjeta contra lienzo ≥3:1). El valor por defecto sigue al sistema hasta que elijas uno.</p>
           <h3 id="un-principal">Un principal</h3>
           <p>En una pantalla hay un botón principal; el resto baja de rango. <strong>Token:</strong> <code>--ds-primary</code> / <code>--ds-secondary</code>. <strong>Roto por:</strong> destacar más de una acción a la vez.</p>
           <div class="pair">
@@ -300,6 +300,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
             </figure>
           </div>
           <p>Si dos reglas chocan, ganan el control nativo y el contraste.</p>
+          <p class="note">Requisito de contraste: la tarjeta contra el lienzo debe ser ≥3:1 en ambos temas. Actualmente 1.04:1 (claro) y 1.12:1 (oscuro); se corregirá en la próxima versión.</p>
           <p class="next"><a href="#empieza" rel="prev" aria-label="Anterior: Empieza">Anterior: Empieza</a> <span aria-hidden="true">·</span> <a href="fundamentos.html#tokens" rel="next" aria-label="Siguiente: Tokens">Siguiente: Tokens</a></p>
         </section>
     </main>
