@@ -380,7 +380,7 @@
           <p>La tarjeta se distingue por su borde: <code>.ds-card</code> usa <code>--ds-border</code> (≥3:1 contra el lienzo en ambos temas) en lugar del filete sutil <code>--ds-separator</code>. El fondo sigue siendo suave.</p>
           <ul>
             <li>Corregidos los ejemplos de los principios: «Un principal» muestra dos primarios reales y «La palabra va con el color» ya no repite el mismo código en «Así» y «Así no».</li>
-            <li>Unificada la estrategia de versión: tarjeta, <code>starter.html</code> y redirecciones viven en una sola sección canónica. La raíz redirige <code>/tokens.css</code> y <code>/components.css</code> a la versión inmutable con 302/307 y <code>no-cache</code>.</li>
+            <li>Unificada la estrategia de versión: tarjeta, <code>starter.html</code> y redirecciones viven en una sola sección canónica. La raíz redirige <code>/tokens.css</code> y <code>/components.css</code> a la versión inmutable con 302/307 y revalidación obligatoria.</li>
             <li>El script de tema valida <code>light</code>, <code>dark</code> y <code>system</code>, tolera la falta de <code>matchMedia</code> y deja un fallback claro sin JavaScript. El consejo de SRI pasa a recalcular el hash de la copia propia, no a quitar <code>integrity</code>.</li>
             <li><code>LICENSE.md</code> se elimina para que GitHub detecte MIT desde el único <code>LICENSE</code>.</li>
           </ul>

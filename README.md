@@ -40,7 +40,7 @@ El hash se calcula sobre los bytes exactos que sirves. Si tu CDN minifica, compr
 
 **`starter.html` en la verificación:** la `starter.html` fuente en raíz se valida siempre como bloqueante. La copia versionada de 1.0.0 (inmutable) queda en aviso. Desde `1.0.1`, la copia versionada se valida como bloqueante.
 
-**Redirecciones:** `/tokens.css` → `/vX.Y.Z/tokens.css`, `/components.css` → `/vX.Y.Z/components.css`. Redirección temporal 302/307, con `Cache-Control: no-cache` en la redirección. Los ficheros en `/vX.Y.Z/` son inmutables y se enlazan en producción siempre con SRI. Nunca enlazar la raíz en producción. `/starter.html` en raíz es fuente, no artefacto de consumo: no redirige.
+**Redirecciones:** `/tokens.css` → `/vX.Y.Z/tokens.css`, `/components.css` → `/vX.Y.Z/components.css`. Redirección temporal 302/307. Vercel no aplica cabeceras personalizadas a las redirecciones: sirve `Cache-Control: public, max-age=0, must-revalidate`, que obliga a revalidar en cada uso (equivalente a `no-cache`). Los ficheros en `/vX.Y.Z/` son inmutables y se enlazan en producción siempre con SRI. Nunca enlazar la raíz en producción. `/starter.html` en raíz es fuente, no artefacto de consumo: no redirige.
 
 Al publicar una versión nueva, actualiza el destino de las redirecciones en `vercel.json`.
 

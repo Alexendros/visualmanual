@@ -8,7 +8,7 @@ assert(/^\d+\.\d+\.\d+$/.test(version), "VERSION debe tener el formato X.Y.Z");
 const dest = new URL(`v${version}/`, root);
 const stylesheets = ["tokens.css", "components.css"];
 const fonts = await readdir(new URL("fonts/", root));
-const files = [...stylesheets, ...fonts.map(font => `fonts/${font}`)];
+const files = [...stylesheets, "LICENSE", ...fonts.map(font => `fonts/${font}`)];
 const starterFile = "starter.html";
 const write = process.argv.includes("--write");
 const create = process.argv.includes("--create");
