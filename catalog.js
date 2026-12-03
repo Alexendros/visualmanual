@@ -980,6 +980,24 @@
     syncHeaderHeight();
     new ResizeObserver(syncHeaderHeight).observe(header);
   }
+  const footer = document.querySelector(".site-foot");
+  if (footer) {
+    let footerHeight = 0;
+    const syncFooterHeight = () => {
+      const style = getComputedStyle(footer);
+      const height = Math.ceil(
+        footer.getBoundingClientRect().height +
+        (parseFloat(style.marginTop) || 0) +
+        (parseFloat(style.marginBottom) || 0),
+      );
+      if (height === footerHeight) return;
+      footerHeight = height;
+      root.style.setProperty("--docs-footer-height", `${height}px`);
+      scheduleMark(true);
+    };
+    syncFooterHeight();
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncFooterHeight).observe(footer);
+  }
 
   document.addEventListener("scroll", () => scheduleMark(false), { passive: true, capture: true });
   window.addEventListener("hashchange", () => {

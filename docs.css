@@ -7,6 +7,7 @@
 html {
   --docs-header-min-height: calc(var(--ds-space-1) * 2 + var(--ds-control-height-sm) + 1px);
   --docs-header-height: var(--docs-header-min-height);
+  --docs-footer-height: 0px;
   --docs-rail-width: 15rem;
   --docs-rail-bar: 0px;
   --docs-sticky-top: var(--docs-header-height);
@@ -193,15 +194,22 @@ textarea {
   position: sticky;
   top: var(--docs-header-height);
   z-index: 3;
+  max-height: calc(100dvh - var(--docs-header-height) - var(--docs-footer-height));
+  overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: var(--ds-space-3) var(--ds-space-6);
   background: var(--ds-background);
   border-bottom: 1px solid var(--ds-separator);
 }
 
 .rail-menu > summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   min-height: var(--ds-control-height);
+  background: var(--ds-background);
   cursor: pointer;
   color: var(--ds-foreground);
   font-weight: var(--ds-weight-semibold);
@@ -671,6 +679,10 @@ a {
   height: var(--ds-control-height-sm);
   min-height: var(--ds-control-height-sm);
   font-size: var(--ds-text-sm);
+}
+
+.icon-sprite {
+  display: none;
 }
 
 .lens-defs {
@@ -1209,8 +1221,9 @@ a {
     top: var(--docs-header-height);
     align-self: start;
     width: var(--docs-rail-width);
-    max-height: calc(100vh - var(--docs-header-height));
-    overflow: auto;
+    max-height: calc(100dvh - var(--docs-header-height) - var(--docs-footer-height));
+    overflow-y: auto;
+    scrollbar-gutter: stable;
     border-bottom: 0;
     border-right: 1px solid var(--ds-separator);
     padding: var(--ds-space-5) var(--ds-space-3) var(--ds-space-6);

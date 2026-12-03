@@ -42,7 +42,7 @@
 </head>
 <body>
   <!-- icons-sprite -->
-  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="ds-icon-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M20 6 9 17l-5-5"/>
   </symbol>
@@ -386,6 +386,7 @@
             <li>Corregida la frase de «Así no» en «La palabra va con el color»: el lector sí oye la palabra por <code>sr-only</code>; lo que falta es la etiqueta visible.</li>
             <li>Cada «Ver código y token» muestra el valor del token, no solo el componente. «Una densidad» documenta <code>--ds-shadow</code>, los escalones de 32 y 44 px y la excepción de tabla compacta con <code>.ds-table--compact</code>.</li>
             <li>La portada añade la cláusula de tarjeta sin borde y la paginación distingue el salto de sección del salto de página; el destino entre páginas usa el nombre de la página.</li>
+            <li>El riel descuenta la altura real del pie, se mantiene bajo la cabecera al final del documento y conserva visible el resumen del menú móvil. El sprite SVG sale del flujo y elimina el desfase de 24 px de la cabecera.</li>
             <li>Las redirecciones de <code>vercel.json</code> salen de <code>VERSION</code> mediante <code>scripts/update-vercel-redirects.mjs</code>; <code>make check</code> falla si se quedan atrás y <code>make release-assets</code> las regenera.</li>
             <li>README: se documenta <code>catalog.js</code> frente a <code>catalog-logic.js</code>, la raíz frente a <code>vX.Y.Z/</code>, el matiz de abrir desde disco y la comprobación de borde de tarjeta. La lista de comprobación distingue mínimo 24 px y control normal 36 px.</li>
             <li>Aviso de deprecación: la versión 1.0.0 no cumple borde de tarjeta ≥3:1. Usa 1.0.1 o superior.</li>

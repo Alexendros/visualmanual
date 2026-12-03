@@ -301,6 +301,57 @@ async function checkReleaseContent() {
   console.log("Contenido de lanzamiento OK · fragmentos, copia, tokens, densidad, paginación, versión y fallback.");
 }
 
+async function checkRailStability() {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(site.url + "/componentes.html");
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(Math.round(await page.locator(".docs-header").evaluate((el) => el.getBoundingClientRect().top)), 0, "El sprite SVG empuja la cabecera");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  const rail = await page.evaluate(() => {
+    const el = document.querySelector(".rail");
+    const footer = document.querySelector(".site-foot");
+    const footerStyle = getComputedStyle(footer);
+    const box = el.getBoundingClientRect();
+    return {
+      top: box.top,
+      bottom: box.bottom,
+      headerBottom: document.querySelector(".docs-header").getBoundingClientRect().bottom,
+      footerOuterTop: footer.getBoundingClientRect().top - (parseFloat(footerStyle.marginTop) || 0),
+      scrollTop: el.scrollTop,
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+    };
+  });
+  assert(Math.abs(rail.top - rail.headerBottom) <= 1, "El riel se despega de la cabecera al final: " + JSON.stringify(rail));
+  assert(rail.bottom <= rail.footerOuterTop + 1, "El riel invade el pie al final: " + JSON.stringify(rail));
+  assert(rail.scrollHeight > rail.clientHeight, "El riel no tiene desplazamiento interno");
+  assert(rail.scrollTop > 0, "El riel no acompañó a la sección activa");
+
+  await page.setViewportSize({ width: 700, height: 800 });
+  await page.goto(site.url + "/componentes.html");
+  await page.locator(".rail-menu > summary").click();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  const mobile = await page.evaluate(() => {
+    const rail = document.querySelector(".rail");
+    const summary = rail.querySelector(".rail-menu > summary");
+    const footer = document.querySelector(".site-foot");
+    const footerStyle = getComputedStyle(footer);
+    return {
+      railTop: rail.getBoundingClientRect().top,
+      railBottom: rail.getBoundingClientRect().bottom,
+      summaryTop: summary.getBoundingClientRect().top,
+      summaryBottom: summary.getBoundingClientRect().bottom,
+      footerOuterTop: footer.getBoundingClientRect().top - (parseFloat(footerStyle.marginTop) || 0),
+    };
+  });
+  assert(mobile.summaryTop >= mobile.railTop && mobile.summaryBottom <= mobile.railBottom, "El resumen del menú móvil queda fuera del riel");
+  assert(mobile.railBottom <= mobile.footerOuterTop + 1, "El riel móvil invade el pie al final");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  console.log("Riel estable OK · sin salto bajo la cabecera ni invasión del pie.");
+}
+
 async function checkRedirects() {
   for (const [from, to] of [["/tokens.css", `/${version}/tokens.css`], ["/components.css", `/${version}/components.css`]]) {
     const response = await fetch(site.url + from, { redirect: "manual" });
@@ -469,6 +520,7 @@ try {
   await checkVersionedStarter();
   await checkNested404();
   await checkReleaseContent();
+  await checkRailStability();
   await checkRedirects();
 
   for (const [path, anchor, title] of [

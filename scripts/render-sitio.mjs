@@ -8,7 +8,7 @@ const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name, root), "utf8");
 const { familias, piezas } = catalogo;
 const sprite = read("icons.svg").trim().replace(
-  'style="display:none"', 'aria-hidden="true" focusable="false" width="0" height="0"',
+  'style="display:none"', 'class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0"',
 );
 assert(sprite.startsWith('<svg xmlns=') && !sprite.includes('style="display:none"'), "Sprite SVG inesperado");
 
