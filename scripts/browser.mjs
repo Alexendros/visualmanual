@@ -366,7 +366,7 @@ try {
     ["/", "#principios", "Principios"],
     ["/fundamentos.html", "#tokens", "Tokens"],
     ["/componentes.html", "#mapa", "Mapa de piezas"],
-    ["/uso.html", "#v0-3-0", /^Enlace a 0\.3\.0/],
+    ["/uso.html", "#" + version.slice(1).replaceAll(".", "-"), new RegExp("^Enlace a " + version.slice(1))],
   ]) {
     await page.goto(site.url + path);
     const link = page.locator(`a.anchor[href="${anchor}"]`);
