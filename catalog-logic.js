@@ -1,3 +1,9 @@
+// VisualManualCatalog — lógica pura sin efectos en el DOM.
+// Funciones de utilidad: resolución de tema, generadores de marcado de piezas,
+// búsqueda, resaltado, navegación por sección, copia de tokens, formateo de HTML.
+// Se importa desde catalog.js, que se encarga de los efectos secundarios (event
+// listeners, diálogos, tema persistente, sliders). No hay doble inicialización:
+// catalog-logic.js solo define; catalog.js solo ejecuta.
 const VisualManualCatalog = (() => {
   function resolvedTheme(choice, prefersDark) {
     if (choice === "dark") return "dark";

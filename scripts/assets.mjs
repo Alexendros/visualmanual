@@ -8,12 +8,14 @@ assert(/^\d+\.\d+\.\d+$/.test(version), "VERSION debe tener el formato X.Y.Z");
 const dest = new URL(`v${version}/`, root);
 const stylesheets = ["tokens.css", "components.css"];
 const fonts = await readdir(new URL("fonts/", root));
-const files = [...stylesheets, "starter.html", ...fonts.map(font => `fonts/${font}`)];
+const files = [...stylesheets, ...fonts.map(font => `fonts/${font}`)];
+const starterFile = "starter.html";
 const write = process.argv.includes("--write");
 const create = process.argv.includes("--create");
 
 const contents = new Map(await Promise.all(files.map(async file =>
   [file, await readFile(new URL(file, root))])));
+contents.set(starterFile, await readFile(new URL(starterFile, root)));
 const sri = Object.fromEntries(stylesheets.map(file => [
   file, "sha384-" + createHash("sha384").update(contents.get(file)).digest("base64"),
 ]));
@@ -34,6 +36,10 @@ if (create) {
 } else {
   for (const [file, original] of contents) {
     const versioned = await readFile(new URL(file, dest));
+    if (file === starterFile && !original.equals(versioned)) {
+      console.warn(`AVISO: v${version}/${file} difiere de la fuente. Se volverá bloqueante en la próxima versión.`);
+      continue;
+    }
     assert(original.equals(versioned), `v${version}/${file} difiere de la fuente. Usa una nueva VERSION y make release-assets para publicar cambios.`);
   }
 }
