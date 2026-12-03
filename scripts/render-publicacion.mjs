@@ -34,7 +34,7 @@ assert.equal(publicadas[0].version, version, "VERSION y la primera entrada de CH
 const fechaVigente = publicadas[0].fecha;
 
 function entradaHtml(entrada) {
-  const salida = [`          <h3 id="${entrada.id}">${esc(entrada.titulo)}</h3>`];
+  const salida = [`          <h3 id="${entrada.id}">${esc(entrada.titulo)}<a class="anchor" href="#${entrada.id}" aria-label="Enlace a ${entrada.titulo}">#</a></h3>`];
   let lista = false;
   const cierra = () => { if (lista) { salida.push("          </ul>"); lista = false; } };
   for (const linea of entrada.lineas.map(l => l.trimEnd()).filter(Boolean)) {
