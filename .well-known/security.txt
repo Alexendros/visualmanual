@@ -1,6 +1,0 @@
-Contact: mailto:operaciones@alexendros.dev
-Contact: https://github.com/Alexendros/visualmanual/security/advisories/new
-Expires: 2027-06-01T00:00:00Z
-Preferred-Languages: es, en
-Canonical: https://visualmanual.alexendros.dev/.well-known/security.txt
-Policy: https://github.com/Alexendros/visualmanual/security/policy

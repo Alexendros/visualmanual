@@ -44,7 +44,6 @@ export async function stageSite(destination) {
     "fonts",
     "robots.txt",
     "sitemap.xml",
-    ".well-known",
     "vercel.json",
     ...versions,
   ];
@@ -157,7 +156,6 @@ export async function checkSite(browser, origin, versions) {
   // Archivos de publicación
   for (const [path, type] of [
     ["/robots.txt", "text/plain"],
-    ["/.well-known/security.txt", "text/plain"],
     ["/sitemap.xml", "application/xml"],
   ]) {
     const response = await fetch(origin + path);

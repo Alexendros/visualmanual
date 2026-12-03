@@ -40,7 +40,6 @@ export const PATHS = {
     "sitemap.xml",
     "robots.txt",
     "404.html",
-    ".well-known/security.txt",
   ],
 };
 
