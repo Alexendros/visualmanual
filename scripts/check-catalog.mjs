@@ -91,6 +91,14 @@ for (const file of ["components.css", "docs.css"]) {
     if (props.color && bg) assert(textPairs.has(props.color + "/" + bg), "Par de texto sin prueba: " + rule.selector);
   });
 }
+// La tarjeta se distingue por su borde: la regla pública debe usarlo, no el filete sutil.
+let cardBorder = null;
+postcss.parse(read("components.css")).walkRules(rule => {
+  if (rule.selector !== ".ds-card") return;
+  rule.walkDecls("border", decl => { cardBorder = decl.value; });
+});
+assert(cardBorder && cardBorder.includes("var(--ds-border)"), ".ds-card debe usar var(--ds-border) como borde");
+
 assert(!html.includes("Consecuencia:"), "Queda una frase «Consecuencia:»");
 assert(!html.includes("en esta máquina"), "Queda «en esta máquina»");
 assert(!html.includes("sin papel"), "Queda un token sin papel");

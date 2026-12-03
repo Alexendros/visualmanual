@@ -21,12 +21,16 @@
   <script>
     (function () {
       try {
-        var choice = localStorage.getItem("visualmanual-theme") || "system";
-        var dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        var raw = localStorage.getItem("visualmanual-theme");
+        var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
+        var dark = choice === "dark" ||
+          (choice === "system" &&
+           typeof matchMedia === "function" &&
+           matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         document.documentElement.dataset.themeChoice = choice;
       } catch (e) {
-        delete document.documentElement.dataset.theme;
+        document.documentElement.dataset.theme = "light";
         document.documentElement.dataset.themeChoice = "system";
       }
     })();
@@ -86,7 +90,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v1-0-0">v1.0.0</a>
+    <a class="ds-badge" href="uso.html#v1-0-1">v1.0.1</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -318,12 +322,12 @@
           <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
           <p>Estos dos archivos son el sistema. Enlázalos en este orden.</p>
           <div class="cluster">
-            <a class="ds-button" href="v1.0.0/tokens.css" download>Descargar tokens.css</a>
-            <a class="ds-button ds-button--outline" href="v1.0.0/components.css" download>Descargar components.css</a>
+            <a class="ds-button" href="v1.0.1/tokens.css" download>Descargar tokens.css</a>
+            <a class="ds-button ds-button--outline" href="v1.0.1/components.css" download>Descargar components.css</a>
           </div>
           <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.0/components.css" integrity="sha384-N9OJFZ+E0SCo9EvYMDvL39GkbO02VHgqSjvdC4i4dFCsYOn/MdBmHqcvKmn2jcrW" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.1/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.1/components.css" integrity="sha384-6jUWnNnhrxnlDS15TuInmZbYzkf83hYmwNtkIAdnCWTNMZ7XQGNW5WUTpkF7MyJ+" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p><a class="ds-button ds-button--outline" href="starter.html" download>Descargar starter.html</a></p>
           <p>La plantilla lleva las dos hojas, el script de tema y un botón con un campo. Ábrela junto a las hojas: las rutas son relativas.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;!DOCTYPE html&gt;
@@ -372,6 +376,15 @@
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
           <!-- cambios:start -->
+          <h3 id="v1-0-1">1.0.1 · 3 dic 2026<a class="anchor" href="#v1-0-1" aria-label="Enlace a 1.0.1 · 3 dic 2026">#</a></h3>
+          <p>La tarjeta se distingue por su borde: <code>.ds-card</code> usa <code>--ds-border</code> (≥3:1 contra el lienzo en ambos temas) en lugar del filete sutil <code>--ds-separator</code>. El fondo sigue siendo suave.</p>
+          <ul>
+            <li>Corregidos los ejemplos de los principios: «Un principal» muestra dos primarios reales y «La palabra va con el color» ya no repite el mismo código en «Así» y «Así no».</li>
+            <li>Unificada la estrategia de versión: tarjeta, <code>starter.html</code> y redirecciones viven en una sola sección canónica. La raíz redirige <code>/tokens.css</code> y <code>/components.css</code> a la versión inmutable con 302/307 y <code>no-cache</code>.</li>
+            <li>El script de tema valida <code>light</code>, <code>dark</code> y <code>system</code>, tolera la falta de <code>matchMedia</code> y deja un fallback claro sin JavaScript. El consejo de SRI pasa a recalcular el hash de la copia propia, no a quitar <code>integrity</code>.</li>
+            <li><code>LICENSE.md</code> se elimina para que GitHub detecte MIT desde el único <code>LICENSE</code>.</li>
+          </ul>
+          <p><a href="https://github.com/Alexendros/visualmanual/releases/tag/v1.0.1">Etiqueta v1.0.1</a></p>
           <h3 id="v1-0-0">1.0.0 · 3 dic 2026<a class="anchor" href="#v1-0-0" aria-label="Enlace a 1.0.0 · 3 dic 2026">#</a></h3>
           <p>Contrato público estable (ruptura controlada): retirados los alias obsoletos <code>.ds-vh</code> (<code>.ds-sr-only</code>), <code>.ds-check</code> (<code>.ds-checkbox</code>), <code>.ds-spin</code> (<code>.ds-spinner</code>), <code>.ds-table .time</code> (<code>.ds-table__time</code>) y <code>.ds-dialog.ds-sheet</code> (<code>.ds-dialog--sheet</code>). Todos los selectores de <code>components.css</code> usan prefijo <code>ds-</code> y BEM estricto.</p>
           <h3 id="v0-5-0">0.5.0 · 3 dic 2026<a class="anchor" href="#v0-5-0" aria-label="Enlace a 0.5.0 · 3 dic 2026">#</a></h3>
@@ -464,7 +477,7 @@
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-0">v1.0.0</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-1">v1.0.1</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>

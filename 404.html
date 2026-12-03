@@ -12,12 +12,16 @@
   <script>
     (function () {
       try {
-        var choice = localStorage.getItem("visualmanual-theme") || "system";
-        var dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        var raw = localStorage.getItem("visualmanual-theme");
+        var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
+        var dark = choice === "dark" ||
+          (choice === "system" &&
+           typeof matchMedia === "function" &&
+           matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         document.documentElement.dataset.themeChoice = choice;
       } catch (e) {
-        delete document.documentElement.dataset.theme;
+        document.documentElement.dataset.theme = "light";
         document.documentElement.dataset.themeChoice = "system";
       }
     })();
@@ -50,7 +54,7 @@
     </ul>
   </main>
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="/uso.html#v1-0-0">v1.0.0</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="/uso.html#v1-0-1">v1.0.1</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="/uso.html#cambios">Cambios</a></li>

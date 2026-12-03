@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.0.1 · 3 dic 2026
+
+La tarjeta se distingue por su borde: `.ds-card` usa `--ds-border` (≥3:1 contra el lienzo en ambos temas) en lugar del filete sutil `--ds-separator`. El fondo sigue siendo suave.
+
+- Corregidos los ejemplos de los principios: «Un principal» muestra dos primarios reales y «La palabra va con el color» ya no repite el mismo código en «Así» y «Así no».
+- Unificada la estrategia de versión: tarjeta, `starter.html` y redirecciones viven en una sola sección canónica. La raíz redirige `/tokens.css` y `/components.css` a la versión inmutable con 302/307 y `no-cache`.
+- El script de tema valida `light`, `dark` y `system`, tolera la falta de `matchMedia` y deja un fallback claro sin JavaScript. El consejo de SRI pasa a recalcular el hash de la copia propia, no a quitar `integrity`.
+- `LICENSE.md` se elimina para que GitHub detecte MIT desde el único `LICENSE`.
+
+Etiqueta: https://github.com/Alexendros/visualmanual/releases/tag/v1.0.1
+
 ## 1.0.0 · 3 dic 2026
 
 Contrato público estable (ruptura controlada): retirados los alias obsoletos `.ds-vh` (`.ds-sr-only`), `.ds-check` (`.ds-checkbox`), `.ds-spin` (`.ds-spinner`), `.ds-table .time` (`.ds-table__time`) y `.ds-dialog.ds-sheet` (`.ds-dialog--sheet`). Todos los selectores de `components.css` usan prefijo `ds-` y BEM estricto.
