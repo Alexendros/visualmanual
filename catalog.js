@@ -1,3 +1,7 @@
+// catalog.js — efectos secundarios en el DOM (event listeners, diálogos,
+// tema persistente, sliders, búsqueda, pestañas). Importa y usa
+// VisualManualCatalog de catalog-logic.js (lógica pura). No hay doble
+// inicialización: catalog-logic.js solo define; catalog.js solo ejecuta.
 (function () {
   const root = document.documentElement;
   const announce = document.getElementById("tema-aviso");

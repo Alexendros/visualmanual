@@ -1570,6 +1570,7 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
   max-width: 100%;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  word-break: break-all;
 }
 
 .piece .code-block pre.ds-code {
@@ -2010,13 +2011,54 @@ h3[id],
   .rail,
   .skip,
   #aviso-breve,
+  #busqueda,
+  .lens-field,
   button,
-  .ds-button {
-    display: none;
+  .ds-button,
+  .code-block .ds-button,
+  [data-copy-token] {
+    display: none !important;
+  }
+
+  .column {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+  }
+
+  .column > section,
+  .piece {
+    break-inside: avoid;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+  }
+
+  .shell {
+    display: block !important;
   }
 
   .column a[href]::after {
     content: " (" attr(href) ")";
     font-size: var(--ds-text-sm);
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .code-block {
+    border: 1px solid #777 !important;
+    break-inside: avoid;
+  }
+
+  .site-foot {
+    margin-top: var(--ds-space-10);
+    border-top: 1px solid #777;
+    padding-top: var(--ds-space-4);
   }
 }

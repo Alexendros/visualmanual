@@ -16,6 +16,8 @@
   <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
   <!-- tema-color:end -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <script>
     (function () {
       try {
@@ -426,7 +428,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#mapa">Anterior: Mapa de piezas</a> · <a href="#campo">Siguiente: Campo</a></p>
+        <p class="next"><a href="#mapa" rel="prev" aria-label="Anterior: Mapa de piezas">Anterior: Mapa de piezas</a> <span aria-hidden="true">·</span> <a href="#campo" rel="next" aria-label="Siguiente: Campo">Siguiente: Campo</a></p>
 
 
         <article class="piece" id="campo">
@@ -504,7 +506,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#boton">Anterior: Botón</a> · <a href="#eleccion">Siguiente: Elección</a></p>
+        <p class="next"><a href="#boton" rel="prev" aria-label="Anterior: Botón">Anterior: Botón</a> <span aria-hidden="true">·</span> <a href="#eleccion" rel="next" aria-label="Siguiente: Elección">Siguiente: Elección</a></p>
 
 
         <article class="piece" id="eleccion">
@@ -579,7 +581,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#campo">Anterior: Campo</a> · <a href="#insignia">Siguiente: Insignia y aviso</a></p>
+        <p class="next"><a href="#campo" rel="prev" aria-label="Anterior: Campo">Anterior: Campo</a> <span aria-hidden="true">·</span> <a href="#insignia" rel="next" aria-label="Siguiente: Insignia y aviso">Siguiente: Insignia y aviso</a></p>
 
 
         <article class="piece" id="insignia">
@@ -658,7 +660,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#eleccion">Anterior: Elección</a> · <a href="#progreso">Siguiente: Progreso</a></p>
+        <p class="next"><a href="#eleccion" rel="prev" aria-label="Anterior: Elección">Anterior: Elección</a> <span aria-hidden="true">·</span> <a href="#progreso" rel="next" aria-label="Siguiente: Progreso">Siguiente: Progreso</a></p>
 
 
         <article class="piece" id="progreso">
@@ -715,7 +717,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#insignia">Anterior: Insignia y aviso</a> · <a href="#vacio">Siguiente: Vacío</a></p>
+        <p class="next"><a href="#insignia" rel="prev" aria-label="Anterior: Insignia y aviso">Anterior: Insignia y aviso</a> <span aria-hidden="true">·</span> <a href="#vacio" rel="next" aria-label="Siguiente: Vacío">Siguiente: Vacío</a></p>
 
 
         <article class="piece" id="vacio">
@@ -786,7 +788,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#progreso">Anterior: Progreso</a> · <a href="#ficha">Siguiente: Ficha</a></p>
+        <p class="next"><a href="#progreso" rel="prev" aria-label="Anterior: Progreso">Anterior: Progreso</a> <span aria-hidden="true">·</span> <a href="#ficha" rel="next" aria-label="Siguiente: Ficha">Siguiente: Ficha</a></p>
 
 
         <article class="piece" id="ficha">
@@ -856,7 +858,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#vacio">Anterior: Vacío</a> · <a href="#revelar">Siguiente: Revelar</a></p>
+        <p class="next"><a href="#vacio" rel="prev" aria-label="Anterior: Vacío">Anterior: Vacío</a> <span aria-hidden="true">·</span> <a href="#revelar" rel="next" aria-label="Siguiente: Revelar">Siguiente: Revelar</a></p>
 
 
         <article class="piece" id="revelar">
@@ -916,7 +918,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#ficha">Anterior: Ficha</a> · <a href="#migas">Siguiente: Migas</a></p>
+        <p class="next"><a href="#ficha" rel="prev" aria-label="Anterior: Ficha">Anterior: Ficha</a> <span aria-hidden="true">·</span> <a href="#migas" rel="next" aria-label="Siguiente: Migas">Siguiente: Migas</a></p>
 
 
         <article class="piece" id="migas">
@@ -985,7 +987,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#revelar">Anterior: Revelar</a> · <a href="#paginacion">Siguiente: Paginación</a></p>
+        <p class="next"><a href="#revelar" rel="prev" aria-label="Anterior: Revelar">Anterior: Revelar</a> <span aria-hidden="true">·</span> <a href="#paginacion" rel="next" aria-label="Siguiente: Paginación">Siguiente: Paginación</a></p>
 
 
         <article class="piece" id="paginacion">
@@ -1055,10 +1057,10 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#migas">Anterior: Migas</a> · <a href="#confirmar">Siguiente: Diálogo</a></p>
+        <p class="next"><a href="#migas" rel="prev" aria-label="Anterior: Migas">Anterior: Migas</a> <span aria-hidden="true">·</span> <a href="#confirmar" rel="next" aria-label="Siguiente: Diálogo">Siguiente: Diálogo</a></p>
 
 
-        <p class="next"><a href="#paginacion">Anterior: Paginación</a> · <a href="#confirmar">Siguiente: Diálogo</a></p>
+        <p class="next"><a href="#paginacion" rel="prev" aria-label="Anterior: Paginación">Anterior: Paginación</a> <span aria-hidden="true">·</span> <a href="#confirmar" rel="next" aria-label="Siguiente: Diálogo">Siguiente: Diálogo</a></p>
 
 
         <article class="piece" id="confirmar">
@@ -1133,7 +1135,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#paginacion">Anterior: Paginación</a> · <a href="#glosario-pieza">Siguiente: Término del glosario</a></p>
+        <p class="next"><a href="#paginacion" rel="prev" aria-label="Anterior: Paginación">Anterior: Paginación</a> <span aria-hidden="true">·</span> <a href="#glosario-pieza" rel="next" aria-label="Siguiente: Término del glosario">Siguiente: Término del glosario</a></p>
 
 
         <article class="piece" id="glosario-pieza">
@@ -1196,7 +1198,7 @@
             </div>
           </div>
         </article>
-        <p class="next"><a href="#confirmar">Anterior: Diálogo</a> · <a href="uso.html#patrones">Siguiente: Patrones</a></p>
+        <p class="next"><a href="#confirmar" rel="prev" aria-label="Anterior: Diálogo">Anterior: Diálogo</a> <span aria-hidden="true">·</span> <a href="uso.html#patrones" rel="next" aria-label="Siguiente: Patrones">Siguiente: Patrones</a></p>
 
     </main>
   </div>

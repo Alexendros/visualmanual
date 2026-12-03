@@ -15,6 +15,18 @@ O copia `v1.0.0/tokens.css`, `v1.0.0/components.css` y `v1.0.0/fonts/` con su li
 
 Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `v1.0.0`; las versiones previas siguen inmutables.
 
+## Estrategia de versión
+
+La raíz del sitio (`/`) redirige siempre a la última versión publicada. En producción, enlaza exclusivamente a `/vX.Y.Z/` para garantizar inmutabilidad. No enlaces a `tokens.css` o `components.css` en la raíz: pueden cambiar sin previo aviso.
+
+### `starter.html` en la verificación
+
+`make check` valida `starter.html` como cualquier otra página. A partir de la próxima versión, los cambios en `starter.html` se tratarán como aviso (no bloqueante) durante un ciclo, y se volverán bloqueantes en la versión siguiente.
+
+### Contraste de tarjeta contra lienzo
+
+El contraste de `--ds-card` contra `--ds-background` es requisito (≥3:1 en ambos temas). Actualmente queda por debajo (1.04:1 claro, 1.12:1 oscuro) y se corregirá en la próxima versión.
+
 ## Estructura del repositorio
 
 ```
