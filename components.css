@@ -5,6 +5,15 @@
   line-height: var(--ds-leading-body);
 }
 
+body.ds-starter {
+  margin: 0;
+  padding: var(--ds-space-5);
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+  font-family: var(--ds-font-sans);
+  line-height: var(--ds-leading-body);
+}
+
 /* PIEZA: boton · Acciones · desde 0.1.0 · clases: button, spinner */
 .ds-button {
   display: inline-flex;
