@@ -476,7 +476,7 @@ pre.ds-code {
   color: var(--ds-card-foreground);
   max-width: 24rem;
   background: var(--ds-card);
-  border: 1px solid var(--ds-separator);
+  border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius);
   box-shadow: var(--ds-shadow);
   padding: var(--ds-space-5);

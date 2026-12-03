@@ -394,7 +394,7 @@ a {
   gap: var(--ds-space-4);
   padding: var(--ds-space-5);
   background: var(--ds-card);
-  border: 1px solid var(--ds-separator);
+  border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius);
   box-shadow: var(--ds-shadow);
 }

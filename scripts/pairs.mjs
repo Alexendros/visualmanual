@@ -38,5 +38,5 @@ export const pairs = [
   ["--ds-muted-foreground", "--ds-warning-soft", 4.5, "texto suave sobre aviso suave", true],
   ["--ds-muted-foreground", "--ds-danger-soft", 4.5, "texto suave sobre peligro suave", true],
   ["--ds-muted-foreground", "--ds-info-soft", 4.5, "texto suave sobre info suave", true],
-  ["--ds-card", "--ds-background", 3, "tarjeta contra lienzo", true, true],
+  ["--ds-border", "--ds-background", 3, "borde de tarjeta contra lienzo", true],
 ];

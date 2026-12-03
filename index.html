@@ -21,12 +21,16 @@
   <script>
     (function () {
       try {
-        var choice = localStorage.getItem("visualmanual-theme") || "system";
-        var dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        var raw = localStorage.getItem("visualmanual-theme");
+        var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
+        var dark = choice === "dark" ||
+          (choice === "system" &&
+           typeof matchMedia === "function" &&
+           matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         document.documentElement.dataset.themeChoice = choice;
       } catch (e) {
-        delete document.documentElement.dataset.theme;
+        document.documentElement.dataset.theme = "light";
         document.documentElement.dataset.themeChoice = "system";
       }
     })();
@@ -86,7 +90,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v1-0-0">v1.0.0</a>
+    <a class="ds-badge" href="uso.html#v1-0-1">v1.0.1</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -170,8 +174,8 @@
             <h1 class="hero-brand">VisualManual<a class="anchor" href="#empieza" aria-label="Enlace a esta sección">#</a></h1>
             <p class="lede">Tokens, piezas y reglas para que las interfaces se vean de la misma familia.</p>
             <div class="cluster hero-cta">
-              <a class="ds-button" href="v1.0.0/tokens.css" download>Descargar tokens.css</a>
-              <a class="ds-button ds-button--outline" href="v1.0.0/components.css" download>Descargar components.css</a>
+              <a class="ds-button" href="v1.0.1/tokens.css" download>Descargar tokens.css</a>
+              <a class="ds-button ds-button--outline" href="v1.0.1/components.css" download>Descargar components.css</a>
               <a class="ds-button ds-button--ghost" href="https://github.com/Alexendros/visualmanual">GitHub</a>
             </div>
           </div>
@@ -187,19 +191,24 @@
               <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;script&gt;
   (function () {
     try {
-      var choice = localStorage.getItem("visualmanual-theme") || "system";
-      var dark = choice === "dark" || (choice === "system" &amp;&amp; matchMedia("(prefers-color-scheme: dark)").matches);
+      var raw = localStorage.getItem("visualmanual-theme");
+      var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
+      var dark = choice === "dark" ||
+        (choice === "system" &amp;&amp;
+         typeof matchMedia === "function" &amp;&amp;
+         matchMedia("(prefers-color-scheme: dark)").matches);
       document.documentElement.dataset.theme = dark ? "dark" : "light";
       document.documentElement.dataset.themeChoice = choice;
     } catch (e) {
-      delete document.documentElement.dataset.theme;
+      document.documentElement.dataset.theme = "light";
       document.documentElement.dataset.themeChoice = "system";
     }
   })();
 &lt;/script&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.0/components.css" integrity="sha384-N9OJFZ+E0SCo9EvYMDvL39GkbO02VHgqSjvdC4i4dFCsYOn/MdBmHqcvKmn2jcrW" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
-              <p class="note">Si el SRI falla, el navegador bloquea la hoja. Sirve las tuyas propias o quita <code>integrity</code> si no controlas el CDN.</p>
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.1/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.1/components.css" integrity="sha384-6jUWnNnhrxnlDS15TuInmZbYzkf83hYmwNtkIAdnCWTNMZ7XQGNW5WUTpkF7MyJ+" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+              <p class="note">Si sirves tu copia, recalcula <code>integrity</code> para esos bytes exactos; no copies el hash de aquí. Si el SRI falla, el navegador bloquea la hoja. Ejemplo: <code>openssl dgst -sha384 -binary tokens.css | openssl base64 -A</code>.</p>
+              <p class="note">La clave de consumidor es <code>visualmanual-theme</code> con los valores <code>light</code>, <code>dark</code> o <code>system</code>. Sin JavaScript, el CSS aplica el tema del sistema con <code>@media (prefers-color-scheme: dark)</code>; el script solo evita el destello y respeta la elección guardada.</p>
             </section>
             <section class="onboard-path">
               <h3>Contribuir / Verificar en local</h3>
@@ -251,9 +260,9 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
             </figure>
             <figure>
               <p class="pair-label">Así no</p>
-              <div class="cluster"><button type="button" class="ds-button">Guardar</button><button type="button" class="ds-button ds-button--secondary">Publicar</button></div>
+              <div class="cluster"><button type="button" class="ds-button">Guardar</button><button type="button" class="ds-button">Publicar</button></div>
               <figcaption>Dos principales. <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
-&lt;button type="button" class="ds-button ds-button--secondary"&gt;Publicar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+&lt;button type="button" class="ds-button"&gt;Publicar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
           </div>
           <h3 id="la-palabra-va-con-el-color">La palabra va con el color</h3>
@@ -267,7 +276,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
             <figure>
               <p class="pair-label">Así no</p>
               <div><span class="ds-dot" aria-hidden="true"></span><span class="ds-sr-only">éxito</span></div>
-              <figcaption>Solo color (el lector no oye el punto). <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-status"&gt;&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt; éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              <figcaption>Solo color (el lector no oye el punto). <details><summary>Ver código y token</summary><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ds-sr-only"&gt;éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
             </figure>
           </div>
           <h3 id="el-control-nativo-manda">El control nativo manda</h3>
@@ -300,14 +309,14 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
             </figure>
           </div>
           <p>Si dos reglas chocan, ganan el control nativo y el contraste.</p>
-          <p class="note">Requisito de contraste: la tarjeta contra el lienzo debe ser ≥3:1 en ambos temas. Actualmente 1.04:1 (claro) y 1.12:1 (oscuro); se corregirá en la próxima versión.</p>
+          <p class="note">Requisito de contraste: el borde de la tarjeta (<code>--ds-border</code>) contra el lienzo debe ser ≥3:1 en ambos temas (4.81:1 en claro y 7.78:1 en oscuro). El fondo de la tarjeta puede seguir siendo sutil (1.04:1 y 1.12:1).</p>
           <p class="next"><a href="#empieza" rel="prev" aria-label="Anterior: Empieza">Anterior: Empieza</a> <span aria-hidden="true">·</span> <a href="fundamentos.html#tokens" rel="next" aria-label="Siguiente: Tokens">Siguiente: Tokens</a></p>
         </section>
     </main>
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-0">v1.0.0</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-1">v1.0.1</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>

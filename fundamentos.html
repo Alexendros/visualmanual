@@ -21,12 +21,16 @@
   <script>
     (function () {
       try {
-        var choice = localStorage.getItem("visualmanual-theme") || "system";
-        var dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        var raw = localStorage.getItem("visualmanual-theme");
+        var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
+        var dark = choice === "dark" ||
+          (choice === "system" &&
+           typeof matchMedia === "function" &&
+           matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         document.documentElement.dataset.themeChoice = choice;
       } catch (e) {
-        delete document.documentElement.dataset.theme;
+        document.documentElement.dataset.theme = "light";
         document.documentElement.dataset.themeChoice = "system";
       }
     })();
@@ -86,7 +90,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v1-0-0">v1.0.0</a>
+    <a class="ds-badge" href="uso.html#v1-0-1">v1.0.1</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -931,7 +935,7 @@
           <tr data-token="--ds-border" data-role="Borde de control" data-group="Bordes y foco">
             <td><span class="chip chip-border"></span></td>
             <td><div class="token-name"><span><code>--ds-border</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-border">Copiar</button></div></td>
-            <td class="prose">Borde de control<br><span class="usedby">Usan: Botón, Elección, Progreso, Vacío, carga, código y tecla, Paginación.</span></td>
+            <td class="prose">Borde de control<br><span class="usedby">Usan 6 de 12 piezas.</span></td>
             <td class="prose">igual a <code>--ds-input</code></td>
             <td><code>oklch(0.552 0 0)</code></td>
             <td><code>oklch(0.712 0 0)</code></td>
@@ -1267,7 +1271,7 @@
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-0">v1.0.0</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
+    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-1">v1.0.1</a> · 2026-12-03 · Manual de diseño de la flota de Alexendros.</p>
     <ul>
       <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
       <li><a href="uso.html#cambios">Cambios</a></li>
