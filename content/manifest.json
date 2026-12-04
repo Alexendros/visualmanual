@@ -10,7 +10,7 @@
     { "id": "inputs", "nombre": "Entradas", "papel": "Recogen datos o selecciones (field, input, textarea, select, checkbox, radio, switch, slider)." },
     { "id": "feedback", "nombre": "Estado y retroalimentación", "papel": "Comunican estado, progreso o carga (badge, alert, status, dot, progress, spinner, skeleton, empty, toast)." },
     { "id": "data-display", "nombre": "Datos y contenido", "papel": "Estructuran y muestran información (card, table, details, code, kbd, icon)." },
-    { "id": "navigation", "nombre": "Navegación", "papel": "Orientan o cambian de vista/sección (tabs, breadcrumbs, pagination)." },
+    { "id": "navigation", "nombre": "Navegación", "papel": "Orientan o cambian de vista/sección (breadcrumbs, pagination)." },
     { "id": "overlays", "nombre": "Superposiciones", "papel": "Capas sobre el lienzo que gestionan el foco (dialog, popover)." },
     { "id": "utilities", "nombre": "Utilidades", "papel": "Primitivos transversales de accesibilidad y layout (sr-only, scroll)." }
   ],
@@ -63,7 +63,7 @@
       { "pagina": "componentes.html", "ancla": "utilidades", "label": "Utilidades" }
     ]},
     { "page": "patrones.html", "label": "Patrones", "sub": [
-      { "pagina": "patrones.html", "ancla": "patrones", "label": "Patrones" },
+      { "pagina": "patrones.html", "ancla": "patrones", "label": "Vista general" },
       { "pagina": "patrones.html", "ancla": "formulario", "label": "Formulario" },
       { "pagina": "patrones.html", "ancla": "paginas", "label": "Páginas" },
       { "pagina": "patrones.html", "ancla": "conjunto", "label": "En conjunto" },

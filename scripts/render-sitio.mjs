@@ -1,4 +1,4 @@
-// Genera desde sitio.json y piezas.json la navegación lateral de las cuatro páginas
+// Genera desde sitio.json y piezas.json la navegación lateral de las cinco páginas
 // y los enlaces Anterior/Siguiente de las fichas. Una sola fuente, cero copias a mano.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";

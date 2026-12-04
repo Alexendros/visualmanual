@@ -164,7 +164,7 @@
         <span class="rail-group">Utilidades</span>
         <a class="rail-sub" href="#utilidades">Utilidades</a>
         <a href="patrones.html">Patrones</a>
-        <a class="rail-sub" href="patrones.html#patrones">Patrones</a>
+        <a class="rail-sub" href="patrones.html#patrones">Vista general</a>
         <a class="rail-sub" href="patrones.html#formulario">Formulario</a>
         <a class="rail-sub" href="patrones.html#paginas">Páginas</a>
         <a class="rail-sub" href="patrones.html#conjunto">En conjunto</a>
@@ -295,7 +295,7 @@
           </table>
           </div>
           <h3>Navegación</h3>
-          <p>Orientan o cambian de vista/sección (tabs, breadcrumbs, pagination).</p>
+          <p>Orientan o cambian de vista/sección (breadcrumbs, pagination).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Navegación, se desplaza de lado">
           <table class="docs-table">
             <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
@@ -463,7 +463,7 @@
               <h3>Accesibilidad</h3>
               <p>Es un button. Guardando… lleva aria-disabled y aria-busy, y el clic no hace nada. El icono es aria-hidden y el botón tiene nombre. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
               <h3>Cambios</h3>
-              <p>Sin cambios de comportamiento en esta ficha desde v0.2.0.</p>
+              <p>El spinner de Guardando… se documenta en Progreso y espera; el botón conserva su comportamiento.</p>
             </div>
           </div>
         </article>
@@ -757,7 +757,7 @@
               <h3>Accesibilidad</h3>
               <p>La zona y el aviso usan role=status, así que el lector anuncia el mensaje sin robar el foco. El cierre devuelve el foco al disparador. El aviso se pausa con el puntero o el foco encima. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
               <h3>Cambios</h3>
-              <p>Sin cambios de comportamiento en esta ficha desde v0.2.0.</p>
+              <p>Se separa de Diálogo y cajón en esta revisión; conserva el aviso que se va solo y se puede cerrar.</p>
             </div>
           </div>
         </article>
@@ -885,7 +885,7 @@
               <h3>Teclado</h3>
               <table class="docs-table"><caption>Teclado</caption><thead><tr><th scope="col">Tecla</th><th scope="col">Efecto</th></tr></thead><tbody><tr><td>Tab</td><td class="prose">El vacío conserva el siguiente paso en el orden de foco.</td></tr></tbody></table>
               <h3>Accesibilidad</h3>
-              <p>La carga lleva aria-busy y un nombre. El vacío dice qué falta y ofrece el siguiente paso. El esqueleto es decorativo; el texto oculto nombra la espera. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
+              <p>La carga lleva aria-busy y un nombre. El vacío dice qué falta y ofrece el siguiente paso. El esqueleto es decorativo; la etiqueta del grupo nombra la espera. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
               <h3>Cambios</h3>
               <p>El código, la tecla y el icono pasan a la ficha Código, tecla e icono. El texto oculto se documenta en Utilidades.</p>
             </div>
@@ -958,7 +958,7 @@
               <h3>Accesibilidad</h3>
               <p>La pestaña elegida lleva aria-selected. La tabla nombra cada columna. La ficha no es un botón: la acción va aparte. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
               <h3>Cambios</h3>
-              <p>Sin cambios de comportamiento en esta ficha desde v0.2.0.</p>
+              <p>La tabla ancha compone <code>.ds-scroll</code> de Utilidades; la ficha conserva card, table y tabs.</p>
             </div>
           </div>
         </article>

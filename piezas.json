@@ -24,7 +24,7 @@
     {
       "id": "navigation",
       "nombre": "Navegación",
-      "papel": "Orientan o cambian de vista/sección (tabs, breadcrumbs, pagination)."
+      "papel": "Orientan o cambian de vista/sección (breadcrumbs, pagination)."
     },
     {
       "id": "overlays",
