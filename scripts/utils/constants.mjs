@@ -32,7 +32,7 @@ export const PATHS = {
   ICONS_SVG: "icons.svg",
   VERCEL_JSON: "vercel.json",
   FONTS_DIR: "fonts/",
-  PAGES: ["index.html", "fundamentos.html", "componentes.html", "uso.html"],
+  PAGES: ["index.html", "fundamentos.html", "componentes.html", "patrones.html", "uso.html"],
   GENERATED: [
     "tokens.json",
     "tailwind.snippet.js",
@@ -61,6 +61,7 @@ export const MARKERS = {
   PIEZAS: ["<!-- piezas:start -->", "<!-- piezas:end -->"],
   CHIPS_CSS: ["/* chips:start */", "/* chips:end */"],
   TOKENS_INDEX_JS: ["/* tokens-index:start */", "/* tokens-index:end */"],
+  PIECES_INDEX_JS: ["/* pieces-index:start */", "/* pieces-index:end */"],
   RESERVA_TOKENS: "/* Reserva generada por make tokens. */",
 };
 
@@ -68,7 +69,7 @@ export const BROWSER = {
   VIEWPORTS: [320, 768, 1280],
   COLOR_SCHEMES: ["light", "dark"],
   AXE_TAGS: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
-  ROUTES_BASE: ["/", "/fundamentos.html", "/componentes.html", "/uso.html", "/404.html", "/starter.html"],
+  ROUTES_BASE: ["/", "/fundamentos.html", "/componentes.html", "/patrones.html", "/uso.html", "/404.html", "/starter.html"],
   MISSING_ROUTE: "/ruta/anidada/inexistente.html",
 };
 

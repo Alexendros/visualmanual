@@ -241,6 +241,16 @@ textarea {
   gap: 0;
 }
 
+.rail-group {
+  display: block;
+  padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-1);
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .rail a {
   position: relative;
   color: var(--ds-muted-foreground);
@@ -1151,7 +1161,7 @@ a {
 
 .route {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: var(--ds-space-4);
   margin: 0 0 var(--ds-space-6);
 }
@@ -2092,6 +2102,12 @@ h3:focus-within .anchor,
     --docs-rail-bar: calc(var(--ds-control-height) + (var(--ds-space-2) * 2) + 1px);
     --docs-header-min-height: calc((var(--ds-space-2) * 4) + (var(--ds-control-height) * 3) + 1px);
     --docs-sticky-top: calc(var(--docs-header-height) + var(--docs-rail-bar));
+  }
+
+  .chapter-title,
+  .column > section > h2:first-of-type,
+  .piece > .piece-copy > h2 {
+    position: static;
   }
 
   .docs-header {

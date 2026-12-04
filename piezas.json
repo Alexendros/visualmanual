@@ -45,8 +45,7 @@
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
-        "button",
-        "spinner"
+        "button"
       ]
     },
     {
@@ -90,28 +89,35 @@
       ]
     },
     {
+      "id": "aviso-corto",
+      "nombre": "Aviso breve",
+      "familia": "feedback",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "toast"
+      ]
+    },
+    {
       "id": "progreso",
-      "nombre": "Progreso",
+      "nombre": "Progreso y espera",
       "familia": "feedback",
       "estado": "estable",
       "desde": "0.2.0",
       "clases": [
-        "progress"
+        "progress",
+        "spinner"
       ]
     },
     {
       "id": "vacio",
-      "nombre": "Vacío, carga, código y tecla",
+      "nombre": "Vacío y carga",
       "familia": "feedback",
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
         "empty",
-        "skeleton",
-        "code",
-        "kbd",
-        "icon",
-        "sr-only"
+        "skeleton"
       ],
       "corto": "Vacío"
     },
@@ -124,8 +130,7 @@
       "clases": [
         "card",
         "table",
-        "tabs",
-        "scroll"
+        "tabs"
       ],
       "corto": "Ficha",
       "compose": ["scroll"]
@@ -139,6 +144,19 @@
       "clases": [
         "details"
       ]
+    },
+    {
+      "id": "codigo-tecla",
+      "nombre": "Código, tecla e icono",
+      "familia": "data-display",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "code",
+        "kbd",
+        "icon"
+      ],
+      "corto": "Código y tecla"
     },
     {
       "id": "migas",
@@ -162,13 +180,12 @@
     },
     {
       "id": "confirmar",
-      "nombre": "Diálogo, cajón y aviso breve",
+      "nombre": "Diálogo y cajón",
       "familia": "overlays",
       "estado": "estable",
       "desde": "0.1.0",
       "clases": [
-        "dialog",
-        "toast"
+        "dialog"
       ],
       "corto": "Diálogo"
     },
@@ -180,6 +197,17 @@
       "desde": "0.2.0",
       "clases": [
         "popover"
+      ]
+    },
+    {
+      "id": "utilidades",
+      "nombre": "Utilidades",
+      "familia": "utilities",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "clases": [
+        "sr-only",
+        "scroll"
       ]
     }
   ]

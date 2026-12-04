@@ -10,10 +10,13 @@ export const version = read("VERSION").trim();
 export const origen = "https://visualmanual.alexendros.dev";
 
 export function secciones(pagina) {
-  return pagina.secciones === "piezas"
-    ? [{ id: "mapa", nombre: "Mapa de piezas" }, ...catalogo.piezas.map(pieza => ({
+  if (pagina.secciones !== "piezas") return pagina.secciones;
+  return [
+    { id: "mapa", nombre: "Mapa de piezas" },
+    ...catalogo.piezas.map(pieza => ({
       id: pieza.id,
       nombre: pieza.corto ?? pieza.nombre,
-    }))]
-    : pagina.secciones;
+      grupo: catalogo.familias.find(familia => familia.id === pieza.familia)?.nombre ?? "",
+    })),
+  ];
 }

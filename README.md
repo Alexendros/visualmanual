@@ -1,6 +1,6 @@
 # VisualManual
 
-Manual de diseño de la flota de Alexendros. Sitio estático multipágina (Empieza, Fundamentos, Componentes, Uso). Para leer, abre `index.html` desde disco; para verificar producción (CSP, rutas y SRI), usa el servidor local con `make check-browser`. Visita [VisualManual](https://visualmanual.alexendros.dev/).
+Manual de diseño de la flota de Alexendros. Sitio estático multipágina (Empieza, Fundamentos, Componentes, Patrones, Uso). Para leer, abre `index.html` desde disco; para verificar producción (CSP, rutas y SRI), usa el servidor local con `make check-browser`. Visita [VisualManual](https://visualmanual.alexendros.dev/).
 
 ## Consumo
 

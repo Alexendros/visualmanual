@@ -169,7 +169,7 @@ async function checkNested404() {
   await page.goto(site.url + "/");
   await page.locator("#acento").selectOption("violet");
   await page.locator("#lente").selectOption("text");
-  for (const path of ["/fundamentos.html", "/componentes.html", "/uso.html"]) {
+  for (const path of ["/fundamentos.html", "/componentes.html", "/patrones.html", "/uso.html"]) {
     await page.goto(site.url + path);
     assert.deepEqual(await page.locator("#acento, #lente").evaluateAll(controls => controls.map(control => control.value)), ["violet", "text"]);
     assert.equal(await page.locator("html").getAttribute("data-accent"), "violet");
@@ -188,7 +188,8 @@ async function checkNested404() {
     const { width, height } = link.getBoundingClientRect();
     return width >= 24 && height >= 24;
   }));
-  assert.deepEqual(targets, [true, true, true, true]);
+  assert.equal(targets.length, 5);
+  assert(targets.every(Boolean));
   await page.getByRole("button", { name: "Oscuro" }).click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   assert.equal(await page.locator(".site-foot a[download]").getAttribute("href"), "/tokens.json");
@@ -253,15 +254,18 @@ async function checkReleaseContent() {
   await page.goto(site.url + "/fundamentos.html");
   assert.match(await page.locator("section#movimiento p.next a[rel='next']").textContent(), /Siguiente: Componentes/);
   assert.equal(await page.locator("section#movimiento p.next a[rel='next']").getAttribute("href"), "componentes.html");
-  await page.goto(site.url + "/uso.html");
+  await page.goto(site.url + "/patrones.html");
   assert.match(await page.locator("#patrones p.next a[rel='prev']").textContent(), /Anterior: Componentes/);
   assert.equal(await page.locator("#patrones p.next a[rel='prev']").getAttribute("href"), "componentes.html");
+  await page.goto(site.url + "/uso.html");
+  assert.match(await page.locator("#aplicar p.next a[rel='prev']").textContent(), /Anterior: Patrones/);
+  assert.equal(await page.locator("#aplicar p.next a[rel='prev']").getAttribute("href"), "patrones.html");
   assert.match(await page.locator("#aplicar").textContent(), /1\.0\.0 no cumple/);
   await page.goto(site.url + "/componentes.html");
-  assert.match(await page.locator("article#glosario-pieza + p.next a[rel='next']").textContent(), /Siguiente: Uso/);
-  assert.equal(await page.locator("article#glosario-pieza + p.next a[rel='next']").getAttribute("href"), "uso.html");
+  assert.match(await page.locator("article#utilidades + p.next a[rel='next']").textContent(), /Siguiente: Patrones/);
+  assert.equal(await page.locator("article#utilidades + p.next a[rel='next']").getAttribute("href"), "patrones.html");
 
-  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/uso.html"]) {
+  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/patrones.html", "/uso.html"]) {
     await page.goto(site.url + path);
     assert.equal(await page.locator(".docs-header a.ds-badge").textContent(), "v1.0.2", "Insignia de versión en " + path);
     assert.match(await page.locator(".site-foot").textContent(), /v1\.0\.2/, "Pie de versión en " + path);
@@ -360,7 +364,7 @@ async function checkRailStability() {
 
 async function checkPrint() {
   await page.setViewportSize({ width: 1280, height: 900 });
-  for (const route of ["/", "/fundamentos.html", "/componentes.html", "/uso.html"]) {
+  for (const route of ["/", "/fundamentos.html", "/componentes.html", "/patrones.html", "/uso.html"]) {
     await page.goto(site.url + route);
     await page.emulateMedia({ media: "print", colorScheme: "light", reducedMotion: "reduce" });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -372,7 +376,7 @@ async function checkPrint() {
     assert(await page.locator("main").isVisible(), "Impresión sin contenido en " + route);
   }
   await page.emulateMedia({ media: "screen" });
-  console.log("Impresión OK · sin desborde y sin cromo en las cuatro páginas.");
+  console.log("Impresión OK · sin desborde y sin cromo en las cinco páginas.");
 }
 
 async function checkRedirects() {
@@ -422,7 +426,7 @@ try {
     await slider.focus();
     await press("ArrowRight");
     assert.equal(await page.locator('output[for="brillo-rango"]').textContent(), "61%");
-    assert.equal(await page.locator(".ds-spinner").evaluate(el => getComputedStyle(el).animationName), "none");
+    assert.equal(await page.locator(".ds-spinner").first().evaluate(el => getComputedStyle(el).animationName), "none");
 
     await page.locator("#mostrar-aviso").focus();
     await press("Tab");
@@ -628,20 +632,20 @@ try {
   assert.equal(await page.locator(".rail-sub").first().isVisible(), false);
   await page.locator(".rail-menu > summary").click();
   assert.equal(await page.locator(".rail-sub").first().isVisible(), true);
-  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/uso.html"]) {
+  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/patrones.html", "/uso.html"]) {
     await page.goto(site.url + path);
     await axeClean();
   }
 
   await page.setViewportSize({ width: 375, height: 800 });
-  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/uso.html"]) {
+  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/patrones.html", "/uso.html"]) {
     await page.goto(site.url + path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     assert.equal(overflow, false, "Desborde horizontal en " + path);
   }
 
   await page.setViewportSize({ width: 320, height: 800 });
-  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/uso.html"]) {
+  for (const path of ["/", "/fundamentos.html", "/componentes.html", "/patrones.html", "/uso.html"]) {
     await page.goto(site.url + path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     assert.equal(overflow, false, "Reflow 320 px con desborde en " + path);
@@ -791,7 +795,7 @@ try {
 
   await page.locator("#lente").selectOption("motion");
   assert.equal(await page.locator("html").getAttribute("data-lens"), "motion");
-  assert.equal(await page.locator(".ds-spinner").evaluate(el => getComputedStyle(el).animationName), "none");
+  assert.equal(await page.locator(".ds-spinner").first().evaluate(el => getComputedStyle(el).animationName), "none");
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--ds-duration-fast").trim()), "0.01ms");
   await page.locator("#reproducir-movimiento").click();
   const motionSeconds = await page.locator(".motion-fast").evaluate((el) => {
@@ -805,12 +809,12 @@ try {
   await page.locator("#lente").selectOption("normal");
   assert.equal(await page.locator("html").getAttribute("data-lens"), null);
 
-  assert.equal(await page.locator(".ds-spinner").evaluate((el) => getComputedStyle(el).animationName), "ds-spin");
+  assert.equal(await page.locator(".ds-spinner").first().evaluate((el) => getComputedStyle(el).animationName), "ds-spin");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(site.url + "/");
   assert.equal(await page.locator(".hero--lead").evaluate((el) => getComputedStyle(el).animationName), "none");
   await page.goto(site.url + "/fundamentos.html");
-  assert.equal(await page.locator(".ds-spinner").evaluate((el) => getComputedStyle(el).animationName), "none");
+  assert.equal(await page.locator(".ds-spinner").first().evaluate((el) => getComputedStyle(el).animationName), "none");
   await page.goto(site.url + "/fundamentos.html#color");
   const landed = await page.locator("#color").evaluate((el) => el.getBoundingClientRect().top);
   const stickyTop = await cssPx("--docs-sticky-top");
@@ -871,7 +875,6 @@ try {
   }));
   await press("Escape");
   assert(await sheetOpener.evaluate(el => el === document.activeElement));
-  await control("confirmar", "variant").selectOption("toast");
   const toastOpener = page.getByRole("button", { name: "Mostrar aviso", exact: true });
   await toastOpener.focus();
   await press("Enter");
@@ -882,8 +885,8 @@ try {
   assert(await toastOpener.evaluate(el => el === document.activeElement));
 
   const tablists = await page.locator("article.piece > .ds-tabs > [role='tablist']").count();
-  assert.equal(tablists, 12);
-  for (const id of ["boton", "campo", "eleccion", "insignia", "ficha", "confirmar", "vacio", "migas", "paginacion", "glosario-pieza", "progreso", "revelar"]) {
+  assert.equal(tablists, 15);
+  for (const id of ["boton", "campo", "eleccion", "insignia", "aviso-corto", "progreso", "vacio", "ficha", "revelar", "codigo-tecla", "migas", "paginacion", "confirmar", "glosario-pieza", "utilidades"]) {
     await page.locator("#" + id + "-html").click();
     assert.equal(await page.locator("#" + id + "-panel-html").isVisible(), true);
     assert.equal(await page.locator("#" + id + "-panel-vista").isHidden(), true);

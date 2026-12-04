@@ -35,7 +35,7 @@ check: verify-generated contrast
 	node scripts/check-catalog.mjs
 	node scripts/check-behavior.mjs
 	node scripts/check-glosario.mjs
-	./node_modules/.bin/html-validate index.html fundamentos.html componentes.html uso.html starter.html 404.html
+	./node_modules/.bin/html-validate index.html fundamentos.html componentes.html patrones.html uso.html starter.html 404.html
 
 check-browser:
 	node scripts/browser.mjs

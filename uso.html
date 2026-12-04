@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Uso · VisualManual</title>
-  <meta name="description" content="Patrones, formulario, páginas de estado, la pantalla completa y cómo enlazar VisualManual.">
+  <meta name="description" content="Enlazar VisualManual, cambios, compatibilidad, accesibilidad y glosario.">
   <link rel="canonical" href="https://visualmanual.alexendros.dev/uso.html">
   <meta property="og:title" content="Uso · VisualManual">
-  <meta property="og:description" content="Patrones, formulario, páginas de estado, la pantalla completa y cómo enlazar VisualManual.">
+  <meta property="og:description" content="Enlazar VisualManual, cambios, compatibilidad, accesibilidad y glosario.">
   <meta property="og:image" content="https://visualmanual.alexendros.dev/og.png">
   <meta property="og:url" content="https://visualmanual.alexendros.dev/uso.html">
   <meta name="color-scheme" content="light dark">
@@ -141,24 +141,35 @@
         <a class="rail-sub" href="fundamentos.html#movimiento">Movimiento</a>
         <a href="componentes.html">Componentes</a>
         <a class="rail-sub" href="componentes.html#mapa">Mapa de piezas</a>
+        <span class="rail-group">Acciones</span>
         <a class="rail-sub" href="componentes.html#boton">Botón</a>
+        <span class="rail-group">Entradas</span>
         <a class="rail-sub" href="componentes.html#campo">Campo</a>
         <a class="rail-sub" href="componentes.html#eleccion">Elección</a>
+        <span class="rail-group">Estado y retroalimentación</span>
         <a class="rail-sub" href="componentes.html#insignia">Insignia y aviso</a>
-        <a class="rail-sub" href="componentes.html#progreso">Progreso</a>
+        <a class="rail-sub" href="componentes.html#aviso-corto">Aviso breve</a>
+        <a class="rail-sub" href="componentes.html#progreso">Progreso y espera</a>
         <a class="rail-sub" href="componentes.html#vacio">Vacío</a>
+        <span class="rail-group">Datos y contenido</span>
         <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
         <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
+        <a class="rail-sub" href="componentes.html#codigo-tecla">Código y tecla</a>
+        <span class="rail-group">Navegación</span>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
+        <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
         <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
+        <span class="rail-group">Utilidades</span>
+        <a class="rail-sub" href="componentes.html#utilidades">Utilidades</a>
+        <a href="patrones.html">Patrones</a>
+        <a class="rail-sub" href="patrones.html#patrones">Patrones</a>
+        <a class="rail-sub" href="patrones.html#formulario">Formulario</a>
+        <a class="rail-sub" href="patrones.html#paginas">Páginas</a>
+        <a class="rail-sub" href="patrones.html#conjunto">En conjunto</a>
+        <a class="rail-sub" href="patrones.html#escribir">Escribir</a>
         <a href="uso.html" aria-current="page">Uso</a>
-        <a class="rail-sub" href="#patrones">Patrones</a>
-        <a class="rail-sub" href="#formulario">Formulario</a>
-        <a class="rail-sub" href="#paginas">Páginas</a>
-        <a class="rail-sub" href="#conjunto">En conjunto</a>
-        <a class="rail-sub" href="#escribir">Escribir</a>
         <a class="rail-sub" href="#aplicar">Aplicar</a>
         <a class="rail-sub" href="#cambios">Cambios</a>
         <a class="rail-sub" href="#compatibilidad">Compatibilidad</a>
@@ -171,154 +182,8 @@
     <main class="column" id="contenido">
         <header class="page-lead">
           <h1>Uso</h1>
-          <p class="lede">Cómo se juntan las piezas, cómo se escribe y cómo se enlazan las dos hojas.</p>
+          <p class="lede">Cómo se enlazan las hojas, qué cambia entre versiones y qué significa cada término.</p>
         </header>
-        <section id="patrones" class="chapter">
-          <h2 class="chapter-title">Patrones<a class="anchor" href="#patrones" aria-label="Enlace a esta sección">#</a></h2>
-          <p>Cada patrón junta piezas de <a href="componentes.html">Componentes</a> y las dibuja aquí.</p>
-          <h3>Formulario corto</h3>
-          <p>Un campo, un principal y cancelar en contorno. Vive en <a href="componentes.html#campo">Campo</a>.</p>
-          <form class="stack" novalidate>
-            <label class="ds-field">
-              <span>Origen</span>
-              <input class="ds-input" type="text" name="origen-corto" autocomplete="off">
-            </label>
-            <div class="cluster">
-              <button type="submit" class="ds-button">Guardar</button>
-              <button type="button" class="ds-button ds-button--outline">Cancelar</button>
-            </div>
-          </form>
-          <h3>Confirmar un borrado</h3>
-          <p>El diálogo nombra el registro. Vive en <a href="componentes.html#confirmar">Diálogo</a>.</p>
-          <div class="cluster">
-            <button type="button" class="ds-button ds-button--destructive" data-open-dialog="patron-borrar">Eliminar registro</button>
-          </div>
-          <dialog class="ds-dialog" id="patron-borrar" aria-labelledby="patron-borrar-titulo">
-            <h2 id="patron-borrar-titulo">Eliminar registro</h2>
-            <p>Se quita el ejemplo «ingesta-2026-11-26».</p>
-            <div class="cluster">
-              <button type="button" class="ds-button ds-button--destructive" data-close-dialog>Eliminar</button>
-              <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cancelar</button>
-            </div>
-          </dialog>
-          <h3>Lista</h3>
-          <p>Sin filas, el <a href="componentes.html#vacio">vacío</a>. Con filas, cada estado lleva su palabra. La tabla está en <a href="componentes.html#ficha">Ficha</a>.</p>
-          <div class="ds-empty">
-            <svg class="ds-icon empty-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-empty"></use></svg>
-            <h3>No hay registros en este origen</h3>
-            <p>Cuando llegue el primero, aparecerá en la lista.</p>
-            <button type="button" class="ds-button">Crear registro</button>
-          </div>
-          <section class="ds-scroll" tabindex="0" aria-label="Lista de ejemplo, se desplaza de lado">
-            <table class="ds-table">
-              <caption>Lista con estado en cada fila.</caption>
-              <thead>
-                <tr><th scope="col">Origen</th><th scope="col">Estado</th><th scope="col">Mensaje</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>teclado</td><td><span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</span></td><td>Canal abierto</td></tr>
-                <tr><td>ingesta</td><td><span class="ds-status"><span class="ds-dot ds-dot--warning" aria-hidden="true"></span> aviso</span></td><td>Fuente tardía</td></tr>
-                <tr><td>reglas</td><td><span class="ds-status"><span class="ds-dot ds-dot--danger" aria-hidden="true"></span> peligro</span></td><td>Firma no coincide</td></tr>
-              </tbody>
-            </table>
-          </section>
-          <h3>Resultado</h3>
-          <p>El aviso se queda en el sitio. El aviso breve confirma un gesto que ya terminó. Vive en <a href="componentes.html#insignia">Insignia y aviso</a> y en <a href="componentes.html#confirmar">Diálogo</a>.</p>
-          <div class="ds-alert ds-alert--success" role="status">
-            <strong>Guardado.</strong>
-            <p>El registro ya está en la lista.</p>
-          </div>
-          <div class="cluster">
-            <button type="button" class="ds-button ds-button--secondary" data-open-toast="patron-aviso">Mostrar aviso breve</button>
-          </div>
-          <div id="patron-aviso-zona" role="status"></div>
-          <div id="patron-aviso" data-status-region="patron-aviso-zona" class="ds-toast" hidden>
-            <span>Registro guardado. Es un ejemplo de esta página.</span>
-            <button type="button" data-close-toast>Cerrar</button>
-          </div>
-          <p class="next"><a href="componentes.html" rel="prev" aria-label="Anterior: Componentes">Anterior: Componentes</a> <span aria-hidden="true">·</span> <a href="#formulario" rel="next" aria-label="Siguiente: Formulario">Siguiente: Formulario</a></p>
-        </section>
-        <section id="formulario">
-          <h2>Formulario<a class="anchor" href="#formulario" aria-label="Enlace a esta sección">#</a></h2>
-          <p>Varios campos. Al enviar, el foco va al primer inválido. El error dice qué falla y qué hacer.</p>
-          <form class="stack" data-check novalidate>
-            <div class="ds-field">
-              <label for="form-origen">Origen. Obligatorio.</label>
-              <input id="form-origen" class="ds-input" type="text" required autocomplete="off">
-              <p class="ds-error" hidden>Escribe el origen y vuelve a guardar.</p>
-            </div>
-            <div class="ds-field">
-              <label for="form-nota">Nota. Obligatoria.</label>
-              <textarea id="form-nota" class="ds-textarea" required></textarea>
-              <p class="ds-error" hidden>Escribe una nota y vuelve a guardar.</p>
-            </div>
-            <div class="cluster">
-              <button type="submit" class="ds-button">Guardar</button>
-              <button type="button" class="ds-button ds-button--outline">Cancelar</button>
-            </div>
-          </form>
-          <p class="next"><a href="#patrones" rel="prev" aria-label="Anterior: Patrones">Anterior: Patrones</a> <span aria-hidden="true">·</span> <a href="#paginas" rel="next" aria-label="Siguiente: Páginas">Siguiente: Páginas</a></p>
-        </section>
-        <section id="paginas">
-          <h2>Páginas<a class="anchor" href="#paginas" aria-label="Enlace a esta sección">#</a></h2>
-          <p>Tres huecos. Cada uno usa el vacío y, si hace falta, el aviso de peligro.</p>
-          <h3>No encontrada</h3>
-          <div class="ds-empty"><h3>Esta página no está</h3><p>La dirección no coincide con ninguna vista.</p><a class="ds-button" href="index.html">Volver a Empieza</a></div>
-          <h3>Sin permiso</h3>
-          <div class="ds-alert ds-alert--danger" role="alert"><strong>Sin permiso.</strong><p>Esta vista no está disponible para esta sesión.</p></div>
-          <div class="ds-empty"><h3>No puedes ver este registro</h3><p>Pide acceso o vuelve a la lista.</p><a class="ds-button ds-button--outline" href="componentes.html#ficha">Volver a la lista</a></div>
-          <h3>Error de carga</h3>
-          <div class="ds-alert ds-alert--danger" role="alert"><strong>No se pudo cargar.</strong><p>El listado no llegó. Vuelve a intentarlo.</p></div>
-          <div class="ds-empty"><svg class="ds-icon empty-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-error"></use></svg><h3>El listado no llegó</h3><p>La página sigue aquí. El siguiente paso es reintentar.</p><button type="button" class="ds-button">Reintentar</button></div>
-          <p class="next"><a href="#formulario" rel="prev" aria-label="Anterior: Formulario">Anterior: Formulario</a> <span aria-hidden="true">·</span> <a href="#conjunto" rel="next" aria-label="Siguiente: En conjunto">Siguiente: En conjunto</a></p>
-        </section>
-        <section id="conjunto">
-          <h2>En conjunto<a class="anchor" href="#conjunto" aria-label="Enlace a esta sección">#</a></h2>
-          <p>Una pantalla de ingesta, solo con piezas del catálogo. El tema de la cabecera también cambia esta vista.</p>
-          <div class="conjunto" data-lens-target>
-            <header class="cluster">
-              <strong>Ingesta</strong>
-              <span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> Canal abierto</span>
-              <span class="ds-badge ds-badge--info">ejemplo</span>
-            </header>
-            <label class="ds-field"><span>Filtrar origen</span><input class="ds-input" type="search" autocomplete="off"></label>
-            <div class="ds-alert ds-alert--warning"><strong>Fuente tardía.</strong><p>Una fila llegó fuera de la ventana prevista.</p></div>
-            <div class="ds-scroll" tabindex="0" aria-label="Ingesta de ejemplo, se desplaza de lado">
-              <table class="ds-table">
-                <caption>Ejemplo de ingesta, con filas inventadas.</caption>
-                <thead><tr><th scope="col">Hora</th><th scope="col">Origen</th><th scope="col">Nivel</th><th scope="col">Mensaje</th></tr></thead>
-                <tbody>
-                  <tr><td class="mono">09:14:02</td><td>teclado</td><td><span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</span></td><td>Canal abierto</td></tr>
-                  <tr><td class="mono">09:14:11</td><td>ingesta</td><td><span class="ds-status"><span class="ds-dot ds-dot--warning" aria-hidden="true"></span> aviso</span></td><td>Fuente tardía</td></tr>
-                  <tr><td class="mono">09:14:20</td><td>reglas</td><td><span class="ds-status"><span class="ds-dot ds-dot--danger" aria-hidden="true"></span> peligro</span></td><td>Firma no coincide</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <button type="button" class="ds-button ds-button--destructive" id="abrir-conjunto" data-open-dialog="dialogo-conjunto">Eliminar registro</button>
-          </div>
-          <dialog class="ds-dialog" id="dialogo-conjunto" aria-labelledby="conjunto-titulo">
-            <h2 id="conjunto-titulo">Eliminar registro</h2>
-            <p>Se quita el ejemplo «ingesta-2026-11-26».</p>
-            <div class="cluster">
-              <button type="button" class="ds-button ds-button--destructive" data-close-dialog>Eliminar</button>
-              <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cancelar</button>
-            </div>
-          </dialog>
-          <p class="next"><a href="#paginas" rel="prev" aria-label="Anterior: Páginas">Anterior: Páginas</a> <span aria-hidden="true">·</span> <a href="#escribir" rel="next" aria-label="Siguiente: Escribir">Siguiente: Escribir</a></p>
-        </section>
-        <section id="escribir">
-          <h2>Escribir<a class="anchor" href="#escribir" aria-label="Enlace a esta sección">#</a></h2>
-          <p>El texto es parte de la pieza. Se escribe en español, en frase corta, con la mayúscula de una frase.</p>
-          <ul>
-            <li><strong>Botón.</strong> Un verbo: Guardar, Cancelar, Eliminar. El de icono lleva nombre accesible.</li>
-            <li><strong>Campo.</strong> La etiqueta nombra el dato. El error dice qué falla y qué hacer.</li>
-            <li><strong>Elección.</strong> La etiqueta es la opción. Los radios de un grupo comparten nombre.</li>
-            <li><strong>Estado.</strong> Una palabra: éxito, aviso, peligro, info.</li>
-            <li><strong>Vacío.</strong> Dice qué falta y ofrece el siguiente paso.</li>
-            <li><strong>Borrar.</strong> El diálogo nombra el objeto. El botón dice Eliminar.</li>
-          </ul>
-          <p class="next"><a href="#conjunto" rel="prev" aria-label="Anterior: En conjunto">Anterior: En conjunto</a> <span aria-hidden="true">·</span> <a href="#aplicar" rel="next" aria-label="Siguiente: Aplicar">Siguiente: Aplicar</a></p>
-        </section>
         <section id="aplicar">
           <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
           <p>Estos dos archivos son el sistema. Enlázalos en este orden.</p>
@@ -373,7 +238,7 @@
           <p>La versión actual es v1.0.2. La URL de una versión no cambia. Un renombre de token o de clase sube de versión.</p>
           <p class="note">La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1. Usa 1.0.1 o superior.</p>
           <p>Una pieza nueva entra cuando una pantalla de la flota la necesita, o cuando esta guía la usa. Si se retira, la página nombra la sustituta antes de quitar la clase. El registro está en <a href="#cambios">Cambios</a>.</p>
-          <p class="next"><a href="#escribir" rel="prev" aria-label="Anterior: Escribir">Anterior: Escribir</a> <span aria-hidden="true">·</span> <a href="#cambios" rel="next" aria-label="Siguiente: Cambios">Siguiente: Cambios</a></p>
+          <p class="next"><a href="patrones.html" rel="prev" aria-label="Anterior: Patrones">Anterior: Patrones</a> <span aria-hidden="true">·</span> <a href="#cambios" rel="next" aria-label="Siguiente: Cambios">Siguiente: Cambios</a></p>
         </section>
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
@@ -507,6 +372,7 @@
           <li><a href="index.html#principios">Principios</a></li>
           <li><a href="fundamentos.html">Fundamentos</a></li>
           <li><a href="componentes.html">Componentes</a></li>
+          <li><a href="patrones.html">Patrones</a></li>
           <li><a href="uso.html">Uso</a></li>
         </ul>
       </nav>

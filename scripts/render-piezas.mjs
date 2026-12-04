@@ -100,6 +100,15 @@ function reemplazar(texto, inicio, fin, cuerpo) {
 
 let siguiente = reemplazar(componentes, "<!-- piezas:start -->", "<!-- piezas:end -->", mapa);
 
+// 3b. Índice de búsqueda de piezas para las páginas sin fichas.
+const indicePiezas = piezas.map(pieza =>
+  `    [${JSON.stringify(pieza.id)}, ${JSON.stringify(pieza.nombre)}],`).join("\n");
+const catalogoJs = read("catalog.js");
+const patronIndice = /\/\* pieces-index:start \*\/[\s\S]*?\/\* pieces-index:end \*\//;
+assert(patronIndice.test(catalogoJs), "Falta la marca pieces-index en catalog.js");
+const nuevoCatalogoJs = catalogoJs.replace(patronIndice, () =>
+  "/* pieces-index:start */\n  const pieceCatalog = [\n" + indicePiezas + "\n  ];\n  /* pieces-index:end */");
+
 // 4. Estado, familia y versión, y tokens de cada ficha.
 for (const pieza of piezas) {
   const familia = familias.find(f => f.id === pieza.familia).nombre;
@@ -122,6 +131,7 @@ const nuevaPortada = indice.replace(/<p id="cifras"[^>]*>[^<]*<\/p>/,
 if (process.argv.includes("--write")) {
   writeFileSync(new URL("componentes.html", root), siguiente);
   writeFileSync(new URL("index.html", root), nuevaPortada);
-} else if (siguiente !== componentes || nuevaPortada !== indice) {
-  throw Error("Mapa de piezas o fichas desactualizados. Ejecuta node scripts/render-piezas.mjs --write");
+  writeFileSync(new URL("catalog.js", root), nuevoCatalogoJs);
+} else if (siguiente !== componentes || nuevaPortada !== indice || nuevoCatalogoJs !== catalogoJs) {
+  throw Error("Mapa de piezas, fichas o índice de búsqueda desactualizados. Ejecuta node scripts/render-piezas.mjs --write");
 }

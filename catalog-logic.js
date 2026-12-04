@@ -78,12 +78,10 @@ const VisualManualCatalog = (() => {
     },
     confirmar(variant) {
       if (variant === "sheet") return `<button type="button" class="ds-button ds-button--outline" data-open-dialog="cajon">Abrir cajón</button>`;
-      if (variant === "toast") return `<button type="button" class="ds-button ds-button--secondary" data-open-toast="aviso">Mostrar aviso</button>`;
       return `<button type="button" class="ds-button ds-button--outline" data-open-dialog="dialogo">Abrir diálogo</button>`;
     },
     vacio(variant) {
       if (variant === "skeleton") return `<span class="ds-skeleton" aria-hidden="true"></span>`;
-      if (variant === "kbd") return `<kbd class="ds-kbd">Ctrl</kbd> <kbd class="ds-kbd">K</kbd>`;
       return `<div class="ds-empty"><h3>No hay registros en este origen</h3><p>Cuando llegue el primero, aparecerá en la lista.</p></div>`;
     },
     migas(_variant, _size, state) {
