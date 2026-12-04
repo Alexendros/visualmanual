@@ -9,7 +9,7 @@
     { "id": "actions", "nombre": "Acciones", "papel": "Disparan comandos o navegación de acción (button)." },
     { "id": "inputs", "nombre": "Entradas", "papel": "Recogen datos o selecciones (field, input, textarea, select, checkbox, radio, switch, slider)." },
     { "id": "feedback", "nombre": "Estado y retroalimentación", "papel": "Comunican estado, progreso o carga (badge, alert, status, dot, progress, spinner, skeleton, empty, toast)." },
-    { "id": "data-display", "nombre": "Datos y contenido", "papel": "Estructuran y muestran información (card, table, details, code, kbd, icon)." },
+    { "id": "data-display", "nombre": "Datos y contenido", "papel": "Estructuran y muestran información (card, table, tabs, details, code, kbd, icon)." },
     { "id": "navigation", "nombre": "Navegación", "papel": "Orientan o cambian de vista/sección (breadcrumbs, pagination)." },
     { "id": "overlays", "nombre": "Superposiciones", "papel": "Capas sobre el lienzo que gestionan el foco (dialog, popover)." },
     { "id": "utilities", "nombre": "Utilidades", "papel": "Primitivos transversales de accesibilidad y layout (sr-only, scroll)." }
