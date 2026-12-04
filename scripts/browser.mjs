@@ -310,25 +310,27 @@ async function checkRailStability() {
   await page.waitForTimeout(300);
   const rail = await page.evaluate(() => {
     const el = document.querySelector(".rail");
-    const shell = document.querySelector(".shell");
     const footer = document.querySelector(".site-foot");
-    const footerStyle = getComputedStyle(footer);
     const box = el.getBoundingClientRect();
+    const footerBox = footer.getBoundingClientRect();
+    const strip = getComputedStyle(document.body, "::after");
     return {
-      top: box.top,
-      bottom: box.bottom,
-      headerBottom: document.querySelector(".docs-header").getBoundingClientRect().bottom,
-      shellBottom: shell.getBoundingClientRect().bottom,
-      beforeBorder: getComputedStyle(shell, "::before").borderRightWidth,
-      footerOuterTop: footer.getBoundingClientRect().top - (parseFloat(footerStyle.marginTop) || 0),
+      right: box.right,
+      footerLeft: footerBox.left,
+      footerBottom: footerBox.bottom,
+      bodyBottom: document.body.getBoundingClientRect().bottom,
+      stripBorder: strip.borderRightWidth,
+      stripBottom: strip.bottom,
+      stripTop: strip.top,
       scrollTop: el.scrollTop,
       scrollHeight: el.scrollHeight,
       clientHeight: el.clientHeight,
     };
   });
-  assert(rail.bottom <= rail.footerOuterTop + 1, "El riel invade el pie al final: " + JSON.stringify(rail));
-  assert(Math.abs(rail.shellBottom - rail.footerOuterTop) <= 1, "La columna no llega al pie: " + JSON.stringify(rail));
-  assert.equal(rail.beforeBorder, "1px", "La columna no dibuja el borde derecho: " + JSON.stringify(rail));
+  assert(rail.right <= rail.footerLeft + 1, "El riel se solapa con el pie: " + JSON.stringify(rail));
+  assert.equal(rail.stripBorder, "1px", "La columna no dibuja el borde derecho: " + JSON.stringify(rail));
+  assert.equal(rail.stripBottom, "0px", "La columna no llega al final del sitio: " + JSON.stringify(rail));
+  assert(Math.abs(rail.footerBottom - rail.bodyBottom) <= 1, "El pie no cierra la página: " + JSON.stringify(rail));
   assert(rail.scrollHeight > rail.clientHeight, "El riel no tiene desplazamiento interno");
   assert(rail.scrollTop > 0, "El riel no acompañó a la sección activa");
 
@@ -353,7 +355,7 @@ async function checkRailStability() {
   assert(mobile.summaryTop >= mobile.railTop && mobile.summaryBottom <= mobile.railBottom, "El resumen del menú móvil queda fuera del riel");
   assert(mobile.railBottom <= mobile.footerOuterTop + 1, "El riel móvil invade el pie al final");
   await page.setViewportSize({ width: 1280, height: 800 });
-  console.log("Riel estable OK · columna hasta el pie, con borde y sin invasión.");
+  console.log("Riel estable OK · columna hasta el final del sitio, con borde y sin invadir el pie.");
 }
 
 async function checkPrint() {

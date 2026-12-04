@@ -24,6 +24,7 @@ html {
 
 body {
   margin: 0;
+  position: relative;
   min-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1227,32 +1228,37 @@ a {
 }
 
 @media (min-width: 960px) {
-  .shell {
-    display: grid;
+  body:has(.rail) {
     grid-template-columns: var(--docs-rail-width) minmax(0, 1fr);
-    align-items: stretch;
-    min-height: 0;
+    grid-template-areas:
+      "header header"
+      "rail main"
+      "rail footer";
   }
 
-  .shell::before {
+  body:has(.rail)::after {
     content: "";
-    grid-column: 1;
-    grid-row: 1;
+    position: absolute;
+    top: var(--docs-header-height);
+    bottom: 0;
+    left: 0;
+    width: var(--docs-rail-width);
     background: color-mix(in oklab, var(--ds-muted) 35%, var(--ds-background));
     border-right: 1px solid var(--ds-border);
+    pointer-events: none;
+    z-index: 0;
   }
 
-  .shell > .rail {
-    grid-column: 1;
-    grid-row: 1;
+  body:has(.rail) > .docs-header {
+    grid-area: header;
   }
 
-  .shell > .column {
-    grid-column: 2;
-    grid-row: 1;
+  body:has(.rail) > .shell {
+    display: contents;
   }
 
-  .rail {
+  body:has(.rail) .rail {
+    grid-area: rail;
     position: sticky;
     top: var(--docs-header-height);
     align-self: stretch;
@@ -1266,8 +1272,13 @@ a {
     background: color-mix(in oklab, var(--ds-muted) 35%, var(--ds-background));
   }
 
-  .column {
+  body:has(.rail) .column {
+    grid-area: main;
     margin-inline: 0;
+  }
+
+  body:has(.rail) > .site-foot {
+    grid-area: footer;
   }
 }
 
@@ -1884,12 +1895,12 @@ h3:focus-within .anchor,
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
-@media (min-width: 901px) {
+@media (min-width: 1200px) {
   .footer-grid {
     grid-template-columns: 1.4fr 1fr 1fr 1fr;
   }
 }
-@media (min-width: 641px) and (max-width: 900px) {
+@media (min-width: 641px) and (max-width: 1199px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -2200,6 +2211,15 @@ h3[id],
 
   .shell {
     display: block !important;
+  }
+
+  body,
+  body:has(.rail) {
+    display: block !important;
+  }
+
+  body:has(.rail)::after {
+    display: none !important;
   }
 
   .piece {
