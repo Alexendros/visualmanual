@@ -254,61 +254,101 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
           <p>Ambos temas son de referencia con igual exigencia de contraste (texto 4.5:1, bordes 3:1, tarjeta contra lienzo ≥3:1). El valor por defecto sigue al sistema hasta que elijas uno en el conmutador Claro/Oscuro/Sistema de la cabecera.</p>
           <h3 id="un-principal">Un principal</h3>
           <p>En una pantalla hay un botón principal; el resto baja de rango. <strong>Token:</strong> <code>--ds-primary</code> / <code>--ds-secondary</code>. <strong>Roto por:</strong> destacar más de una acción a la vez.</p>
-          <div class="pair">
-            <figure>
-              <p class="pair-label">Así</p>
-              <div><button type="button" class="ds-button">Guardar</button></div>
-              <figcaption>Un principal. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.141 0 0)</code> · oscuro <code>oklch(0.985 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
-            </figure>
-            <figure>
-              <p class="pair-label">Así no</p>
-              <div class="cluster"><button type="button" class="ds-button">Guardar</button><button type="button" class="ds-button">Publicar</button></div>
-              <figcaption>Dos principales. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.141 0 0)</code> · oscuro <code>oklch(0.985 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
+          <div class="comparacion pair">
+            <article class="ejemplo ejemplo--si">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Así</p>
+                  <span class="ds-badge ds-badge--success">Correcto</span>
+                </header>
+                <div class="ejemplo-muestra"><button type="button" class="ds-button">Guardar</button></div>
+                <figcaption>Un principal. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.141 0 0)</code> · oscuro <code>oklch(0.985 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              </figure>
+            </article>
+            <article class="ejemplo ejemplo--no">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Así no</p>
+                  <span class="ds-badge ds-badge--danger">Incorrecto</span>
+                </header>
+                <div class="ejemplo-muestra cluster"><button type="button" class="ds-button">Guardar</button><button type="button" class="ds-button">Publicar</button></div>
+                <figcaption>Dos principales. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.141 0 0)</code> · oscuro <code>oklch(0.985 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
 &lt;button type="button" class="ds-button"&gt;Publicar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
-            </figure>
+              </figure>
+            </article>
           </div>
           <h3 id="la-palabra-va-con-el-color">La palabra va con el color</h3>
           <p>El color nombra el estado; la palabra va siempre con él. <strong>Token:</strong> <code>--ds-success</code>, <code>--ds-danger</code>, <code>--ds-warning</code>, <code>--ds-info</code>. <strong>Roto por:</strong> usar un punto de color sin texto.</p>
-          <div class="pair">
-            <figure>
-              <p class="pair-label">Así</p>
-              <div><span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</span></div>
-              <figcaption>Punto con palabra "éxito". <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-success</code>: claro <code>oklch(0.45 0.1 164)</code> · oscuro <code>oklch(0.787 0.104 158)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-status"&gt;&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt; éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
-            </figure>
-            <figure>
-              <p class="pair-label">Así no</p>
-              <div><span class="ds-dot" aria-hidden="true"></span><span class="ds-sr-only">éxito</span></div>
-              <figcaption>Solo color para quien ve. La palabra está oculta visualmente en <code>sr-only</code>, así que no sirve como etiqueta visible. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-success</code>: claro <code>oklch(0.45 0.1 164)</code> · oscuro <code>oklch(0.787 0.104 158)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ds-sr-only"&gt;éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
-            </figure>
+          <div class="comparacion pair">
+            <article class="ejemplo ejemplo--si">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Así</p>
+                  <span class="ds-badge ds-badge--success">Correcto</span>
+                </header>
+                <div class="ejemplo-muestra"><span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</span></div>
+                <figcaption>Punto con palabra "éxito". <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-success</code>: claro <code>oklch(0.45 0.1 164)</code> · oscuro <code>oklch(0.787 0.104 158)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-status"&gt;&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt; éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              </figure>
+            </article>
+            <article class="ejemplo ejemplo--no">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Así no</p>
+                  <span class="ds-badge ds-badge--danger">Incorrecto</span>
+                </header>
+                <div class="ejemplo-muestra"><span class="ds-dot" aria-hidden="true"></span><span class="ds-sr-only">éxito</span></div>
+                <figcaption>Solo color para quien ve. La palabra está oculta visualmente en <code>sr-only</code>, así que no sirve como etiqueta visible. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-success</code>: claro <code>oklch(0.45 0.1 164)</code> · oscuro <code>oklch(0.787 0.104 158)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="ds-sr-only"&gt;éxito&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              </figure>
+            </article>
           </div>
           <h3 id="el-control-nativo-manda">El control nativo manda</h3>
           <p>Lo que se dibuja encima conserva el rol del control nativo.</p>
-          <div class="pair">
-            <figure>
-              <p class="pair-label">Así</p>
-              <div><button type="button" class="ds-button ds-button--outline">Cancelar</button></div>
-              <figcaption>Cancelar es un botón real: foco, Enter y Espacio. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height</code>: <code>2.25rem</code> (36 px).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button ds-button--outline"&gt;Cancelar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
-            </figure>
-            <figure>
-              <p class="pair-label">Así no</p>
-              <div><span class="ds-badge">Cancelar</span></div>
-              <figcaption>Una insignia no se pulsa. Usa <code>&lt;button&gt;</code> para acciones. <details><summary>Ver código y token</summary><p class="token-value">Sin token de control: una insignia no es interactiva.</p><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-badge"&gt;Cancelar&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
-            </figure>
+          <div class="comparacion pair">
+            <article class="ejemplo ejemplo--si">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Así</p>
+                  <span class="ds-badge ds-badge--success">Correcto</span>
+                </header>
+                <div class="ejemplo-muestra"><button type="button" class="ds-button ds-button--outline">Cancelar</button></div>
+                <figcaption>Cancelar es un botón real: foco, Enter y Espacio. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height</code>: <code>2.25rem</code> (36 px).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button ds-button--outline"&gt;Cancelar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              </figure>
+            </article>
+            <article class="ejemplo ejemplo--no">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Así no</p>
+                  <span class="ds-badge ds-badge--danger">Incorrecto</span>
+                </header>
+                <div class="ejemplo-muestra"><span class="ds-badge">Cancelar</span></div>
+                <figcaption>Una insignia no se pulsa. Usa <code>&lt;button&gt;</code> para acciones. <details><summary>Ver código y token</summary><p class="token-value">Sin token de control: una insignia no es interactiva.</p><pre class="ds-code" tabindex="0"><code>&lt;span class="ds-badge"&gt;Cancelar&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              </figure>
+            </article>
           </div>
           <h3 id="una-densidad">Una densidad</h3>
           <p>Una sola densidad, un solo canto y una sola sombra. <strong>Tokens:</strong> <code>--ds-control-height</code> (36 px), <code>--ds-control-height-sm</code> (32 px, solo tabla compacta y controles secundarios) y <code>--ds-control-height-lg</code> (44 px, solo acciones de énfasis); <code>--ds-radius</code> (8 px) y <code>--ds-shadow</code> (una sola sombra por tema). <strong>Roto por:</strong> mezclar tamaños sin motivo o inventar una segunda sombra.</p>
-          <div class="pair">
-            <figure>
-              <p class="pair-label">Así</p>
-              <div><button type="button" class="ds-button">Guardar</button></div>
-              <figcaption>Tamaño normal (36 px). <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height</code>: <code>2.25rem</code> (36 px) · <code>--ds-radius</code>: <code>0.5rem</code> (8 px) · <code>--ds-shadow</code>: <code>0 1px 2px</code> (alfa por tema).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
-            </figure>
-            <figure>
-              <p class="pair-label">Así no</p>
-              <div class="cluster"><button type="button" class="ds-button ds-button--sm">Guardar</button><button type="button" class="ds-button ds-button--lg">Guardar</button></div>
-              <figcaption>Mezclar tamaños sin motivo. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height-sm</code>: <code>2rem</code> (32 px) · <code>--ds-control-height-lg</code>: <code>2.75rem</code> (44 px).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button ds-button--sm"&gt;Guardar&lt;/button&gt;
+          <div class="comparacion pair">
+            <article class="ejemplo ejemplo--si">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Así</p>
+                  <span class="ds-badge ds-badge--success">Correcto</span>
+                </header>
+                <div class="ejemplo-muestra"><button type="button" class="ds-button">Guardar</button></div>
+                <figcaption>Tamaño normal (36 px). <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height</code>: <code>2.25rem</code> (36 px) · <code>--ds-radius</code>: <code>0.5rem</code> (8 px) · <code>--ds-shadow</code>: <code>0 1px 2px</code> (alfa por tema).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              </figure>
+            </article>
+            <article class="ejemplo ejemplo--no">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Así no</p>
+                  <span class="ds-badge ds-badge--danger">Incorrecto</span>
+                </header>
+                <div class="ejemplo-muestra cluster"><button type="button" class="ds-button ds-button--sm">Guardar</button><button type="button" class="ds-button ds-button--lg">Guardar</button></div>
+                <figcaption>Mezclar tamaños sin motivo. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height-sm</code>: <code>2rem</code> (32 px) · <code>--ds-control-height-lg</code>: <code>2.75rem</code> (44 px).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button ds-button--sm"&gt;Guardar&lt;/button&gt;
 &lt;button type="button" class="ds-button ds-button--lg"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
-            </figure>
+              </figure>
+            </article>
           </div>
           <p class="note">Excepción única: la tabla compacta usa <code>--ds-control-height-sm</code> (32 px) en sus filas para ganar densidad. No es una segunda escala: es el mismo sistema en su escalón pequeño y no autoriza mezclar 32, 36 y 44 px en la misma pantalla.</p>
           <details class="ds-details snippet">
@@ -332,14 +372,40 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
   </div>
   <!-- pie:start -->
   <footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="uso.html#v1-0-2">v1.0.2</a> · 2026-12-04 · Manual de diseño de la flota de Alexendros.</p>
-    <ul>
-      <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
-      <li><a href="uso.html#cambios">Cambios</a></li>
-      <li><a href="tokens.json" download>tokens.json</a></li>
-      <li><a href="https://github.com/Alexendros/visualmanual/security/policy">Seguridad</a></li>
-      <li><a href="https://github.com/Alexendros/visualmanual/blob/main/LICENSE">Licencia MIT</a> · <a href="fonts/OFL.txt">Geist, SIL OFL</a></li>
-    </ul>
+    <div class="footer-grid">
+      <section class="footer-brand" aria-label="Marca">
+        <h2>Marca</h2>
+        <p><strong>VisualManual</strong> <a href="uso.html#v1-0-2">v1.0.2</a> · 2026-12-04</p>
+        <p>Manual de diseño de la flota de Alexendros.</p>
+      </section>
+      <nav class="footer-nav" aria-label="Manual">
+        <h2>Manual</h2>
+        <ul>
+          <li><a href="index.html">Empieza</a></li>
+          <li><a href="index.html#principios">Principios</a></li>
+          <li><a href="fundamentos.html">Fundamentos</a></li>
+          <li><a href="componentes.html">Componentes</a></li>
+          <li><a href="uso.html">Uso</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="Recursos">
+        <h2>Recursos</h2>
+        <ul>
+          <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
+          <li><a href="uso.html#cambios">Cambios</a></li>
+          <li><a href="tokens.json" download>tokens.json</a></li>
+          <li><a href="lista-comprobacion.md">Lista de comprobación</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="https://github.com/Alexendros/visualmanual/security/policy">Seguridad</a></li>
+          <li><a href="https://github.com/Alexendros/visualmanual/blob/main/LICENSE">Licencia MIT</a></li>
+          <li><a href="fonts/OFL.txt">Geist, SIL OFL</a></li>
+        </ul>
+      </nav>
+    </div>
   </footer>
   <!-- pie:end -->
   <dialog class="ds-dialog" id="busqueda" aria-labelledby="busqueda-titulo">

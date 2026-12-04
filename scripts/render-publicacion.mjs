@@ -56,14 +56,40 @@ const rgb = tema => color.hex(themes[tema]["--ds-background"]);
 const themeColor = `<meta name="theme-color" content="${rgb("light")}" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="${rgb("dark")}" media="(prefers-color-scheme: dark)">`;
 const pie = (prefijo = "") => `<footer class="site-foot">
-    <p><strong>VisualManual</strong> <a href="${prefijo}uso.html#${entradas.find(e => e.version === version).id}">v${version}</a> · ${fechaVigente} · Manual de diseño de la flota de Alexendros.</p>
-    <ul>
-      <li><a href="${repo}">Repositorio</a></li>
-      <li><a href="${prefijo}uso.html#cambios">Cambios</a></li>
-      <li><a href="${prefijo}tokens.json" download>tokens.json</a></li>
-      <li><a href="${repo}/security/policy">Seguridad</a></li>
-      <li><a href="${repo}/blob/main/LICENSE">Licencia MIT</a> · <a href="${prefijo}fonts/OFL.txt">Geist, SIL OFL</a></li>
-    </ul>
+    <div class="footer-grid">
+      <section class="footer-brand" aria-label="Marca">
+        <h2>Marca</h2>
+        <p><strong>VisualManual</strong> <a href="${prefijo}uso.html#${entradas.find(e => e.version === version).id}">v${version}</a> · ${fechaVigente}</p>
+        <p>Manual de diseño de la flota de Alexendros.</p>
+      </section>
+      <nav class="footer-nav" aria-label="Manual">
+        <h2>Manual</h2>
+        <ul>
+          <li><a href="${prefijo}index.html">Empieza</a></li>
+          <li><a href="${prefijo}index.html#principios">Principios</a></li>
+          <li><a href="${prefijo}fundamentos.html">Fundamentos</a></li>
+          <li><a href="${prefijo}componentes.html">Componentes</a></li>
+          <li><a href="${prefijo}uso.html">Uso</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="Recursos">
+        <h2>Recursos</h2>
+        <ul>
+          <li><a href="${repo}">Repositorio</a></li>
+          <li><a href="${prefijo}uso.html#cambios">Cambios</a></li>
+          <li><a href="${prefijo}tokens.json" download>tokens.json</a></li>
+          <li><a href="${prefijo}lista-comprobacion.md">Lista de comprobación</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="${repo}/security/policy">Seguridad</a></li>
+          <li><a href="${repo}/blob/main/LICENSE">Licencia MIT</a></li>
+          <li><a href="${prefijo}fonts/OFL.txt">Geist, SIL OFL</a></li>
+        </ul>
+      </nav>
+    </div>
   </footer>`;
 
 function sustituir(texto, inicio, fin, cuerpo, sangria = "  ") {
