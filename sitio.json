@@ -51,12 +51,12 @@
       "secciones": "piezas"
     },
     {
-      "href": "uso.html",
-      "nombre": "Uso",
+      "href": "patrones.html",
+      "nombre": "Patrones",
       "secciones": [
         {
           "id": "patrones",
-          "nombre": "Patrones"
+          "nombre": "Vista general"
         },
         {
           "id": "formulario",
@@ -73,7 +73,13 @@
         {
           "id": "escribir",
           "nombre": "Escribir"
-        },
+        }
+      ]
+    },
+    {
+      "href": "uso.html",
+      "nombre": "Uso",
+      "secciones": [
         {
           "id": "aplicar",
           "nombre": "Aplicar"

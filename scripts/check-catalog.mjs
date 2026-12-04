@@ -123,8 +123,8 @@ for (const [, id, body] of piezas) {
   assert(body.includes('href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md') && body.includes('href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md"'), id + " sin enlace a DESIGN.md o PRODUCT.md");
   assert(/Alternativa[\s\S]*href="#[^"]+"/.test(body), id + " sin alternativa enlazada");
 }
-assert(!read("uso.html").includes("No las vuelve a dibujar aquí"), "Patrones sigue sin dibujar las piezas");
-assert(read("uso.html").includes('id="patron-borrar"'), "Falta el patrón de confirmar borrado");
+assert(!read("patrones.html").includes("No las vuelve a dibujar aquí"), "Patrones sigue sin dibujar las piezas");
+assert(read("patrones.html").includes('id="patron-borrar"'), "Falta el patrón de confirmar borrado");
 
 const pres = [...html.matchAll(/<pre class="ds-code" tabindex="0">[\s\S]*?<\/pre>/g)];
 assert(pres.length >= 12, "Faltan bloques de código");
@@ -226,7 +226,7 @@ try {
 
 assert.equal(manifest.version, version, "manifest.version difiere de VERSION");
 // Nav cubre todas las páginas del sitio.
-const paginasSitio = ["index.html", "fundamentos.html", "componentes.html", "uso.html"];
+const paginasSitio = ["index.html", "fundamentos.html", "componentes.html", "patrones.html", "uso.html"];
 for (const pagina of paginasSitio) {
   assert(manifest.nav.some(s => s.page === pagina), "manifest.nav sin la página " + pagina);
 }

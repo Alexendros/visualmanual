@@ -10,23 +10,26 @@
     { "id": "inputs", "nombre": "Entradas", "papel": "Recogen datos o selecciones (field, input, textarea, select, checkbox, radio, switch, slider)." },
     { "id": "feedback", "nombre": "Estado y retroalimentación", "papel": "Comunican estado, progreso o carga (badge, alert, status, dot, progress, spinner, skeleton, empty, toast)." },
     { "id": "data-display", "nombre": "Datos y contenido", "papel": "Estructuran y muestran información (card, table, details, code, kbd, icon)." },
-    { "id": "navigation", "nombre": "Navegación", "papel": "Orientan o cambian de vista/sección (tabs, breadcrumbs, pagination)." },
+    { "id": "navigation", "nombre": "Navegación", "papel": "Orientan o cambian de vista/sección (breadcrumbs, pagination)." },
     { "id": "overlays", "nombre": "Superposiciones", "papel": "Capas sobre el lienzo que gestionan el foco (dialog, popover)." },
     { "id": "utilities", "nombre": "Utilidades", "papel": "Primitivos transversales de accesibilidad y layout (sr-only, scroll)." }
   ],
   "piezas": [
-    { "id": "boton", "nombre": "Botón", "familia": "actions", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["button", "spinner"], "compose": null, "corto": null },
+    { "id": "boton", "nombre": "Botón", "familia": "actions", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["button"], "compose": null, "corto": null },
     { "id": "campo", "nombre": "Campo", "familia": "inputs", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["field", "input", "textarea", "select", "error"], "compose": null, "corto": null },
     { "id": "eleccion", "nombre": "Elección", "familia": "inputs", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["checkbox", "radio", "switch", "slider"], "compose": null, "corto": null },
     { "id": "insignia", "nombre": "Insignia y aviso", "familia": "feedback", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["badge", "alert", "dot", "status"], "compose": null, "corto": null },
-    { "id": "progreso", "nombre": "Progreso", "familia": "feedback", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["progress"], "compose": null, "corto": null },
-    { "id": "vacio", "nombre": "Vacío, carga, código y tecla", "familia": "feedback", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["empty", "skeleton", "code", "kbd", "icon", "sr-only"], "compose": null, "corto": "Vacío" },
-    { "id": "ficha", "nombre": "Ficha, tabla y pestañas", "familia": "data-display", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["card", "table", "tabs", "scroll"], "compose": ["scroll"], "corto": "Ficha" },
+    { "id": "aviso-corto", "nombre": "Aviso breve", "familia": "feedback", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["toast"], "compose": null, "corto": null },
+    { "id": "progreso", "nombre": "Progreso y espera", "familia": "feedback", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["progress", "spinner"], "compose": null, "corto": null },
+    { "id": "vacio", "nombre": "Vacío y carga", "familia": "feedback", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["empty", "skeleton"], "compose": null, "corto": "Vacío" },
+    { "id": "ficha", "nombre": "Ficha, tabla y pestañas", "familia": "data-display", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["card", "table", "tabs"], "compose": ["scroll"], "corto": "Ficha" },
     { "id": "revelar", "nombre": "Revelar", "familia": "data-display", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["details"], "compose": null, "corto": null },
+    { "id": "codigo-tecla", "nombre": "Código, tecla e icono", "familia": "data-display", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["code", "kbd", "icon"], "compose": null, "corto": "Código y tecla" },
     { "id": "migas", "nombre": "Migas", "familia": "navigation", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["breadcrumbs"], "compose": null, "corto": null },
     { "id": "paginacion", "nombre": "Paginación", "familia": "navigation", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["pagination"], "compose": null, "corto": null },
-    { "id": "confirmar", "nombre": "Diálogo, cajón y aviso breve", "familia": "overlays", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["dialog", "toast"], "compose": null, "corto": "Diálogo" },
-    { "id": "glosario-pieza", "nombre": "Término del glosario", "familia": "overlays", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["popover"], "compose": null, "corto": null }
+    { "id": "confirmar", "nombre": "Diálogo y cajón", "familia": "overlays", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["dialog"], "compose": null, "corto": "Diálogo" },
+    { "id": "glosario-pieza", "nombre": "Término del glosario", "familia": "overlays", "estado": "estable", "desde": "0.2.0", "until": null, "clases": ["popover"], "compose": null, "corto": null },
+    { "id": "utilidades", "nombre": "Utilidades", "familia": "utilities", "estado": "estable", "desde": "0.1.0", "until": null, "clases": ["sr-only", "scroll"], "compose": null, "corto": null }
   ],
   "nav": [
     { "page": "index.html", "label": "Empieza", "sub": [
@@ -47,21 +50,26 @@
       { "pagina": "componentes.html", "ancla": "campo", "label": "Campo" },
       { "pagina": "componentes.html", "ancla": "eleccion", "label": "Elección" },
       { "pagina": "componentes.html", "ancla": "insignia", "label": "Insignia y aviso" },
-      { "pagina": "componentes.html", "ancla": "progreso", "label": "Progreso" },
+      { "pagina": "componentes.html", "ancla": "aviso-corto", "label": "Aviso breve" },
+      { "pagina": "componentes.html", "ancla": "progreso", "label": "Progreso y espera" },
       { "pagina": "componentes.html", "ancla": "vacio", "label": "Vacío" },
       { "pagina": "componentes.html", "ancla": "ficha", "label": "Ficha" },
       { "pagina": "componentes.html", "ancla": "revelar", "label": "Revelar" },
+      { "pagina": "componentes.html", "ancla": "codigo-tecla", "label": "Código y tecla" },
       { "pagina": "componentes.html", "ancla": "migas", "label": "Migas" },
       { "pagina": "componentes.html", "ancla": "paginacion", "label": "Paginación" },
       { "pagina": "componentes.html", "ancla": "confirmar", "label": "Diálogo" },
-      { "pagina": "componentes.html", "ancla": "glosario-pieza", "label": "Término del glosario" }
+      { "pagina": "componentes.html", "ancla": "glosario-pieza", "label": "Término del glosario" },
+      { "pagina": "componentes.html", "ancla": "utilidades", "label": "Utilidades" }
+    ]},
+    { "page": "patrones.html", "label": "Patrones", "sub": [
+      { "pagina": "patrones.html", "ancla": "patrones", "label": "Vista general" },
+      { "pagina": "patrones.html", "ancla": "formulario", "label": "Formulario" },
+      { "pagina": "patrones.html", "ancla": "paginas", "label": "Páginas" },
+      { "pagina": "patrones.html", "ancla": "conjunto", "label": "En conjunto" },
+      { "pagina": "patrones.html", "ancla": "escribir", "label": "Escribir" }
     ]},
     { "page": "uso.html", "label": "Uso", "sub": [
-      { "pagina": "uso.html", "ancla": "patrones", "label": "Patrones" },
-      { "pagina": "uso.html", "ancla": "formulario", "label": "Formulario" },
-      { "pagina": "uso.html", "ancla": "paginas", "label": "Páginas" },
-      { "pagina": "uso.html", "ancla": "conjunto", "label": "En conjunto" },
-      { "pagina": "uso.html", "ancla": "escribir", "label": "Escribir" },
       { "pagina": "uso.html", "ancla": "aplicar", "label": "Aplicar" },
       { "pagina": "uso.html", "ancla": "cambios", "label": "Cambios" },
       { "pagina": "uso.html", "ancla": "compatibilidad", "label": "Compatibilidad" },

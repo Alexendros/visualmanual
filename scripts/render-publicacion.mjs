@@ -69,6 +69,7 @@ const pie = (prefijo = "") => `<footer class="site-foot">
           <li><a href="${prefijo}index.html#principios">Principios</a></li>
           <li><a href="${prefijo}fundamentos.html">Fundamentos</a></li>
           <li><a href="${prefijo}componentes.html">Componentes</a></li>
+          <li><a href="${prefijo}patrones.html">Patrones</a></li>
           <li><a href="${prefijo}uso.html">Uso</a></li>
         </ul>
       </nav>

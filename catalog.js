@@ -545,20 +545,25 @@
   const searchList = document.getElementById("buscar-resultados");
   const searchStatus = document.getElementById("buscar-estado");
   const searchOpener = document.getElementById("abrir-busqueda");
+  /* pieces-index:start */
   const pieceCatalog = [
     ["boton", "Botón"],
     ["campo", "Campo"],
     ["eleccion", "Elección"],
     ["insignia", "Insignia y aviso"],
+    ["aviso-corto", "Aviso breve"],
+    ["progreso", "Progreso y espera"],
+    ["vacio", "Vacío y carga"],
     ["ficha", "Ficha, tabla y pestañas"],
-    ["confirmar", "Diálogo, cajón y aviso breve"],
-    ["vacio", "Vacío, carga, código y tecla"],
+    ["revelar", "Revelar"],
+    ["codigo-tecla", "Código, tecla e icono"],
     ["migas", "Migas"],
     ["paginacion", "Paginación"],
+    ["confirmar", "Diálogo y cajón"],
     ["glosario-pieza", "Término del glosario"],
-    ["progreso", "Progreso"],
-    ["revelar", "Revelar"],
+    ["utilidades", "Utilidades"],
   ];
+  /* pieces-index:end */
   const searchItems = () => {
     const items = [];
     document.querySelectorAll(".rail a").forEach((link) => {

@@ -1,4 +1,4 @@
-// Genera desde sitio.json y piezas.json la navegación lateral de las cuatro páginas
+// Genera desde sitio.json y piezas.json la navegación lateral de las cinco páginas
 // y los enlaces Anterior/Siguiente de las fichas. Una sola fuente, cero copias a mano.
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -16,9 +16,16 @@ function rail(actual) {
   const enlaces = sitio.paginas.flatMap(pagina => {
     const aqui = pagina.href === actual;
     const cabecera = `        <a href="${pagina.href}"${aqui ? ' aria-current="page"' : ""}>${pagina.nombre}</a>`;
-    const subs = secciones(pagina).map(s =>
-      `        <a class="rail-sub" href="${aqui ? "" : pagina.href}#${s.id}">${s.nombre}</a>`);
-    return [cabecera, ...subs];
+    const salida = [cabecera];
+    let grupo = "";
+    for (const s of secciones(pagina)) {
+      if (s.grupo && s.grupo !== grupo) {
+        salida.push(`        <span class="rail-group">${s.grupo}</span>`);
+        grupo = s.grupo;
+      }
+      salida.push(`        <a class="rail-sub" href="${aqui ? "" : pagina.href}#${s.id}">${s.nombre}</a>`);
+    }
+    return salida;
   });
   return `<nav class="rail" aria-label="Secciones">
       <details class="rail-menu">
@@ -100,7 +107,8 @@ function reenlazar(pagina, id, dir) {
   cambios[pagina] = html.slice(0, abre) + nuevo;
 }
 reenlazar("fundamentos.html", "movimiento", 1);
-reenlazar("uso.html", "patrones", -1);
+reenlazar("patrones.html", "patrones", -1);
+reenlazar("uso.html", "aplicar", -1);
 
 // Mantiene el formato de datos publicado, derivado del mismo catálogo y menú.
 const manifiesto = {

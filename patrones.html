@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patrones · VisualManual</title>
+  <meta name="description" content="Patrones, formulario, páginas de estado y la pantalla completa con piezas del catálogo.">
+  <link rel="canonical" href="https://visualmanual.alexendros.dev/patrones.html">
+  <meta property="og:title" content="Patrones · VisualManual">
+  <meta property="og:description" content="Patrones, formulario, páginas de estado y la pantalla completa con piezas del catálogo.">
+  <meta property="og:image" content="https://visualmanual.alexendros.dev/og.png">
+  <meta property="og:url" content="https://visualmanual.alexendros.dev/patrones.html">
+  <meta name="color-scheme" content="light dark">
+  <!-- tema-color:start -->
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
+  <!-- tema-color:end -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <script>
+    (function () {
+      function systemDark() {
+        return typeof matchMedia === "function" &&
+          matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+      try {
+        var raw = localStorage.getItem("visualmanual-theme");
+        var choice = (raw === "light" || raw === "dark" || raw === "system") ? raw : "system";
+        document.documentElement.dataset.theme =
+          choice === "dark" || (choice === "system" && systemDark()) ? "dark" : "light";
+        document.documentElement.dataset.themeChoice = choice;
+      } catch (e) {
+        document.documentElement.dataset.theme = systemDark() ? "dark" : "light";
+        document.documentElement.dataset.themeChoice = "system";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <!-- icons-sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="ds-icon-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="ds-icon-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 9v4"/><path d="M12 17h.01"/><path d="m10.3 4.3-7.4 12.8A2 2 0 0 0 4.6 20h14.8a2 2 0 0 0 1.7-2.9L13.7 4.3a2 2 0 0 0-3.4 0Z"/>
+  </symbol>
+  <symbol id="ds-icon-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>
+  </symbol>
+  <symbol id="ds-icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+  </symbol>
+  <symbol id="ds-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 7l10 10"/><path d="M17 7 7 17"/>
+  </symbol>
+  <symbol id="ds-icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>
+  </symbol>
+  <symbol id="ds-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="10" height="10" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/>
+  </symbol>
+  <symbol id="ds-icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>
+  </symbol>
+  <symbol id="ds-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h14"/>
+  </symbol>
+  <symbol id="ds-icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="12" r="1.25" fill="currentColor"/><circle cx="12" cy="12" r="1.25" fill="currentColor"/><circle cx="18" cy="12" r="1.25" fill="currentColor"/>
+  </symbol>
+  <symbol id="ds-icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 7h14"/><path d="M10 7V5h4v2"/><path d="m8 7 1 12h6l1-12"/>
+  </symbol>
+  <symbol id="ds-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+  </symbol>
+  <symbol id="ds-icon-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8"/><path d="M8 14h5"/>
+  </symbol>
+  <symbol id="ds-icon-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="m10 13 4 4"/><path d="m14 13-4 4"/>
+  </symbol>
+</svg>
+
+  <!-- /icons-sprite -->
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="docs-header">
+    <a class="mark" href="index.html">VisualManual</a>
+    <a class="ds-badge" href="uso.html#v1-0-2">v1.0.2</a>
+    <div class="header-tools">
+      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
+      <label class="ds-field lens-field">
+        <span class="ds-sr-only">Acento</span>
+        <select id="acento" class="ds-select">
+          <option value="">Ninguno</option>
+          <option value="violet">Violeta</option>
+        </select>
+      </label>
+      <label class="ds-field lens-field">
+        <span class="ds-sr-only">Lente</span>
+        <select id="lente" class="ds-select ds-select--sm">
+          <option value="normal">Normal</option>
+          <option value="protanopia">Protanopia</option>
+          <option value="deuteranopia">Deuteranopia</option>
+          <option value="tritanopia">Tritanopia</option>
+          <option value="grayscale">Escala de grises</option>
+          <option value="forced">Contraste forzado</option>
+          <option value="text">Texto ×1,5</option>
+          <option value="motion">Sin movimiento</option>
+        </select>
+      </label>
+      <div class="segment" role="group" aria-label="Tema">
+        <button type="button" data-choice="light" aria-pressed="false">Claro</button>
+        <button type="button" data-choice="dark" aria-pressed="false">Oscuro</button>
+        <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
+      </div>
+    </div>
+  </header>
+  <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
+  <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
+  <div class="shell">
+    <!-- rail:start -->
+    <nav class="rail" aria-label="Secciones">
+      <details class="rail-menu">
+        <summary>Secciones</summary>
+        <div class="rail-links">
+        <a href="index.html">Empieza</a>
+        <a class="rail-sub" href="index.html#principios">Principios</a>
+        <a href="fundamentos.html">Fundamentos</a>
+        <a class="rail-sub" href="fundamentos.html#tokens">Tokens</a>
+        <a class="rail-sub" href="fundamentos.html#color">Color</a>
+        <a class="rail-sub" href="fundamentos.html#tipo">Tipo</a>
+        <a class="rail-sub" href="fundamentos.html#medida">Medida</a>
+        <a class="rail-sub" href="fundamentos.html#iconos">Iconos</a>
+        <a class="rail-sub" href="fundamentos.html#rejilla">Rejilla</a>
+        <a class="rail-sub" href="fundamentos.html#movimiento">Movimiento</a>
+        <a href="componentes.html">Componentes</a>
+        <a class="rail-sub" href="componentes.html#mapa">Mapa de piezas</a>
+        <span class="rail-group">Acciones</span>
+        <a class="rail-sub" href="componentes.html#boton">Botón</a>
+        <span class="rail-group">Entradas</span>
+        <a class="rail-sub" href="componentes.html#campo">Campo</a>
+        <a class="rail-sub" href="componentes.html#eleccion">Elección</a>
+        <span class="rail-group">Estado y retroalimentación</span>
+        <a class="rail-sub" href="componentes.html#insignia">Insignia y aviso</a>
+        <a class="rail-sub" href="componentes.html#aviso-corto">Aviso breve</a>
+        <a class="rail-sub" href="componentes.html#progreso">Progreso y espera</a>
+        <a class="rail-sub" href="componentes.html#vacio">Vacío</a>
+        <span class="rail-group">Datos y contenido</span>
+        <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
+        <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
+        <a class="rail-sub" href="componentes.html#codigo-tecla">Código y tecla</a>
+        <span class="rail-group">Navegación</span>
+        <a class="rail-sub" href="componentes.html#migas">Migas</a>
+        <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
+        <span class="rail-group">Superposiciones</span>
+        <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
+        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
+        <span class="rail-group">Utilidades</span>
+        <a class="rail-sub" href="componentes.html#utilidades">Utilidades</a>
+        <a href="patrones.html" aria-current="page">Patrones</a>
+        <a class="rail-sub" href="#patrones">Vista general</a>
+        <a class="rail-sub" href="#formulario">Formulario</a>
+        <a class="rail-sub" href="#paginas">Páginas</a>
+        <a class="rail-sub" href="#conjunto">En conjunto</a>
+        <a class="rail-sub" href="#escribir">Escribir</a>
+        <a href="uso.html">Uso</a>
+        <a class="rail-sub" href="uso.html#aplicar">Aplicar</a>
+        <a class="rail-sub" href="uso.html#cambios">Cambios</a>
+        <a class="rail-sub" href="uso.html#compatibilidad">Compatibilidad</a>
+        <a class="rail-sub" href="uso.html#accesibilidad">Accesibilidad</a>
+        <a class="rail-sub" href="uso.html#glosario">Glosario</a>
+        </div>
+      </details>
+    </nav>
+    <!-- rail:end -->
+    <main class="column" id="contenido">
+        <header class="page-lead">
+          <h1>Patrones</h1>
+          <p class="lede">Cómo se juntan las piezas: formulario, estados, pantalla completa y texto.</p>
+        </header>
+        <section id="patrones" class="chapter">
+          <h2 class="chapter-title">Patrones<a class="anchor" href="#patrones" aria-label="Enlace a esta sección">#</a></h2>
+          <p>Cada patrón junta piezas de <a href="componentes.html">Componentes</a> y las dibuja aquí.</p>
+          <h3>Formulario corto</h3>
+          <p>Un campo, un principal y cancelar en contorno. Vive en <a href="componentes.html#campo">Campo</a>.</p>
+          <form class="stack" novalidate>
+            <label class="ds-field">
+              <span>Origen</span>
+              <input class="ds-input" type="text" name="origen-corto" autocomplete="off">
+            </label>
+            <div class="cluster">
+              <button type="submit" class="ds-button">Guardar</button>
+              <button type="button" class="ds-button ds-button--outline">Cancelar</button>
+            </div>
+          </form>
+          <h3>Confirmar un borrado</h3>
+          <p>El diálogo nombra el registro. Vive en <a href="componentes.html#confirmar">Diálogo</a>.</p>
+          <div class="cluster">
+            <button type="button" class="ds-button ds-button--destructive" data-open-dialog="patron-borrar">Eliminar registro</button>
+          </div>
+          <dialog class="ds-dialog" id="patron-borrar" aria-labelledby="patron-borrar-titulo">
+            <h2 id="patron-borrar-titulo">Eliminar registro</h2>
+            <p>Se quita el ejemplo «ingesta-2026-11-26».</p>
+            <div class="cluster">
+              <button type="button" class="ds-button ds-button--destructive" data-close-dialog>Eliminar</button>
+              <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cancelar</button>
+            </div>
+          </dialog>
+          <h3>Lista</h3>
+          <p>Sin filas, el <a href="componentes.html#vacio">vacío</a>. Con filas, cada estado lleva su palabra. La tabla está en <a href="componentes.html#ficha">Ficha</a>.</p>
+          <div class="ds-empty">
+            <svg class="ds-icon empty-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-empty"></use></svg>
+            <h3>No hay registros en este origen</h3>
+            <p>Cuando llegue el primero, aparecerá en la lista.</p>
+            <button type="button" class="ds-button">Crear registro</button>
+          </div>
+          <section class="ds-scroll" tabindex="0" aria-label="Lista de ejemplo, se desplaza de lado">
+            <table class="ds-table">
+              <caption>Lista con estado en cada fila.</caption>
+              <thead>
+                <tr><th scope="col">Origen</th><th scope="col">Estado</th><th scope="col">Mensaje</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>teclado</td><td><span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</span></td><td>Canal abierto</td></tr>
+                <tr><td>ingesta</td><td><span class="ds-status"><span class="ds-dot ds-dot--warning" aria-hidden="true"></span> aviso</span></td><td>Fuente tardía</td></tr>
+                <tr><td>reglas</td><td><span class="ds-status"><span class="ds-dot ds-dot--danger" aria-hidden="true"></span> peligro</span></td><td>Firma no coincide</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <h3>Resultado</h3>
+          <p>El aviso se queda en el sitio. El aviso breve confirma un gesto que ya terminó. Vive en <a href="componentes.html#insignia">Insignia y aviso</a> y en <a href="componentes.html#aviso-corto">Aviso breve</a>.</p>
+          <div class="ds-alert ds-alert--success" role="status">
+            <strong>Guardado.</strong>
+            <p>El registro ya está en la lista.</p>
+          </div>
+          <div class="cluster">
+            <button type="button" class="ds-button ds-button--secondary" data-open-toast="patron-aviso">Mostrar aviso breve</button>
+          </div>
+          <div id="patron-aviso-zona" role="status"></div>
+          <div id="patron-aviso" data-status-region="patron-aviso-zona" class="ds-toast" hidden>
+            <span>Registro guardado. Es un ejemplo de esta página.</span>
+            <button type="button" data-close-toast>Cerrar</button>
+          </div>
+          <p class="next"><a href="componentes.html" rel="prev" aria-label="Anterior: Componentes">Anterior: Componentes</a> <span aria-hidden="true">·</span> <a href="#formulario" rel="next" aria-label="Siguiente: Formulario">Siguiente: Formulario</a></p>
+        </section>
+        <section id="formulario">
+          <h2>Formulario<a class="anchor" href="#formulario" aria-label="Enlace a esta sección">#</a></h2>
+          <p>Varios campos. Al enviar, el foco va al primer inválido. El error dice qué falla y qué hacer.</p>
+          <form class="stack" data-check novalidate>
+            <div class="ds-field">
+              <label for="form-origen">Origen. Obligatorio.</label>
+              <input id="form-origen" class="ds-input" type="text" required autocomplete="off">
+              <p class="ds-error" hidden>Escribe el origen y vuelve a guardar.</p>
+            </div>
+            <div class="ds-field">
+              <label for="form-nota">Nota. Obligatoria.</label>
+              <textarea id="form-nota" class="ds-textarea" required></textarea>
+              <p class="ds-error" hidden>Escribe una nota y vuelve a guardar.</p>
+            </div>
+            <div class="cluster">
+              <button type="submit" class="ds-button">Guardar</button>
+              <button type="button" class="ds-button ds-button--outline">Cancelar</button>
+            </div>
+          </form>
+          <p class="next"><a href="#patrones" rel="prev" aria-label="Anterior: Vista general">Anterior: Vista general</a> <span aria-hidden="true">·</span> <a href="#paginas" rel="next" aria-label="Siguiente: Páginas">Siguiente: Páginas</a></p>
+        </section>
+        <section id="paginas">
+          <h2>Páginas<a class="anchor" href="#paginas" aria-label="Enlace a esta sección">#</a></h2>
+          <p>Tres huecos. Cada uno usa el vacío y, si hace falta, el aviso de peligro.</p>
+          <h3>No encontrada</h3>
+          <div class="ds-empty"><h3>Esta página no está</h3><p>La dirección no coincide con ninguna vista.</p><a class="ds-button" href="index.html">Volver a Empieza</a></div>
+          <h3>Sin permiso</h3>
+          <div class="ds-alert ds-alert--danger" role="alert"><strong>Sin permiso.</strong><p>Esta vista no está disponible para esta sesión.</p></div>
+          <div class="ds-empty"><h3>No puedes ver este registro</h3><p>Pide acceso o vuelve a la lista.</p><a class="ds-button ds-button--outline" href="componentes.html#ficha">Volver a la lista</a></div>
+          <h3>Error de carga</h3>
+          <div class="ds-alert ds-alert--danger" role="alert"><strong>No se pudo cargar.</strong><p>El listado no llegó. Vuelve a intentarlo.</p></div>
+          <div class="ds-empty"><svg class="ds-icon empty-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-error"></use></svg><h3>El listado no llegó</h3><p>La página sigue aquí. El siguiente paso es reintentar.</p><button type="button" class="ds-button">Reintentar</button></div>
+          <p class="next"><a href="#formulario" rel="prev" aria-label="Anterior: Formulario">Anterior: Formulario</a> <span aria-hidden="true">·</span> <a href="#conjunto" rel="next" aria-label="Siguiente: En conjunto">Siguiente: En conjunto</a></p>
+        </section>
+        <section id="conjunto">
+          <h2>En conjunto<a class="anchor" href="#conjunto" aria-label="Enlace a esta sección">#</a></h2>
+          <p>Una pantalla de ingesta, solo con piezas del catálogo. El tema de la cabecera también cambia esta vista.</p>
+          <div class="conjunto" data-lens-target>
+            <header class="cluster">
+              <strong>Ingesta</strong>
+              <span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> Canal abierto</span>
+              <span class="ds-badge ds-badge--info">ejemplo</span>
+            </header>
+            <label class="ds-field"><span>Filtrar origen</span><input class="ds-input" type="search" autocomplete="off"></label>
+            <div class="ds-alert ds-alert--warning"><strong>Fuente tardía.</strong><p>Una fila llegó fuera de la ventana prevista.</p></div>
+            <div class="ds-scroll" tabindex="0" aria-label="Ingesta de ejemplo, se desplaza de lado">
+              <table class="ds-table">
+                <caption>Ejemplo de ingesta, con filas inventadas.</caption>
+                <thead><tr><th scope="col">Hora</th><th scope="col">Origen</th><th scope="col">Nivel</th><th scope="col">Mensaje</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">09:14:02</td><td>teclado</td><td><span class="ds-status"><span class="ds-dot" aria-hidden="true"></span> éxito</span></td><td>Canal abierto</td></tr>
+                  <tr><td class="mono">09:14:11</td><td>ingesta</td><td><span class="ds-status"><span class="ds-dot ds-dot--warning" aria-hidden="true"></span> aviso</span></td><td>Fuente tardía</td></tr>
+                  <tr><td class="mono">09:14:20</td><td>reglas</td><td><span class="ds-status"><span class="ds-dot ds-dot--danger" aria-hidden="true"></span> peligro</span></td><td>Firma no coincide</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button type="button" class="ds-button ds-button--destructive" id="abrir-conjunto" data-open-dialog="dialogo-conjunto">Eliminar registro</button>
+          </div>
+          <dialog class="ds-dialog" id="dialogo-conjunto" aria-labelledby="conjunto-titulo">
+            <h2 id="conjunto-titulo">Eliminar registro</h2>
+            <p>Se quita el ejemplo «ingesta-2026-11-26».</p>
+            <div class="cluster">
+              <button type="button" class="ds-button ds-button--destructive" data-close-dialog>Eliminar</button>
+              <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cancelar</button>
+            </div>
+          </dialog>
+          <p class="next"><a href="#paginas" rel="prev" aria-label="Anterior: Páginas">Anterior: Páginas</a> <span aria-hidden="true">·</span> <a href="#escribir" rel="next" aria-label="Siguiente: Escribir">Siguiente: Escribir</a></p>
+        </section>
+        <section id="escribir">
+          <h2>Escribir<a class="anchor" href="#escribir" aria-label="Enlace a esta sección">#</a></h2>
+          <p>El texto es parte de la pieza. Se escribe en español, en frase corta, con la mayúscula de una frase.</p>
+          <ul>
+            <li><strong>Botón.</strong> Un verbo: Guardar, Cancelar, Eliminar. El de icono lleva nombre accesible.</li>
+            <li><strong>Campo.</strong> La etiqueta nombra el dato. El error dice qué falla y qué hacer.</li>
+            <li><strong>Elección.</strong> La etiqueta es la opción. Los radios de un grupo comparten nombre.</li>
+            <li><strong>Estado.</strong> Una palabra: éxito, aviso, peligro, info.</li>
+            <li><strong>Vacío.</strong> Dice qué falta y ofrece el siguiente paso.</li>
+            <li><strong>Borrar.</strong> El diálogo nombra el objeto. El botón dice Eliminar.</li>
+          </ul>
+          <p class="next"><a href="#conjunto" rel="prev" aria-label="Anterior: En conjunto">Anterior: En conjunto</a> <span aria-hidden="true">·</span> <a href="uso.html" rel="next" aria-label="Siguiente: Uso">Siguiente: Uso</a></p>
+        </section>
+    </main>
+  </div>
+  <!-- pie:start -->
+  <footer class="site-foot">
+    <div class="footer-grid">
+      <section class="footer-brand" aria-label="Marca">
+        <h2>Marca</h2>
+        <p><strong>VisualManual</strong> <a href="uso.html#v1-0-2">v1.0.2</a> · 2026-12-04</p>
+        <p>Manual de diseño de la flota de Alexendros.</p>
+      </section>
+      <nav class="footer-nav" aria-label="Manual">
+        <h2>Manual</h2>
+        <ul>
+          <li><a href="index.html">Empieza</a></li>
+          <li><a href="index.html#principios">Principios</a></li>
+          <li><a href="fundamentos.html">Fundamentos</a></li>
+          <li><a href="componentes.html">Componentes</a></li>
+          <li><a href="patrones.html">Patrones</a></li>
+          <li><a href="uso.html">Uso</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="Recursos">
+        <h2>Recursos</h2>
+        <ul>
+          <li><a href="https://github.com/Alexendros/visualmanual">Repositorio</a></li>
+          <li><a href="uso.html#cambios">Cambios</a></li>
+          <li><a href="tokens.json" download>tokens.json</a></li>
+          <li><a href="lista-comprobacion.md">Lista de comprobación</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="https://github.com/Alexendros/visualmanual/security/policy">Seguridad</a></li>
+          <li><a href="https://github.com/Alexendros/visualmanual/blob/main/LICENSE">Licencia MIT</a></li>
+          <li><a href="fonts/OFL.txt">Geist, SIL OFL</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <!-- pie:end -->
+  <dialog class="ds-dialog" id="busqueda" aria-labelledby="busqueda-titulo">
+    <h2 id="busqueda-titulo">Buscar</h2>
+    <label class="ds-field">
+      <span>Texto</span>
+      <input class="ds-input" id="buscar" type="search" autocomplete="off" aria-controls="buscar-resultados">
+    </label>
+    <p id="buscar-estado" class="ds-sr-only" aria-live="polite"></p>
+    <ul id="buscar-resultados"></ul>
+    <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cerrar</button>
+  </dialog>
+  <script src="color.js"></script>
+  <script src="catalog-logic.js"></script>
+  <script src="catalog.js"></script>
+  <svg class="lens-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <filter id="lens-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0"/></filter>
+    <filter id="lens-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0"/></filter>
+    <filter id="lens-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0"/></filter>
+  </svg>
+</body>
+</html>

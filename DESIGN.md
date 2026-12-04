@@ -389,7 +389,7 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 
 The shell has a sticky header with the name and theme controls. From 960px the body is a grid: a sticky rail 15rem wide, then one column capped at 64rem. Below 960px the section list is a native disclosure below the header. The sticky offsets follow the measured header height and account for the collapsed section list on mobile. Section spacing uses the upper steps of the shared scale. At 800px the column padding tightens and the state samples stack. From 1100px a component piece places the copy beside the live sample. Below 1100px the sample stays under the copy.
 
-The pages are Empieza, Fundamentos, Componentes, and Uso. Empieza holds the opening specimen and Principios. Fundamentos holds Color, Tipo, and Medida. Componentes holds each piece with its states and its keys. There is no separate states section. Uso holds Patrones, Escribir, Aplicar, Accesibilidad, and Glosario. Color is one generated table. Prose stays within the measure. Specimens stay within the column.
+The pages are Empieza, Fundamentos, Componentes, Patrones, and Uso. Empieza holds the opening specimen and Principios. Fundamentos holds Color, Tipo, and Medida. Componentes holds each piece with its states and its keys. There is no separate states section. Patrones holds Formulario, Páginas, En conjunto, and Escribir. Uso holds Aplicar, Cambios, Compatibilidad, Accesibilidad, and Glosario. Color is one generated table. Prose stays within the measure. Specimens stay within the column.
 
 The spacing scale is 0.25, 0.5, 0.75, 1, 1.5, 2, 3, and 4.5 rem. Component padding uses these steps. Clusters wrap on a 0.5rem gap. There is one density. No compact mode.
 
@@ -456,7 +456,7 @@ Checkbox and radio are native, 24px (1.5rem), accented with the foreground ink. 
 
 The header holds the name, semibold, tracking -0.02em, and the theme segment on the right. The segment is a pill edged with the border token. Its options are claro, oscuro, and sistema. The pressed option is inverted ink. Each option is at least 32px tall.
 
-From 960px the rail lists the four pages and, under each, its sections. Quiet ink at rest, foreground and semibold when current, with a 6px corner. It is not a filled button. Below 960px that same list is a native disclosure. A skip link uses the primary pair and appears on focus.
+From 960px the rail lists the five pages and, under each, its sections. Quiet ink at rest, foreground and semibold when current, with a 6px corner. It is not a filled button. Below 960px that same list is a native disclosure. A skip link uses the primary pair and appears on focus.
 
 Tabs are text buttons. The current tab is foreground ink with a 2px bottom edge in that ink. The row's hairline is the separator, not the tab's only edge.
 
@@ -519,8 +519,8 @@ Una sola acción principal por vista, en tinta invertida, sin competir con secun
 
 <a name="p4"></a>
 
-### p4 — Los huecos son estados de primera clase
-Vacío, carga, código y tecla son estados, no omisiones. Tienen ficha propia y diana de 24 px.
+### p4 — Los estados son de primera clase
+El vacío, la carga y el aviso breve son estados, no omisiones. Tienen ficha propia y diana de 24 px.
 
 <a name="p5"></a>
 
@@ -544,7 +544,7 @@ El progreso se comunica sin inventar una barra propia; el control nativo basta.
 
 ## Documentation
 
-The catalog is four static pages, in Spanish. It opens from disk. The specimens stay synthetic.
+The catalog is five static pages, in Spanish. It opens from disk. The specimens stay synthetic.
 
 Each fact has one home. Empieza states what the system is, who it is for, the counts, five adoption steps, and the downloads. The scope box names what stays outside. The ingest table lives in Ficha and, as a full screen, in En conjunto. Principios holds four testable rules. Dark is the design reference. The default still follows the system.
 

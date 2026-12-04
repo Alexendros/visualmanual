@@ -141,24 +141,35 @@
         <a class="rail-sub" href="fundamentos.html#movimiento">Movimiento</a>
         <a href="componentes.html">Componentes</a>
         <a class="rail-sub" href="componentes.html#mapa">Mapa de piezas</a>
+        <span class="rail-group">Acciones</span>
         <a class="rail-sub" href="componentes.html#boton">Botón</a>
+        <span class="rail-group">Entradas</span>
         <a class="rail-sub" href="componentes.html#campo">Campo</a>
         <a class="rail-sub" href="componentes.html#eleccion">Elección</a>
+        <span class="rail-group">Estado y retroalimentación</span>
         <a class="rail-sub" href="componentes.html#insignia">Insignia y aviso</a>
-        <a class="rail-sub" href="componentes.html#progreso">Progreso</a>
+        <a class="rail-sub" href="componentes.html#aviso-corto">Aviso breve</a>
+        <a class="rail-sub" href="componentes.html#progreso">Progreso y espera</a>
         <a class="rail-sub" href="componentes.html#vacio">Vacío</a>
+        <span class="rail-group">Datos y contenido</span>
         <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
         <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
+        <a class="rail-sub" href="componentes.html#codigo-tecla">Código y tecla</a>
+        <span class="rail-group">Navegación</span>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
+        <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
         <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
+        <span class="rail-group">Utilidades</span>
+        <a class="rail-sub" href="componentes.html#utilidades">Utilidades</a>
+        <a href="patrones.html">Patrones</a>
+        <a class="rail-sub" href="patrones.html#patrones">Vista general</a>
+        <a class="rail-sub" href="patrones.html#formulario">Formulario</a>
+        <a class="rail-sub" href="patrones.html#paginas">Páginas</a>
+        <a class="rail-sub" href="patrones.html#conjunto">En conjunto</a>
+        <a class="rail-sub" href="patrones.html#escribir">Escribir</a>
         <a href="uso.html">Uso</a>
-        <a class="rail-sub" href="uso.html#patrones">Patrones</a>
-        <a class="rail-sub" href="uso.html#formulario">Formulario</a>
-        <a class="rail-sub" href="uso.html#paginas">Páginas</a>
-        <a class="rail-sub" href="uso.html#conjunto">En conjunto</a>
-        <a class="rail-sub" href="uso.html#escribir">Escribir</a>
         <a class="rail-sub" href="uso.html#aplicar">Aplicar</a>
         <a class="rail-sub" href="uso.html#cambios">Cambios</a>
         <a class="rail-sub" href="uso.html#compatibilidad">Compatibilidad</a>
@@ -224,7 +235,7 @@ npx playwright install --with-deps chromium
 make check-browser</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
             </section>
             <div class="hero-meta">
-              <p id="cifras" data-tokens="70" data-piezas="12" data-clases="32">Incluye 70 tokens, 12 piezas con 32 clases, 2 temas y el contraste WCAG 2.2 AA.</p>
+              <p id="cifras" data-tokens="70" data-piezas="15" data-clases="32">Incluye 70 tokens, 15 piezas con 32 clases, 2 temas y el contraste WCAG 2.2 AA.</p>
               <p>Para quien construye o retoca una interfaz y busca el token, la pieza y la regla.</p>
               <article class="ds-card specimen" aria-label="Ficha de ejemplo">
                 <header>
@@ -237,14 +248,15 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
             </div>
             <aside class="scope">
               <h2>Alcance</h2>
-              <p>Fuera quedan el logotipo, el color de acento y las pantallas actuales de iLutex, Zedazo, loghub y machineroom.</p>
+              <p>Fuera quedan el logotipo y las pantallas actuales de iLutex, Zedazo, loghub y machineroom. El color de acento es opcional: se activa con <code>data-accent="violet"</code> y no forma parte del par de temas.</p>
               <p>GTK y la terminal, si llegan, traducen estos nombres en otro sitio.</p>
             </aside>
             <nav class="route" aria-label="Recorrido">
               <a href="index.html" aria-current="page"><strong>Empieza</strong><span>Qué es, los cinco pasos y el criterio.</span></a>
               <a href="fundamentos.html"><strong>Fundamentos</strong><span>Color, tipo, medida, iconos, rejilla y movimiento.</span></a>
               <a href="componentes.html"><strong>Componentes</strong><span>Cuándo sí, cuándo no, y la pieza viva.</span></a>
-              <a href="uso.html"><strong>Uso</strong><span>Patrones, la pantalla completa y la CSS.</span></a>
+              <a href="patrones.html"><strong>Patrones</strong><span>Formulario, estados, pantalla completa y texto.</span></a>
+              <a href="uso.html"><strong>Uso</strong><span>Enlazar las hojas, cambios y glosario.</span></a>
             </nav>
           </div>
           <p class="next"><a href="#principios" rel="next" aria-label="Siguiente en esta página: Principios">Siguiente en esta página: Principios</a></p>
@@ -385,6 +397,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
           <li><a href="index.html#principios">Principios</a></li>
           <li><a href="fundamentos.html">Fundamentos</a></li>
           <li><a href="componentes.html">Componentes</a></li>
+          <li><a href="patrones.html">Patrones</a></li>
           <li><a href="uso.html">Uso</a></li>
         </ul>
       </nav>
