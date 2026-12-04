@@ -19,7 +19,7 @@
     {
       "id": "data-display",
       "nombre": "Datos y contenido",
-      "papel": "Estructuran y muestran información (card, table, details, code, kbd, icon)."
+      "papel": "Estructuran y muestran información (card, table, tabs, details, code, kbd, icon)."
     },
     {
       "id": "navigation",

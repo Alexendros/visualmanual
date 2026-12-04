@@ -77,6 +77,11 @@ const backgroundAlpha = (locator) => locator.evaluate((el) => {
   const parts = color.match(/[\d.]+/g) || [];
   return parts.length >= 4 ? Number(parts[3]) : 1;
 });
+const pseudoBackgroundAlpha = (selector, pseudo) => page.evaluate(({ selector, pseudo }) => {
+  const color = getComputedStyle(document.querySelector(selector), pseudo).backgroundColor;
+  const parts = color.match(/[\d.]+/g) || [];
+  return parts.length >= 4 ? Number(parts[3]) : 1;
+}, { selector, pseudo });
 const controlSpread = () => page.evaluate(() => {
   const heights = ["#abrir-busqueda", "#acento", "#lente", ".segment"].map((selector) => {
     return document.querySelector(selector).getBoundingClientRect().height;
@@ -395,6 +400,7 @@ async function checkRedirects() {
 }
 
 try {
+  await page.setViewportSize({ width: 1280, height: 800 });
   for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
     await page.goto(site.url);
@@ -404,7 +410,7 @@ try {
     assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
     assert.equal(await page.evaluate(() => localStorage.length), 0);
     assert.equal(await backgroundAlpha(page.locator(".docs-header")), 1, theme + " encabezado translúcido");
-    assert.equal(await backgroundAlpha(page.locator(".rail")), 1, theme + " riel translúcido");
+    assert.equal(await pseudoBackgroundAlpha("body", "::after"), 1, theme + " riel translúcido");
     await axeClean();
 
     await page.goto(site.url + "/fundamentos.html");
@@ -703,11 +709,11 @@ try {
   const heroMotion = await page.locator(".hero--lead").evaluate((el) => getComputedStyle(el).animationName);
   assert.equal(heroMotion, "docs-rise");
   const chromeOf = () => page.evaluate(() => {
-    const paint = (selector) => {
-      const css = getComputedStyle(document.querySelector(selector));
+    const paint = (selector, pseudo = null) => {
+      const css = getComputedStyle(document.querySelector(selector), pseudo);
       return [css.color, css.backgroundColor, css.borderBottomColor, css.borderRightColor];
     };
-    return { header: paint(".docs-header"), rail: paint(".rail"), segment: paint(".segment") };
+    return { header: paint(".docs-header"), rail: paint("body", "::after"), segment: paint(".segment") };
   });
   await page.locator("#acento").selectOption("violet");
   const chromeViolet = await chromeOf();
