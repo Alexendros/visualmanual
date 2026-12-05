@@ -2,13 +2,14 @@
 // Refactor de scripts/browser.mjs usando estructura de test.describe / test.beforeEach
 
 import { expect, test } from '@playwright/test'
-import { mkdtempDisposable, readFile, writeFile } from 'node:fs/promises'
+import { mkdtempDisposable } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { serve } from '../serve.mjs'
 import { version as releaseVersion } from '../utils/site-data.mjs'
 import { axeViolations, stageSite } from './browser-utils.mjs'
+import { writeFixtures } from './fixtures.mjs'
 
 const version = 'v' + releaseVersion
 
@@ -29,61 +30,7 @@ test.describe('VisualManual funcional', () => {
       throw new Error(`Versión ${version} no encontrada en ${versiones.join(', ')}`)
     }
 
-    const componentes = await readFile('componentes.html', 'utf8')
-    const fundamentos = await readFile('fundamentos.html', 'utf8')
-    const duplicate = `<div class="ds-tabs"><div role="tablist" aria-label="Otra vista">
-      <button role="tab" id="tab-lista-dos" aria-controls="lista-dos" aria-selected="true">Lista</button>
-      <button role="tab" id="tab-detalle-dos" aria-controls="detalle-dos" aria-selected="false" tabindex="-1">Detalle</button>
-    </div><div role="tabpanel" id="lista-dos">Lista</div><div role="tabpanel" id="detalle-dos" hidden>Detalle</div></div>`
-    await writeFile(
-      join(fixture, 'duplicado.html'),
-      componentes
-        .replace('</main>', duplicate + '</main>')
-        .replace('data-open-dialog="dialogo"', 'data-open-dialog="ausente"')
-    )
-    const consumer =
-      '<!doctype html><html lang="es"><title>Consumo</title><h1>Título</h1><a href="#">Enlace</a><table><tr><td>Dato</td></tr></table><button>Normal</button><button class="ds-button">Guardar</button></html>'
-    await writeFile(
-      join(fixture, 'consumer.html'),
-      consumer.replace(
-        '<title>',
-        '<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css"><title>'
-      )
-    )
-    await writeFile(join(fixture, 'control.html'), consumer)
-
-    const tokenCSS = await readFile('tokens.css', 'utf8')
-    await writeFile(
-      join(fixture, 'reserva.css'),
-      tokenCSS.replaceAll('@supports not (color: oklch(0 0 0))', '@media all')
-    )
-    await writeFile(
-      join(fixture, 'reserva.html'),
-      fundamentos.replace('href="tokens.css"', 'href="reserva.css"')
-    )
-    const violet = name =>
-      `<!doctype html><html lang="es" data-accent="violet"><meta charset="utf-8"><title>Acento violeta</title><link rel="stylesheet" href="${name}.css"><body>Acento violeta</body></html>`
-    for (const name of ['tokens', 'reserva']) {
-      await writeFile(join(fixture, `acento-${name}.html`), violet(name))
-    }
-    await writeFile(
-      join(fixture, 'controles.html'),
-      `<!doctype html><html lang="es"><meta charset="utf-8"><title>Controles</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css"><body>
-      ${duplicate}
-      <nav class="ds-pagination" aria-label="Páginas"><a href="#uno">1</a><a href="#dos" aria-current="page">2</a><span aria-current="page">3</span></nav>
-      <nav class="ds-breadcrumbs" aria-label="Ruta"><a href="/">Inicio</a></nav>
-      <details class="ds-details"><summary>Detalles</summary></details>
-      <label class="ds-switch"><input type="checkbox">Interruptor</label>
-      <input class="ds-input" aria-label="Entrada" disabled>
-      <textarea class="ds-textarea" aria-label="Texto" disabled></textarea>
-      <select class="ds-select" aria-label="Selección" disabled><option>Opción</option></select>
-      <select class="ds-select ds-select--sm" aria-label="Selección compacta" aria-invalid="true"><option>Opción</option></select>
-      <label class="ds-checkbox"><input type="checkbox" disabled>Casilla</label>
-      <label class="ds-radio"><input type="radio" disabled>Radio</label>
-      <label class="ds-switch"><input type="checkbox" disabled>Interruptor deshabilitado</label>
-      <label class="ds-slider"><input type="range" disabled>Rango</label>
-    </body></html>`
-    )
+    await writeFixtures(fixture)
 
     site = await serve(fixture)
     browser = await chromium.launch()

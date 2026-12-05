@@ -33,7 +33,16 @@ Todos los scripts se ejecutan desde la raíz del repositorio con Node.js (véase
 | `scripts/browser/a11y-enterprise.mjs` | Orden de lectura, foco, lentes de daltonismo, anillo de foco                   | `make test-a11y-enterprise` |
 | `scripts/browser/performance.mjs`     | Core Web Vitals (LCP, CLS, TBT, INP, FCP, TTFB)                                | `make test-performance`     |
 | `scripts/browser/visual.mjs`          | Regresión visual (5 viewports × 2 temas × 5 páginas)                           | `make test-visual`          |
-| `scripts/browser.mjs`                 | Suite integrada (check-browser)                                                | `make check-browser`        |
+| `scripts/browser.mjs`                 | Runner de check-browser: prepara sitio y arnés, ejecuta el núcleo              | `make check-browser`        |
+
+### Módulos internos de check-browser
+
+| Módulo                         | Propósito                                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `scripts/browser/fixtures.mjs` | Fixtures sintéticas compartidas (`writeFixtures`): duplicado, consumer, control, reserva, acento, controles. |
+| `scripts/browser/harness.mjs`  | Arnés (`createHarness`): browser, contexto, CSP, errores y helpers.                                          |
+| `scripts/browser/checks.mjs`   | Comprobaciones nombradas (violeta, controles, starter, 404, release, riel, impresión, redirecciones).        |
+| `scripts/browser/core.mjs`     | Núcleo de comprobaciones integrales (`runCoreChecks`).                                                       |
 
 ## Release
 

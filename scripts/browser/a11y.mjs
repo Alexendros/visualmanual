@@ -1,11 +1,12 @@
 // Tests de accesibilidad dedicados con @playwright/test + axe-core
 import { expect, test } from '@playwright/test'
-import { mkdtempDisposable, readFile, writeFile } from 'node:fs/promises'
+import { mkdtempDisposable } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { serve } from '../serve.mjs'
 import { axeViolations, stageSite } from './browser-utils.mjs'
+import { writeFixtures } from './fixtures.mjs'
 
 test.describe('Accesibilidad (axe-core WCAG)', () => {
   let directory
@@ -20,27 +21,7 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     directory = await mkdtempDisposable(join(tmpdir(), 'visualmanual-a11y-'))
     fixture = directory.path
     await stageSite(fixture)
-    const componentes = await readFile('componentes.html', 'utf8')
-    const duplicate = `<div class="ds-tabs"><div role="tablist" aria-label="Otra vista">
-      <button role="tab" id="tab-lista-dos" aria-controls="lista-dos" aria-selected="true">Lista</button>
-      <button role="tab" id="tab-detalle-dos" aria-controls="detalle-dos" aria-selected="false" tabindex="-1">Detalle</button>
-    </div><div role="tabpanel" id="lista-dos">Lista</div><div role="tabpanel" id="detalle-dos" hidden>Detalle</div></div>`
-    await writeFile(
-      join(fixture, 'duplicado.html'),
-      componentes.replace('</main>', duplicate + '</main>')
-    )
-    const consumer = `<!doctype html><html lang="es"><title>Controles</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css"><body>
-      <label class="ds-switch"><input type="checkbox">Interruptor</label>
-      <input class="ds-input" aria-label="Entrada" disabled>
-      <textarea class="ds-textarea" aria-label="Texto" disabled></textarea>
-      <select class="ds-select" aria-label="Selección" disabled><option>Opción</option></select>
-      <select class="ds-select ds-select--sm" aria-label="Selección compacta" aria-invalid="true"><option>Opción</option></select>
-      <label class="ds-checkbox"><input type="checkbox" disabled>Casilla</label>
-      <label class="ds-radio"><input type="radio" disabled>Radio</label>
-      <label class="ds-switch"><input type="checkbox" disabled>Interruptor deshabilitado</label>
-      <label class="ds-slider"><input type="range" disabled>Rango</label>
-    </body></html>`
-    await writeFile(join(fixture, 'controles.html'), consumer)
+    await writeFixtures(fixture)
     site = await serve(fixture)
     browser = await chromium.launch()
     context = await browser.newContext({ reducedMotion: 'reduce' })

@@ -7,9 +7,6 @@ bootstrap:
 dev:
 	node scripts/server.mjs
 
-test-a11y-enterprise:
-	npx playwright test scripts/browser/a11y-enterprise.mjs
-
 tokens:
 	node scripts/tokens.mjs --write
 
