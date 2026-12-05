@@ -233,4 +233,12 @@ jobs:
           path: performance-results/
           retention-days: 30
 
+  ci-gate:
+    name: ci-gate
+    runs-on: ubuntu-latest
+    needs: [lint-and-verify, browser-tests, browser-tests-matrix, visual-regression-matrix, accessibility, performance]
+    steps:
+      - name: CI Gate Passed
+        run: echo "All CI checks passed"
+
 
