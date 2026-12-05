@@ -14,8 +14,7 @@ visual-diffs/
 # Screenshots actuales (baseline commitada)
 scripts/browser/fixtures/actual/
 
-# Playwright snapshots (visual regression baseline)
-scripts/browser/visual.mjs-snapshots/
+
 
 # Release artifacts
 sbom.spdx.json
