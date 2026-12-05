@@ -95,14 +95,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit, firefox]
-        include:
-          - browser: chromium
-            install: chromium
-          - browser: webkit
-            install: webkit
-          - browser: firefox
-            install: firefox
+        project: [a11y, performance, visual]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -116,22 +109,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright ${{ matrix.browser }}
-        run: npx playwright install --with-deps ${{ matrix.install }}
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit firefox
 
       - name: Build site
         run: make build
 
-      - name: Run browser tests (${{ matrix.browser }})
-        env:
-          PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
-        run: npx playwright test scripts/browser/functional.mjs --project=${{ matrix.browser }}
+      - name: Run ${{ matrix.project }} tests
+        run: npx playwright test scripts/browser/${{ matrix.project }}.mjs
 
       - name: Upload Playwright traces on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-traces-${{ matrix.browser }}
+          name: playwright-traces-${{ matrix.project }}
           path: test-results/
           retention-days: 7
 
