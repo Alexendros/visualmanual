@@ -163,13 +163,13 @@ function fragmentoDeInicio(patron, nombre) {
   assert(fragmento, `Falta ${nombre} en index.html`)
   return fragmento[0]
 }
-const script = fragmentoDeInicio(/<script>[\s\S]*?<\/script>/, 'el script de tema')
+const script = fragmentoDeInicio(/<script>[\s\S]*?<\/script>/i, 'el script de tema')
 const selectorTema = fragmentoDeInicio(
   /<div class="segment" role="group" aria-label="Tema">[\s\S]*?<\/div>/,
   'el selector de tema'
 )
 const avisoTema = fragmentoDeInicio(/<p id="tema-aviso"[^>]*><\/p>/, 'el anuncio de tema')
-const scriptsCatalogo = [...inicio.matchAll(/<script src="([^"]+)"><\/script>/g)]
+const scriptsCatalogo = [...inicio.matchAll(/<script src="([^"]+)"><\/script>/gi)]
   .map(([, src]) => `  <script src="/${src}"></script>`)
   .join('\n')
 archivos['404.html'] = `<!DOCTYPE html>

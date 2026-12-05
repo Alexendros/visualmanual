@@ -836,7 +836,10 @@
         host.replaceChildren()
         return
       }
-      host.innerHTML = html
+      const parsed = new DOMParser().parseFromString(html, 'text/html')
+      host.replaceChildren(
+        ...[...parsed.body.childNodes].map(node => document.importNode(node, true))
+      )
       if (index === 0) host.querySelectorAll('.ds-slider').forEach(wireSlider)
       else stripCloneRefs(host)
     })

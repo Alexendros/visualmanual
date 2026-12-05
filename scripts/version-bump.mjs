@@ -1,8 +1,7 @@
 // Bump de versión semántica para VisualManual
 // Actualiza VERSION, CHANGELOG.md, vercel.json y crea directorio vX.Y.Z/
 
-import { execSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const ROOT = process.cwd()
@@ -71,7 +70,7 @@ function createVersionDir(v) {
   const currentDir = join(ROOT, current)
   if (existsSync(currentDir)) {
     for (const file of readdirSync(currentDir)) {
-      execSync(`cp -r ${join(currentDir, file)} ${join(dir, file)}`)
+      cpSync(join(currentDir, file), join(dir, file), { recursive: true })
     }
   }
 }

@@ -116,8 +116,8 @@ const VisualManualCatalog = (() => {
   }
 
   function pieceHtml(id, variant, size, state) {
+    if (!Object.hasOwn(pieceMarkup, id)) return ''
     const factory = pieceMarkup[id]
-    if (!factory) return ''
     return factory(variant, size, state)
   }
 
