@@ -16,10 +16,6 @@ const ARTIFACTS = [
   join(ROOT, 'tailwind.snippet.js')
 ]
 
-/**
- *
- * @param file
- */
 function sign(file) {
   try {
     execSync(`cosign sign --yes "${file}"`, { stdio: 'inherit' })

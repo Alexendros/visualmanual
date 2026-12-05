@@ -3,10 +3,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
 const uso = read('uso.html')
 const componentes = read('componentes.html')
@@ -16,11 +12,6 @@ const ordenados = [...terminos].sort((a, b) => a.localeCompare(b, 'es'))
 assert.deepEqual(terminos, ordenados, 'El glosario no está en orden alfabético')
 assert.equal(new Set(terminos).size, terminos.length, 'Término repetido en el glosario')
 
-/**
- *
- * @param html
- * @param prefijo
- */
 const popovers = (html, prefijo) =>
   Object.fromEntries(
     [...html.matchAll(new RegExp(`id="${prefijo}-([a-z]+)" popover[^>]*>([^<]+)<`, 'g'))].map(m => [

@@ -3,18 +3,9 @@ import { roles } from './token-roles.mjs'
 import { themes } from './tokens.mjs'
 
 const root = new URL('../', import.meta.url)
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL(name, root), 'utf8')
 const version = read('VERSION').trim()
 
-/**
- *
- * @param name
- * @param value
- */
 const typeOf = (name, value) => {
   if (name.startsWith('--ds-font-')) return 'fontFamily'
   if (name.startsWith('--ds-duration-')) return 'duration'

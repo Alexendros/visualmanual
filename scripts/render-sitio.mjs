@@ -2,13 +2,10 @@
 // y los enlaces Anterior/Siguiente de las fichas. Una sola fuente, cero copias a mano.
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { sustituir } from './utils/replace.mjs'
 import { catalogo, origen, secciones, sitio, version } from './utils/site-data.mjs'
 
 const root = new URL('../', import.meta.url)
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL(name, root), 'utf8')
 const { familias, piezas } = catalogo
 const sprite = read('icons.svg')
@@ -22,10 +19,6 @@ assert(
   'Sprite SVG inesperado'
 )
 
-/**
- *
- * @param actual
- */
 function rail(actual) {
   const enlaces = sitio.paginas.flatMap(pagina => {
     const aqui = pagina.href === actual
@@ -57,61 +50,19 @@ ${enlaces.join('\n')}
 const cadena = sitio.paginas.flatMap(pagina =>
   secciones(pagina).map(s => ({ ...s, pagina: pagina.href }))
 )
-/**
- *
- * @param de
- * @param a
- */
 const destino = (de, a) => (a.pagina === de ? '' : a.pagina) + '#' + a.id
-/**
- *
- * @param href
- */
 const paginaDe = href => sitio.paginas.find(pagina => pagina.href === href)
-/**
- *
- * @param destino
- */
 const primeraSeccion = destino => secciones(paginaDe(destino.pagina))[0]?.id === destino.id
-/**
- *
- * @param destino
- */
 const ultimaSeccion = destino => {
   const lista = secciones(paginaDe(destino.pagina))
   return lista[lista.length - 1]?.id === destino.id
 }
-/**
- *
- * @param de
- * @param a
- * @param dir
- */
 function destinoVisible(de, a, dir) {
   if (a.pagina !== de && ((dir > 0 && primeraSeccion(a)) || (dir < 0 && ultimaSeccion(a)))) {
     const pagina = paginaDe(a.pagina)
     return { href: pagina.href, nombre: pagina.nombre }
   }
   return { href: destino(de, a), nombre: a.nombre }
-}
-
-/**
- *
- * @param texto
- * @param inicio
- * @param fin
- * @param cuerpo
- * @param sangria
- */
-function sustituir(texto, inicio, fin, cuerpo, sangria = '    ') {
-  /**
-   *
-   * @param v
-   */
-  const e = v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const patron = new RegExp(e(inicio) + '[\\s\\S]*?' + e(fin))
-  assert(patron.test(texto), 'Falta la marca ' + inicio)
-  return texto.replace(patron, () => inicio + '\n' + sangria + cuerpo + '\n' + sangria + fin)
 }
 
 const cambios = {}
@@ -140,22 +91,10 @@ for (const pagina of sitio.paginas) {
 }
 
 // Enlaces que cruzan páginas.
-/**
- *
- * @param pagina
- * @param id
- * @param dir
- */
 const vecino = (pagina, id, dir) => {
   const i = cadena.findIndex(c => c.pagina === pagina && c.id === id)
   return cadena[i + dir]
 }
-/**
- *
- * @param pagina
- * @param id
- * @param dir
- */
 function reenlazar(pagina, id, dir) {
   const otro = vecino(pagina, id, dir)
   const etiqueta = dir < 0 ? 'Anterior' : 'Siguiente'
@@ -207,10 +146,6 @@ const manifiesto = {
     }))
   }))
 }
-/**
- *
- * @param datos
- */
 const linea = datos =>
   '{ ' +
   Object.entries(datos)
@@ -224,11 +159,6 @@ const linea = datos =>
     )
     .join(', ') +
   ' }'
-/**
- *
- * @param entradas
- * @param sangria
- */
 const lista = (entradas, sangria) => entradas.map(entrada => sangria + linea(entrada)).join(',\n')
 const nav = manifiesto.nav
   .map(

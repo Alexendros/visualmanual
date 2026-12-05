@@ -11,10 +11,6 @@ import { themes } from './tokens.mjs'
 import { piezasDeToken, usoGuia } from './uso-tokens.mjs'
 import { PATHS, REGEX, THRESHOLDS } from './utils/constants.mjs'
 
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
 const pages = PATHS.PAGES
 const html = pages.map(read).join('\n')
@@ -22,10 +18,6 @@ const csp = JSON.parse(read('vercel.json')).headers[0].headers.find(
   h => h.key === 'Content-Security-Policy'
 ).value
 
-/**
- *
- * @param name
- */
 function assertThemeScript(name) {
   const page = read(name)
   const scripts = [...page.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)]
@@ -73,10 +65,6 @@ const actual = Object.fromEntries(
 assert.deepEqual(actual, expected, 'La paleta de DESIGN.md difiere de tokens.css')
 
 // Cada rama empieza en una pieza. Un combinador de hermanos necesita otra raíz.
-/**
- *
- * @param selector
- */
 function isScoped(selector) {
   let scoped = false
   for (const node of selector.nodes) {
@@ -260,10 +248,6 @@ for (const [, attrs, body] of dialogs) {
 }
 for (const [, tag] of html.matchAll(/<img\b[^>]*>/g)) assert(/\balt=/.test(tag), 'Imagen sin alt')
 
-/**
- *
- * @param name
- */
 function railOf(name) {
   const nav = read(name).match(/<nav class="rail"[\s\S]*?<\/nav>/)[0]
   return nav.replaceAll(' aria-current="page"', '').replaceAll('href="#', `href="${name}#`)

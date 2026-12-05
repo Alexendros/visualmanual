@@ -5,10 +5,6 @@ import { themes } from './tokens.mjs'
 import { manifiesto, piezasDeToken, usoGuia } from './uso-tokens.mjs'
 
 const root = new URL('../', import.meta.url)
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL(name, root), 'utf8')
 const defined = [...new Set(read('tokens.css').match(/--ds-[\w-]+/g))]
 const missing = defined.filter(name => !roles[name])
@@ -19,35 +15,13 @@ if (missing.length || extra.length) {
   )
 }
 
-/**
- *
- * @param value
- */
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
-/**
- *
- * @param name
- */
 const chipName = name => name.slice(5)
-/**
- *
- * @param value
- */
 const isColor = value => value.startsWith('oklch(') || value.startsWith('var(--ds-')
-/**
- *
- * @param value
- */
 const opaque = value =>
   /^oklch\([^/]+\)$/.test(value.trim()) || /^var\(--ds-[\w-]+\)$/.test(value.trim())
 
-/**
- *
- * @param theme
- * @param name
- * @param seen
- */
 function resolve(theme, name, seen = new Set()) {
   if (seen.has(name)) throw Error('Ciclo de alias: ' + name)
   seen.add(name)
@@ -66,10 +40,6 @@ const preferredEquals = {
   '--ds-ring': '--ds-foreground'
 }
 
-/**
- *
- * @param name
- */
 function relation(name) {
   const light = themes.light[name]
   const dark = themes.dark[name]
@@ -100,10 +70,6 @@ function relation(name) {
   return `igual a <code>${best}</code>`
 }
 
-/**
- *
- * @param estado
- */
 function maturity(estado) {
   if (estado === 'estable') return ''
   const badge = {
@@ -114,10 +80,6 @@ function maturity(estado) {
   return ` <span class="${badge}">${estado}</span>`
 }
 
-/**
- *
- * @param name
- */
 function usadoPor(name) {
   if (roles[name].group === 'Acento') return 'Capa opcional. Ninguna pieza la usa.'
   const piezas = piezasDeToken(name)
@@ -126,11 +88,6 @@ function usadoPor(name) {
   return usoGuia.has(name) ? 'Solo la guía. Sin pieza que lo use.' : 'Sin uso.'
 }
 
-/**
- *
- * @param name
- * @param light
- */
 function hexCell(name, light) {
   if (!(isColor(light) && opaque(light))) return '—'
   const lightHex = color.hex(resolve(themes.light, name))
@@ -138,10 +95,6 @@ function hexCell(name, light) {
   return `<span data-hex="${name}" data-theme="light">${lightHex}</span><br><span data-hex="${name}" data-theme="dark">${darkHex}</span>`
 }
 
-/**
- *
- * @param name
- */
 function ratioCell(name) {
   const pair = ratios[name]
   if (!pair) return '—'
@@ -161,10 +114,6 @@ function ratioCell(name) {
     .join('<br>')
 }
 
-/**
- *
- * @param name
- */
 function row(name) {
   const { papel, group, estado } = roles[name]
   const light = themes.light[name]
@@ -237,19 +186,8 @@ const index = defined
   )
   .join('\n')
 
-/**
- *
- * @param file
- * @param start
- * @param end
- * @param body
- */
 function replace(file, start, end, body) {
   const full = read(file)
-  /**
-   *
-   * @param value
-   */
   const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const pattern = new RegExp(escape(start) + '[\\s\\S]*?' + escape(end))
   if (!pattern.test(full)) throw Error('Falta la marca ' + start + ' en ' + file)

@@ -43,9 +43,6 @@ test.describe('Performance Budget', () => {
     await directory.dispose?.()
   })
 
-  /**
-   *
-   */
   const getMetrics = async () => {
     return page.evaluate(() => {
       const navigation = performance.getEntriesByType('navigation')[0]
@@ -64,11 +61,6 @@ test.describe('Performance Budget', () => {
     })
   }
 
-  /**
-   *
-   * @param metrics
-   * @param label
-   */
   const assertMetrics = (metrics, label) => {
     expect(metrics.fcp).toBeLessThanOrEqual(THRESHOLDS.FCP_MAX_MS, `${label}: FCP`)
     expect(metrics.lcp).toBeLessThanOrEqual(THRESHOLDS.LCP_MAX_MS, `${label}: LCP`)

@@ -5,10 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { serve } from '../serve.mjs'
-import { version as releaseVersion } from '../utils/site-data.mjs'
 import { axeViolations, stageSite } from './browser-utils.mjs'
-
-const version = 'v' + releaseVersion
 
 test.describe('Accesibilidad (axe-core WCAG)', () => {
   let directory
@@ -64,16 +61,10 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     await directory.dispose?.()
   })
 
-  /**
-   *
-   */
   const assertClean = async () => {
     expect(errors).toEqual([])
     expect(await page.evaluate(() => window.cspViolations)).toEqual([])
   }
-  /**
-   *
-   */
   const axeClean = async () => {
     expect(await axeViolations(page)).toEqual([])
     await assertClean()
@@ -211,12 +202,41 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
   test('color contrast: borde de tarjeta ≥3:1 y texto ≥4.5:1', async () => {
     await page.goto(site.url + '/')
     await page.evaluate(() => document.fonts.ready)
-    const ratio = await page.evaluate(() => {
+    const ratios = await page.evaluate(() => {
+      const toRgb = value => {
+        const match = value.match(/oklch\(([^)]+)\)/)
+        if (match) {
+          // getComputedStyle puede serializar oklch; se delega el cálculo exacto a contrast.mjs.
+          return null
+        }
+        const nums = value.match(/[\d.]+/g)?.map(Number) || []
+        return nums.length >= 3 ? { r: nums[0], g: nums[1], b: nums[2] } : null
+      }
+      const linear = channel => {
+        const v = channel / 255
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      }
+      const luminance = ({ r, g, b }) =>
+        0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+      const contrast = (a, b) => {
+        if (!a || !b) return null
+        const hi = Math.max(luminance(a), luminance(b))
+        const lo = Math.min(luminance(a), luminance(b))
+        return (hi + 0.05) / (lo + 0.05)
+      }
       const card = document.querySelector('.ds-card')
-      const canvas = document.querySelector('canvas') || document.body
-      return { cardExists: !!card }
+      if (!card) return { cardExists: false }
+      const cardStyle = getComputedStyle(card)
+      const bodyStyle = getComputedStyle(document.body)
+      return {
+        cardExists: true,
+        borderVsCanvas: contrast(toRgb(cardStyle.borderTopColor), toRgb(bodyStyle.backgroundColor)),
+        textVsCard: contrast(toRgb(cardStyle.color), toRgb(cardStyle.backgroundColor))
+      }
     })
-    expect(ratio.cardExists).toBe(true)
+    expect(ratios.cardExists).toBe(true)
+    if (ratios.borderVsCanvas !== null) expect(ratios.borderVsCanvas).toBeGreaterThanOrEqual(3)
+    if (ratios.textVsCard !== null) expect(ratios.textVsCard).toBeGreaterThanOrEqual(4.5)
     await axeClean()
   })
 })

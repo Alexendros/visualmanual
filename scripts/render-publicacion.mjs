@@ -5,24 +5,13 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import color from '../color.js'
 import { themes } from './tokens.mjs'
+import { sustituir } from './utils/replace.mjs'
 import { origen, sitio, version } from './utils/site-data.mjs'
 
 const root = new URL('../', import.meta.url)
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL(name, root), 'utf8')
 const repo = 'https://github.com/Alexendros/visualmanual'
-/**
- *
- * @param v
- */
 const esc = v => v.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-/**
- *
- * @param v
- */
 const inline = v => esc(v).replace(/`([^`]+)`/g, '<code>$1</code>')
 
 // 1. CHANGELOG.md → entradas.
@@ -62,18 +51,11 @@ assert.equal(
 )
 const fechaVigente = publicadas[0].fecha
 
-/**
- *
- * @param entrada
- */
 function entradaHtml(entrada) {
   const salida = [
     `          <h3 id="${entrada.id}">${esc(entrada.titulo)}<a class="anchor" href="#${entrada.id}" aria-label="Enlace a ${entrada.titulo}">#</a></h3>`
   ]
   let lista = false
-  /**
-   *
-   */
   const cierra = () => {
     if (lista) {
       salida.push('          </ul>')
@@ -102,17 +84,9 @@ function entradaHtml(entrada) {
 }
 
 // 2. Piezas sueltas.
-/**
- *
- * @param tema
- */
 const rgb = tema => color.hex(themes[tema]['--ds-background'])
 const themeColor = `<meta name="theme-color" content="${rgb('light')}" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="${rgb('dark')}" media="(prefers-color-scheme: dark)">`
-/**
- *
- * @param prefijo
- */
 const pie = (prefijo = '') => `<footer class="site-foot">
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
@@ -151,30 +125,11 @@ const pie = (prefijo = '') => `<footer class="site-foot">
     </div>
   </footer>`
 
-/**
- *
- * @param texto
- * @param inicio
- * @param fin
- * @param cuerpo
- * @param sangria
- */
-function sustituir(texto, inicio, fin, cuerpo, sangria = '  ') {
-  /**
-   *
-   * @param v
-   */
-  const e = v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const patron = new RegExp(e(inicio) + '[\\s\\S]*?' + e(fin))
-  assert(patron.test(texto), 'Falta la marca ' + inicio)
-  return texto.replace(patron, () => `${inicio}\n${sangria}${cuerpo}\n${sangria}${fin}`)
-}
-
 const archivos = {}
 for (const pagina of sitio.paginas) {
   let html = read(pagina.href)
-  html = sustituir(html, '<!-- tema-color:start -->', '<!-- tema-color:end -->', themeColor)
-  html = sustituir(html, '<!-- pie:start -->', '<!-- pie:end -->', pie())
+  html = sustituir(html, '<!-- tema-color:start -->', '<!-- tema-color:end -->', themeColor, '  ')
+  html = sustituir(html, '<!-- pie:start -->', '<!-- pie:end -->', pie(), '  ')
   html = html.replace(
     /(<a class="ds-badge" href="uso\.html#)v[\d-]+(">)v[\d.]+(<\/a>)/,
     `$1v${version.replaceAll('.', '-')}$2v${version}$3`
@@ -203,11 +158,6 @@ const caduca = sitio.seguridad.caduca
 assert(/^\d{4}-\d{2}-\d{2}T00:00:00Z$/.test(caduca), 'seguridad.caduca debe ser una fecha ISO UTC')
 
 const inicio = read('index.html')
-/**
- *
- * @param patron
- * @param nombre
- */
 function fragmentoDeInicio(patron, nombre) {
   const fragmento = inicio.match(patron)
   assert(fragmento, `Falta ${nombre} en index.html`)

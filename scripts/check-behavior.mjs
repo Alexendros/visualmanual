@@ -6,10 +6,6 @@ import color from '../color.js'
 import { themes } from './tokens.mjs'
 import { PATHS, THRESHOLDS } from './utils/constants.mjs'
 
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
 
 assert.equal(color.contrast('#000000', '#ffffff').toFixed(2), '21.00')
@@ -51,11 +47,6 @@ assert.equal(catalog.resolvedTheme('system', true), 'dark')
 assert.equal(catalog.resolvedTheme('system', false), 'light')
 assert.equal(catalog.resolvedTheme('otro', false), 'light')
 
-/**
- *
- * @param value
- * @param min
- */
 const passes = (value, min) => value >= min
 assert.equal(catalog.passLabel(4, 0, passes), '')
 assert.equal(catalog.passLabel(THRESHOLDS.CONTRAST_TEXT, THRESHOLDS.CONTRAST_TEXT, passes), 'pasa')

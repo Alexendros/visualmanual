@@ -13,19 +13,8 @@ export const groupOrder = [
   'Bordes y foco'
 ]
 
-/**
- *
- * @param group
- * @param papel
- * @param estado
- */
 const row = (group, papel, estado = 'estable') => ({ group, papel, estado })
 
-/**
- *
- * @param group
- * @param papel
- */
 const guia = (group, papel) => ({ ...row(group, papel), alcance: 'guía' })
 
 export const roles = {

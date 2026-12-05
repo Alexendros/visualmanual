@@ -12,7 +12,7 @@ import { version as releaseVersion } from './utils/site-data.mjs'
 await using directory = await mkdtempDisposable(join(tmpdir(), 'visualmanual-'))
 const fixture = directory.path
 const version = 'v' + releaseVersion
-const versions = await stageSite(fixture)
+await stageSite(fixture)
 const componentes = await readFile('componentes.html', 'utf8')
 const fundamentos = await readFile('fundamentos.html', 'utf8')
 const duplicate = `<div class="ds-tabs"><div role="tablist" aria-label="Otra vista">
@@ -45,10 +45,6 @@ await writeFile(
   join(fixture, 'reserva.html'),
   fundamentos.replace('href="tokens.css"', 'href="reserva.css"')
 )
-/**
- *
- * @param name
- */
 const violet = name => `<!doctype html><html lang="es" data-accent="violet">
 <meta charset="utf-8"><title>Acento violeta</title><link rel="stylesheet" href="${name}.css">
 <body>Acento violeta</body></html>`
@@ -89,44 +85,22 @@ await context.addInitScript(() => {
 })
 const page = await context.newPage()
 page.on('pageerror', error => errors.push(error.message))
-/**
- *
- */
 const focused = () => page.evaluate(() => document.activeElement.id)
-/**
- *
- * @param key
- */
 const press = key => page.keyboard.press(key)
-/**
- *
- */
 const assertClean = async () => {
   assert.deepEqual(errors, [])
   assert.deepEqual(await page.evaluate(() => window.cspViolations), [])
 }
-/**
- *
- */
 const axeClean = async () => {
   assert.deepEqual(await axeViolations(page), [])
   await assertClean()
 }
-/**
- *
- * @param locator
- */
 const backgroundAlpha = locator =>
   locator.evaluate(el => {
     const color = getComputedStyle(el).backgroundColor
     const parts = color.match(/[\d.]+/g) || []
     return parts.length >= 4 ? Number(parts[3]) : 1
   })
-/**
- *
- * @param selector
- * @param pseudo
- */
 const pseudoBackgroundAlpha = (selector, pseudo) =>
   page.evaluate(
     ({ selector, pseudo }) => {
@@ -136,9 +110,6 @@ const pseudoBackgroundAlpha = (selector, pseudo) =>
     },
     { selector, pseudo }
   )
-/**
- *
- */
 const controlSpread = () =>
   page.evaluate(() => {
     const heights = ['#abrir-busqueda', '#acento', '#lente', '.segment'].map(selector => {
@@ -146,16 +117,10 @@ const controlSpread = () =>
     })
     return { heights, spread: Math.max(...heights) - Math.min(...heights) }
   })
-/**
- *
- */
 async function checkAutomaticViolet() {
   for (const name of ['tokens', 'reserva']) {
     await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto(site.url + `/acento-${name}.html`)
-    /**
-     *
-     */
     const palette = () =>
       page.locator('html').evaluate(el => {
         const css = getComputedStyle(el)
@@ -180,9 +145,6 @@ async function checkAutomaticViolet() {
   }
 }
 
-/**
- *
- */
 async function checkIsolatedControls() {
   await page.goto(site.url + '/controles.html')
   const sizes = await page
@@ -247,9 +209,6 @@ async function checkIsolatedControls() {
       return css.minHeight === '32px' && css.borderTopColor === getComputedStyle(probe).color
     })
   )
-  /**
-   *
-   */
   const thumb = () =>
     page
       .locator('.ds-switch input')
@@ -278,9 +237,6 @@ async function checkIsolatedControls() {
   await assertClean()
 }
 
-/**
- *
- */
 async function checkVersionedStarter() {
   for (const colorScheme of ['dark', 'light']) {
     await page.emulateMedia({ colorScheme })
@@ -293,9 +249,6 @@ async function checkVersionedStarter() {
   }
 }
 
-/**
- *
- */
 async function checkNested404() {
   await page.goto(site.url + '/')
   await page.locator('#acento').selectOption('violet')
@@ -344,9 +297,6 @@ async function checkNested404() {
   await page.evaluate(() => localStorage.clear())
 }
 
-/**
- *
- */
 async function checkReleaseContent() {
   await page.goto(site.url + '/')
   await page.evaluate(() => document.fonts.ready)
@@ -537,9 +487,6 @@ async function checkReleaseContent() {
   )
 }
 
-/**
- *
- */
 async function checkRailStability() {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto(site.url + '/componentes.html')
@@ -615,9 +562,6 @@ async function checkRailStability() {
   console.log('Riel estable OK · columna hasta el final del sitio, con borde y sin invadir el pie.')
 }
 
-/**
- *
- */
 async function checkPrint() {
   await page.setViewportSize({ width: 1280, height: 900 })
   for (const route of [
@@ -650,9 +594,6 @@ async function checkPrint() {
   console.log('Impresión OK · sin desborde y sin cromo en las cinco páginas.')
 }
 
-/**
- *
- */
 async function checkRedirects() {
   for (const [from, to] of [
     ['/tokens.css', `/${version}/tokens.css`],
@@ -860,10 +801,6 @@ try {
   assert.equal(await local.locator('html').evaluate(el => getComputedStyle(el).colorScheme), 'dark')
   await passive.close()
 
-  /**
-   *
-   * @param name
-   */
   const sample = async name => {
     await page.goto(pathToFileURL(join(fixture, name + '.html')).href)
     return page.evaluate(() =>
@@ -910,14 +847,8 @@ try {
 
   await page.goto(site.url + '/')
   const searchButton = page.locator('#abrir-busqueda')
-  /**
-   *
-   */
   const scrollBehavior = () =>
     page.locator('html').evaluate(el => getComputedStyle(el).scrollBehavior)
-  /**
-   *
-   */
   const pressedTransform = async () => {
     await searchButton.hover()
     await page.mouse.down()
@@ -1092,10 +1023,6 @@ try {
   })
   assert.equal(smallTargets.length, 0, 'Diana bajo 24 px: ' + smallTargets.slice(0, 5).join(' · '))
 
-  /**
-   *
-   * @param name
-   */
   const cssPx = name =>
     page.evaluate(token => {
       const probe = document.createElement('div')
@@ -1131,16 +1058,8 @@ try {
     .locator('.hero--lead')
     .evaluate(el => getComputedStyle(el).animationName)
   assert.equal(heroMotion, 'docs-rise')
-  /**
-   *
-   */
   const chromeOf = () =>
     page.evaluate(() => {
-      /**
-       *
-       * @param selector
-       * @param pseudo
-       */
       const paint = (selector, pseudo = null) => {
         const css = getComputedStyle(document.querySelector(selector), pseudo)
         return [css.color, css.backgroundColor, css.borderBottomColor, css.borderRightColor]
@@ -1377,11 +1296,6 @@ try {
       assert.equal(matches, true, control.id + ' ' + control.control + '=' + value)
     }
   }
-  /**
-   *
-   * @param id
-   * @param name
-   */
   const control = (id, name) =>
     page.locator(`[data-piece-id="${id}"][data-piece-control="${name}"]`)
   await control('eleccion', 'state').selectOption('')

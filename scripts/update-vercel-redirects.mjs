@@ -4,10 +4,6 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const root = new URL('../', import.meta.url)
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL(name, root), 'utf8')
 const version = read('VERSION').trim()
 assert(/^\d+\.\d+\.\d+$/.test(version), 'VERSION debe tener el formato X.Y.Z')

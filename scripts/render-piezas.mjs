@@ -4,18 +4,11 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { groupOrder, roles } from './token-roles.mjs'
 import { manifiesto, tokensDePieza, usoComponentes } from './uso-tokens.mjs'
+import { sustituir } from './utils/replace.mjs'
 
 const root = new URL('../', import.meta.url)
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL(name, root), 'utf8')
 const { familias, piezas } = manifiesto
-/**
- *
- * @param value
- */
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 // 1. Validación del manifiesto contra el CSS y la página.
@@ -52,10 +45,6 @@ assert.deepEqual(huerfanas, [], 'Clases .ds-* sin pieza en piezas.json: ' + huer
 
 // 2. Tokens de una ficha, agrupados por la taxonomía de token-roles.mjs.
 const comunes = /^--ds-(space|text|leading|weight|font|measure)/
-/**
- *
- * @param pieza
- */
 function tokensHtml(pieza) {
   const porGrupo = new Map()
   for (const token of [...tokensDePieza(pieza)].filter(t => !comunes.test(t)).sort()) {
@@ -70,23 +59,11 @@ function tokensHtml(pieza) {
 }
 
 // 3. Mapa de piezas.
-/**
- *
- * @param pieza
- */
 const nTokens = pieza => [...tokensDePieza(pieza)].length
-/**
- *
- * @param pieza
- */
 const clases = pieza =>
   pieza.clases.length
     ? pieza.clases.map(c => `<code>.ds-${c}</code>`).join(' ')
     : `Compone ${pieza.compose.map(c => `<code>.ds-${c}</code>`).join(' y ')}`
-/**
- *
- * @param familia
- */
 const filas = familia =>
   piezas
     .filter(p => p.familia === familia.id)
@@ -103,17 +80,8 @@ const filas = familia =>
 // Matriz pieza × grupo de tokens: cuántos tokens de cada grupo usa cada pieza.
 const comunesGrupos = new Set(['Tipografía', 'Espacio'])
 const columnas = groupOrder.filter(g => !comunesGrupos.has(g) && g !== 'Acento')
-/**
- *
- * @param pieza
- * @param grupo
- */
 const cuenta = (pieza, grupo) =>
   [...tokensDePieza(pieza)].filter(t => roles[t]?.group === grupo).length
-/**
- *
- * @param n
- */
 const intensidad = n => (n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3)
 const matriz = `          <h3 id="matriz">Qué toma cada pieza del sistema</h3>
           <p>Número de tokens de cada grupo que usa la pieza, contados en <code>components.css</code>. Tipografía y espacio los usan todas. Acento no lo usa ninguna: es una capa opcional.</p>
@@ -156,24 +124,13 @@ ${filas(familia)}
 ${matriz}
         </section>`
 
-/**
- *
- * @param texto
- * @param inicio
- * @param fin
- * @param cuerpo
- */
-function reemplazar(texto, inicio, fin, cuerpo) {
-  const patron = new RegExp(
-    inicio.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
-      '[\\s\\S]*?' +
-      fin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  )
-  assert(patron.test(texto), 'Falta la marca ' + inicio)
-  return texto.replace(patron, () => inicio + '\n        ' + cuerpo + '\n        ' + fin)
-}
-
-let siguiente = reemplazar(componentes, '<!-- piezas:start -->', '<!-- piezas:end -->', mapa)
+let siguiente = sustituir(
+  componentes,
+  '<!-- piezas:start -->',
+  '<!-- piezas:end -->',
+  mapa,
+  '        '
+)
 
 // 3b. Índice de búsqueda de piezas para las páginas sin fichas.
 const indicePiezas = piezas

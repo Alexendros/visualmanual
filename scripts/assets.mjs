@@ -55,7 +55,7 @@ if (create) {
 
 const expectedLinks = [...stylesheets].sort()
 const cdnLink =
-  /(href="https:\/\/visualmanual\.alexendros\.dev\/)v\d+\.\d+\.\d+\/(tokens\.css|components\.css)"\s*integrity="sha384-[^"]+"/g
+  /(href="https:\/\/visualmanual\.alexendros\.dev\/)v\d+\.\d+\.\d+\/(tokens\.css|components\.css)"(\s*)integrity="sha384-[^"]+"/g
 const localAsset = /(["`])v\d+\.\d+\.\d+\/(tokens\.css|components\.css|fonts\/)(?=["`])/g
 for (const name of create ? [] : ['index.html', 'uso.html', 'README.md']) {
   const page = new URL(name, root)
@@ -63,7 +63,11 @@ for (const name of create ? [] : ['index.html', 'uso.html', 'README.md']) {
   const linked = [...html.matchAll(cdnLink)].map(match => match[2]).sort()
   assert.deepEqual(linked, expectedLinks, 'Faltan los enlaces CDN con SRI en ' + name)
   const updated = html
-    .replace(cdnLink, (_, prefix, file) => `${prefix}v${version}/${file}" integrity="${sri[file]}"`)
+    .replace(
+      cdnLink,
+      (_, prefix, file, separator) =>
+        `${prefix}v${version}/${file}"${separator}integrity="${sri[file]}"`
+    )
     .replace(localAsset, (_, quote, file) => `${quote}v${version}/${file}`)
   if (updated === html) continue
   assert(write, 'Enlaces de versión o SRI desactualizados en ' + name)

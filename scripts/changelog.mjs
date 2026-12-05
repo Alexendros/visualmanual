@@ -4,12 +4,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const ROOT = process.cwd()
-const CHANGELOG = join(ROOT, 'CHANGELOG.md')
 const VERSION = readFileSync(join(ROOT, 'VERSION'), 'utf8').trim()
 
-/**
- *
- */
 function getCommitsSinceLastTag() {
   try {
     const lastTag = execSync("git describe --tags --abbrev=0 2>/dev/null || echo ''", {
@@ -23,10 +19,6 @@ function getCommitsSinceLastTag() {
   }
 }
 
-/**
- *
- * @param commit
- */
 function categorize(commit) {
   const match = commit.match(
     /^(build|feat|fix|refactor|chore|docs|test|perf|ci|style)(\(.+\))?:?\s+(.+)/i
@@ -39,9 +31,6 @@ function categorize(commit) {
   }
 }
 
-/**
- *
- */
 function generateEntry() {
   const date = new Date().toISOString().split('T')[0]
   const commits = getCommitsSinceLastTag()

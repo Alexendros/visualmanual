@@ -9,10 +9,6 @@ const marker = '/* Reserva generada por make tokens. */'
 const full = readFileSync(file, 'utf8')
 const source = full.split(marker)[0].trimEnd()
 const css = postcss.parse(source)
-/**
- *
- * @param selector
- */
 const palette = selector => {
   const rule = css.nodes.find(node => node.selectors?.includes(selector))
   if (!rule) throw Error('Falta ' + selector)
@@ -26,12 +22,6 @@ export const themes = {
   dark: { ...shared, ...dark, ...accent.dark }
 }
 
-/**
- *
- * @param selector
- * @param props
- * @param hex
- */
 function block(selector, props, hex) {
   const lines = Object.entries(props).map(
     ([key, value]) =>
@@ -39,31 +29,15 @@ function block(selector, props, hex) {
   )
   return selector + ' {\n' + lines.join('\n') + '\n}'
 }
-/**
- *
- * @param text
- */
 const indent = text => text.replace(/^./gm, '  $&')
-/**
- *
- * @param values
- */
 const system = values => '@media (prefers-color-scheme: dark) {\n' + indent(values) + '\n}'
 const systemRoot = ':root:not([data-theme])'
 const violet = '[data-accent="violet"]'
 const systemViolet = systemRoot + violet
-/**
- *
- * @param hex
- */
 const accentBlocks = hex => [
   block(`[data-theme="light"]${violet},\n${systemViolet}`, accent.light, hex),
   block(`[data-theme="dark"]${violet}`, accent.dark, hex)
 ]
-/**
- *
- * @param hex
- */
 const systemBlocks = hex =>
   system([block(systemRoot, dark, hex), block(systemViolet, accent.dark, hex)].join('\n\n'))
 const fallback = [

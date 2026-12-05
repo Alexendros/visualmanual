@@ -5,18 +5,10 @@ import postcss from 'postcss'
 import { catalogo } from './utils/site-data.mjs'
 
 const root = new URL('../', import.meta.url)
-/**
- *
- * @param name
- */
 const read = name => readFileSync(new URL(name, root), 'utf8')
 
 export const manifiesto = catalogo
 
-/**
- *
- * @param css
- */
 function usoPorRaiz(css) {
   const uso = {}
   postcss.parse(css).walkRules(rule => {

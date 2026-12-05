@@ -157,7 +157,7 @@
         const next = { ArrowRight: 1, ArrowLeft: -1, Home: -index, End: tabs.length - 1 - index }[
           event.key
         ]
-        if (next == null) return
+        if (next === undefined) return
         event.preventDefault()
         selectTab((index + next + tabs.length) % tabs.length)
       })
@@ -317,11 +317,11 @@
     const paint = settle => {
       const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16
       const state = VisualManualCatalog.sliderState(unit, range.value, rootSize)
-      if (state.value != null && String(state.value) !== range.value)
+      if (state.value !== undefined && String(state.value) !== range.value)
         range.value = String(state.value)
       output.value = state.output
       if (state.width && target) target.style.width = state.width
-      if (state.scale != null) {
+      if (state.scale !== undefined) {
         document.querySelectorAll('#tipo .type-sample').forEach(sample => {
           sample.style.transform = 'scale(' + state.scale + ')'
         })

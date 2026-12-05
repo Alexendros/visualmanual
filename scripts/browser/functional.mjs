@@ -61,10 +61,6 @@ test.describe('VisualManual funcional', () => {
       join(fixture, 'reserva.html'),
       fundamentos.replace('href="tokens.css"', 'href="reserva.css"')
     )
-    /**
-     *
-     * @param name
-     */
     const violet = name =>
       `<!doctype html><html lang="es" data-accent="violet"><meta charset="utf-8"><title>Acento violeta</title><link rel="stylesheet" href="${name}.css"><body>Acento violeta</body></html>`
     for (const name of ['tokens', 'reserva']) {
@@ -110,25 +106,12 @@ test.describe('VisualManual funcional', () => {
     await directory.dispose?.()
   })
 
-  /**
-   *
-   */
   const focused = () => page.evaluate(() => document.activeElement.id)
-  /**
-   *
-   * @param key
-   */
   const press = key => page.keyboard.press(key)
-  /**
-   *
-   */
   const assertClean = async () => {
     expect(errors).toEqual([])
     expect(await page.evaluate(() => window.cspViolations)).toEqual([])
   }
-  /**
-   *
-   */
   const axeClean = async () => {
     expect(await axeViolations(page)).toEqual([])
     await assertClean()
@@ -353,9 +336,6 @@ test.describe('VisualManual funcional', () => {
       expect(style).toEqual({ opacity: '0.55', cursor: 'not-allowed' })
     }
 
-    /**
-     *
-     */
     const thumb = () =>
       page
         .locator('.ds-switch input')
@@ -482,9 +462,6 @@ test.describe('VisualManual funcional', () => {
     for (const name of ['tokens', 'reserva']) {
       await page.emulateMedia({ colorScheme: 'dark' })
       await page.goto(site.url + `/acento-${name}.html`)
-      /**
-       *
-       */
       const palette = () =>
         page.locator('html').evaluate(el => {
           const css = getComputedStyle(el)

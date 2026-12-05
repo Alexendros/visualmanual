@@ -10,9 +10,6 @@ const VERSION_FILE = join(ROOT, 'VERSION')
 const CHANGELOG = join(ROOT, 'CHANGELOG.md')
 const VERCEL_JSON = join(ROOT, 'vercel.json')
 
-/**
- *
- */
 function readVersion() {
   const content = readFileSync(VERSION_FILE, 'utf8').trim()
   const match = content.match(/^(\d+)\.(\d+)\.(\d+)$/)
@@ -24,19 +21,10 @@ function readVersion() {
   }
 }
 
-/**
- *
- * @param v
- */
 function writeVersion(v) {
   writeFileSync(VERSION_FILE, `${v.major}.${v.minor}.${v.patch}\n`)
 }
 
-/**
- *
- * @param type
- * @param v
- */
 function bump(type, v) {
   if (type === 'major') return { major: v.major + 1, minor: 0, patch: 0 }
   if (type === 'minor') return { major: v.major, minor: v.minor + 1, patch: 0 }
@@ -44,18 +32,10 @@ function bump(type, v) {
   throw new Error(`Tipo de bump inválido: ${type}`)
 }
 
-/**
- *
- * @param v
- */
 function versionDirExists(v) {
   return existsSync(join(ROOT, `v${v.major}.${v.minor}.${v.patch}`))
 }
 
-/**
- *
- * @param v
- */
 function updateVercelRedirects(v) {
   const vercel = JSON.parse(readFileSync(VERCEL_JSON, 'utf8'))
   const versionStr = `v${v.major}.${v.minor}.${v.patch}`
@@ -68,11 +48,6 @@ function updateVercelRedirects(v) {
   writeFileSync(VERCEL_JSON, JSON.stringify(vercel, null, 2) + '\n')
 }
 
-/**
- *
- * @param v
- * @param type
- */
 function appendChangelog(v, type) {
   const date = new Date().toISOString().split('T')[0]
   const typeLabel = { patch: 'patch', minor: 'minor', major: 'major' }[type]
@@ -83,10 +58,6 @@ function appendChangelog(v, type) {
   writeFileSync(CHANGELOG, changelog)
 }
 
-/**
- *
- * @param v
- */
 function createVersionDir(v) {
   const dir = join(ROOT, `v${v.major}.${v.minor}.${v.patch}`)
   if (versionDirExists(v)) {
@@ -103,23 +74,6 @@ function createVersionDir(v) {
       execSync(`cp -r ${join(currentDir, file)} ${join(dir, file)}`)
     }
   }
-}
-
-/**
- *
- * @param v
- * @param type
- */
-function gitCommitAndTag(v, type) {
-  const versionStr = `v${v.major}.${v.minor}.${v.patch}`
-  execSync(`git config user.name "github-actions[bot]" || true`, { stdio: 'pipe' })
-  execSync(`git config user.email "github-actions[bot]@users.noreply.github.com" || true`, {
-    stdio: 'pipe'
-  })
-  execSync(`git add VERSION CHANGELOG.md vercel.json ${versionStr}/`, { stdio: 'inherit' })
-  execSync(`git commit -m "chore(release): bump to ${versionStr}"`, { stdio: 'inherit' })
-  execSync(`git tag ${versionStr}`, { stdio: 'inherit' })
-  execSync(`git push origin main --follow-tags`, { stdio: 'inherit' })
 }
 
 const type = process.argv[2] || 'patch'

@@ -12,11 +12,6 @@ const { light, dark } = themes
 let failed = 0
 
 // Resuelve alias var(--ds-X) recursivamente contra el tema actual.
-/**
- *
- * @param value
- * @param props
- */
 function resolve(value, props) {
   const alias = String(value).match(/^var\((--ds-[\w-]+)\)$/)
   if (!alias) return value

@@ -2,22 +2,13 @@
 import { execSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 const ROOT = process.cwd()
-const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
-/**
- *
- * @param cmd
- */
 function run(cmd) {
   return execSync(cmd, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }).trim()
 }
 
-/**
- *
- */
 function npmLs() {
   try {
     const output = run('npm ls --json --all --production=false')
@@ -27,10 +18,6 @@ function npmLs() {
   }
 }
 
-/**
- *
- * @param tree
- */
 function generateSPDX(tree) {
   const deps = tree.dependencies || {}
   const packages = []
@@ -67,10 +54,6 @@ function generateSPDX(tree) {
   return JSON.stringify(spdx, null, 2)
 }
 
-/**
- *
- * @param tree
- */
 function generateCycloneDX(tree) {
   const deps = tree.dependencies || {}
   const components = []
