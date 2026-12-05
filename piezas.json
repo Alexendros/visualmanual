@@ -44,9 +44,7 @@
       "familia": "actions",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "button"
-      ]
+      "clases": ["button"]
     },
     {
       "id": "campo",
@@ -54,13 +52,7 @@
       "familia": "inputs",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "field",
-        "input",
-        "textarea",
-        "select",
-        "error"
-      ]
+      "clases": ["field", "input", "textarea", "select", "error"]
     },
     {
       "id": "eleccion",
@@ -68,12 +60,7 @@
       "familia": "inputs",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "checkbox",
-        "radio",
-        "switch",
-        "slider"
-      ]
+      "clases": ["checkbox", "radio", "switch", "slider"]
     },
     {
       "id": "insignia",
@@ -81,12 +68,7 @@
       "familia": "feedback",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "badge",
-        "alert",
-        "dot",
-        "status"
-      ]
+      "clases": ["badge", "alert", "dot", "status"]
     },
     {
       "id": "aviso-corto",
@@ -94,9 +76,7 @@
       "familia": "feedback",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "toast"
-      ]
+      "clases": ["toast"]
     },
     {
       "id": "progreso",
@@ -104,10 +84,7 @@
       "familia": "feedback",
       "estado": "estable",
       "desde": "0.2.0",
-      "clases": [
-        "progress",
-        "spinner"
-      ]
+      "clases": ["progress", "spinner"]
     },
     {
       "id": "vacio",
@@ -115,10 +92,7 @@
       "familia": "feedback",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "empty",
-        "skeleton"
-      ],
+      "clases": ["empty", "skeleton"],
       "corto": "Vacío"
     },
     {
@@ -127,11 +101,7 @@
       "familia": "data-display",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "card",
-        "table",
-        "tabs"
-      ],
+      "clases": ["card", "table", "tabs"],
       "corto": "Ficha",
       "compose": ["scroll"]
     },
@@ -141,9 +111,7 @@
       "familia": "data-display",
       "estado": "estable",
       "desde": "0.2.0",
-      "clases": [
-        "details"
-      ]
+      "clases": ["details"]
     },
     {
       "id": "codigo-tecla",
@@ -151,11 +119,7 @@
       "familia": "data-display",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "code",
-        "kbd",
-        "icon"
-      ],
+      "clases": ["code", "kbd", "icon"],
       "corto": "Código y tecla"
     },
     {
@@ -164,9 +128,7 @@
       "familia": "navigation",
       "estado": "estable",
       "desde": "0.2.0",
-      "clases": [
-        "breadcrumbs"
-      ]
+      "clases": ["breadcrumbs"]
     },
     {
       "id": "paginacion",
@@ -174,9 +136,7 @@
       "familia": "navigation",
       "estado": "estable",
       "desde": "0.2.0",
-      "clases": [
-        "pagination"
-      ]
+      "clases": ["pagination"]
     },
     {
       "id": "confirmar",
@@ -184,9 +144,7 @@
       "familia": "overlays",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "dialog"
-      ],
+      "clases": ["dialog"],
       "corto": "Diálogo"
     },
     {
@@ -195,9 +153,7 @@
       "familia": "overlays",
       "estado": "estable",
       "desde": "0.2.0",
-      "clases": [
-        "popover"
-      ]
+      "clases": ["popover"]
     },
     {
       "id": "utilidades",
@@ -205,10 +161,7 @@
       "familia": "utilities",
       "estado": "estable",
       "desde": "0.1.0",
-      "clases": [
-        "sr-only",
-        "scroll"
-      ]
+      "clases": ["sr-only", "scroll"]
     }
   ]
 }

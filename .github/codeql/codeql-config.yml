@@ -1,0 +1,7 @@
+name: VisualManual CodeQL
+# El arnés de tests y la comprobación de catálogo levantan un servidor en 127.0.0.1
+# y hacen fetch de las páginas locales. No son código de producción ni exfiltran
+# archivos; se excluyen del escaneo de seguridad.
+paths-ignore:
+  - scripts/browser/**
+  - scripts/check-catalog.mjs

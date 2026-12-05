@@ -1,12 +1,40 @@
 {
   "name": "visualmanual",
   "private": true,
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --check \"*.{js,mjs,json,md}\" \"scripts/**/*.mjs\" \"scripts/utils/**/*.mjs\" \"ARCHITECTURE.md\" \"SCRIPTS.md\" \"TESTING.md\" \"RELEASE.md\"",
+    "format:write": "prettier --write \"*.{js,mjs,json,md}\" \"scripts/**/*.mjs\" \"scripts/utils/**/*.mjs\" \"ARCHITECTURE.md\" \"SCRIPTS.md\" \"TESTING.md\" \"RELEASE.md\"",
+    "check:generated": "make verify-generated",
+    "check:contrast": "make contrast",
+    "check:catalog": "node scripts/check-catalog.mjs",
+    "check:behavior": "node scripts/check-behavior.mjs",
+    "check:glosario": "node scripts/check-glosario.mjs",
+    "check:html": "npx html-validate index.html fundamentos.html componentes.html patrones.html uso.html starter.html 404.html",
+    "audit": "npm audit --audit-level=high",
+    "test:functional": "npx playwright test scripts/browser/functional.mjs",
+    "test:a11y": "npx playwright test scripts/browser/a11y.mjs",
+    "test:a11y:enterprise": "npx playwright test scripts/browser/a11y-enterprise.mjs",
+    "test:performance": "npx playwright test scripts/browser/performance.mjs",
+    "test:visual": "npx playwright test scripts/browser/visual.mjs",
+    "test:all": "npx playwright test",
+    "test:browser": "make check-browser"
+  },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
     "@playwright/test": "^1.65.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "17.15.0",
     "html-validate": "11.24.0",
     "playwright": "1.65.1",
     "postcss": "8.5.34",
-    "postcss-selector-parser": "7.2.1"
+    "postcss-selector-parser": "7.2.1",
+    "prettier": "3.10.2",
+    "prettier-plugin-organize-imports": "4.3.0",
+    "typescript": "6.0.3"
   }
 }

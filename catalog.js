@@ -2,323 +2,349 @@
 // tema persistente, sliders, búsqueda, pestañas). Importa y usa
 // VisualManualCatalog de catalog-logic.js (lógica pura). No hay doble
 // inicialización: catalog-logic.js solo define; catalog.js solo ejecuta.
-(function () {
-  const root = document.documentElement;
-  const announce = document.getElementById("tema-aviso");
-  const buttons = Array.from(document.querySelectorAll(".segment button"));
+;(function () {
+  const root = document.documentElement
+  const announce = document.getElementById('tema-aviso')
+  const buttons = Array.from(document.querySelectorAll('.segment button'))
 
   function resolved(choice) {
-    return VisualManualCatalog.resolvedTheme(choice, matchMedia("(prefers-color-scheme: dark)").matches);
+    return VisualManualCatalog.resolvedTheme(
+      choice,
+      matchMedia('(prefers-color-scheme: dark)').matches
+    )
   }
 
-  let transitionTimer;
+  let transitionTimer
   function paint(choice, speak) {
-    const next = resolved(choice);
-    root.classList.add("is-theming");
-    root.dataset.theme = next;
-    root.dataset.themeChoice = choice;
+    const next = resolved(choice)
+    root.classList.add('is-theming')
+    root.dataset.theme = next
+    root.dataset.themeChoice = choice
     if (speak) {
-      try { localStorage.setItem("visualmanual-theme", choice); } catch {}
+      try {
+        localStorage.setItem('visualmanual-theme', choice)
+      } catch {}
     }
-    buttons.forEach((button) => {
-      button.setAttribute("aria-pressed", button.dataset.choice === choice ? "true" : "false");
-    });
+    buttons.forEach(button => {
+      button.setAttribute('aria-pressed', button.dataset.choice === choice ? 'true' : 'false')
+    })
     if (speak && announce) {
-      const names = { light: "Tema claro", dark: "Tema oscuro", system: "Tema del sistema" };
-      announce.textContent = names[choice];
+      const names = { light: 'Tema claro', dark: 'Tema oscuro', system: 'Tema del sistema' }
+      announce.textContent = names[choice]
     }
-    clearTimeout(transitionTimer);
-    const duration = getComputedStyle(root).getPropertyValue("--ds-duration-base").trim();
-    transitionTimer = setTimeout(() => root.classList.remove("is-theming"), parseFloat(duration) * (duration.endsWith("ms") ? 1 : 1000));
-    measure();
+    clearTimeout(transitionTimer)
+    const duration = getComputedStyle(root).getPropertyValue('--ds-duration-base').trim()
+    transitionTimer = setTimeout(
+      () => root.classList.remove('is-theming'),
+      parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000)
+    )
+    measure()
   }
 
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => paint(button.dataset.choice, true));
-  });
+  buttons.forEach(button => {
+    button.addEventListener('click', () => paint(button.dataset.choice, true))
+  })
 
   function wirePreference(id, attribute, defaultValue) {
-    const control = document.getElementById(id);
-    if (!control) return;
-    const key = "visualmanual-" + attribute;
+    const control = document.getElementById(id)
+    if (!control) return
+    const key = 'visualmanual-' + attribute
     function apply() {
-      if (control.value === defaultValue) delete root.dataset[attribute];
-      else root.dataset[attribute] = control.value;
+      if (control.value === defaultValue) delete root.dataset[attribute]
+      else root.dataset[attribute] = control.value
     }
 
     function restore() {
       try {
-        const saved = sessionStorage.getItem(key);
-        if ([...control.options].some(option => option.value === saved)) control.value = saved;
+        const saved = sessionStorage.getItem(key)
+        if ([...control.options].some(option => option.value === saved)) control.value = saved
       } catch {}
-      apply();
+      apply()
     }
 
-    control.addEventListener("change", () => {
-      apply();
-      try { sessionStorage.setItem(key, control.value); } catch {}
-    });
-    window.addEventListener("pageshow", () => {
+    control.addEventListener('change', () => {
+      apply()
+      try {
+        sessionStorage.setItem(key, control.value)
+      } catch {}
+    })
+    window.addEventListener('pageshow', () => {
       // Deja que el navegador restaure primero el estado del formulario.
-      window.setTimeout(restore, 0);
-    });
-    restore();
+      window.setTimeout(restore, 0)
+    })
+    restore()
   }
 
-  wirePreference("lente", "lens", "normal");
-  wirePreference("acento", "accent", "");
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-    if (root.dataset.themeChoice === "system") paint("system", false);
-  });
-  paint(root.dataset.themeChoice || "system", false);
+  wirePreference('lente', 'lens', 'normal')
+  wirePreference('acento', 'accent', '')
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (root.dataset.themeChoice === 'system') paint('system', false)
+  })
+  paint(root.dataset.themeChoice || 'system', false)
 
   function themeProbe(themeName) {
-    let probe = document.getElementById("theme-probe");
+    let probe = document.getElementById('theme-probe')
     if (!probe) {
-      probe = document.createElement("div");
-      probe.id = "theme-probe";
-      probe.hidden = true;
-      document.body.appendChild(probe);
+      probe = document.createElement('div')
+      probe.id = 'theme-probe'
+      probe.hidden = true
+      document.body.appendChild(probe)
     }
-    probe.dataset.theme = themeName;
-    if (root.dataset.accent) probe.dataset.accent = root.dataset.accent;
-    else delete probe.dataset.accent;
-    return probe;
+    probe.dataset.theme = themeName
+    if (root.dataset.accent) probe.dataset.accent = root.dataset.accent
+    else delete probe.dataset.accent
+    return probe
   }
 
   function passLabel(value, min) {
-    return VisualManualCatalog.passLabel(value, min, VisualManualColor.passes);
+    return VisualManualCatalog.passLabel(value, min, VisualManualColor.passes)
   }
 
   function measureScope(node) {
-    const themeName = node.dataset.theme;
-    return themeName ? themeProbe(themeName) : (node.closest("[data-theme]") || root);
+    const themeName = node.dataset.theme
+    return themeName ? themeProbe(themeName) : node.closest('[data-theme]') || root
   }
 
   function measure() {
-    document.querySelectorAll("[data-hex]").forEach((node) => {
-      const raw = getComputedStyle(measureScope(node)).getPropertyValue(node.dataset.hex).trim();
-      if (!raw) return;
-      node.textContent = VisualManualColor.hex(raw);
-    });
-    document.querySelectorAll("[data-ratio]").forEach((node) => {
-      const themeName = node.dataset.theme;
-      const style = getComputedStyle(measureScope(node));
-      const fg = style.getPropertyValue(node.dataset.fg).trim();
-      const bg = style.getPropertyValue(node.dataset.bg).trim();
-      if (!fg || !bg) return;
-      const value = VisualManualColor.contrast(fg, bg);
-      const min = Number(node.dataset.min || 0);
-      node.textContent = value.toFixed(2) + ":1";
+    document.querySelectorAll('[data-hex]').forEach(node => {
+      const raw = getComputedStyle(measureScope(node)).getPropertyValue(node.dataset.hex).trim()
+      if (!raw) return
+      node.textContent = VisualManualColor.hex(raw)
+    })
+    document.querySelectorAll('[data-ratio]').forEach(node => {
+      const themeName = node.dataset.theme
+      const style = getComputedStyle(measureScope(node))
+      const fg = style.getPropertyValue(node.dataset.fg).trim()
+      const bg = style.getPropertyValue(node.dataset.bg).trim()
+      if (!fg || !bg) return
+      const value = VisualManualColor.contrast(fg, bg)
+      const min = Number(node.dataset.min || 0)
+      node.textContent = value.toFixed(2) + ':1'
       const mark = themeName
         ? node.parentElement?.querySelector(`[data-pass][data-theme="${themeName}"]`)
-        : node.parentElement?.querySelector("[data-pass]");
-      if (mark) mark.textContent = passLabel(value, min);
-    });
-    const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16;
-    document.querySelectorAll("[data-type-token]").forEach((row) => {
-      const style = getComputedStyle(root);
-      const rem = style.getPropertyValue(row.dataset.typeToken).trim();
-      const leading = style.getPropertyValue(row.dataset.leading).trim();
-      const remNode = row.querySelector("[data-type-rem]");
-      const pxNode = row.querySelector("[data-type-px]");
-      const leadingNode = row.querySelector("[data-type-leading]");
-      if (remNode) remNode.textContent = rem;
-      if (leadingNode) leadingNode.textContent = leading;
+        : node.parentElement?.querySelector('[data-pass]')
+      if (mark) mark.textContent = passLabel(value, min)
+    })
+    const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16
+    document.querySelectorAll('[data-type-token]').forEach(row => {
+      const style = getComputedStyle(root)
+      const rem = style.getPropertyValue(row.dataset.typeToken).trim()
+      const leading = style.getPropertyValue(row.dataset.leading).trim()
+      const remNode = row.querySelector('[data-type-rem]')
+      const pxNode = row.querySelector('[data-type-px]')
+      const leadingNode = row.querySelector('[data-type-leading]')
+      if (remNode) remNode.textContent = rem
+      if (leadingNode) leadingNode.textContent = leading
       if (pxNode) {
-        const remValue = parseFloat(rem);
-        pxNode.textContent = Number.isFinite(remValue) ? Math.round(remValue * rootSize) + " px" : "";
+        const remValue = parseFloat(rem)
+        pxNode.textContent = Number.isFinite(remValue)
+          ? Math.round(remValue * rootSize) + ' px'
+          : ''
       }
-      const mono = row.querySelector(".type-mono");
-      const sample = row.querySelector(".type-sample > p:not(.type-mono)");
-      if (mono && sample) mono.style.fontSize = getComputedStyle(sample).fontSize;
-    });
+      const mono = row.querySelector('.type-mono')
+      const sample = row.querySelector('.type-sample > p:not(.type-mono)')
+      if (mono && sample) mono.style.fontSize = getComputedStyle(sample).fontSize
+    })
   }
 
-  document.querySelectorAll('[role="tablist"]').forEach((list) => {
-    const tabs = Array.from(list.querySelectorAll('[role="tab"]')).filter(tab => tab.closest('[role="tablist"]') === list);
+  document.querySelectorAll('[role="tablist"]').forEach(list => {
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]')).filter(
+      tab => tab.closest('[role="tablist"]') === list
+    )
     tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => selectTab(index));
-      tab.addEventListener("keydown", (event) => {
-        const next = { ArrowRight: 1, ArrowLeft: -1, Home: -index, End: tabs.length - 1 - index }[event.key];
-        if (next == null) return;
-        event.preventDefault();
-        selectTab((index + next + tabs.length) % tabs.length);
-      });
-    });
+      tab.addEventListener('click', () => selectTab(index))
+      tab.addEventListener('keydown', event => {
+        const next = { ArrowRight: 1, ArrowLeft: -1, Home: -index, End: tabs.length - 1 - index }[
+          event.key
+        ]
+        if (next === undefined) return
+        event.preventDefault()
+        selectTab((index + next + tabs.length) % tabs.length)
+      })
+    })
 
     function panelFocusable(panel) {
-      return Array.from(panel.querySelectorAll("a[href], button, input, select, textarea, [tabindex]")).some((node) => {
-        if (node.hasAttribute("disabled")) return false;
-        return node.getAttribute("tabindex") !== "-1";
-      });
+      return Array.from(
+        panel.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')
+      ).some(node => {
+        if (node.hasAttribute('disabled')) return false
+        return node.getAttribute('tabindex') !== '-1'
+      })
     }
 
     function selectTab(index) {
       tabs.forEach((tab, i) => {
-        const on = i === index;
-        const panel = document.getElementById(tab.getAttribute("aria-controls"));
-        if (!panel) return;
-        tab.setAttribute("aria-selected", on ? "true" : "false");
-        tab.tabIndex = on ? 0 : -1;
-        panel.hidden = !on;
-        if (on && !panelFocusable(panel)) panel.tabIndex = 0;
-        else panel.removeAttribute("tabindex");
-        if (on) tab.focus();
-      });
+        const on = i === index
+        const panel = document.getElementById(tab.getAttribute('aria-controls'))
+        if (!panel) return
+        tab.setAttribute('aria-selected', on ? 'true' : 'false')
+        tab.tabIndex = on ? 0 : -1
+        panel.hidden = !on
+        if (on && !panelFocusable(panel)) panel.tabIndex = 0
+        else panel.removeAttribute('tabindex')
+        if (on) tab.focus()
+      })
     }
-  });
+  })
 
-  document.addEventListener("click", event => {
-    const opener = event.target.closest("[data-open-dialog]");
-    if (!opener) return;
-    const dialog = document.getElementById(opener.dataset.openDialog);
-    if (!dialog?.showModal) return;
-    if (dialog.id === "busqueda") {
-      openSearch();
+  document.addEventListener('click', event => {
+    const opener = event.target.closest('[data-open-dialog]')
+    if (!opener) return
+    const dialog = document.getElementById(opener.dataset.openDialog)
+    if (!dialog?.showModal) return
+    if (dialog.id === 'busqueda') {
+      openSearch()
     } else {
-      opener.focus();
-      dialog.showModal();
+      opener.focus()
+      dialog.showModal()
     }
-  });
-  document.querySelectorAll("[data-close-dialog]").forEach(close => {
-    close.addEventListener("click", () => close.closest("dialog")?.close());
-  });
+  })
+  document.querySelectorAll('[data-close-dialog]').forEach(close => {
+    close.addEventListener('click', () => close.closest('dialog')?.close())
+  })
 
-  document.querySelectorAll("dialog.ds-dialog").forEach((dialog) => {
+  document.querySelectorAll('dialog.ds-dialog').forEach(dialog => {
     function isBackdrop(event) {
-      if (event.target !== dialog) return false;
-      const { left, right, top, bottom } = dialog.getBoundingClientRect();
-      return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+      if (event.target !== dialog) return false
+      const { left, right, top, bottom } = dialog.getBoundingClientRect()
+      return (
+        event.clientX < left ||
+        event.clientX >= right ||
+        event.clientY < top ||
+        event.clientY >= bottom
+      )
     }
 
-    let startedOutside = false;
-    dialog.addEventListener("pointerdown", (event) => {
-      startedOutside = isBackdrop(event);
-    });
-    dialog.addEventListener("click", (event) => {
-      if (startedOutside && isBackdrop(event)) dialog.close();
-      startedOutside = false;
-    });
-  });
+    let startedOutside = false
+    dialog.addEventListener('pointerdown', event => {
+      startedOutside = isBackdrop(event)
+    })
+    dialog.addEventListener('click', event => {
+      if (startedOutside && isBackdrop(event)) dialog.close()
+      startedOutside = false
+    })
+  })
 
   function wireToast(toast) {
-    const toastZone = document.getElementById(toast.dataset.statusRegion);
-    const close = toast.querySelector("[data-close-toast]");
-    if (!toastZone || !close) return;
-    let opener;
-    const toastMs = 6000;
-    let toastTimer = 0;
-    let toastLeft = toastMs;
-    let toastMark = 0;
-    let toastHolds = 0;
+    const toastZone = document.getElementById(toast.dataset.statusRegion)
+    const close = toast.querySelector('[data-close-toast]')
+    if (!toastZone || !close) return
+    let opener
+    const toastMs = 6000
+    let toastTimer = 0
+    let toastLeft = toastMs
+    let toastMark = 0
+    let toastHolds = 0
 
     function parkToast() {
-      toast.hidden = true;
-      if (toast.parentNode === toastZone) toastZone.removeChild(toast);
-      document.body.appendChild(toast);
+      toast.hidden = true
+      if (toast.parentNode === toastZone) toastZone.removeChild(toast)
+      document.body.appendChild(toast)
     }
 
     function hideToast() {
-      window.clearTimeout(toastTimer);
-      toastHolds = 0;
-      const restore = toast.contains(document.activeElement);
-      parkToast();
-      if (restore && opener?.isConnected) opener.focus();
+      window.clearTimeout(toastTimer)
+      toastHolds = 0
+      const restore = toast.contains(document.activeElement)
+      parkToast()
+      if (restore && opener?.isConnected) opener.focus()
     }
 
     function armToast() {
-      window.clearTimeout(toastTimer);
-      toastMark = Date.now();
-      toastTimer = window.setTimeout(hideToast, toastLeft);
+      window.clearTimeout(toastTimer)
+      toastMark = Date.now()
+      toastTimer = window.setTimeout(hideToast, toastLeft)
     }
 
     function showToast(trigger) {
-      opener = trigger;
-      window.clearTimeout(toastTimer);
-      toastHolds = 0;
-      toastLeft = toastMs;
-      if (toast.parentNode === toastZone) toastZone.removeChild(toast);
-      toast.hidden = false;
-      toastZone.appendChild(toast);
-      armToast();
+      opener = trigger
+      window.clearTimeout(toastTimer)
+      toastHolds = 0
+      toastLeft = toastMs
+      if (toast.parentNode === toastZone) toastZone.removeChild(toast)
+      toast.hidden = false
+      toastZone.appendChild(toast)
+      armToast()
     }
 
     function holdToast() {
-      if (toast.hidden) return;
+      if (toast.hidden) return
       if (toastHolds === 0) {
-        toastLeft = Math.max(0, toastLeft - (Date.now() - toastMark));
-        window.clearTimeout(toastTimer);
+        toastLeft = Math.max(0, toastLeft - (Date.now() - toastMark))
+        window.clearTimeout(toastTimer)
       }
-      toastHolds += 1;
+      toastHolds += 1
     }
 
     function releaseToast() {
-      if (toast.hidden) return;
-      toastHolds = Math.max(0, toastHolds - 1);
-      if (toastHolds === 0) armToast();
+      if (toast.hidden) return
+      toastHolds = Math.max(0, toastHolds - 1)
+      if (toastHolds === 0) armToast()
     }
 
-    document.addEventListener("click", event => {
-      const trigger = event.target.closest("[data-open-toast]");
-      if (trigger?.dataset.openToast === toast.id) showToast(trigger);
-    });
-    close.addEventListener("click", hideToast);
-    toast.addEventListener("mouseenter", holdToast);
-    toast.addEventListener("mouseleave", releaseToast);
-    toast.addEventListener("focusin", holdToast);
-    toast.addEventListener("focusout", (event) => {
-      if (!toast.contains(event.relatedTarget)) releaseToast();
-    });
+    document.addEventListener('click', event => {
+      const trigger = event.target.closest('[data-open-toast]')
+      if (trigger?.dataset.openToast === toast.id) showToast(trigger)
+    })
+    close.addEventListener('click', hideToast)
+    toast.addEventListener('mouseenter', holdToast)
+    toast.addEventListener('mouseleave', releaseToast)
+    toast.addEventListener('focusin', holdToast)
+    toast.addEventListener('focusout', event => {
+      if (!toast.contains(event.relatedTarget)) releaseToast()
+    })
   }
-  document.querySelectorAll(".ds-toast").forEach(wireToast);
+  document.querySelectorAll('.ds-toast').forEach(wireToast)
 
-  const saving = document.getElementById("guardando");
-  saving?.addEventListener("click", (event) => {
-    if (saving.getAttribute("aria-busy") === "true") event.preventDefault();
-  });
+  const saving = document.getElementById('guardando')
+  saving?.addEventListener('click', event => {
+    if (saving.getAttribute('aria-busy') === 'true') event.preventDefault()
+  })
 
-  const nameForm = document.getElementById("ejemplo-nombre");
-  nameForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const invalid = nameForm.querySelector("[aria-invalid='true']");
-    if (invalid) invalid.focus();
-  });
+  const nameForm = document.getElementById('ejemplo-nombre')
+  nameForm?.addEventListener('submit', event => {
+    event.preventDefault()
+    const invalid = nameForm.querySelector("[aria-invalid='true']")
+    if (invalid) invalid.focus()
+  })
 
   function wireSlider(slider) {
-    const range = slider.querySelector('input[type="range"]');
-    const output = slider.querySelector("output");
-    if (!range || !output) return;
-    const unit = slider.dataset.unit || "%";
-    const target = slider.dataset.target ? document.getElementById(slider.dataset.target) : null;
-    const paint = (settle) => {
-      const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16;
-      const state = VisualManualCatalog.sliderState(unit, range.value, rootSize);
-      if (state.value != null && String(state.value) !== range.value) range.value = String(state.value);
-      output.value = state.output;
-      if (state.width && target) target.style.width = state.width;
-      if (state.scale != null) {
-        document.querySelectorAll("#tipo .type-sample").forEach((sample) => {
-          sample.style.transform = "scale(" + state.scale + ")";
-        });
+    const range = slider.querySelector('input[type="range"]')
+    const output = slider.querySelector('output')
+    if (!range || !output) return
+    const unit = slider.dataset.unit || '%'
+    const target = slider.dataset.target ? document.getElementById(slider.dataset.target) : null
+    const paint = settle => {
+      const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16
+      const state = VisualManualCatalog.sliderState(unit, range.value, rootSize)
+      if (state.value !== undefined && String(state.value) !== range.value)
+        range.value = String(state.value)
+      output.value = state.output
+      if (state.width && target) target.style.width = state.width
+      if (state.scale !== undefined) {
+        document.querySelectorAll('#tipo .type-sample').forEach(sample => {
+          sample.style.transform = 'scale(' + state.scale + ')'
+        })
       }
-      if (unit === "grid") {
-        const sample = document.getElementById("muestra-rejilla");
-        if (sample && state.width) sample.style.width = state.width;
-        document.querySelectorAll("[data-grid-width]").forEach((node) => { node.textContent = String(state.value); });
+      if (unit === 'grid') {
+        const sample = document.getElementById('muestra-rejilla')
+        if (sample && state.width) sample.style.width = state.width
+        document.querySelectorAll('[data-grid-width]').forEach(node => {
+          node.textContent = String(state.value)
+        })
       }
-      if (!settle) return;
-      output.classList.remove("is-settling");
-      void output.offsetWidth;
-      output.classList.add("is-settling");
-    };
-    range.addEventListener("input", () => paint(true));
-    if (unit === "ch" || unit === "scale" || unit === "grid") paint(false);
+      if (!settle) return
+      output.classList.remove('is-settling')
+      void output.offsetWidth
+      output.classList.add('is-settling')
+    }
+    range.addEventListener('input', () => paint(true))
+    if (unit === 'ch' || unit === 'scale' || unit === 'grid') paint(false)
   }
-  document.querySelectorAll(".ds-slider").forEach(wireSlider);
+  document.querySelectorAll('.ds-slider').forEach(wireSlider)
 
   const tokenIndex = [
-/* tokens-index:start */
+    /* tokens-index:start */
     { title: "--ds-font-sans", href: "fundamentos.html#tokens", kind: "Interfaz" },
     { title: "--ds-font-mono", href: "fundamentos.html#tokens", kind: "Datos y código" },
     { title: "--ds-text-sm", href: "fundamentos.html#tokens", kind: "Texto secundario" },
@@ -390,161 +416,171 @@
     { title: "--ds-accent-foreground", href: "fundamentos.html#tokens", kind: "Tinta del acento opcional" },
     { title: "--ds-accent-soft", href: "fundamentos.html#tokens", kind: "Fondo suave del acento opcional" },
 /* tokens-index:end */
-  ];
+  ]
 
-  const brief = document.getElementById("aviso-breve");
-  let briefTimer = 0;
+  const brief = document.getElementById('aviso-breve')
+  let briefTimer = 0
   function say(text) {
-    if (!brief) return;
-    brief.textContent = text;
-    window.clearTimeout(briefTimer);
-    briefTimer = window.setTimeout(() => { brief.textContent = ""; }, 2000);
+    if (!brief) return
+    brief.textContent = text
+    window.clearTimeout(briefTimer)
+    briefTimer = window.setTimeout(() => {
+      brief.textContent = ''
+    }, 2000)
   }
 
   function paintCopied(button, copied, named) {
-    button.classList.toggle("is-copied", copied);
-    button.textContent = VisualManualCatalog.copyFace(copied);
-    if (named) button.setAttribute("aria-label", VisualManualCatalog.copyName(copied));
+    button.classList.toggle('is-copied', copied)
+    button.textContent = VisualManualCatalog.copyFace(copied)
+    if (named) button.setAttribute('aria-label', VisualManualCatalog.copyName(copied))
   }
 
-  document.querySelectorAll(".code-block").forEach((wrap) => {
-    const code = wrap.querySelector("code");
-    const button = wrap.querySelector('[aria-label="Copiar código"]');
-    if (!code || !button) return;
-    let copiedTimer = 0;
-    button.addEventListener("click", async () => {
+  document.querySelectorAll('.code-block').forEach(wrap => {
+    const code = wrap.querySelector('code')
+    const button = wrap.querySelector('[aria-label="Copiar código"]')
+    if (!code || !button) return
+    let copiedTimer = 0
+    button.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(code.textContent);
-        paintCopied(button, true, true);
-        window.clearTimeout(copiedTimer);
-        copiedTimer = window.setTimeout(() => paintCopied(button, false, true), 1200);
-        say("Copiado");
+        await navigator.clipboard.writeText(code.textContent)
+        paintCopied(button, true, true)
+        window.clearTimeout(copiedTimer)
+        copiedTimer = window.setTimeout(() => paintCopied(button, false, true), 1200)
+        say('Copiado')
       } catch {
-        paintCopied(button, false, true);
-        say("No se pudo copiar");
+        paintCopied(button, false, true)
+        say('No se pudo copiar')
       }
-    });
-  });
+    })
+  })
 
-  document.querySelectorAll("form[data-check]").forEach((form) => {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      let first = null;
-      form.querySelectorAll("input, textarea, select").forEach((field) => {
-        const empty = field.required && !field.value.trim();
-        const error = field.closest(".ds-field")?.querySelector(".ds-error");
+  document.querySelectorAll('form[data-check]').forEach(form => {
+    form.addEventListener('submit', event => {
+      event.preventDefault()
+      let first = null
+      form.querySelectorAll('input, textarea, select').forEach(field => {
+        const empty = field.required && !field.value.trim()
+        const error = field.closest('.ds-field')?.querySelector('.ds-error')
         if (empty) {
-          field.setAttribute("aria-invalid", "true");
-          if (error) error.hidden = false;
-          first ??= field;
+          field.setAttribute('aria-invalid', 'true')
+          if (error) error.hidden = false
+          first ??= field
         } else if (field.required) {
-          field.removeAttribute("aria-invalid");
-          if (error) error.hidden = true;
+          field.removeAttribute('aria-invalid')
+          if (error) error.hidden = true
         }
-      });
-      if (first) first.focus();
-    });
-  });
+      })
+      if (first) first.focus()
+    })
+  })
 
-  const motionSample = document.getElementById("muestra-movimiento");
-  const motionReduced = document.getElementById("movimiento-reducido");
-  motionReduced?.addEventListener("change", () => {
-    motionSample?.classList.toggle("is-reduced", motionReduced.checked);
-  });
-  document.getElementById("reproducir-movimiento")?.addEventListener("click", () => {
-    const reducedSample = motionSample?.classList.contains("is-reduced");
-    if (!reducedSample && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const motionSample = document.getElementById('muestra-movimiento')
+  const motionReduced = document.getElementById('movimiento-reducido')
+  motionReduced?.addEventListener('change', () => {
+    motionSample?.classList.toggle('is-reduced', motionReduced.checked)
+  })
+  document.getElementById('reproducir-movimiento')?.addEventListener('click', () => {
+    const reducedSample = motionSample?.classList.contains('is-reduced')
+    if (!reducedSample && matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const tracks = motionSample
-      ? motionSample.querySelectorAll(".motion-track")
-      : document.querySelectorAll(".motion-track");
-    tracks.forEach((track) => {
-      track.classList.remove("is-end");
-      void track.offsetWidth;
-      track.classList.add("is-end");
-    });
-  });
+      ? motionSample.querySelectorAll('.motion-track')
+      : document.querySelectorAll('.motion-track')
+    tracks.forEach(track => {
+      track.classList.remove('is-end')
+      void track.offsetWidth
+      track.classList.add('is-end')
+    })
+  })
 
   function showThemeCells(row, theme) {
-    row.querySelectorAll("[data-hex], [data-ratio], [data-pass]").forEach((node) => {
-      if (!node.dataset.theme) return;
-      node.hidden = node.dataset.theme !== theme;
-    });
+    row.querySelectorAll('[data-hex], [data-ratio], [data-pass]').forEach(node => {
+      if (!node.dataset.theme) return
+      node.hidden = node.dataset.theme !== theme
+    })
   }
 
   function applyTokenFilters() {
-    const query = (document.getElementById("filtro-tokens")?.value || "").trim().toLowerCase();
-    const group = document.getElementById("filtro-grupo")?.value || "";
-    const contrast = document.getElementById("filtro-contraste")?.value || "";
-    const theme = document.getElementById("filtro-tema")?.value || "light";
-    const rows = [...document.querySelectorAll("#tokens tbody tr")];
-    const filtering = Boolean(query || group || contrast);
-    rows.forEach((row) => {
-      if (row.classList.contains("token-group")) return;
-      const hay = ((row.dataset.token || "") + " " + (row.dataset.role || "") + " " + row.textContent).toLowerCase();
-      const mark = row.querySelector(`[data-pass][data-theme="${theme}"]`)?.textContent.trim() || "";
+    const query = (document.getElementById('filtro-tokens')?.value || '').trim().toLowerCase()
+    const group = document.getElementById('filtro-grupo')?.value || ''
+    const contrast = document.getElementById('filtro-contraste')?.value || ''
+    const theme = document.getElementById('filtro-tema')?.value || 'light'
+    const rows = [...document.querySelectorAll('#tokens tbody tr')]
+    const filtering = Boolean(query || group || contrast)
+    rows.forEach(row => {
+      if (row.classList.contains('token-group')) return
+      const hay = (
+        (row.dataset.token || '') +
+        ' ' +
+        (row.dataset.role || '') +
+        ' ' +
+        row.textContent
+      ).toLowerCase()
+      const mark = row.querySelector(`[data-pass][data-theme="${theme}"]`)?.textContent.trim() || ''
       row.hidden = !VisualManualCatalog.rowMatches({
         hay,
-        rowGroup: row.dataset.group || "",
+        rowGroup: row.dataset.group || '',
         query,
         group,
         contrast,
-        mark,
-      });
-      showThemeCells(row, theme);
-    });
-    rows.forEach((row) => {
-      if (!row.classList.contains("token-group")) return;
-      let next = row.nextElementSibling;
-      let visible = false;
-      while (next && !next.classList.contains("token-group")) {
-        if (!next.hidden) visible = true;
-        next = next.nextElementSibling;
+        mark
+      })
+      showThemeCells(row, theme)
+    })
+    rows.forEach(row => {
+      if (!row.classList.contains('token-group')) return
+      let next = row.nextElementSibling
+      let visible = false
+      while (next && !next.classList.contains('token-group')) {
+        if (!next.hidden) visible = true
+        next = next.nextElementSibling
       }
-      row.hidden = !visible && filtering;
-    });
-    const empty = document.getElementById("tokens-vacios");
+      row.hidden = !visible && filtering
+    })
+    const empty = document.getElementById('tokens-vacios')
     if (empty) {
-      const any = rows.some((row) => !row.classList.contains("token-group") && !row.hidden);
-      empty.hidden = any || !filtering;
+      const any = rows.some(row => !row.classList.contains('token-group') && !row.hidden)
+      empty.hidden = any || !filtering
     }
   }
-  ["filtro-tokens", "filtro-grupo", "filtro-contraste", "filtro-tema"].forEach((id) => {
-    const control = document.getElementById(id);
-    control?.addEventListener("input", applyTokenFilters);
-    control?.addEventListener("change", applyTokenFilters);
-  });
-  applyTokenFilters();
+  ;['filtro-tokens', 'filtro-grupo', 'filtro-contraste', 'filtro-tema'].forEach(id => {
+    const control = document.getElementById(id)
+    control?.addEventListener('input', applyTokenFilters)
+    control?.addEventListener('change', applyTokenFilters)
+  })
+  applyTokenFilters()
 
   function copyToken(name) {
-    const format = document.getElementById("copiar-formato")?.value || "css";
-    const row = document.querySelector(`#tokens tr[data-token="${name}"]`);
-    const theme = document.getElementById("filtro-tema")?.value || "light";
-    const column = theme === "dark" ? 6 : 5;
-    const value = row?.querySelector(`td:nth-child(${column}) code`)?.textContent?.trim() || "";
-    const hex = row?.querySelector(`[data-hex][data-theme="${theme}"]`)?.textContent?.trim() || "";
-    return navigator.clipboard.writeText(VisualManualCatalog.tokenCopyText(format, name, value, hex));
+    const format = document.getElementById('copiar-formato')?.value || 'css'
+    const row = document.querySelector(`#tokens tr[data-token="${name}"]`)
+    const theme = document.getElementById('filtro-tema')?.value || 'light'
+    const column = theme === 'dark' ? 6 : 5
+    const value = row?.querySelector(`td:nth-child(${column}) code`)?.textContent?.trim() || ''
+    const hex = row?.querySelector(`[data-hex][data-theme="${theme}"]`)?.textContent?.trim() || ''
+    return navigator.clipboard.writeText(
+      VisualManualCatalog.tokenCopyText(format, name, value, hex)
+    )
   }
-  document.querySelectorAll("[data-copy-token]").forEach((button) => {
-    let copiedTimer = 0;
-    button.addEventListener("click", async () => {
+  document.querySelectorAll('[data-copy-token]').forEach(button => {
+    let copiedTimer = 0
+    button.addEventListener('click', async () => {
       try {
-        await copyToken(button.dataset.copyToken);
-        paintCopied(button, true, false);
-        window.clearTimeout(copiedTimer);
-        copiedTimer = window.setTimeout(() => paintCopied(button, false, false), 1200);
-        say("Copiado: " + button.dataset.copyToken);
+        await copyToken(button.dataset.copyToken)
+        paintCopied(button, true, false)
+        window.clearTimeout(copiedTimer)
+        copiedTimer = window.setTimeout(() => paintCopied(button, false, false), 1200)
+        say('Copiado: ' + button.dataset.copyToken)
       } catch {
-        paintCopied(button, false, false);
-        say("No se pudo copiar");
+        paintCopied(button, false, false)
+        say('No se pudo copiar')
       }
-    });
-  });
+    })
+  })
 
-  const searchDialog = document.getElementById("busqueda");
-  const searchInput = document.getElementById("buscar");
-  const searchList = document.getElementById("buscar-resultados");
-  const searchStatus = document.getElementById("buscar-estado");
-  const searchOpener = document.getElementById("abrir-busqueda");
+  const searchDialog = document.getElementById('busqueda')
+  const searchInput = document.getElementById('buscar')
+  const searchList = document.getElementById('buscar-resultados')
+  const searchStatus = document.getElementById('buscar-estado')
+  const searchOpener = document.getElementById('abrir-busqueda')
   /* pieces-index:start */
   const pieceCatalog = [
     ["boton", "Botón"],
@@ -565,512 +601,553 @@
   ];
   /* pieces-index:end */
   const searchItems = () => {
-    const items = [];
-    document.querySelectorAll(".rail a").forEach((link) => {
-      const title = link.textContent.trim().replace(/#$/, "").trim();
-      items.push({ title, href: link.getAttribute("href"), group: "Secciones" });
-    });
-    const pieces = document.querySelectorAll("article.piece[id]");
+    const items = []
+    document.querySelectorAll('.rail a').forEach(link => {
+      const title = link.textContent.trim().replace(/#$/, '').trim()
+      items.push({ title, href: link.getAttribute('href'), group: 'Secciones' })
+    })
+    const pieces = document.querySelectorAll('article.piece[id]')
     if (pieces.length) {
-      const page = location.pathname.endsWith("componentes.html") ? "" : "componentes.html";
-      pieces.forEach((piece) => {
-        const title = piece.querySelector("h2")?.childNodes[0]?.textContent?.trim() || piece.id;
-        items.push({ title, href: page + "#" + piece.id, group: "Piezas" });
-      });
+      const page = location.pathname.endsWith('componentes.html') ? '' : 'componentes.html'
+      pieces.forEach(piece => {
+        const title = piece.querySelector('h2')?.childNodes[0]?.textContent?.trim() || piece.id
+        items.push({ title, href: page + '#' + piece.id, group: 'Piezas' })
+      })
     } else {
       pieceCatalog.forEach(([id, title]) => {
-        items.push({ title, href: "componentes.html#" + id, group: "Piezas" });
-      });
+        items.push({ title, href: 'componentes.html#' + id, group: 'Piezas' })
+      })
     }
-    tokenIndex.forEach((item) => items.push({ title: item.title, href: item.href, group: "Tokens", kind: item.kind }));
-    return items;
-  };
-  let activeIndex = -1;
+    tokenIndex.forEach(item =>
+      items.push({ title: item.title, href: item.href, group: 'Tokens', kind: item.kind })
+    )
+    return items
+  }
+  let activeIndex = -1
   function resultLinks() {
-    return searchList ? [...searchList.querySelectorAll("a")] : [];
+    return searchList ? [...searchList.querySelectorAll('a')] : []
   }
   function setActive(index) {
-    const links = resultLinks();
-    activeIndex = links.length ? Math.max(0, Math.min(index, links.length - 1)) : -1;
+    const links = resultLinks()
+    activeIndex = links.length ? Math.max(0, Math.min(index, links.length - 1)) : -1
     links.forEach((link, i) => {
-      const selected = i === activeIndex;
-      link.classList.toggle("is-active", selected);
-      link.setAttribute("aria-selected", String(selected));
-    });
-    const link = links[activeIndex];
+      const selected = i === activeIndex
+      link.classList.toggle('is-active', selected)
+      link.setAttribute('aria-selected', String(selected))
+    })
+    const link = links[activeIndex]
     if (link) {
-      searchInput.setAttribute("aria-activedescendant", link.id);
-      link.scrollIntoView({ block: "nearest", behavior: "instant" });
+      searchInput.setAttribute('aria-activedescendant', link.id)
+      link.scrollIntoView({ block: 'nearest', behavior: 'instant' })
     } else {
-      searchInput.removeAttribute("aria-activedescendant");
+      searchInput.removeAttribute('aria-activedescendant')
     }
   }
 
   function renderSearch(query) {
-    if (!searchList) return;
-    const blocks = VisualManualCatalog.searchResults(searchItems(), query);
-    searchInput.removeAttribute("aria-activedescendant");
-    searchList.replaceChildren();
-    searchList.hidden = blocks.length === 0;
-    searchInput.setAttribute("aria-expanded", String(!searchList.hidden));
-    searchStatus.textContent = blocks.length ? "" : "Sin resultados";
+    if (!searchList) return
+    const blocks = VisualManualCatalog.searchResults(searchItems(), query)
+    searchInput.removeAttribute('aria-activedescendant')
+    searchList.replaceChildren()
+    searchList.hidden = blocks.length === 0
+    searchInput.setAttribute('aria-expanded', String(!searchList.hidden))
+    searchStatus.textContent = blocks.length ? '' : 'Sin resultados'
 
-    let group;
-    let index = 0;
+    let group
+    let index = 0
     for (const block of blocks) {
-      if (block.type === "group") {
-        const section = document.createElement("li");
-        section.setAttribute("role", "group");
-        section.setAttribute("aria-label", block.title);
-        const heading = document.createElement("div");
-        heading.className = "search-group";
-        heading.textContent = block.title;
-        heading.setAttribute("aria-hidden", "true");
-        group = document.createElement("ul");
-        group.setAttribute("role", "presentation");
-        section.append(heading, group);
-        searchList.append(section);
-        continue;
+      if (block.type === 'group') {
+        const section = document.createElement('li')
+        section.setAttribute('role', 'group')
+        section.setAttribute('aria-label', block.title)
+        const heading = document.createElement('div')
+        heading.className = 'search-group'
+        heading.textContent = block.title
+        heading.setAttribute('aria-hidden', 'true')
+        group = document.createElement('ul')
+        group.setAttribute('role', 'presentation')
+        section.append(heading, group)
+        searchList.append(section)
+        continue
       }
-      const li = document.createElement("li");
-      li.setAttribute("role", "presentation");
-      const link = document.createElement("a");
-      link.id = "buscar-opcion-" + index++;
-      link.href = block.href;
-      link.tabIndex = -1;
-      link.setAttribute("role", "option");
-      const label = block.kind ? block.title + " · " + block.kind : block.title;
-      const text = document.createElement("span");
+      const li = document.createElement('li')
+      li.setAttribute('role', 'presentation')
+      const link = document.createElement('a')
+      link.id = 'buscar-opcion-' + index++
+      link.href = block.href
+      link.tabIndex = -1
+      link.setAttribute('role', 'option')
+      const label = block.kind ? block.title + ' · ' + block.kind : block.title
+      const text = document.createElement('span')
       for (const part of VisualManualCatalog.highlight(label, query)) {
         if (part.match) {
-          const mark = document.createElement("mark");
-          mark.textContent = part.text;
-          text.append(mark);
+          const mark = document.createElement('mark')
+          mark.textContent = part.text
+          text.append(mark)
         } else if (part.text) {
-          text.append(part.text);
+          text.append(part.text)
         }
       }
-      link.append(text);
-      link.addEventListener("click", () => searchDialog.close());
-      li.append(link);
-      group.append(li);
+      link.append(text)
+      link.addEventListener('click', () => searchDialog.close())
+      li.append(link)
+      group.append(li)
     }
-    setActive(0);
+    setActive(0)
   }
   function openSearch() {
-    if (!searchDialog?.showModal) return;
-    searchInput.value = "";
+    if (!searchDialog?.showModal) return
+    searchInput.value = ''
     if (!searchDialog.open) {
-      searchOpener?.focus();
-      searchDialog.showModal();
+      searchOpener?.focus()
+      searchDialog.showModal()
     }
-    renderSearch(searchInput.value);
-    searchInput.focus();
+    renderSearch(searchInput.value)
+    searchInput.focus()
   }
-  searchDialog?.addEventListener("close", () => {
-    if (searchDialog.open) return;
-    searchList.hidden = true;
-    searchInput.setAttribute("aria-expanded", "false");
-    searchInput.removeAttribute("aria-activedescendant");
-    searchStatus.textContent = "";
-  });
-  searchInput?.addEventListener("input", () => renderSearch(searchInput.value));
-  searchDialog?.addEventListener("keydown", (event) => {
-    if (event.isComposing) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      searchDialog.close();
-      return;
+  searchDialog?.addEventListener('close', () => {
+    if (searchDialog.open) return
+    searchList.hidden = true
+    searchInput.setAttribute('aria-expanded', 'false')
+    searchInput.removeAttribute('aria-activedescendant')
+    searchStatus.textContent = ''
+  })
+  searchInput?.addEventListener('input', () => renderSearch(searchInput.value))
+  searchDialog?.addEventListener('keydown', event => {
+    if (event.isComposing) return
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      searchDialog.close()
+      return
     }
-    const links = resultLinks();
-    if (event.key === "Enter" && event.target === searchInput) {
-      const link = links[activeIndex];
-      if (!link) return;
-      event.preventDefault();
-      link.click();
-      return;
+    const links = resultLinks()
+    if (event.key === 'Enter' && event.target === searchInput) {
+      const link = links[activeIndex]
+      if (!link) return
+      event.preventDefault()
+      link.click()
+      return
     }
-    if (event.target !== searchInput || !links.length ||
-        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    setActive(VisualManualCatalog.nextIndex(activeIndex, links.length, event.key));
-  });
-  document.addEventListener("keydown", (event) => {
-    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
-    const tag = document.activeElement?.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable) return;
-    event.preventDefault();
-    openSearch();
-  });
+    if (
+      event.target !== searchInput ||
+      !links.length ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)
+    )
+      return
+    event.preventDefault()
+    setActive(VisualManualCatalog.nextIndex(activeIndex, links.length, event.key))
+  })
+  document.addEventListener('keydown', event => {
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return
+    const tag = document.activeElement?.tagName
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return
+    event.preventDefault()
+    openSearch()
+  })
 
-  const railMenu = document.querySelector(".rail-menu");
-  const railMq = matchMedia("(min-width: 960px)");
+  const railMenu = document.querySelector('.rail-menu')
+  const railMq = matchMedia('(min-width: 960px)')
   function syncRailMenu() {
-    if (!railMenu) return;
-    railMenu.open = railMq.matches;
+    if (!railMenu) return
+    railMenu.open = railMq.matches
   }
-  railMq.addEventListener("change", syncRailMenu);
-  syncRailMenu();
+  railMq.addEventListener('change', syncRailMenu)
+  syncRailMenu()
 
   function addPermalink(heading, id) {
-    if (!heading || heading.querySelector(".anchor")) return;
-    const link = document.createElement("a");
-    link.className = "anchor";
-    link.href = "#" + id;
-    link.setAttribute("aria-label", "Enlace a " + heading.textContent.trim());
-    link.textContent = "#";
-    heading.append(link);
+    if (!heading || heading.querySelector('.anchor')) return
+    const link = document.createElement('a')
+    link.className = 'anchor'
+    link.href = '#' + id
+    link.setAttribute('aria-label', 'Enlace a ' + heading.textContent.trim())
+    link.textContent = '#'
+    heading.append(link)
   }
 
-  document.querySelectorAll(".column > section[id], article.piece[id]").forEach((section) => {
-    const heading = section.querySelector(":scope > h1, :scope > h2, :scope > .piece-copy > h2, :scope > .hero h1");
-    addPermalink(heading, section.id);
-  });
-  document.querySelectorAll(".column h3[id]").forEach((heading) => {
-    if (heading.closest("dialog")) return;
-    addPermalink(heading, heading.id);
-  });
-
+  document.querySelectorAll('.column > section[id], article.piece[id]').forEach(section => {
+    const heading = section.querySelector(
+      ':scope > h1, :scope > h2, :scope > .piece-copy > h2, :scope > .hero h1'
+    )
+    addPermalink(heading, section.id)
+  })
+  document.querySelectorAll('.column h3[id]').forEach(heading => {
+    if (heading.closest('dialog')) return
+    addPermalink(heading, heading.id)
+  })
 
   function pieceValues(id) {
-    const values = { variant: "", size: "", state: "" };
-    document.querySelectorAll(`[data-piece-id="${id}"]`).forEach((control) => {
-      values[control.dataset.pieceControl] = control.value;
-    });
-    return values;
+    const values = { variant: '', size: '', state: '' }
+    document.querySelectorAll(`[data-piece-id="${id}"]`).forEach(control => {
+      values[control.dataset.pieceControl] = control.value
+    })
+    return values
   }
 
   function ensureLiveHost(frame) {
-    let host = frame.querySelector("[data-piece-live]");
-    if (host) return host;
-    [...frame.children].forEach((child) => {
-      if (!child.classList.contains("preview-theme")) child.hidden = true;
-    });
-    host = document.createElement("div");
-    host.dataset.pieceLive = "true";
-    const label = frame.querySelector(".preview-theme");
-    if (label) label.after(host);
-    else frame.prepend(host);
-    return host;
+    let host = frame.querySelector('[data-piece-live]')
+    if (host) return host
+    ;[...frame.children].forEach(child => {
+      if (!child.classList.contains('preview-theme')) child.hidden = true
+    })
+    host = document.createElement('div')
+    host.dataset.pieceLive = 'true'
+    const label = frame.querySelector('.preview-theme')
+    if (label) label.after(host)
+    else frame.prepend(host)
+    return host
   }
 
   function stripCloneRefs(root) {
-    root.querySelectorAll("[id], [name], [for], [aria-labelledby], [aria-controls], [aria-describedby]").forEach((node) => {
-      node.removeAttribute("id");
-      node.removeAttribute("name");
-      node.removeAttribute("for");
-      node.removeAttribute("aria-labelledby");
-      node.removeAttribute("aria-controls");
-      node.removeAttribute("aria-describedby");
-    });
+    root
+      .querySelectorAll(
+        '[id], [name], [for], [aria-labelledby], [aria-controls], [aria-describedby]'
+      )
+      .forEach(node => {
+        node.removeAttribute('id')
+        node.removeAttribute('name')
+        node.removeAttribute('for')
+        node.removeAttribute('aria-labelledby')
+        node.removeAttribute('aria-controls')
+        node.removeAttribute('aria-describedby')
+      })
   }
 
-  const documentedHtml = new WeakMap();
+  const documentedHtml = new WeakMap()
 
   function renderPiece(id) {
-    const values = pieceValues(id);
-    const custom = VisualManualCatalog.pieceIsCustom(values, pieceDefaults(id));
-    const html = VisualManualCatalog.pieceHtml(id, values.variant, values.size, values.state);
-    if (custom && !html) return;
-    const pair = document.querySelector(`[data-piece-preview="${id}"]`);
-    pair?.querySelectorAll(".preview-frame").forEach((frame, index) => {
-      const host = custom ? ensureLiveHost(frame) : frame.querySelector("[data-piece-live]");
-      [...frame.children].forEach((child) => {
-        if (child.classList.contains("preview-theme") || child === host) return;
-        child.hidden = custom;
-      });
-      if (!host) return;
-      host.hidden = !custom;
+    const values = pieceValues(id)
+    const custom = VisualManualCatalog.pieceIsCustom(values, pieceDefaults(id))
+    const html = VisualManualCatalog.pieceHtml(id, values.variant, values.size, values.state)
+    if (custom && !html) return
+    const pair = document.querySelector(`[data-piece-preview="${id}"]`)
+    pair?.querySelectorAll('.preview-frame').forEach((frame, index) => {
+      const host = custom ? ensureLiveHost(frame) : frame.querySelector('[data-piece-live]')
+      ;[...frame.children].forEach(child => {
+        if (child.classList.contains('preview-theme') || child === host) return
+        child.hidden = custom
+      })
+      if (!host) return
+      host.hidden = !custom
       if (!custom) {
-        host.replaceChildren();
-        return;
+        host.replaceChildren()
+        return
       }
-      host.innerHTML = html;
-      if (index === 0) host.querySelectorAll(".ds-slider").forEach(wireSlider);
-      else stripCloneRefs(host);
-    });
-    const code = document.querySelector(`#${id}-panel-html code`);
+      const parsed = new DOMParser().parseFromString(html, 'text/html')
+      host.replaceChildren(
+        ...[...parsed.body.childNodes].map(node => document.importNode(node, true))
+      )
+      if (index === 0) host.querySelectorAll('.ds-slider').forEach(wireSlider)
+      else stripCloneRefs(host)
+    })
+    const code = document.querySelector(`#${id}-panel-html code`)
     if (code) {
-      if (!documentedHtml.has(code)) documentedHtml.set(code, code.textContent);
-      code.textContent = custom ? VisualManualCatalog.formatPieceHtml(html) : documentedHtml.get(code);
+      if (!documentedHtml.has(code)) documentedHtml.set(code, code.textContent)
+      code.textContent = custom
+        ? VisualManualCatalog.formatPieceHtml(html)
+        : documentedHtml.get(code)
     }
-    const tab = document.getElementById(id + "-html");
-    if (!tab) return;
-    tab.classList.toggle("is-following", custom);
-    let note = tab.querySelector("[data-piece-follow]");
+    const tab = document.getElementById(id + '-html')
+    if (!tab) return
+    tab.classList.toggle('is-following', custom)
+    let note = tab.querySelector('[data-piece-follow]')
     if (!note) {
-      note = document.createElement("span");
-      note.className = "ds-sr-only";
-      note.dataset.pieceFollow = "true";
-      tab.append(note);
+      note = document.createElement('span')
+      note.className = 'ds-sr-only'
+      note.dataset.pieceFollow = 'true'
+      tab.append(note)
     }
-    note.textContent = ", sigue a la muestra";
-    note.hidden = !custom;
+    note.textContent = ', sigue a la muestra'
+    note.hidden = !custom
   }
 
   function labelFrame(frame) {
-    let label = frame.querySelector(".preview-theme");
+    let label = frame.querySelector('.preview-theme')
     if (!label) {
-      label = document.createElement("p");
-      label.className = "preview-theme";
-      frame.prepend(label);
+      label = document.createElement('p')
+      label.className = 'preview-theme'
+      frame.prepend(label)
     }
-    label.textContent = frame.dataset.theme === "dark" ? "Oscuro" : "Claro";
+    label.textContent = frame.dataset.theme === 'dark' ? 'Oscuro' : 'Claro'
   }
 
-  document.querySelectorAll("[data-piece-preview]").forEach((pair) => {
-    const light = pair.querySelector('.preview-frame[data-theme="light"]');
-    if (!light || pair.querySelector('.preview-frame[data-theme="dark"]')) return;
-    labelFrame(light);
-    const dark = light.cloneNode(true);
-    dark.dataset.theme = "dark";
-    dark.setAttribute("inert", "");
-    dark.setAttribute("aria-hidden", "true");
-    labelFrame(dark);
-    stripCloneRefs(dark);
-    dark.querySelectorAll("[data-open-dialog], [data-open-toast], [data-close-dialog], [data-close-toast], [data-status-region]").forEach((node) => {
-      delete node.dataset.openDialog;
-      delete node.dataset.openToast;
-      delete node.dataset.closeDialog;
-      delete node.dataset.closeToast;
-      delete node.dataset.statusRegion;
-    });
-    pair.append(dark);
-  });
+  document.querySelectorAll('[data-piece-preview]').forEach(pair => {
+    const light = pair.querySelector('.preview-frame[data-theme="light"]')
+    if (!light || pair.querySelector('.preview-frame[data-theme="dark"]')) return
+    labelFrame(light)
+    const dark = light.cloneNode(true)
+    dark.dataset.theme = 'dark'
+    dark.setAttribute('inert', '')
+    dark.setAttribute('aria-hidden', 'true')
+    labelFrame(dark)
+    stripCloneRefs(dark)
+    dark
+      .querySelectorAll(
+        '[data-open-dialog], [data-open-toast], [data-close-dialog], [data-close-toast], [data-status-region]'
+      )
+      .forEach(node => {
+        delete node.dataset.openDialog
+        delete node.dataset.openToast
+        delete node.dataset.closeDialog
+        delete node.dataset.closeToast
+        delete node.dataset.statusRegion
+      })
+    pair.append(dark)
+  })
 
   function pieceOptionCatalog() {
-    const catalog = {};
-    document.querySelectorAll("[data-piece-control]").forEach((control) => {
-      const id = control.dataset.pieceId;
-      const key = control.dataset.pieceControl;
-      if (!id || !["variant", "size", "state"].includes(key)) return;
-      catalog[id] ??= { variant: [], size: [], state: [] };
-      catalog[id][key] = [...control.options].map((option) => option.value);
-    });
-    return catalog;
+    const catalog = {}
+    document.querySelectorAll('[data-piece-control]').forEach(control => {
+      const id = control.dataset.pieceId
+      const key = control.dataset.pieceControl
+      if (!id || !['variant', 'size', 'state'].includes(key)) return
+      catalog[id] ??= { variant: [], size: [], state: [] }
+      catalog[id][key] = [...control.options].map(option => option.value)
+    })
+    return catalog
   }
 
   function pieceDefaults(id) {
-    const defaults = { variant: "", size: "", state: "" };
-    document.querySelectorAll(`[data-piece-id="${id}"]`).forEach((control) => {
-      const key = control.dataset.pieceControl;
-      if (!(key in defaults)) return;
-      defaults[key] = control.options[0]?.value || "";
-    });
-    return defaults;
+    const defaults = { variant: '', size: '', state: '' }
+    document.querySelectorAll(`[data-piece-id="${id}"]`).forEach(control => {
+      const key = control.dataset.pieceControl
+      if (!(key in defaults)) return
+      defaults[key] = control.options[0]?.value || ''
+    })
+    return defaults
   }
 
   function paintPieceStatus(id) {
-    const toolbar = document.querySelector(`[data-piece-id="${id}"]`)?.closest(".piece-toolbar");
-    if (!toolbar) return;
-    let status = toolbar.nextElementSibling;
-    if (!status?.classList.contains("piece-status")) {
-      status = document.createElement("p");
-      status.className = "piece-status";
-      status.id = id + "-muestra";
-      toolbar.after(status);
+    const toolbar = document.querySelector(`[data-piece-id="${id}"]`)?.closest('.piece-toolbar')
+    if (!toolbar) return
+    let status = toolbar.nextElementSibling
+    if (!status?.classList.contains('piece-status')) {
+      status = document.createElement('p')
+      status.className = 'piece-status'
+      status.id = id + '-muestra'
+      toolbar.after(status)
     }
-    const values = pieceValues(id);
-    const defaults = pieceDefaults(id);
-    const labels = [];
-    ["variant", "size", "state"].forEach((key) => {
-      const control = document.querySelector(`[data-piece-id="${id}"][data-piece-control="${key}"]`);
-      if (!control) return;
-      control.classList.toggle("is-custom", values[key] !== defaults[key]);
-      labels.push(control.selectedOptions[0]?.textContent?.trim() || "");
-    });
-    const custom = VisualManualCatalog.pieceIsCustom(values, defaults);
-    status.textContent = VisualManualCatalog.pieceSummary(labels, custom);
+    const values = pieceValues(id)
+    const defaults = pieceDefaults(id)
+    const labels = []
+    ;['variant', 'size', 'state'].forEach(key => {
+      const control = document.querySelector(`[data-piece-id="${id}"][data-piece-control="${key}"]`)
+      if (!control) return
+      control.classList.toggle('is-custom', values[key] !== defaults[key])
+      labels.push(control.selectedOptions[0]?.textContent?.trim() || '')
+    })
+    const custom = VisualManualCatalog.pieceIsCustom(values, defaults)
+    status.textContent = VisualManualCatalog.pieceSummary(labels, custom)
   }
 
   function syncPieceAddress(id) {
-    const next = VisualManualCatalog.pieceSearch({ id, ...pieceValues(id) }, pieceDefaults(id));
-    const url = new URL(location.href);
-    const current = url.search.startsWith("?") ? url.search.slice(1) : "";
-    if (current === next) return;
-    url.search = next;
-    history.replaceState(null, "", url);
+    const next = VisualManualCatalog.pieceSearch({ id, ...pieceValues(id) }, pieceDefaults(id))
+    const url = new URL(location.href)
+    const current = url.search.startsWith('?') ? url.search.slice(1) : ''
+    if (current === next) return
+    url.search = next
+    history.replaceState(null, '', url)
   }
 
   function applyPieceAddress() {
-    const state = VisualManualCatalog.pieceFromSearch(location.search, pieceOptionCatalog());
-    if (!state) return;
-    ["variant", "size", "state"].forEach((key) => {
-      if (!state[key]) return;
-      const control = document.querySelector(`[data-piece-id="${state.id}"][data-piece-control="${key}"]`);
-      if (control) control.value = state[key];
-    });
-    renderPiece(state.id);
-    paintPieceStatus(state.id);
-    syncPieceAddress(state.id);
+    const state = VisualManualCatalog.pieceFromSearch(location.search, pieceOptionCatalog())
+    if (!state) return
+    ;['variant', 'size', 'state'].forEach(key => {
+      if (!state[key]) return
+      const control = document.querySelector(
+        `[data-piece-id="${state.id}"][data-piece-control="${key}"]`
+      )
+      if (control) control.value = state[key]
+    })
+    renderPiece(state.id)
+    paintPieceStatus(state.id)
+    syncPieceAddress(state.id)
   }
 
-  document.querySelectorAll("[data-piece-control]").forEach((control) => {
-    control.addEventListener("change", () => {
-      const id = control.dataset.pieceId;
-      renderPiece(id);
-      paintPieceStatus(id);
-      syncPieceAddress(id);
-    });
-  });
-  applyPieceAddress();
+  document.querySelectorAll('[data-piece-control]').forEach(control => {
+    control.addEventListener('change', () => {
+      const id = control.dataset.pieceId
+      renderPiece(id)
+      paintPieceStatus(id)
+      syncPieceAddress(id)
+    })
+  })
+  applyPieceAddress()
 
-  const sectionLinks = Array.from(document.querySelectorAll(".rail a[href*='#'], .local a[href*='#']"));
-  const sectionIds = [...new Set(sectionLinks.map((link) => {
-    const href = link.getAttribute("href") || "";
-    const hash = href.slice(href.indexOf("#") + 1);
-    return VisualManualCatalog.linkTargets(href, location.pathname, hash) ? hash : "";
-  }).filter(Boolean))];
-  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-  let readingLinePx = 0;
+  const sectionLinks = Array.from(
+    document.querySelectorAll(".rail a[href*='#'], .local a[href*='#']")
+  )
+  const sectionIds = [
+    ...new Set(
+      sectionLinks
+        .map(link => {
+          const href = link.getAttribute('href') || ''
+          const hash = href.slice(href.indexOf('#') + 1)
+          return VisualManualCatalog.linkTargets(href, location.pathname, hash) ? hash : ''
+        })
+        .filter(Boolean)
+    )
+  ]
+  const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean)
+  let readingLinePx = 0
   function readingLine() {
-    if (readingLinePx) return readingLinePx;
-    const probe = document.createElement("div");
-    probe.style.position = "absolute";
-    probe.style.height = "calc(var(--docs-sticky-top) + var(--ds-space-4))";
-    document.body.append(probe);
-    readingLinePx = probe.getBoundingClientRect().height;
-    probe.remove();
-    return readingLinePx;
+    if (readingLinePx) return readingLinePx
+    const probe = document.createElement('div')
+    probe.style.position = 'absolute'
+    probe.style.height = 'calc(var(--docs-sticky-top) + var(--ds-space-4))'
+    document.body.append(probe)
+    readingLinePx = probe.getBoundingClientRect().height
+    probe.remove()
+    return readingLinePx
   }
   function keepLinkVisible(link) {
-    const rail = link.closest(".rail");
-    if (!rail) return;
-    const overflow = getComputedStyle(rail).overflowY;
-    if (overflow !== "auto" && overflow !== "scroll") return;
-    const railBox = rail.getBoundingClientRect();
-    const box = link.getBoundingClientRect();
-    if (box.top < railBox.top - 1) rail.scrollTop -= railBox.top - box.top;
-    else if (box.bottom > railBox.bottom + 1) rail.scrollTop += box.bottom - railBox.bottom;
+    const rail = link.closest('.rail')
+    if (!rail) return
+    const overflow = getComputedStyle(rail).overflowY
+    if (overflow !== 'auto' && overflow !== 'scroll') return
+    const railBox = rail.getBoundingClientRect()
+    const box = link.getBoundingClientRect()
+    if (box.top < railBox.top - 1) rail.scrollTop -= railBox.top - box.top
+    else if (box.bottom > railBox.bottom + 1) rail.scrollTop += box.bottom - railBox.bottom
   }
   function markSection() {
-    if (!sections.length) return;
+    if (!sections.length) return
     const id = VisualManualCatalog.activeSectionId(
-      sections.map((section) => section.id),
-      sections.map((section) => section.getBoundingClientRect().top),
-      readingLine() + 1,
-    );
-    let currentLink = null;
-    sectionLinks.forEach((link) => {
-      const href = link.getAttribute("href") || "";
+      sections.map(section => section.id),
+      sections.map(section => section.getBoundingClientRect().top),
+      readingLine() + 1
+    )
+    let currentLink = null
+    sectionLinks.forEach(link => {
+      const href = link.getAttribute('href') || ''
       if (VisualManualCatalog.linkTargets(href, location.pathname, id)) {
-        link.setAttribute("aria-current", "location");
-        if (link.closest(".rail")) currentLink = link;
-      } else if (link.getAttribute("aria-current") === "location") {
-        link.removeAttribute("aria-current");
+        link.setAttribute('aria-current', 'location')
+        if (link.closest('.rail')) currentLink = link
+      } else if (link.getAttribute('aria-current') === 'location') {
+        link.removeAttribute('aria-current')
       }
-    });
-    if (currentLink) keepLinkVisible(currentLink);
+    })
+    if (currentLink) keepLinkVisible(currentLink)
   }
-  let markFrame = 0;
+  let markFrame = 0
   function scheduleMark(resetLine) {
-    if (resetLine) readingLinePx = 0;
-    if (markFrame) return;
+    if (resetLine) readingLinePx = 0
+    if (markFrame) return
     markFrame = window.requestAnimationFrame(() => {
-      markFrame = 0;
-      markSection();
-    });
+      markFrame = 0
+      markSection()
+    })
   }
-  const header = document.querySelector(".docs-header");
-  if (header && typeof ResizeObserver !== "undefined") {
-    let headerHeight = 0;
+  const header = document.querySelector('.docs-header')
+  if (header && typeof ResizeObserver !== 'undefined') {
+    let headerHeight = 0
     const syncHeaderHeight = () => {
-      const height = Math.ceil(header.getBoundingClientRect().height);
-      if (height === headerHeight) return;
-      headerHeight = height;
-      root.style.setProperty("--docs-header-height", `${height}px`);
-      scheduleMark(true);
-    };
-    syncHeaderHeight();
-    new ResizeObserver(syncHeaderHeight).observe(header);
+      const height = Math.ceil(header.getBoundingClientRect().height)
+      if (height === headerHeight) return
+      headerHeight = height
+      root.style.setProperty('--docs-header-height', `${height}px`)
+      scheduleMark(true)
+    }
+    syncHeaderHeight()
+    new ResizeObserver(syncHeaderHeight).observe(header)
   }
-  const footer = document.querySelector(".site-foot");
+  const footer = document.querySelector('.site-foot')
   if (footer) {
-    let footerHeight = 0;
+    let footerHeight = 0
     const syncFooterHeight = () => {
-      const style = getComputedStyle(footer);
+      const style = getComputedStyle(footer)
       const height = Math.ceil(
         footer.getBoundingClientRect().height +
-        (parseFloat(style.marginTop) || 0) +
-        (parseFloat(style.marginBottom) || 0),
-      );
-      if (height === footerHeight) return;
-      footerHeight = height;
-      root.style.setProperty("--docs-footer-height", `${height}px`);
-      scheduleMark(true);
-    };
-    syncFooterHeight();
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncFooterHeight).observe(footer);
+          (parseFloat(style.marginTop) || 0) +
+          (parseFloat(style.marginBottom) || 0)
+      )
+      if (height === footerHeight) return
+      footerHeight = height
+      root.style.setProperty('--docs-footer-height', `${height}px`)
+      scheduleMark(true)
+    }
+    syncFooterHeight()
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncFooterHeight).observe(footer)
   }
 
-  document.addEventListener("scroll", () => scheduleMark(false), { passive: true, capture: true });
-  window.addEventListener("hashchange", () => {
-    scheduleMark(false);
-    landFromHash();
-  });
-  window.addEventListener("resize", () => scheduleMark(true));
-  window.addEventListener("load", () => {
-    scheduleMark(true);
-    landFromHash();
-  });
-  markSection();
+  document.addEventListener('scroll', () => scheduleMark(false), { passive: true, capture: true })
+  window.addEventListener('hashchange', () => {
+    scheduleMark(false)
+    landFromHash()
+  })
+  window.addEventListener('resize', () => scheduleMark(true))
+  window.addEventListener('load', () => {
+    scheduleMark(true)
+    landFromHash()
+  })
+  markSection()
 
   function hashId() {
-    const raw = location.hash.startsWith("#") ? location.hash.slice(1) : "";
-    if (!raw) return "";
-    try { return decodeURIComponent(raw); } catch { return raw; }
+    const raw = location.hash.startsWith('#') ? location.hash.slice(1) : ''
+    if (!raw) return ''
+    try {
+      return decodeURIComponent(raw)
+    } catch {
+      return raw
+    }
   }
 
   function landingTarget(id) {
-    const node = document.getElementById(id);
-    if (!node) return null;
-    if (node.matches("h1, h2, h3, h4")) return node;
-    return node.querySelector(":scope > h1, :scope > h2, :scope > .piece-copy > h2, :scope > .hero h1") || node;
+    const node = document.getElementById(id)
+    if (!node) return null
+    if (node.matches('h1, h2, h3, h4')) return node
+    return (
+      node.querySelector(
+        ':scope > h1, :scope > h2, :scope > .piece-copy > h2, :scope > .hero h1'
+      ) || node
+    )
   }
 
   function land(id) {
-    const target = landingTarget(id);
-    if (!target) return;
+    const target = landingTarget(id)
+    if (!target) return
     if (railMenu && VisualManualCatalog.collapseRail(railMq.matches)) {
-      railMenu.open = false;
-      void document.body.offsetHeight;
+      railMenu.open = false
+      void document.body.offsetHeight
     }
-    document.querySelectorAll(".is-landed").forEach((node) => {
-      if (node !== target) node.classList.remove("is-landed");
-    });
-    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
-    target.classList.add("is-landed");
+    document.querySelectorAll('.is-landed').forEach(node => {
+      if (node !== target) node.classList.remove('is-landed')
+    })
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1
+    target.classList.add('is-landed')
     if (!target.dataset.landBound) {
-      target.dataset.landBound = "true";
-      target.addEventListener("blur", () => target.classList.remove("is-landed"));
+      target.dataset.landBound = 'true'
+      target.addEventListener('blur', () => target.classList.remove('is-landed'))
     }
-    const anchor = document.getElementById(id) || target;
-    anchor.scrollIntoView({ block: "start" });
-    const box = target.getBoundingClientRect();
-    const edge = readingLine();
+    const anchor = document.getElementById(id) || target
+    anchor.scrollIntoView({ block: 'start' })
+    const box = target.getBoundingClientRect()
+    const edge = readingLine()
     if (box.top < edge - 1 || box.bottom > window.innerHeight - 1) {
-      target.scrollIntoView({ block: "start" });
+      target.scrollIntoView({ block: 'start' })
     }
-    target.focus({ preventScroll: true });
+    target.focus({ preventScroll: true })
   }
 
   function landFromHash() {
-    const id = hashId();
-    if (id && document.getElementById(id)) land(id);
+    const id = hashId()
+    if (id && document.getElementById(id)) land(id)
   }
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("a[href]");
-    if (!link || event.defaultPrevented || event.button !== 0) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (link.target && link.target !== "_self") return;
-    const id = VisualManualCatalog.samePageId(link.getAttribute("href"), location.pathname);
-    if (!id || !document.getElementById(id)) return;
-    event.preventDefault();
-    if (location.hash !== "#" + id) location.hash = id;
-    else land(id);
-  });
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]')
+    if (!link || event.defaultPrevented || event.button !== 0) return
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (link.target && link.target !== '_self') return
+    const id = VisualManualCatalog.samePageId(link.getAttribute('href'), location.pathname)
+    if (!id || !document.getElementById(id)) return
+    event.preventDefault()
+    if (location.hash !== '#' + id) location.hash = id
+    else land(id)
+  })
 
-  landFromHash();
-})();
+  landFromHash()
+})()

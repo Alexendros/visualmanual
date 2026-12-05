@@ -1,4 +1,11 @@
-.PHONY: contrast check tokens assets build check-browser release-assets verify-generated test test-functional test-a11y test-performance test-visual release-patch release-minor release-major sbom sign
+.PHONY: contrast check tokens assets build check-browser release-assets verify-generated test test-functional test-a11y test-a11y-enterprise test-performance test-visual release-patch release-minor release-major sbom sign bootstrap dev
+
+bootstrap:
+	npm ci
+	npx playwright install --with-deps chromium
+
+dev:
+	node scripts/server.mjs
 
 tokens:
 	node scripts/tokens.mjs --write
@@ -47,6 +54,9 @@ test-functional:
 
 test-a11y:
 	npx playwright test scripts/browser/a11y.mjs
+
+test-a11y-enterprise:
+	npx playwright test scripts/browser/a11y-enterprise.mjs
 
 test-performance:
 	npx playwright test scripts/browser/performance.mjs
