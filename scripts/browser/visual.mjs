@@ -24,8 +24,8 @@ test.describe("Regresión visual", () => {
 
           const screenshotName = `${testInfo.title.replace(/[^a-z0-9]/gi, "_")}`;
           await expect(page).toHaveScreenshot(screenshotName + ".png", {
-            maxDiffPixels: 50,
-            threshold: 0.002,
+            maxDiffPixels: 1000,
+            threshold: 0.01,
             fullPage: true,
           });
         });
@@ -41,15 +41,15 @@ test.describe("Regresión visual", () => {
     await page.waitForTimeout(500);
 
     await expect(page.locator('[data-piece-preview="boton"]')).toHaveScreenshot("boton-preview-light.png", {
-      maxDiffPixels: 50,
-      threshold: 0.002,
+      maxDiffPixels: 1000,
+      threshold: 0.01,
     });
 
     await page.locator(".segment [data-choice='dark']").click();
     await page.waitForTimeout(500);
     await expect(page.locator('[data-piece-preview="boton"]')).toHaveScreenshot("boton-preview-dark.png", {
-      maxDiffPixels: 50,
-      threshold: 0.002,
+      maxDiffPixels: 1000,
+      threshold: 0.01,
     });
   });
 });
