@@ -1,9 +1,11 @@
 // Genera SBOM (Software Bill of Materials) para VisualManual
 import { execSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const ROOT = process.cwd();
+const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
 function run(cmd) {
   return execSync(cmd, { encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] }).trim();
@@ -70,7 +72,7 @@ function generateCycloneDX(tree) {
     version: 1,
     metadata: {
       timestamp: new Date().toISOString(),
-      component: { type: "application", name: "visualmanual", version: require(join(ROOT, "package.json")).version },
+      component: { type: "application", name: "visualmanual", version: JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version },
     },
     components,
   };

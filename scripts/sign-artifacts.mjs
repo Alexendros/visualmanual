@@ -1,6 +1,6 @@
 // Firma artefactos de release con cosign (keyless/OIDC)
 import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
@@ -27,7 +27,7 @@ function sign(file) {
 }
 
 for (const artifact of ARTIFACTS) {
-  if (require("node:fs").existsSync(artifact)) {
+  if (existsSync(artifact)) {
     sign(artifact);
   } else {
     console.warn(`No encontrado (omitido): ${artifact}`);
