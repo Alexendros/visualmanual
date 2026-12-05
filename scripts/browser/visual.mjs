@@ -1,4 +1,5 @@
 // Tests de regresión visual con screenshots comparados contra baseline
+// Umbrales enterprise: maxDiffPixels <= 500, threshold <= 0.002 (0,2 %)
 import { expect, test } from '@playwright/test'
 
 const VIEWPORTS = [
@@ -10,6 +11,13 @@ const VIEWPORTS = [
 const THEMES = ['light', 'dark']
 const PAGES = ['/', '/fundamentos.html', '/componentes.html', '/patrones.html', '/uso.html']
 
+const SCREENSHOT_OPTIONS = {
+  maxDiffPixels: 500,
+  threshold: 0.002,
+  fullPage: true,
+  timeout: 30000
+}
+
 test.describe('Regresión visual', () => {
   for (const vp of VIEWPORTS) {
     for (const theme of THEMES) {
@@ -20,15 +28,10 @@ test.describe('Regresión visual', () => {
           await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
           await page.goto(pagePath)
           await page.evaluate(() => document.fonts.ready)
-          await page.waitForTimeout(500)
+          await page.waitForFunction(() => document.fonts.ready && document.readyState === 'complete')
 
           const screenshotName = `${testInfo.title.replace(/[^a-z0-9]/gi, '_')}`
-          await expect(page).toHaveScreenshot(screenshotName + '.png', {
-            maxDiffPixels: 100000,
-            threshold: 0.01,
-            fullPage: true,
-            timeout: 30000
-          })
+          await expect(page).toHaveScreenshot(screenshotName + '.png', SCREENSHOT_OPTIONS)
         })
       }
     }
@@ -39,26 +42,18 @@ test.describe('Regresión visual', () => {
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
     await page.goto('/componentes.html#boton')
     await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(500)
+    await page.waitForFunction(() => document.fonts.ready && document.readyState === 'complete')
 
     await expect(page.locator('[data-piece-preview="boton"]')).toHaveScreenshot(
       'boton-preview-light.png',
-      {
-        maxDiffPixels: 100000,
-        threshold: 0.01,
-        timeout: 30000
-      }
+      SCREENSHOT_OPTIONS
     )
 
     await page.locator(".segment [data-choice='dark']").click()
-    await page.waitForTimeout(500)
+    await page.waitForFunction(() => document.fonts.ready && document.readyState === 'complete')
     await expect(page.locator('[data-piece-preview="boton"]')).toHaveScreenshot(
       'boton-preview-dark.png',
-      {
-        maxDiffPixels: 100000,
-        threshold: 0.01,
-        timeout: 30000
-      }
+      SCREENSHOT_OPTIONS
     )
   })
 })
