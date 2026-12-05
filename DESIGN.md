@@ -1,299 +1,299 @@
 ---
 name: VisualManual
-description: "VisualManual. Chroma-0 neutrals, inverted ink, shadcn grammar."
+description: 'VisualManual. Chroma-0 neutrals, inverted ink, shadcn grammar.'
 colors:
   # Unprefixed keys are the night field, the reference. light-* keys are the day field.
   # Destructive is the same OKLCH in both themes and is listed once.
-  background: "oklch(0.141 0 0)"
-  foreground: "oklch(0.985 0 0)"
-  card: "oklch(0.21 0 0)"
-  card-foreground: "oklch(0.985 0 0)"
-  popover: "oklch(0.21 0 0)"
-  popover-foreground: "oklch(0.985 0 0)"
-  primary: "oklch(0.985 0 0)"
-  primary-hover: "oklch(0.85 0 0)"
-  primary-foreground: "oklch(0.141 0 0)"
-  secondary: "oklch(0.274 0 0)"
-  secondary-foreground: "oklch(0.985 0 0)"
-  muted: "oklch(0.274 0 0)"
-  muted-foreground: "oklch(0.712 0 0)"
-  wash: "oklch(0.32 0 0)"
-  border: "oklch(0.712 0 0)"
-  input: "oklch(0.712 0 0)"
-  separator: "oklch(0.32 0 0)"
-  ring: "oklch(0.985 0 0)"
-  destructive: "oklch(0.577 0.215 27)"
-  destructive-hover: "oklch(0.48 0.18 27)"
-  destructive-foreground: "oklch(0.985 0 0)"
-  success: "oklch(0.787 0.104 158)"
-  success-soft: "oklch(0.28 0.04 158)"
-  warning: "oklch(0.781 0.156 72)"
-  warning-soft: "oklch(0.3 0.05 72)"
-  danger: "oklch(0.757 0.146 31)"
-  danger-soft: "oklch(0.3 0.05 31)"
-  info: "oklch(0.809 0.096 252)"
-  info-soft: "oklch(0.28 0.04 252)"
-  accent: "oklch(0.82 0.12 300)"
-  accent-foreground: "oklch(0.141 0 0)"
-  accent-soft: "oklch(0.28 0.06 300)"
-  light-background: "oklch(1 0 0)"
-  light-foreground: "oklch(0.141 0 0)"
-  light-card: "oklch(0.985 0 0)"
-  light-card-foreground: "oklch(0.141 0 0)"
-  light-popover: "oklch(1 0 0)"
-  light-popover-foreground: "oklch(0.141 0 0)"
-  light-primary: "oklch(0.141 0 0)"
-  light-primary-hover: "oklch(0.28 0 0)"
-  light-primary-foreground: "oklch(0.985 0 0)"
-  light-secondary: "oklch(0.967 0 0)"
-  light-secondary-foreground: "oklch(0.141 0 0)"
-  light-muted: "oklch(0.967 0 0)"
-  light-muted-foreground: "oklch(0.442 0 0)"
-  light-wash: "oklch(0.94 0 0)"
-  light-border: "oklch(0.552 0 0)"
-  light-input: "oklch(0.552 0 0)"
-  light-separator: "oklch(0.92 0 0)"
-  light-ring: "oklch(0.141 0 0)"
-  light-success: "oklch(0.45 0.1 164)"
-  light-success-soft: "oklch(0.96 0.02 164)"
-  light-warning: "oklch(0.47 0.1 76)"
-  light-warning-soft: "oklch(0.96 0.03 76)"
-  light-danger: "oklch(0.505 0.19 27.5)"
-  light-danger-soft: "oklch(0.96 0.02 27)"
-  light-info: "oklch(0.423 0.111 255)"
-  light-info-soft: "oklch(0.96 0.02 255)"
-  light-accent: "oklch(0.42 0.18 300)"
-  light-accent-foreground: "oklch(0.985 0 0)"
-  light-accent-soft: "oklch(0.96 0.03 300)"
+  background: 'oklch(0.141 0 0)'
+  foreground: 'oklch(0.985 0 0)'
+  card: 'oklch(0.21 0 0)'
+  card-foreground: 'oklch(0.985 0 0)'
+  popover: 'oklch(0.21 0 0)'
+  popover-foreground: 'oklch(0.985 0 0)'
+  primary: 'oklch(0.985 0 0)'
+  primary-hover: 'oklch(0.85 0 0)'
+  primary-foreground: 'oklch(0.141 0 0)'
+  secondary: 'oklch(0.274 0 0)'
+  secondary-foreground: 'oklch(0.985 0 0)'
+  muted: 'oklch(0.274 0 0)'
+  muted-foreground: 'oklch(0.712 0 0)'
+  wash: 'oklch(0.32 0 0)'
+  border: 'oklch(0.712 0 0)'
+  input: 'oklch(0.712 0 0)'
+  separator: 'oklch(0.32 0 0)'
+  ring: 'oklch(0.985 0 0)'
+  destructive: 'oklch(0.577 0.215 27)'
+  destructive-hover: 'oklch(0.48 0.18 27)'
+  destructive-foreground: 'oklch(0.985 0 0)'
+  success: 'oklch(0.787 0.104 158)'
+  success-soft: 'oklch(0.28 0.04 158)'
+  warning: 'oklch(0.781 0.156 72)'
+  warning-soft: 'oklch(0.3 0.05 72)'
+  danger: 'oklch(0.757 0.146 31)'
+  danger-soft: 'oklch(0.3 0.05 31)'
+  info: 'oklch(0.809 0.096 252)'
+  info-soft: 'oklch(0.28 0.04 252)'
+  accent: 'oklch(0.82 0.12 300)'
+  accent-foreground: 'oklch(0.141 0 0)'
+  accent-soft: 'oklch(0.28 0.06 300)'
+  light-background: 'oklch(1 0 0)'
+  light-foreground: 'oklch(0.141 0 0)'
+  light-card: 'oklch(0.985 0 0)'
+  light-card-foreground: 'oklch(0.141 0 0)'
+  light-popover: 'oklch(1 0 0)'
+  light-popover-foreground: 'oklch(0.141 0 0)'
+  light-primary: 'oklch(0.141 0 0)'
+  light-primary-hover: 'oklch(0.28 0 0)'
+  light-primary-foreground: 'oklch(0.985 0 0)'
+  light-secondary: 'oklch(0.967 0 0)'
+  light-secondary-foreground: 'oklch(0.141 0 0)'
+  light-muted: 'oklch(0.967 0 0)'
+  light-muted-foreground: 'oklch(0.442 0 0)'
+  light-wash: 'oklch(0.94 0 0)'
+  light-border: 'oklch(0.552 0 0)'
+  light-input: 'oklch(0.552 0 0)'
+  light-separator: 'oklch(0.92 0 0)'
+  light-ring: 'oklch(0.141 0 0)'
+  light-success: 'oklch(0.45 0.1 164)'
+  light-success-soft: 'oklch(0.96 0.02 164)'
+  light-warning: 'oklch(0.47 0.1 76)'
+  light-warning-soft: 'oklch(0.96 0.03 76)'
+  light-danger: 'oklch(0.505 0.19 27.5)'
+  light-danger-soft: 'oklch(0.96 0.02 27)'
+  light-info: 'oklch(0.423 0.111 255)'
+  light-info-soft: 'oklch(0.96 0.02 255)'
+  light-accent: 'oklch(0.42 0.18 300)'
+  light-accent-foreground: 'oklch(0.985 0 0)'
+  light-accent-soft: 'oklch(0.96 0.03 300)'
 typography:
   xs:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "0.64rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '0.64rem'
     fontWeight: 400
     lineHeight: 1.5
   sm:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "0.8rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '0.8rem'
     fontWeight: 400
     lineHeight: 1.5
   body:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '1rem'
     fontWeight: 400
     lineHeight: 1.5
-    fontFeature: "tabular-nums"
+    fontFeature: 'tabular-nums'
   label:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "0.8rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '0.8rem'
     fontWeight: 500
     lineHeight: 1.5
   control:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '1rem'
     fontWeight: 500
     lineHeight: 1
   title:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "1.25rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '1.25rem'
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    letterSpacing: '-0.02em'
   lg:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "1.563rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '1.563rem'
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    letterSpacing: '-0.02em'
   headline:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "1.953rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '1.953rem'
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    letterSpacing: '-0.02em'
   display:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "2.441rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '2.441rem'
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    letterSpacing: '-0.02em'
   display-xl:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "3.052rem"
+    fontFamily: 'Geist, system-ui, sans-serif'
+    fontSize: '3.052rem'
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
+    letterSpacing: '-0.02em'
   mono:
-    fontFamily: "Geist Mono, ui-monospace, monospace"
-    fontSize: "0.92em"
+    fontFamily: 'Geist Mono, ui-monospace, monospace'
+    fontSize: '0.92em'
     fontWeight: 400
     lineHeight: 1.45
 rounded:
-  sm: "0.375rem"
-  md: "0.5rem"
-  pill: "999px"
+  sm: '0.375rem'
+  md: '0.5rem'
+  pill: '999px'
 spacing:
-  space-1: "0.25rem"
-  space-2: "0.5rem"
-  space-3: "0.75rem"
-  space-4: "1rem"
-  space-5: "1.5rem"
-  space-6: "2rem"
-  space-8: "3rem"
-  space-10: "4.5rem"
+  space-1: '0.25rem'
+  space-2: '0.5rem'
+  space-3: '0.75rem'
+  space-4: '1rem'
+  space-5: '1.5rem'
+  space-6: '2rem'
+  space-8: '3rem'
+  space-10: '4.5rem'
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.primary-foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.primary-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-primary-hover:
-    backgroundColor: "{colors.primary-hover}"
-    textColor: "{colors.primary-foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: '{colors.primary-hover}'
+    textColor: '{colors.primary-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-secondary:
-    backgroundColor: "{colors.secondary}"
-    textColor: "{colors.secondary-foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: '{colors.secondary}'
+    textColor: '{colors.secondary-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-secondary-hover:
-    backgroundColor: "{colors.wash}"
-    textColor: "{colors.secondary-foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: '{colors.wash}'
+    textColor: '{colors.secondary-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: 'transparent'
+    textColor: '{colors.foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-outline-hover:
-    backgroundColor: "{colors.wash}"
-    textColor: "{colors.foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: '{colors.wash}'
+    textColor: '{colors.foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: 'transparent'
+    textColor: '{colors.foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-ghost-hover:
-    backgroundColor: "{colors.wash}"
-    textColor: "{colors.foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: '{colors.wash}'
+    textColor: '{colors.foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-link:
-    backgroundColor: "transparent"
-    textColor: "{colors.foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0"
-    height: "1.5rem"
+    backgroundColor: 'transparent'
+    textColor: '{colors.foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0'
+    height: '1.5rem'
   button-link-hover:
-    backgroundColor: "transparent"
-    textColor: "{colors.foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0"
-    height: "1.5rem"
+    backgroundColor: 'transparent'
+    textColor: '{colors.foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0'
+    height: '1.5rem'
   button-destructive:
-    backgroundColor: "{colors.destructive}"
-    textColor: "{colors.destructive-foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: '{colors.destructive}'
+    textColor: '{colors.destructive-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-destructive-hover:
-    backgroundColor: "{colors.destructive-hover}"
-    textColor: "{colors.destructive-foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.25rem"
+    backgroundColor: '{colors.destructive-hover}'
+    textColor: '{colors.destructive-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-sm:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.primary-foreground}"
-    typography: "{typography.label}"
-    rounded: "{rounded.md}"
-    padding: "0 0.75rem"
-    height: "2rem"
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.primary-foreground}'
+    typography: '{typography.label}'
+    rounded: '{rounded.md}'
+    padding: '0 0.75rem'
+    height: '2rem'
   button-lg:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.primary-foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0 1rem"
-    height: "2.75rem"
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.primary-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.75rem'
   button-icon:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.primary-foreground}"
-    typography: "{typography.control}"
-    rounded: "{rounded.md}"
-    padding: "0"
-    height: "2.25rem"
-    width: "2.25rem"
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.primary-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0'
+    height: '2.25rem'
+    width: '2.25rem'
   input:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.foreground}"
-    typography: "{typography.body}"
-    rounded: "{rounded.md}"
-    padding: "0 0.75rem"
-    height: "2.25rem"
+    backgroundColor: '{colors.background}'
+    textColor: '{colors.foreground}'
+    typography: '{typography.body}'
+    rounded: '{rounded.md}'
+    padding: '0 0.75rem'
+    height: '2.25rem'
   badge:
-    backgroundColor: "{colors.secondary}"
-    textColor: "{colors.secondary-foreground}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "0 0.5rem"
-    height: "1.5rem"
+    backgroundColor: '{colors.secondary}'
+    textColor: '{colors.secondary-foreground}'
+    typography: '{typography.label}'
+    rounded: '{rounded.pill}'
+    padding: '0 0.5rem'
+    height: '1.5rem'
   badge-success:
-    backgroundColor: "{colors.success-soft}"
-    textColor: "{colors.success}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "0 0.5rem"
-    height: "1.5rem"
+    backgroundColor: '{colors.success-soft}'
+    textColor: '{colors.success}'
+    typography: '{typography.label}'
+    rounded: '{rounded.pill}'
+    padding: '0 0.5rem'
+    height: '1.5rem'
   badge-warning:
-    backgroundColor: "{colors.warning-soft}"
-    textColor: "{colors.warning}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "0 0.5rem"
-    height: "1.5rem"
+    backgroundColor: '{colors.warning-soft}'
+    textColor: '{colors.warning}'
+    typography: '{typography.label}'
+    rounded: '{rounded.pill}'
+    padding: '0 0.5rem'
+    height: '1.5rem'
   badge-danger:
-    backgroundColor: "{colors.danger-soft}"
-    textColor: "{colors.danger}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "0 0.5rem"
-    height: "1.5rem"
+    backgroundColor: '{colors.danger-soft}'
+    textColor: '{colors.danger}'
+    typography: '{typography.label}'
+    rounded: '{rounded.pill}'
+    padding: '0 0.5rem'
+    height: '1.5rem'
   badge-info:
-    backgroundColor: "{colors.info-soft}"
-    textColor: "{colors.info}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "0 0.5rem"
-    height: "1.5rem"
+    backgroundColor: '{colors.info-soft}'
+    textColor: '{colors.info}'
+    typography: '{typography.label}'
+    rounded: '{rounded.pill}'
+    padding: '0 0.5rem'
+    height: '1.5rem'
   card:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.foreground}"
-    rounded: "{rounded.md}"
-    padding: "1.5rem"
+    backgroundColor: '{colors.card}'
+    textColor: '{colors.foreground}'
+    rounded: '{rounded.md}'
+    padding: '1.5rem'
 ---
 
 # Design System: VisualManual
@@ -505,41 +505,49 @@ Cada «Por qué» de las piezas cita el principio que lo justifica.
 <a name="p1"></a>
 
 ### p1 — Controles nativos primero
+
 El control nativo manda. Solo se añade capa propia cuando el nativo no alcanza: select para listas cerradas, details para pliegues, diálogo para confirmaciones. El error se lee en el sitio, no se disfraza.
 
 <a name="p2"></a>
 
 ### p2 — Tinta invertida y cromático-0
+
 Neutrals en chroma 0, en ambos temas. La acción principal se pinta con tinta invertida. Oscuro es el campo de referencia; claro se resuelve sobre él.
 
 <a name="p3"></a>
 
 ### p3 — Un principal por pantalla
+
 Una sola acción principal por vista, en tinta invertida, sin competir con secundarios ni con el acento opcional.
 
 <a name="p4"></a>
 
 ### p4 — Los estados son de primera clase
+
 El vacío, la carga y el aviso breve son estados, no omisiones. Tienen ficha propia y diana de 24 px.
 
 <a name="p5"></a>
 
 ### p5 — La profundidad es la tarjeta sobre el lienzo
+
 La tarjeta se lee sobre el fondo, no como un segundo cromo. Sombra corta y borde suave definen el borde.
 
 <a name="p6"></a>
 
 ### p6 — El camino es un nav corto
+
 Las migas son un nav corto hacia atrás, no un segundo menú ni un select disfrazado.
 
 <a name="p7"></a>
 
 ### p7 — Cada salto es un enlace real
+
 La paginación son enlaces reales con diana de 24 px, no un control inventado.
 
 <a name="p8"></a>
 
 ### p8 — El avance se lee sin inventar
+
 El progreso se comunica sin inventar una barra propia; el control nativo basta.
 
 ## Documentation

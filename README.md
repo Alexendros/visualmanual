@@ -65,12 +65,12 @@ CHANGELOG.md            # fuente de la sección Cambios
 
 `tokens.css` en la raíz es la fuente que se edita; `vX.Y.Z/tokens.css` es el artefacto inmutable que se publica y se enlaza con SRI. `catalog-logic.js` concentra la lógica sin DOM y `catalog.js` solo aplica efectos; la guía carga primero la lógica y después los efectos.
 
-| Fuente | Salida |
-| --- | --- |
-| `tokens.css` y `scripts/token-roles.mjs` | Temas, reserva sRGB, tabla e índice de tokens, `tokens.json` y snippet de Tailwind |
-| `piezas.json` y `components.css` | Mapa, metadatos y tokens de cada ficha, cifras de portada |
-| `sitio.json`, `piezas.json` e `icons.svg` | Menú, enlaces entre fichas, manifiesto y símbolos embebidos |
-| `VERSION` y `CHANGELOG.md` | Cambios, insignia, pie, sitemap, robots, 404 y security.txt |
+| Fuente                                    | Salida                                                                             |
+| ----------------------------------------- | ---------------------------------------------------------------------------------- |
+| `tokens.css` y `scripts/token-roles.mjs`  | Temas, reserva sRGB, tabla e índice de tokens, `tokens.json` y snippet de Tailwind |
+| `piezas.json` y `components.css`          | Mapa, metadatos y tokens de cada ficha, cifras de portada                          |
+| `sitio.json`, `piezas.json` e `icons.svg` | Menú, enlaces entre fichas, manifiesto y símbolos embebidos                        |
+| `VERSION` y `CHANGELOG.md`                | Cambios, insignia, pie, sitemap, robots, 404 y security.txt                        |
 
 Los tokens de cada pieza se derivan de `components.css`. Una clase raíz `.ds-*` nueva exige una entrada en `piezas.json`.
 
@@ -95,13 +95,13 @@ Edita los valores de origen al principio de `tokens.css` y ejecuta `make tokens`
 
 Última pasada: 2026-12-04. Las filas de Chromium 149 y Orca 51.2 se conservan como registro histórico; la pasada actual usó Chromium 159.0.8154.6 con Playwright 1.65.1.
 
-| Entorno | Comprobación |
-| --- | --- |
-| Chromium 159.0.8154.6 y Playwright 1.65.1 (2026-12-04) | `make check`, `make check-browser`, axe, reflow 320 px, foco, tema, copia y CLS 0 |
-| Chromium 149.0.7827.55 por HTTP local (histórico) | CSP de Vercel, claro y oscuro, axe, teclado, foco, colores forzados y movimiento reducido |
-| Chromium 149.0.7827.55 desde disco (histórico) | Catálogo, diálogo y página consumidora. Tema del sistema con JavaScript desactivado |
-| Orca 51.2 y Chromium 149.0.7827.55 (histórico) | Al enfocar se anunció «Brillo», el rol y el valor inicial. Flecha derecha cambió de 60 a 61 y produjo un único «61» en la salida de voz. |
-| WebKitGTK 2.54.3 desde disco (histórico) | En una ventana GTK4 con WebView se comprobaron tema oscuro, muestra de color, diálogo, retorno de foco del aviso y etiqueta del deslizador. |
+| Entorno                                                | Comprobación                                                                                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chromium 159.0.8154.6 y Playwright 1.65.1 (2026-12-04) | `make check`, `make check-browser`, axe, reflow 320 px, foco, tema, copia y CLS 0                                                           |
+| Chromium 149.0.7827.55 por HTTP local (histórico)      | CSP de Vercel, claro y oscuro, axe, teclado, foco, colores forzados y movimiento reducido                                                   |
+| Chromium 149.0.7827.55 desde disco (histórico)         | Catálogo, diálogo y página consumidora. Tema del sistema con JavaScript desactivado                                                         |
+| Orca 51.2 y Chromium 149.0.7827.55 (histórico)         | Al enfocar se anunció «Brillo», el rol y el valor inicial. Flecha derecha cambió de 60 a 61 y produjo un único «61» en la salida de voz.    |
+| WebKitGTK 2.54.3 desde disco (histórico)               | En una ventana GTK4 con WebView se comprobaron tema oscuro, muestra de color, diálogo, retorno de foco del aviso y etiqueta del deslizador. |
 
 `node scripts/font-check.mjs` mide el desplazamiento de diseño y las transferencias de fuentes al abrir y recargar la guía en un servidor local. Admite como argumento otra copia del sitio para comparar revisiones.
 

@@ -1,85 +1,147 @@
 // Genera desde piezas.json y components.css: el mapa de piezas, el estado y los
 // tokens de cada ficha, y las cifras de la portada. También valida el manifiesto.
-import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
-import { groupOrder, roles } from "./token-roles.mjs";
-import { manifiesto, tokensDePieza, usoComponentes } from "./uso-tokens.mjs";
+import assert from 'node:assert/strict'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { groupOrder, roles } from './token-roles.mjs'
+import { manifiesto, tokensDePieza, usoComponentes } from './uso-tokens.mjs'
 
-const root = new URL("../", import.meta.url);
-const read = name => readFileSync(new URL(name, root), "utf8");
-const { familias, piezas } = manifiesto;
-const esc = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const root = new URL('../', import.meta.url)
+/**
+ *
+ * @param name
+ */
+const read = name => readFileSync(new URL(name, root), 'utf8')
+const { familias, piezas } = manifiesto
+/**
+ *
+ * @param value
+ */
+const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 // 1. Validación del manifiesto contra el CSS y la página.
-const componentes = read("componentes.html");
-const reclamadas = new Map();
+const componentes = read('componentes.html')
+const reclamadas = new Map()
 for (const pieza of piezas) {
-  assert(familias.some(f => f.id === pieza.familia), `Familia desconocida en ${pieza.id}`);
-  assert(["estable", "beta", "reservado"].includes(pieza.estado), `Estado inválido en ${pieza.id}`);
-  assert(/^\d+\.\d+\.\d+$/.test(pieza.desde), `Versión «desde» inválida en ${pieza.id}`);
-  assert(componentes.includes(`<article class="piece" id="${pieza.id}"`), `Falta la ficha de ${pieza.id}`);
+  assert(
+    familias.some(f => f.id === pieza.familia),
+    `Familia desconocida en ${pieza.id}`
+  )
+  assert(['estable', 'beta', 'reservado'].includes(pieza.estado), `Estado inválido en ${pieza.id}`)
+  assert(/^\d+\.\d+\.\d+$/.test(pieza.desde), `Versión «desde» inválida en ${pieza.id}`)
+  assert(
+    componentes.includes(`<article class="piece" id="${pieza.id}"`),
+    `Falta la ficha de ${pieza.id}`
+  )
   for (const clase of pieza.clases) {
-    assert(usoComponentes[clase], `components.css no define .ds-${clase} (pieza ${pieza.id})`);
-    assert(!reclamadas.has(clase), `.ds-${clase} está en ${reclamadas.get(clase)} y en ${pieza.id}`);
-    reclamadas.set(clase, pieza.id);
+    assert(usoComponentes[clase], `components.css no define .ds-${clase} (pieza ${pieza.id})`)
+    assert(!reclamadas.has(clase), `.ds-${clase} está en ${reclamadas.get(clase)} y en ${pieza.id}`)
+    reclamadas.set(clase, pieza.id)
   }
   for (const clase of pieza.compose ?? []) {
-    assert(reclamadas.has(clase) || piezas.some(p => p.clases.includes(clase)), `${pieza.id} compone .ds-${clase}, que ninguna pieza declara`);
+    assert(
+      reclamadas.has(clase) || piezas.some(p => p.clases.includes(clase)),
+      `${pieza.id} compone .ds-${clase}, que ninguna pieza declara`
+    )
   }
 }
 // La base optativa de página se documenta en starter.html y README.md.
-const huerfanas = Object.keys(usoComponentes).filter(raiz => raiz !== "starter" && !reclamadas.has(raiz));
-assert.deepEqual(huerfanas, [], "Clases .ds-* sin pieza en piezas.json: " + huerfanas.join(", "));
+const huerfanas = Object.keys(usoComponentes).filter(
+  raiz => raiz !== 'starter' && !reclamadas.has(raiz)
+)
+assert.deepEqual(huerfanas, [], 'Clases .ds-* sin pieza en piezas.json: ' + huerfanas.join(', '))
 
 // 2. Tokens de una ficha, agrupados por la taxonomía de token-roles.mjs.
-const comunes = /^--ds-(space|text|leading|weight|font|measure)/;
+const comunes = /^--ds-(space|text|leading|weight|font|measure)/
+/**
+ *
+ * @param pieza
+ */
 function tokensHtml(pieza) {
-  const porGrupo = new Map();
+  const porGrupo = new Map()
   for (const token of [...tokensDePieza(pieza)].filter(t => !comunes.test(t)).sort()) {
-    const grupo = roles[token]?.group;
-    assert(grupo, "Token sin papel: " + token);
-    porGrupo.set(grupo, [...(porGrupo.get(grupo) ?? []), token]);
+    const grupo = roles[token]?.group
+    assert(grupo, 'Token sin papel: ' + token)
+    porGrupo.set(grupo, [...(porGrupo.get(grupo) ?? []), token])
   }
-  if (!porGrupo.size) return "Ninguno propio. Hereda los de las piezas que compone.";
-  return [...porGrupo].map(([grupo, tokens]) =>
-    `${grupo}: ${tokens.map(t => `<code>${t}</code>`).join(", ")}.`).join(" ");
+  if (!porGrupo.size) return 'Ninguno propio. Hereda los de las piezas que compone.'
+  return [...porGrupo]
+    .map(([grupo, tokens]) => `${grupo}: ${tokens.map(t => `<code>${t}</code>`).join(', ')}.`)
+    .join(' ')
 }
 
 // 3. Mapa de piezas.
-const nTokens = pieza => [...tokensDePieza(pieza)].length;
-const clases = pieza => pieza.clases.length
-  ? pieza.clases.map(c => `<code>.ds-${c}</code>`).join(" ")
-  : `Compone ${pieza.compose.map(c => `<code>.ds-${c}</code>`).join(" y ")}`;
-const filas = familia => piezas.filter(p => p.familia === familia.id).map(pieza => `            <tr>
+/**
+ *
+ * @param pieza
+ */
+const nTokens = pieza => [...tokensDePieza(pieza)].length
+/**
+ *
+ * @param pieza
+ */
+const clases = pieza =>
+  pieza.clases.length
+    ? pieza.clases.map(c => `<code>.ds-${c}</code>`).join(' ')
+    : `Compone ${pieza.compose.map(c => `<code>.ds-${c}</code>`).join(' y ')}`
+/**
+ *
+ * @param familia
+ */
+const filas = familia =>
+  piezas
+    .filter(p => p.familia === familia.id)
+    .map(
+      pieza => `            <tr>
               <th scope="row"><a href="#${pieza.id}">${esc(pieza.nombre)}</a></th>
               <td>${clases(pieza)}</td>
               <td><span class="ds-badge">${pieza.estado}</span></td>
               <td>${pieza.desde}</td>
               <td>${nTokens(pieza)}</td>
-            </tr>`).join("\n");
+            </tr>`
+    )
+    .join('\n')
 // Matriz pieza × grupo de tokens: cuántos tokens de cada grupo usa cada pieza.
-const comunesGrupos = new Set(["Tipografía", "Espacio"]);
-const columnas = groupOrder.filter(g => !comunesGrupos.has(g) && g !== "Acento");
-const cuenta = (pieza, grupo) => [...tokensDePieza(pieza)].filter(t => roles[t]?.group === grupo).length;
-const intensidad = n => (n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3);
+const comunesGrupos = new Set(['Tipografía', 'Espacio'])
+const columnas = groupOrder.filter(g => !comunesGrupos.has(g) && g !== 'Acento')
+/**
+ *
+ * @param pieza
+ * @param grupo
+ */
+const cuenta = (pieza, grupo) =>
+  [...tokensDePieza(pieza)].filter(t => roles[t]?.group === grupo).length
+/**
+ *
+ * @param n
+ */
+const intensidad = n => (n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3)
 const matriz = `          <h3 id="matriz">Qué toma cada pieza del sistema</h3>
           <p>Número de tokens de cada grupo que usa la pieza, contados en <code>components.css</code>. Tipografía y espacio los usan todas. Acento no lo usa ninguna: es una capa opcional.</p>
           <div class="ds-scroll" tabindex="0" aria-label="Matriz de piezas por grupo de tokens, se desplaza de lado">
           <table class="docs-table heat">
-            <thead><tr><th scope="col">Pieza</th>${columnas.map(g => `<th scope="col">${g}</th>`).join("")}</tr></thead>
+            <thead><tr><th scope="col">Pieza</th>${columnas.map(g => `<th scope="col">${g}</th>`).join('')}</tr></thead>
             <tbody>
-${piezas.map(pieza => `            <tr><th scope="row"><a href="#${pieza.id}">${esc(pieza.corto ?? pieza.nombre)}</a></th>${columnas.map(g => {
-  const n = cuenta(pieza, g);
-  return `<td class="heat-${intensidad(n)}">${n || "—"}</td>`;
-}).join("")}</tr>`).join("\n")}
+${piezas
+  .map(
+    pieza =>
+      `            <tr><th scope="row"><a href="#${pieza.id}">${esc(pieza.corto ?? pieza.nombre)}</a></th>${columnas
+        .map(g => {
+          const n = cuenta(pieza, g)
+          return `<td class="heat-${intensidad(n)}">${n || '—'}</td>`
+        })
+        .join('')}</tr>`
+  )
+  .join('\n')}
             </tbody>
           </table>
-          </div>`;
-const total = piezas.reduce((n, p) => n + p.clases.length, 0);
+          </div>`
+const total = piezas.reduce((n, p) => n + p.clases.length, 0)
 const mapa = `<section class="piece-map" id="mapa" aria-labelledby="mapa-titulo">
           <h2 id="mapa-titulo">Mapa de piezas<a class="anchor" href="#mapa" aria-label="Enlace a Mapa de piezas">#</a></h2>
           <p>${piezas.length} fichas, ${total} clases raíz <code>.ds-*</code> y ${familias.length} familias. Cada clase pertenece a una sola ficha. Todas usan la escala común de espacio y tipo; la columna cuenta los demás tokens que usa cada pieza.</p>
-${familias.map(familia => `          <h3>${esc(familia.nombre)}</h3>
+${familias
+  .map(
+    familia => `          <h3>${esc(familia.nombre)}</h3>
           <p>${esc(familia.papel)}</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de ${esc(familia.nombre)}, se desplaza de lado">
           <table class="docs-table">
@@ -88,50 +150,78 @@ ${familias.map(familia => `          <h3>${esc(familia.nombre)}</h3>
 ${filas(familia)}
             </tbody>
           </table>
-          </div>`).join("\n")}
+          </div>`
+  )
+  .join('\n')}
 ${matriz}
-        </section>`;
+        </section>`
 
+/**
+ *
+ * @param texto
+ * @param inicio
+ * @param fin
+ * @param cuerpo
+ */
 function reemplazar(texto, inicio, fin, cuerpo) {
-  const patron = new RegExp(inicio.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\s\\S]*?" + fin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  assert(patron.test(texto), "Falta la marca " + inicio);
-  return texto.replace(patron, () => inicio + "\n        " + cuerpo + "\n        " + fin);
+  const patron = new RegExp(
+    inicio.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
+      '[\\s\\S]*?' +
+      fin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  )
+  assert(patron.test(texto), 'Falta la marca ' + inicio)
+  return texto.replace(patron, () => inicio + '\n        ' + cuerpo + '\n        ' + fin)
 }
 
-let siguiente = reemplazar(componentes, "<!-- piezas:start -->", "<!-- piezas:end -->", mapa);
+let siguiente = reemplazar(componentes, '<!-- piezas:start -->', '<!-- piezas:end -->', mapa)
 
 // 3b. Índice de búsqueda de piezas para las páginas sin fichas.
-const indicePiezas = piezas.map(pieza =>
-  `    [${JSON.stringify(pieza.id)}, ${JSON.stringify(pieza.nombre)}],`).join("\n");
-const catalogoJs = read("catalog.js");
-const patronIndice = /\/\* pieces-index:start \*\/[\s\S]*?\/\* pieces-index:end \*\//;
-assert(patronIndice.test(catalogoJs), "Falta la marca pieces-index en catalog.js");
-const nuevoCatalogoJs = catalogoJs.replace(patronIndice, () =>
-  "/* pieces-index:start */\n  const pieceCatalog = [\n" + indicePiezas + "\n  ];\n  /* pieces-index:end */");
+const indicePiezas = piezas
+  .map(pieza => `    [${JSON.stringify(pieza.id)}, ${JSON.stringify(pieza.nombre)}],`)
+  .join('\n')
+const catalogoJs = read('catalog.js')
+const patronIndice = /\/\* pieces-index:start \*\/[\s\S]*?\/\* pieces-index:end \*\//
+assert(patronIndice.test(catalogoJs), 'Falta la marca pieces-index en catalog.js')
+const nuevoCatalogoJs = catalogoJs.replace(
+  patronIndice,
+  () =>
+    '/* pieces-index:start */\n  const pieceCatalog = [\n' +
+    indicePiezas +
+    '\n  ];\n  /* pieces-index:end */'
+)
 
 // 4. Estado, familia y versión, y tokens de cada ficha.
 for (const pieza of piezas) {
-  const familia = familias.find(f => f.id === pieza.familia).nombre;
-  const abre = `<article class="piece" id="${pieza.id}"`;
-  const inicio = siguiente.indexOf(abre);
-  const fin = siguiente.indexOf("</article>", inicio);
-  let ficha = siguiente.slice(inicio, fin);
-  ficha = ficha.replace(/<p><span class="ds-badge[^"]*">[^<]*<\/span>(?: <span class="piece-meta">[^<]*<\/span>)?<\/p>/,
-    `<p><span class="ds-badge">${pieza.estado}</span> <span class="piece-meta">${esc(familia)} · desde ${pieza.desde}</span></p>`);
-  ficha = ficha.replace(/(<h3>Tokens<\/h3>\s*<p>)[\s\S]*?(<\/p>)/, (_, a, b) => a + tokensHtml(pieza) + b);
-  siguiente = siguiente.slice(0, inicio) + ficha + siguiente.slice(fin);
+  const familia = familias.find(f => f.id === pieza.familia).nombre
+  const abre = `<article class="piece" id="${pieza.id}"`
+  const inicio = siguiente.indexOf(abre)
+  const fin = siguiente.indexOf('</article>', inicio)
+  let ficha = siguiente.slice(inicio, fin)
+  ficha = ficha.replace(
+    /<p><span class="ds-badge[^"]*">[^<]*<\/span>(?: <span class="piece-meta">[^<]*<\/span>)?<\/p>/,
+    `<p><span class="ds-badge">${pieza.estado}</span> <span class="piece-meta">${esc(familia)} · desde ${pieza.desde}</span></p>`
+  )
+  ficha = ficha.replace(
+    /(<h3>Tokens<\/h3>\s*<p>)[\s\S]*?(<\/p>)/,
+    (_, a, b) => a + tokensHtml(pieza) + b
+  )
+  siguiente = siguiente.slice(0, inicio) + ficha + siguiente.slice(fin)
 }
 
 // 5. Cifras de la portada.
-const indice = read("index.html");
-const definidos = new Set(read("tokens.css").match(/--ds-[\w-]+/g)).size;
-const nuevaPortada = indice.replace(/<p id="cifras"[^>]*>[^<]*<\/p>/,
-  `<p id="cifras" data-tokens="${definidos}" data-piezas="${piezas.length}" data-clases="${total}">Incluye ${definidos} tokens, ${piezas.length} piezas con ${total} clases, 2 temas y el contraste WCAG 2.2 AA.</p>`);
+const indice = read('index.html')
+const definidos = new Set(read('tokens.css').match(/--ds-[\w-]+/g)).size
+const nuevaPortada = indice.replace(
+  /<p id="cifras"[^>]*>[^<]*<\/p>/,
+  `<p id="cifras" data-tokens="${definidos}" data-piezas="${piezas.length}" data-clases="${total}">Incluye ${definidos} tokens, ${piezas.length} piezas con ${total} clases, 2 temas y el contraste WCAG 2.2 AA.</p>`
+)
 
-if (process.argv.includes("--write")) {
-  writeFileSync(new URL("componentes.html", root), siguiente);
-  writeFileSync(new URL("index.html", root), nuevaPortada);
-  writeFileSync(new URL("catalog.js", root), nuevoCatalogoJs);
+if (process.argv.includes('--write')) {
+  writeFileSync(new URL('componentes.html', root), siguiente)
+  writeFileSync(new URL('index.html', root), nuevaPortada)
+  writeFileSync(new URL('catalog.js', root), nuevoCatalogoJs)
 } else if (siguiente !== componentes || nuevaPortada !== indice || nuevoCatalogoJs !== catalogoJs) {
-  throw Error("Mapa de piezas, fichas o índice de búsqueda desactualizados. Ejecuta node scripts/render-piezas.mjs --write");
+  throw Error(
+    'Mapa de piezas, fichas o índice de búsqueda desactualizados. Ejecuta node scripts/render-piezas.mjs --write'
+  )
 }

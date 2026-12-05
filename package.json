@@ -1,12 +1,39 @@
 {
   "name": "visualmanual",
   "private": true,
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --check .",
+    "format:write": "prettier --write .",
+    "check:generated": "make verify-generated",
+    "check:contrast": "make contrast",
+    "check:catalog": "node scripts/check-catalog.mjs",
+    "check:behavior": "node scripts/check-behavior.mjs",
+    "check:glosario": "node scripts/check-glosario.mjs",
+    "check:html": "npx html-validate index.html fundamentos.html componentes.html patrones.html uso.html starter.html 404.html",
+    "audit": "npm audit --audit-level=high",
+    "test:functional": "npx playwright test scripts/browser/functional.mjs",
+    "test:a11y": "npx playwright test scripts/browser/a11y.mjs",
+    "test:performance": "npx playwright test scripts/browser/performance.mjs",
+    "test:visual": "npx playwright test scripts/browser/visual.mjs",
+    "test:all": "npx playwright test",
+    "test:browser": "make check-browser"
+  },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "latest",
     "@playwright/test": "^1.65.2",
+    "eslint": "latest",
+    "eslint-config-prettier": "latest",
+    "eslint-plugin-jsdoc": "latest",
     "html-validate": "11.24.0",
     "playwright": "1.65.1",
     "postcss": "8.5.34",
-    "postcss-selector-parser": "7.2.1"
+    "postcss-selector-parser": "7.2.1",
+    "prettier": "latest",
+    "prettier-plugin-organize-imports": "latest",
+    "typescript": "latest"
   }
 }
