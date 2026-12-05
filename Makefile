@@ -48,6 +48,9 @@ test-functional:
 test-a11y:
 	npx playwright test scripts/browser/a11y.mjs
 
+test-a11y-enterprise:
+	npx playwright test scripts/browser/a11y-enterprise.mjs
+
 test-performance:
 	npx playwright test scripts/browser/performance.mjs
 
