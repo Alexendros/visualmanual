@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 
-export async function serve(directory) {
+export async function serve(directory = process.cwd()) {
   const root = resolve(directory);
   const config = JSON.parse(await readFile(resolve(root, "vercel.json")));
   const matches = (source, path) => {

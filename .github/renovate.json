@@ -1,0 +1,57 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits",
+    ":prConcurrentLimit10",
+    ":prHourlyLimit2"
+  ],
+  "packageRules": [
+    {
+      "matchPackagePatterns": ["playwright", "@axe-core/playwright"],
+      "groupName": "playwright",
+      "schedule": ["before 5am on monday"],
+      "labels": ["dependencies", "playwright"]
+    },
+    {
+      "matchPackagePatterns": ["html-validate", "postcss*"],
+      "groupName": "dev-tools",
+      "schedule": ["before 5am on monday"],
+      "labels": ["dependencies", "dev-tools"]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions",
+      "schedule": ["before 5am on monday"],
+      "labels": ["dependencies", "github-actions"]
+    },
+    {
+      "matchPackageNames": ["@playwright/test"],
+      "groupName": "playwright-test",
+      "automerge": false
+    }
+  ],
+  "semanticCommits": "enabled",
+  "commitMessagePrefix": "chore(deps)",
+  "commitMessageAction": "Update",
+  "reviewers": ["alexendros"],
+  "assignees": ["alexendros"],
+  "automerge": true,
+  "automergeType": "pr",
+  "automergeSchedule": ["after 5am on monday", "before 10am on friday"],
+  "prPriority": 10,
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "Renovate Dependency Dashboard",
+  "dependencyDashboardApproval": false,
+  "prCreation": "not-pending",
+  "prBodyNotes": [
+    "{{#if isMajor}}⚠️ **Major update** - revisa breaking changes{{/if}}",
+    "{{#if isSecurity}}🔒 **Security update**{{/if}}"
+  ],
+  "ignoreUnstable": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 5am on monday"]
+  }
+}

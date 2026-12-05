@@ -5,3 +5,25 @@ Thumbs.db
 .impeccable
 
 node_modules/
+
+# Playwright test results
+test-results/
+playwright-report/
+visual-diffs/
+
+# Screenshots actuales (baseline commitada)
+scripts/browser/fixtures/actual/
+
+
+
+# Release artifacts
+sbom.spdx.json
+sbom.cyclonedx.json
+SHA256SUMS
+*.sig
+
+# Coverage
+coverage/
+
+# Environment
+.env.local
