@@ -1,34 +1,238 @@
 name: CI
 
 on:
-  pull_request:
   push:
     branches: [main]
-  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: write
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
-
 jobs:
-  ci-gate:
-    name: ci-gate
+  lint-and-verify:
+    name: Lint & Verify Generated
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify generated outputs (read-only)
+        run: make verify-generated
+
+      - name: Run contrast checks
+        run: make contrast
+
+      - name: Check catalog
+        run: node scripts/check-catalog.mjs
+
+      - name: Check behavior
+        run: node scripts/check-behavior.mjs
+
+      - name: Check glosario
+        run: node scripts/check-glosario.mjs
+
+      - name: HTML validation
+        run: npx html-validate index.html fundamentos.html componentes.html patrones.html uso.html starter.html 404.html
+
+      - name: Verify idempotency
+        run: |
+          make build
+          git diff --exit-code
+
+  browser-tests:
+    name: Browser Tests (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
-      - run: npm ci
-      - run: make check
-      - run: make build
-      - run: git diff --exit-code
-        name: árbol limpio tras build (idempotencia)
-      - run: npx playwright install --with-deps chromium
-      - run: make check-browser
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build site
+        run: make build
+
+      - name: Run browser tests
+        run: make check-browser
+
+      - name: Upload Playwright traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
+  browser-tests-matrix:
+    name: Browser Tests (Matrix)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit, firefox]
+        include:
+          - browser: chromium
+            install: chromium
+          - browser: webkit
+            install: webkit
+          - browser: firefox
+            install: firefox
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright ${{ matrix.browser }}
+        run: npx playwright install --with-deps ${{ matrix.install }}
+
+      - name: Build site
+        run: make build
+
+      - name: Run browser tests (${{ matrix.browser }})
+        env:
+          PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+        run: npx playwright test scripts/browser/functional.mjs --project=${{ matrix.browser }}
+
+      - name: Upload Playwright traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces-${{ matrix.browser }}
+          path: test-results/
+          retention-days: 7
+
+  accessibility:
+    name: Accessibility Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build site
+        run: make build
+
+      - name: Run accessibility tests
+        run: npx playwright test scripts/browser/a11y.mjs --project=chromium
+
+      - name: Upload accessibility report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-report
+          path: a11y-results/
+          retention-days: 30
+
+  performance:
+    name: Performance Budget
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build site
+        run: make build
+
+      - name: Run performance tests
+        run: npx playwright test scripts/browser/performance.mjs --project=chromium
+
+      - name: Upload performance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-report
+          path: performance-results/
+          retention-days: 30
+
+  visual-regression:
+    name: Visual Regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build site
+        run: make build
+
+      - name: Run visual regression tests
+        run: npx playwright test scripts/browser/visual.mjs --project=chromium
+
+      - name: Upload visual diffs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diffs
+          path: visual-diffs/
+          retention-days: 7

@@ -1,0 +1,94 @@
+name: Scheduled Maintenance
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'   # Lunes 02:00 UTC - Security scan
+    - cron: '0 4 1 * *'   # Primer día del mes 04:00 UTC - Browser update
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run npm audit
+        run: npm audit --audit-level=moderate || true
+
+      - name: Run Trivy filesystem scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          severity: 'HIGH,CRITICAL'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+
+      - name: Upload Trivy scan results to GitHub Security tab
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+      - name: Create issue on critical vulnerabilities
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: ['security']
+            });
+            if (issues.length === 0) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: '🔒 Security scan found vulnerabilities',
+                body: 'El scan de seguridad semanal detectó vulnerabilidades. Revisa los resultados de Trivy en la pestaña Security.',
+                labels: ['security', 'automated']
+              });
+            }
+
+  browser-update:
+    name: Browser Update Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install latest Playwright browsers
+        run: npx playwright install --with-deps chromium webkit firefox
+
+      - name: Verify Playwright version
+        run: npx playwright --version
+
+      - name: Run smoke tests to verify compatibility
+        run: make build && npx playwright test scripts/browser/functional.mjs --project=chromium --reporter=dot

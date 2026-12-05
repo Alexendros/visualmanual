@@ -1,4 +1,4 @@
-.PHONY: contrast check tokens assets build check-browser release-assets verify-generated
+.PHONY: contrast check tokens assets build check-browser release-assets verify-generated test test-functional test-a11y test-performance test-visual release-patch release-minor release-major sbom sign
 
 tokens:
 	node scripts/tokens.mjs --write
@@ -39,3 +39,35 @@ check: verify-generated contrast
 
 check-browser:
 	node scripts/browser.mjs
+
+test: test-functional
+
+test-functional:
+	npx playwright test scripts/browser/functional.mjs
+
+test-a11y:
+	npx playwright test scripts/browser/a11y.mjs
+
+test-performance:
+	npx playwright test scripts/browser/performance.mjs
+
+test-visual:
+	npx playwright test scripts/browser/visual.mjs
+
+test-all:
+	npx playwright test
+
+release-patch:
+	node scripts/version-bump.mjs patch
+
+release-minor:
+	node scripts/version-bump.mjs minor
+
+release-major:
+	node scripts/version-bump.mjs major
+
+sbom:
+	node scripts/sbom.mjs
+
+sign:
+	node scripts/sign-artifacts.mjs
