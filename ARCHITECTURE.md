@@ -18,15 +18,15 @@ CHANGELOG ───┘                                        update-vercel-redi
 
 ## Capas
 
-| Capa | Archivos | Responsabilidad |
-|------|----------|-----------------|
-| Tokens | `tokens.css`, `scripts/tokens.mjs` | Valores de diseño en OKLCH, temas claro/oscuro, acento opcional, reserva sRGB para navegadores legacy |
-| Lógica pura | `catalog-logic.js`, `color.js` | Funciones sin DOM: resolución de tema, marcado de piezas, contraste, búsqueda, formateo HTML |
-| Efectos DOM | `catalog.js` | Event listeners, diálogos, tema persistente, sliders, búsqueda, aterrizaje de anclas |
-| Estilos guía | `docs.css`, `components.css` | Estilos de documentación y biblioteca de componentes `.ds-*` |
-| Páginas | `*.html` | Cinco páginas estáticas: Empieza, Fundamentos, Componentes, Patrones, Uso |
-| Generadores | `scripts/` | Build, render, check, release, SBOM, firma |
-| Config | `vercel.json`, `package.json`, `Makefile` | Despliegue, dependencias, tareas |
+| Capa         | Archivos                                  | Responsabilidad                                                                                       |
+| ------------ | ----------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Tokens       | `tokens.css`, `scripts/tokens.mjs`        | Valores de diseño en OKLCH, temas claro/oscuro, acento opcional, reserva sRGB para navegadores legacy |
+| Lógica pura  | `catalog-logic.js`, `color.js`            | Funciones sin DOM: resolución de tema, marcado de piezas, contraste, búsqueda, formateo HTML          |
+| Efectos DOM  | `catalog.js`                              | Event listeners, diálogos, tema persistente, sliders, búsqueda, aterrizaje de anclas                  |
+| Estilos guía | `docs.css`, `components.css`              | Estilos de documentación y biblioteca de componentes `.ds-*`                                          |
+| Páginas      | `*.html`                                  | Cinco páginas estáticas: Empieza, Fundamentos, Componentes, Patrones, Uso                             |
+| Generadores  | `scripts/`                                | Build, render, check, release, SBOM, firma                                                            |
+| Config       | `vercel.json`, `package.json`, `Makefile` | Despliegue, dependencias, tareas                                                                      |
 
 ## Inmutabilidad y versión
 

@@ -28,7 +28,9 @@ test.describe('Regresión visual', () => {
           await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
           await page.goto(pagePath)
           await page.evaluate(() => document.fonts.ready)
-          await page.waitForFunction(() => document.fonts.ready && document.readyState === 'complete')
+          await page.waitForFunction(
+            () => document.fonts.ready && document.readyState === 'complete'
+          )
 
           const screenshotName = `${testInfo.title.replace(/[^a-z0-9]/gi, '_')}`
           await expect(page).toHaveScreenshot(screenshotName + '.png', SCREENSHOT_OPTIONS)

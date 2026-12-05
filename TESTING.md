@@ -12,39 +12,39 @@ make check-browser                        # Pruebas de browser (HTTP + desde dis
 
 ## Comandos individuales
 
-| Comando | Qué hace |
-|---------|----------|
-| `npm run lint` | ESLint en todos los JS/mjs |
-| `npm run lint:fix` | ESLint con autocorrección |
-| `npm run type-check` | TypeScript check (JSDoc gradual) |
-| `npm run format` | Prettier check |
-| `npm run format:write` | Prettier write |
-| `npm run audit` | Auditoría de dependencias (nivel high) |
-| `make check` | verify-generated + contrast + check-catalog + check-behavior + check-glosario + html-validate |
-| `make check-browser` | functional + a11y + performance + visual + browser.mjs integrado |
-| `make test-functional` | Pruebas funcionales E2E |
-| `make test-a11y` | Accesibilidad axe-core WCAG 2.2 AA |
-| `make test-a11y-enterprise` | Orden de lectura, foco, lentes de daltonismo |
-| `make test-performance` | Core Web Vitals |
-| `make test-visual` | Regresión visual con screenshots |
+| Comando                     | Qué hace                                                                                      |
+| --------------------------- | --------------------------------------------------------------------------------------------- |
+| `npm run lint`              | ESLint en todos los JS/mjs                                                                    |
+| `npm run lint:fix`          | ESLint con autocorrección                                                                     |
+| `npm run type-check`        | TypeScript check (JSDoc gradual)                                                              |
+| `npm run format`            | Prettier check                                                                                |
+| `npm run format:write`      | Prettier write                                                                                |
+| `npm run audit`             | Auditoría de dependencias (nivel high)                                                        |
+| `make check`                | verify-generated + contrast + check-catalog + check-behavior + check-glosario + html-validate |
+| `make check-browser`        | functional + a11y + performance + visual + browser.mjs integrado                              |
+| `make test-functional`      | Pruebas funcionales E2E                                                                       |
+| `make test-a11y`            | Accesibilidad axe-core WCAG 2.2 AA                                                            |
+| `make test-a11y-enterprise` | Orden de lectura, foco, lentes de daltonismo                                                  |
+| `make test-performance`     | Core Web Vitals                                                                               |
+| `make test-visual`          | Regresión visual con screenshots                                                              |
 
 ## Umbrales de calidad
 
-| Métrica | Umbral |
-|---------|--------|
-| Contraste texto | ≥ 4.5:1 |
-| Contraste UI / bordes / foco | ≥ 3:1 |
-| Borde de tarjeta contra lienzo | ≥ 3:1 |
-| Diana táctil mínima | ≥ 24 px |
-| Control normal | ≥ 36 px |
-| LCP | ≤ 2.5 s |
-| CLS | ≤ 0.1 |
-| TBT | ≤ 200 ms |
-| INP | ≤ 200 ms |
-| FCP | ≤ 1.8 s |
-| TTFB | ≤ 800 ms |
-| Visual regression maxDiffPixels | ≤ 500 |
-| Visual regression threshold | ≤ 0.002 |
+| Métrica                         | Umbral   |
+| ------------------------------- | -------- |
+| Contraste texto                 | ≥ 4.5:1  |
+| Contraste UI / bordes / foco    | ≥ 3:1    |
+| Borde de tarjeta contra lienzo  | ≥ 3:1    |
+| Diana táctil mínima             | ≥ 24 px  |
+| Control normal                  | ≥ 36 px  |
+| LCP                             | ≤ 2.5 s  |
+| CLS                             | ≤ 0.1    |
+| TBT                             | ≤ 200 ms |
+| INP                             | ≤ 200 ms |
+| FCP                             | ≤ 1.8 s  |
+| TTFB                            | ≤ 800 ms |
+| Visual regression maxDiffPixels | ≤ 500    |
+| Visual regression threshold     | ≤ 0.002  |
 
 ## Añadir un nuevo test
 

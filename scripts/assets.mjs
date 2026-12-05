@@ -55,7 +55,7 @@ if (create) {
 
 const expectedLinks = [...stylesheets].sort()
 const cdnLink =
-  /(href="https:\/\/visualmanual\.alexendros\.dev\/)v\d+\.\d+\.\d+\/(tokens\.css|components\.css)" integrity="sha384-[^"]+"/g
+  /(href="https:\/\/visualmanual\.alexendros\.dev\/)v\d+\.\d+\.\d+\/(tokens\.css|components\.css)"\s*integrity="sha384-[^"]+"/g
 const localAsset = /(["`])v\d+\.\d+\.\d+\/(tokens\.css|components\.css|fonts\/)(?=["`])/g
 for (const name of create ? [] : ['index.html', 'uso.html', 'README.md']) {
   const page = new URL(name, root)

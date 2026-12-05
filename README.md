@@ -7,8 +7,16 @@ Manual de diseño de la flota de Alexendros. Sitio estático multipágina (Empie
 Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un renombre de token o de clase sube de versión):
 
 ```html
-<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.2/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous">
-<link rel="stylesheet" href="https://visualmanual.alexendros.dev/v1.0.2/components.css" integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6" crossorigin="anonymous">
+<link
+  rel="stylesheet"
+  href="https://visualmanual.alexendros.dev/v1.0.2/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly"
+  crossorigin="anonymous"
+/>
+<link
+  rel="stylesheet"
+  href="https://visualmanual.alexendros.dev/v1.0.2/components.css" integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6"
+  crossorigin="anonymous"
+/>
 ```
 
 O copia `v1.0.2/tokens.css`, `v1.0.2/components.css` y `v1.0.2/fonts/` con su licencia (Geist y Geist Mono: SIL OFL en `fonts/OFL.txt`; el resto del repositorio: MIT). `starter.html` muestra la base de página optativa con `body.ds-starter`.

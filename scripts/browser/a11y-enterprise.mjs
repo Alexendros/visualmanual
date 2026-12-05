@@ -1,13 +1,13 @@
 // Tests de accesibilidad enterprise — orden de lectura, orden de foco y lentes de daltonismo
 // Complementan scripts/browser/a11y.mjs (axe-core WCAG 2.2 AA)
-import { test, expect } from '@playwright/test'
-import { chromium } from 'playwright'
-import { serve } from '../serve.mjs'
+import { expect, test } from '@playwright/test'
 import { mkdtempDisposable } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { stageSite } from './browser-utils.mjs'
+import { chromium } from 'playwright'
+import { serve } from '../serve.mjs'
 import { version as releaseVersion } from '../utils/site-data.mjs'
+import { stageSite } from './browser-utils.mjs'
 
 const version = 'v' + releaseVersion
 const PAGES = ['/', '/fundamentos.html', '/componentes.html', '/patrones.html', '/uso.html']
@@ -43,13 +43,13 @@ test.describe('Accesibilidad enterprise', () => {
       await page.goto(site.url + path)
       await page.evaluate(() => document.fonts.ready)
 
-      const headingOrder = await page.evaluate((pagePath) => {
+      const headingOrder = await page.evaluate(pagePath => {
         const headings = [...document.querySelectorAll('h1, h2, h3, h4')]
-        return headings.map((h) => ({ tag: h.tagName, text: h.textContent.trim(), page: pagePath }))
+        return headings.map(h => ({ tag: h.tagName, text: h.textContent.trim(), page: pagePath }))
       }, path)
 
       // Debe haber exactamente un h1 por página
-      const h1s = headingOrder.filter((h) => h.tag === 'H1')
+      const h1s = headingOrder.filter(h => h.tag === 'H1')
       expect(h1s.length).toBe(1, `Expected 1 h1 on ${path}, found ${h1s.length}`)
 
       // No debe haber h4 sin h3 previo, ni h3 sin h2 previo (jerarquía lógica)
@@ -82,11 +82,11 @@ test.describe('Accesibilidad enterprise', () => {
 
     // El primer elemento enfocable debe ser el skip link
     expect(focusSequence[0]).toMatchObject({ tag: 'A', id: '' })
-    const skipLink = focusSequence.find((f) => f.id.includes('skip') || f.tag === 'A')
+    const skipLink = focusSequence.find(f => f.id.includes('skip') || f.tag === 'A')
     expect(skipLink).toBeTruthy()
 
     // No debe enfocar elementos ocultos
-    const hiddenFocused = focusSequence.filter((f) => f.id.startsWith('ds-sr-only'))
+    const hiddenFocused = focusSequence.filter(f => f.id.startsWith('ds-sr-only'))
     expect(hiddenFocused.length).toBe(0)
   })
 
@@ -147,21 +147,27 @@ test.describe('Accesibilidad enterprise', () => {
       '.ds-button',
       '.ds-input',
       '.ds-select',
-      '.ds-tabs [role="tab"]',
+      '.ds-tabs [role="tab"]'
     ]
 
     for (const selector of focusable) {
       const count = await page.locator(selector).count()
       if (count === 0) continue
       await page.locator(selector).first().focus()
-      const isFocusVisible = await page.locator(selector).first().evaluate((el) => {
-        return el.matches(':focus-visible')
-      })
-      if (isFocusVisible) {
-        const style = await page.locator(selector).first().evaluate((el) => {
-          const cs = getComputedStyle(el)
-          return { outlineStyle: cs.outlineStyle, outlineWidth: cs.outlineWidth }
+      const isFocusVisible = await page
+        .locator(selector)
+        .first()
+        .evaluate(el => {
+          return el.matches(':focus-visible')
         })
+      if (isFocusVisible) {
+        const style = await page
+          .locator(selector)
+          .first()
+          .evaluate(el => {
+            const cs = getComputedStyle(el)
+            return { outlineStyle: cs.outlineStyle, outlineWidth: cs.outlineWidth }
+          })
         expect(style.outlineStyle).toBe('solid')
         expect(parseInt(style.outlineWidth)).toBeGreaterThanOrEqual(2)
       }
