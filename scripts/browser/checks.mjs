@@ -377,54 +377,195 @@ export async function checkReleaseContent(ctx) {
   )
 }
 
-export async function checkRailStability(ctx) {
-  const { page, site } = ctx
-  await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto(site.url + '/componentes.html')
-  await page.evaluate(() => document.fonts.ready)
-  assert.equal(
-    Math.round(await page.locator('.docs-header').evaluate(el => el.getBoundingClientRect().top)),
-    0,
-    'El sprite SVG empuja la cabecera'
-  )
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-  await page.waitForTimeout(300)
-  const rail = await page.evaluate(() => {
-    const el = document.querySelector('.rail')
+async function measureRailInPage(page, includeScroll = false) {
+  return page.evaluate(scrollChecks => {
+    const rail = document.querySelector('.rail')
+    const menu = document.querySelector('.rail-menu')
+    const header = document.querySelector('.docs-header')
     const footer = document.querySelector('.site-foot')
-    const box = el.getBoundingClientRect()
+    const main = document.querySelector('.column') || document.querySelector('main')
+    const railBox = rail.getBoundingClientRect()
+    const menuBox = menu.getBoundingClientRect()
+    const headerBox = header.getBoundingClientRect()
     const footerBox = footer.getBoundingClientRect()
-    const strip = getComputedStyle(document.body, '::after')
-    return {
-      right: box.right,
-      footerLeft: footerBox.left,
+    const mainBox = main.getBoundingClientRect()
+    const headerVar = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--docs-header-height')
+    )
+    const x = railBox.left + Math.min(24, Math.max(8, railBox.width / 2))
+    const nearHeaderY = Math.min(Math.max(0, headerBox.bottom + 2), window.innerHeight - 1)
+    const nearFooterY = Math.min(Math.max(0, footerBox.bottom - 2), window.innerHeight - 1)
+    const nearHeader = document.elementFromPoint(x, nearHeaderY)
+    const nearFooter = document.elementFromPoint(x, nearFooterY)
+    const inRail = node => !!(node && (node.closest?.('.rail') || node.classList?.contains('rail')))
+    const out = {
+      railTop: railBox.top,
+      railBottom: railBox.bottom,
+      railRight: railBox.right,
+      railBorder: getComputedStyle(rail).borderRightWidth,
+      menuTop: menuBox.top,
+      menuBottom: menuBox.bottom,
+      headerBottom: headerBox.bottom,
+      headerHeight: headerBox.height,
+      headerVar,
+      footerTop: footerBox.top,
       footerBottom: footerBox.bottom,
+      footerLeft: footerBox.left,
+      mainLeft: mainBox.left,
       bodyBottom: document.body.getBoundingClientRect().bottom,
-      stripBorder: strip.borderRightWidth,
-      stripBottom: strip.bottom,
-      stripTop: strip.top,
-      scrollTop: el.scrollTop,
-      scrollHeight: el.scrollHeight,
-      clientHeight: el.clientHeight
+      paint: {
+        nearHeader: inRail(nearHeader),
+        nearFooter: inRail(nearFooter),
+        nearHeaderTag: nearHeader?.tagName || null,
+        nearFooterTag: nearFooter?.tagName || null
+      },
+      menuScrollHeight: menu.scrollHeight,
+      menuClientHeight: menu.clientHeight,
+      menuScrollTop: menu.scrollTop,
+      viewportHeight: window.innerHeight
     }
-  })
-  assert(rail.right <= rail.footerLeft + 1, 'El riel se solapa con el pie: ' + JSON.stringify(rail))
-  assert.equal(
-    rail.stripBorder,
-    '1px',
-    'La columna no dibuja el borde derecho: ' + JSON.stringify(rail)
-  )
-  assert.equal(
-    rail.stripBottom,
-    '0px',
-    'La columna no llega al final del sitio: ' + JSON.stringify(rail)
-  )
-  assert(
-    Math.abs(rail.footerBottom - rail.bodyBottom) <= 1,
-    'El pie no cierra la página: ' + JSON.stringify(rail)
-  )
-  assert(rail.scrollHeight > rail.clientHeight, 'El riel no tiene desplazamiento interno')
-  assert(rail.scrollTop > 0, 'El riel no acompañó a la sección activa')
+    if (scrollChecks) {
+      const active = menu.querySelector('a[aria-current="location"]')
+      const last =
+        menu.querySelector('.rail-links a:last-of-type') || menu.querySelector('a:last-of-type')
+      out.activeVisible = false
+      if (active) {
+        const box = active.getBoundingClientRect()
+        out.activeVisible = box.top >= menuBox.top - 1 && box.bottom <= menuBox.bottom + 1
+      }
+      if (last) {
+        menu.scrollTop = menu.scrollHeight
+        const lastBox = last.getBoundingClientRect()
+        const midX = lastBox.left + lastBox.width / 2
+        const midY = lastBox.top + lastBox.height / 2
+        const hit = document.elementFromPoint(midX, midY)
+        out.lastReachable = !!(
+          hit && (hit === last || last.contains(hit) || hit.closest?.('a') === last)
+        )
+        out.lastBox = { top: lastBox.top, bottom: lastBox.bottom }
+      }
+    }
+    return out
+  }, includeScroll)
+}
+
+export async function checkRailStability(ctx) {
+  const { page, site, browser } = ctx
+  const pages = [
+    '/',
+    '/fundamentos.html',
+    '/componentes.html',
+    '/patrones.html',
+    '/uso.html'
+  ]
+  const widths = [960, 1280, 1440]
+
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const path of pages) {
+      await page.goto(site.url + path)
+      await page.evaluate(() => document.fonts.ready)
+
+      await page.evaluate(() => window.scrollTo(0, 0))
+      await page.waitForTimeout(100)
+      const atTop = await measureRailInPage(page, false)
+      assert(
+        Math.abs(atTop.railBottom - atTop.footerBottom) <= 1,
+        `Columna no llega al pie (scroll 0, ${width}px, ${path}): ` + JSON.stringify(atTop)
+      )
+      assert(
+        Math.abs(atTop.railTop - atTop.headerBottom) <= 1,
+        `Hueco bajo cabecera (scroll 0, ${width}px, ${path}): ` + JSON.stringify(atTop)
+      )
+      assert.equal(
+        atTop.railBorder,
+        '1px',
+        `Falta borde derecho (${width}px, ${path}): ` + JSON.stringify(atTop)
+      )
+      assert(
+        atTop.railRight <= atTop.mainLeft + 1,
+        `Columna solapa main (${width}px, ${path}): ` + JSON.stringify(atTop)
+      )
+      assert(
+        atTop.railRight <= atTop.footerLeft + 1,
+        `Columna solapa pie (${width}px, ${path}): ` + JSON.stringify(atTop)
+      )
+      assert(
+        Math.abs(atTop.headerHeight - atTop.headerVar) <= 1,
+        `Cabecera desincronizada (${width}px, ${path}): ` + JSON.stringify(atTop)
+      )
+      assert(
+        atTop.paint.nearHeader && atTop.paint.nearFooter,
+        `Hueco de pintura (${width}px, ${path}): ` + JSON.stringify(atTop.paint)
+      )
+
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+      await page.waitForTimeout(200)
+      if (path === '/componentes.html') {
+        await page.waitForFunction(
+          () => !!document.querySelector('.rail-menu a[aria-current="location"]')
+        )
+      }
+      const atEnd = await measureRailInPage(page, path === '/componentes.html')
+      assert(
+        Math.abs(atEnd.railBottom - atEnd.footerBottom) <= 1,
+        `Columna no cierra con el pie (final, ${width}px, ${path}): ` + JSON.stringify(atEnd)
+      )
+      assert(
+        atEnd.menuTop >= atEnd.headerBottom - 1,
+        `Menú bajo cabecera (final, ${width}px, ${path}): ` + JSON.stringify(atEnd)
+      )
+      assert(
+        atEnd.menuBottom <= atEnd.viewportHeight + 1,
+        `Menú sale del viewport (final, ${width}px, ${path}): ` + JSON.stringify(atEnd)
+      )
+      assert(
+        atEnd.railRight <= atEnd.mainLeft + 1 && atEnd.railRight <= atEnd.footerLeft + 1,
+        `Solape al final (${width}px, ${path}): ` + JSON.stringify(atEnd)
+      )
+      assert(
+        atEnd.paint.nearHeader && atEnd.paint.nearFooter,
+        `Hueco de pintura al final (${width}px, ${path}): ` + JSON.stringify(atEnd.paint)
+      )
+      assert(
+        Math.abs(atEnd.footerBottom - atEnd.bodyBottom) <= 1,
+        `Pie no cierra la página (${width}px, ${path}): ` + JSON.stringify(atEnd)
+      )
+
+      if (path === '/componentes.html') {
+        assert(
+          atEnd.menuScrollHeight > atEnd.menuClientHeight,
+          `Sin scroll interno en .rail-menu (${width}px): ` + JSON.stringify(atEnd)
+        )
+        assert(atEnd.menuScrollTop > 0, `El menú no acompañó la sección (${width}px)`)
+        assert(atEnd.activeVisible, `Enlace activo fuera de .rail-menu (${width}px)`)
+        assert(
+          atEnd.lastReachable,
+          `Último enlace inalcanzable (${width}px): ` + JSON.stringify(atEnd)
+        )
+      }
+    }
+  }
+
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(site.url + '/componentes.html')
+    await page.evaluate(() => document.fonts.ready)
+    assert.equal(
+      await page.locator('.rail-menu').evaluate(el => el.open),
+      false,
+      `Menú móvil abierto al cargar (${width}px)`
+    )
+    assert.equal(await page.locator('.rail-sub').first().isVisible(), false)
+    await page.locator('.rail-menu > summary').click()
+    assert.equal(await page.locator('.rail-sub').first().isVisible(), true)
+    await page.locator('.rail-menu > summary').click()
+    assert.equal(await page.locator('.rail-menu').evaluate(el => el.open), false)
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
+    )
+    assert.equal(overflow, false, `Desborde horizontal en ${width}px`)
+  }
 
   await page.setViewportSize({ width: 700, height: 800 })
   await page.goto(site.url + '/componentes.html')
@@ -449,8 +590,26 @@ export async function checkRailStability(ctx) {
     'El resumen del menú móvil queda fuera del riel'
   )
   assert(mobile.railBottom <= mobile.footerOuterTop + 1, 'El riel móvil invade el pie al final')
+
+  const noJs = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' })
+  try {
+    const noJsPage = await noJs.newPage()
+    await noJsPage.setViewportSize({ width: 1280, height: 800 })
+    await noJsPage.goto(site.url + '/componentes.html')
+    assert.equal(
+      await noJsPage.locator('.rail a').first().isVisible(),
+      true,
+      'Sin JS el índice de escritorio queda oculto'
+    )
+    await noJsPage.close()
+  } finally {
+    await noJs.close()
+  }
+
   await page.setViewportSize({ width: 1280, height: 800 })
-  console.log('Riel estable OK · columna hasta el final del sitio, con borde y sin invadir el pie.')
+  console.log(
+    'Riel estable OK · continuidad vertical, sticky del menú, último enlace, móvil y sin JS.'
+  )
 }
 
 export async function checkPrint(ctx) {

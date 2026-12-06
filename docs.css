@@ -1246,19 +1246,6 @@ a {
       "rail footer";
   }
 
-  body:has(.rail)::after {
-    content: "";
-    position: absolute;
-    top: var(--docs-header-height);
-    bottom: 0;
-    left: 0;
-    width: var(--docs-rail-width);
-    background: color-mix(in oklab, var(--ds-muted) 35%, var(--ds-background));
-    border-right: 1px solid var(--ds-border);
-    pointer-events: none;
-    z-index: 0;
-  }
-
   body:has(.rail) > .docs-header {
     grid-area: header;
   }
@@ -1269,16 +1256,32 @@ a {
 
   body:has(.rail) .rail {
     grid-area: rail;
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    width: var(--docs-rail-width);
+    padding: 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--ds-border);
+    background: color-mix(in oklab, var(--ds-muted) 35%, var(--ds-background));
+    z-index: 2;
+  }
+
+  body:has(.rail) .rail-menu {
     position: sticky;
     top: var(--docs-header-height);
-    align-self: start;
-    height: calc(100dvh - var(--docs-header-height));
-    width: var(--docs-rail-width);
+    max-height: calc(100dvh - var(--docs-header-height));
     overflow-y: auto;
+    overscroll-behavior: contain;
     scrollbar-gutter: stable;
-    border-bottom: 0;
-    border-right: 0;
-    background: transparent;
+    padding: var(--ds-space-5) var(--ds-space-3) var(--ds-space-8);
+  }
+
+  body:has(.rail) .rail-menu::details-content {
+    content-visibility: visible;
   }
 
   body:has(.rail) .column {
@@ -1292,16 +1295,8 @@ a {
 }
 
 @media (min-width: 960px) {
-  .rail {
-    padding: var(--ds-space-5) var(--ds-space-3) var(--ds-space-6);
-  }
-
   .rail-menu > summary {
     display: none;
-  }
-
-  .rail-menu > .rail-links {
-    display: flex !important;
   }
 
   .rail a {
@@ -1340,7 +1335,6 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
   .specimen,
   body,
   .docs-header,
-  .rail,
   .rail a,
   .rail a::before,
   .code-block .ds-button,
@@ -1352,6 +1346,12 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
       border-color var(--ds-duration-fast) var(--ds-ease-out),
       opacity var(--ds-duration-fast) var(--ds-ease-out),
       transform var(--ds-duration-fast) var(--ds-ease-out);
+  }
+
+  .rail {
+    transition:
+      background-color var(--ds-duration-fast) var(--ds-ease-out),
+      border-color var(--ds-duration-fast) var(--ds-ease-out);
   }
 
   .hero--lead {
@@ -1390,7 +1390,30 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
 
 
 @media (forced-colors: active) {
-  .segment button[aria-pressed="true"] { border: 2px solid Highlight; text-decoration: underline; }
+  .segment button,
+  .ds-button {
+    background: ButtonFace;
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+
+  .segment button[aria-pressed="true"],
+  .ds-button:not(.ds-button--outline):not(.ds-button--ghost):not(.ds-button--secondary) {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .segment button[aria-pressed="true"] {
+    border: 2px solid Highlight;
+    text-decoration: underline;
+  }
+
+  .rail {
+    background: Canvas;
+    border-right-color: CanvasText;
+  }
+
   .scale span[class^="muestra-space"] { border: 1px solid CanvasText; }
   :focus-visible, .is-focus, .is-landed { outline-color: Highlight; }
   #buscar-resultados a.is-active::before,
@@ -2230,10 +2253,6 @@ h3[id],
   body,
   body:has(.rail) {
     display: block !important;
-  }
-
-  body:has(.rail)::after {
-    display: none !important;
   }
 
   .piece {
