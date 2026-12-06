@@ -249,6 +249,9 @@ textarea {
   font-weight: var(--ds-weight-semibold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  line-height: var(--ds-leading-heading);
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .rail a {
@@ -1274,10 +1277,17 @@ a {
     position: sticky;
     top: var(--docs-header-height);
     max-height: calc(100dvh - var(--docs-header-height));
+    overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
     padding: var(--ds-space-5) var(--ds-space-3) var(--ds-space-8);
+  }
+
+  body:has(.rail) .rail-group,
+  body:has(.rail) .rail a {
+    max-width: 100%;
+    min-width: 0;
   }
 
   body:has(.rail) .rail-menu::details-content {

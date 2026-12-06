@@ -538,6 +538,16 @@ export async function checkRailStability(ctx) {
           atEnd.lastReachable,
           `Último enlace inalcanzable (${width}px): ` + JSON.stringify(atEnd)
         )
+        const clippedGroups = await page.evaluate(() =>
+          [...document.querySelectorAll('.rail-group')]
+            .filter(el => el.scrollWidth > el.clientWidth + 1)
+            .map(el => el.textContent.trim())
+        )
+        assert.deepEqual(
+          clippedGroups,
+          [],
+          `Etiquetas .rail-group recortadas (${width}px): ` + clippedGroups.join(', ')
+        )
       }
     }
   }
