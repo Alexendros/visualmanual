@@ -1,28 +1,13 @@
-# Configuración de Dependency Review para VisualManual
-# Bloquea PRs con dependencias vulnerables o licencias no permitidas
-
-fail-on-severity:
-  - critical
-  - high
-
+# Bloquea dependencias nuevas con vulnerabilidades altas o críticas
+# y aplica la lista de licencias admitidas por el proyecto.
+fail-on-severity: high
 fail-on-scopes:
   - development
-  - production
-
+  - runtime
 allow-licenses:
   - MIT
   - ISC
   - Apache-2.0
   - BSD-2-Clause
   - BSD-3-Clause
-  - OFL-1.1  # Geist fonts
-
-deny-licenses:
-  - GPL-2.0-only
-  - GPL-3.0-only
-  - AGPL-3.0-only
-  - GPL-2.0+
-  - GPL-3.0+
-
-deny-scopes:
-  - development
+  - OFL-1.1

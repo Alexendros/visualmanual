@@ -88,6 +88,12 @@ Los tokens de cada pieza se derivan de `components.css`. Una clase raíz `.ds-*`
 
 Usa Node 24, la serie declarada en `.nvmrc`, y ejecuta las comprobaciones de CI.
 
+| Control                                                                                                                                                                             | Cuándo se comprueba                                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [CI](https://github.com/Alexendros/visualmanual/actions/workflows/ci.yml)                                                                                                           | Valida el código, los archivos generados y las pruebas de navegador. Revisa `ci-gate` antes de integrar.                                         |
+| [Dependency Review](https://github.com/Alexendros/visualmanual/actions/workflows/dependency-review.yml)                                                                             | En cada PR a `main`, bloquea nuevas dependencias con alertas altas o críticas en ejecución o desarrollo, y licencias fuera de la lista admitida. |
+| [CodeQL](https://github.com/Alexendros/visualmanual/actions/workflows/codeql.yml) y [Secret Scanning](https://github.com/Alexendros/visualmanual/actions/workflows/secret-scan.yml) | Publican resultados de seguridad en sus propios flujos, aparte de los dos controles anteriores.                                                  |
+
 ```sh
 npm ci
 make check
