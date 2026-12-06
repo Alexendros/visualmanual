@@ -135,8 +135,21 @@ let siguiente = sustituir(
 )
 
 // 3b. Índice de búsqueda de piezas para las páginas sin fichas.
-const indicePiezas = piezas
-  .map(pieza => `    [${JSON.stringify(pieza.id)}, ${JSON.stringify(pieza.nombre)}],`)
+const indicePiezas = contracts
+  .map(unit => {
+    const { id, name, group, cssClass, aliases = [], taskTerms = [] } = unit
+    const tokens = [...(usoComponentes[unit.of ?? cssClass.slice(3)] ?? [])].sort()
+    return (
+      '    ' +
+      JSON.stringify({
+        title: name,
+        href: 'componentes.html#contrato-' + id,
+        section: group,
+        terms: ['.' + cssClass, ...aliases, ...taskTerms, ...tokens]
+      }) +
+      ','
+    )
+  })
   .join('\n')
 const catalogoJs = read('catalog.js')
 const patronIndice = /\/\* pieces-index:start \*\/[\s\S]*?\/\* pieces-index:end \*\//

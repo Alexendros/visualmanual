@@ -162,6 +162,55 @@ export async function checkComponentContracts({ browser, site }) {
   }
 }
 
+export async function checkContractSearch({ browser, site }) {
+  const page = await browser.newPage()
+  const cases = [
+    ['.ds-switch', 'switch'],
+    ['interruptor', 'switch'],
+    ['slider', 'slider'],
+    ['boton', 'button'],
+    ['pestañas', 'tabs']
+  ]
+  try {
+    for (const route of [
+      '/',
+      '/fundamentos.html',
+      '/componentes.html',
+      '/patrones.html',
+      '/uso.html'
+    ]) {
+      await page.goto(site.url + route)
+      await page.locator('#abrir-busqueda').click()
+      for (const [query, id] of cases) {
+        await page.locator('#buscar').fill(query)
+        const links = await page
+          .locator('#buscar-resultados a')
+          .evaluateAll(nodes => nodes.map(node => node.href))
+        assert.equal(new Set(links).size, links.length, query + ' duplicado en ' + route)
+        assert.equal(
+          links[0],
+          site.url + '/componentes.html#contrato-' + id,
+          query + ' en ' + route
+        )
+      }
+      await page.keyboard.press('Enter')
+      await page.waitForURL('**/componentes.html#contrato-tabs')
+      await page.locator('#contrato-tabs[open]').waitFor()
+    }
+    await page.goto(site.url + '/uso.html')
+    await page.locator('#abrir-busqueda').click()
+    await page.locator('#buscar').fill('--ds-space-4')
+    await page.keyboard.press('Enter')
+    await page.waitForURL('**/fundamentos.html#token--ds-space-4')
+    assert.equal(
+      await page.locator('#token--ds-space-4').getAttribute('data-token'),
+      '--ds-space-4'
+    )
+  } finally {
+    await page.close()
+  }
+}
+
 export async function checkVersionedStarter(ctx) {
   const { browser, fixture, version } = ctx
   await using directory = await mkdtempDisposable(join(tmpdir(), 'visualmanual-consumer-'))

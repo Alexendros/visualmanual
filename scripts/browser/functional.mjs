@@ -430,6 +430,7 @@ test.describe('VisualManual funcional', () => {
     const selectedResult = resultList.getByRole('option', { selected: true })
     expect(await searchInput.getAttribute('aria-expanded')).toBe('true')
     expect(await selectedResult.textContent()).toMatch(/^Botón/)
+    await searchInput.fill('')
     await page.keyboard.press('ArrowDown')
     expect(await searchInput.getAttribute('aria-activedescendant')).toBe(
       await resultOptions.nth(1).getAttribute('id')
