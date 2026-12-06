@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   dependency-review:
@@ -19,8 +18,4 @@ jobs:
       - name: Dependency Review Action
         uses: actions/dependency-review-action@v4
         with:
-          fail-on-severity: high
-          fail-on-scopes: development
-          fail-on-scopes: production
-          config-file: '.github/dependency-review.yml'
-          allow-licenses: MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, OFL-1.1
+          config-file: './.github/dependency-review.yml'
