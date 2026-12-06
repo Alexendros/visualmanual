@@ -440,7 +440,8 @@ async function measureRailInPage(page, includeScroll = false) {
         const midY = lastBox.top + lastBox.height / 2
         const hit = document.elementFromPoint(midX, midY)
         out.lastReachable = !!(
-          hit && (hit === last || last.contains(hit) || hit.closest?.('a') === last)
+          hit &&
+          (hit === last || last.contains(hit) || hit.closest?.('a') === last)
         )
         out.lastBox = { top: lastBox.top, bottom: lastBox.bottom }
       }
@@ -451,13 +452,7 @@ async function measureRailInPage(page, includeScroll = false) {
 
 export async function checkRailStability(ctx) {
   const { page, site, browser } = ctx
-  const pages = [
-    '/',
-    '/fundamentos.html',
-    '/componentes.html',
-    '/patrones.html',
-    '/uso.html'
-  ]
+  const pages = ['/', '/fundamentos.html', '/componentes.html', '/patrones.html', '/uso.html']
   const widths = [960, 1280, 1440]
 
   for (const width of widths) {

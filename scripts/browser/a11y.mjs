@@ -84,7 +84,10 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     // axe color-contrast is unreliable under forced-colors (author tokens vs
     // system remap). The old body::after strip made it "incomplete"; without
     // that strip it false-fails. Keep other rules and the pressed underline.
-    const forced = await new AxeBuilder({ page }).withTags(axeTags).disableRules(['color-contrast']).analyze()
+    const forced = await new AxeBuilder({ page })
+      .withTags(axeTags)
+      .disableRules(['color-contrast'])
+      .analyze()
     expect(
       forced.violations.map(violation => [violation.id, violation.nodes.map(node => node.target)])
     ).toEqual([])
