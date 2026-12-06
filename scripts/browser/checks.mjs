@@ -1,7 +1,7 @@
 // Comprobaciones nombradas del runner de check-browser.
 // Cada función recibe un contexto (ctx) con page, site, version, browser y helpers.
 import assert from 'node:assert/strict'
-import { cp, mkdtempDisposable } from 'node:fs/promises'
+import { cp, mkdtempDisposable, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { serve } from '../serve.mjs'
@@ -208,6 +208,96 @@ export async function checkContractSearch({ browser, site }) {
     )
   } finally {
     await page.close()
+  }
+}
+
+export async function checkCopiedRecipes({ browser, site, fixture, version }) {
+  const page = await browser.newPage()
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await using directory = await mkdtempDisposable(join(tmpdir(), 'visualmanual-recipes-'))
+  await cp(join(fixture, version), directory.path, { recursive: true })
+  const consumer = await serve(directory.path, { config: { headers: [] } })
+  try {
+    await page.goto(site.url + '/componentes.html')
+    const copied = async id => {
+      await page.locator('#' + id + '-html').click()
+      const panel = page.locator('#' + id + '-panel-html')
+      const expected = await panel.locator('code').textContent()
+      await panel.getByRole('button', { name: 'Copiar código' }).click()
+      const markup = await page.evaluate(() => navigator.clipboard.readText())
+      assert.equal(markup, expected)
+      return markup
+    }
+    await page.locator('[data-piece-id="ficha"][data-piece-control="variant"]').selectOption('tabs')
+    const tabs = await copied('ficha')
+    await page.locator('[data-piece-id="boton"][data-piece-control="state"]').selectOption('busy')
+    const busy = await copied('boton')
+    const dialog = await copied('confirmar')
+    await page.locator('#confirmar-vista').click()
+    await page
+      .locator('[data-piece-id="confirmar"][data-piece-control="variant"]')
+      .selectOption('sheet')
+    const drawer = await copied('confirmar')
+    const toast = await copied('aviso-corto')
+    await writeFile(
+      join(directory.path, 'recipes.html'),
+      `<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Recetas aisladas</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<body class="ds-starter"><main><h1>Recetas aisladas</h1>
+${tabs}${tabs}${busy}${dialog}${drawer}${toast}</main></body></html>`
+    )
+    await page.goto(consumer.url + '/recipes.html')
+    const groups = page.getByRole('tablist')
+    assert.equal(await groups.count(), 2)
+    const first = groups.nth(0)
+    const second = groups.nth(1)
+    await first.getByRole('tab', { name: 'Lista' }).press('ArrowRight')
+    assert.equal(
+      await first.getByRole('tab', { name: 'Detalle' }).getAttribute('aria-selected'),
+      'true'
+    )
+    assert.equal(
+      await second.getByRole('tab', { name: 'Lista' }).getAttribute('aria-selected'),
+      'true'
+    )
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('role')), 'tabpanel')
+    const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id))
+    assert.equal(new Set(ids).size, ids.length)
+
+    const submit = page.getByRole('button', { name: 'Guardando…' })
+    assert(await submit.isDisabled())
+    assert.equal(await submit.getAttribute('aria-busy'), 'true')
+    assert.equal(await submit.locator('.ds-spinner').count(), 1)
+    for (const [label, name] of [
+      ['diálogo', 'Eliminar registro'],
+      ['cajón', 'Detalle']
+    ]) {
+      const opener = page.getByRole('button', { name: 'Abrir ' + label })
+      await opener.press('Enter')
+      const modal = page.getByRole('dialog', { name })
+      await modal.waitFor()
+      assert.equal(await modal.getAttribute('aria-modal'), 'true')
+      assert(await modal.evaluate(node => node.contains(document.activeElement)))
+      await page.keyboard.press('Escape')
+      await modal.waitFor({ state: 'hidden' })
+      assert(await opener.evaluate(node => node === document.activeElement))
+    }
+
+    await page.clock.install()
+    const show = page.getByRole('button', { name: 'Mostrar aviso' })
+    await show.press('Enter')
+    const close = page.getByRole('button', { name: 'Cerrar' })
+    await close.focus()
+    await page.clock.fastForward(6100)
+    assert(await close.isVisible())
+    await close.press('Enter')
+    assert(await show.evaluate(node => node === document.activeElement))
+    assert(await close.isHidden())
+  } finally {
+    await page.close()
+    await consumer.close()
   }
 }
 

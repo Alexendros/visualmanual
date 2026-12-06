@@ -33,59 +33,230 @@ const VisualManualCatalog = (() => {
     destructive: 'Eliminar'
   }
 
+  const toneLabels = {
+    neutral: 'Neutro',
+    info: 'Información',
+    success: 'Éxito',
+    warning: 'Aviso',
+    danger: 'Peligro'
+  }
+
+  function interaction(state, options = {}) {
+    return {
+      tone: options.tone ?? (Object.hasOwn(toneLabels, state) ? state : 'neutral'),
+      announcement: options.announcement ?? 'polite',
+      focus: options.focus ?? (state === 'focus' ? 'ring' : 'none'),
+      availability:
+        options.availability ?? (['busy', 'disabled'].includes(state) ? state : 'enabled')
+    }
+  }
+
+  const liveRole = announcement =>
+    ({ polite: ' role="status"', assertive: ' role="alert"' })[announcement] || ''
+  const focusClass = focus => (focus === 'none' ? '' : ' is-focus')
+  const focusInset = focus => (focus === 'inset' ? ' data-focus-inset' : '')
+
+  function recipeTabs() {
+    return `<div class="ds-tabs" data-vm-recipe="tabs">
+<div role="tablist" aria-label="Vista">
+<button type="button" role="tab" id="vm-lista" aria-controls="vm-panel-lista" aria-selected="true">Lista</button>
+<button type="button" role="tab" id="vm-detalle" aria-controls="vm-panel-detalle" aria-selected="false" tabindex="-1">Detalle</button>
+</div>
+<section role="tabpanel" id="vm-panel-lista" aria-labelledby="vm-lista" tabindex="0">Registros disponibles.</section>
+<section role="tabpanel" id="vm-panel-detalle" aria-labelledby="vm-detalle" tabindex="0" hidden>Información del registro.</section>
+</div>`
+  }
+
+  function recipeDialog(sheet) {
+    return `<div data-vm-recipe="dialog">
+<button type="button" class="ds-button ds-button--outline" data-vm-open>Abrir ${sheet ? 'cajón' : 'diálogo'}</button>
+<dialog class="ds-dialog${sheet ? ' ds-dialog--sheet' : ''}" aria-modal="true" aria-label="${sheet ? 'Detalle' : 'Eliminar registro'}">
+<h3>${sheet ? 'Detalle' : 'Eliminar registro'}</h3>
+<p>${sheet ? 'Información del registro seleccionado.' : 'Confirma que quieres eliminar el registro.'}</p>
+<form method="dialog" class="cluster">
+<button class="ds-button ds-button--outline" value="cancel" autofocus>${sheet ? 'Cerrar' : 'Cancelar'}</button>
+${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">Eliminar</button>'}
+</form>
+</dialog>
+</div>`
+  }
+
+  function recipeToast(announcement) {
+    return `<div data-vm-recipe="toast">
+<div class="cluster"><button type="button" class="ds-button ds-button--secondary" data-vm-open>Mostrar aviso</button></div>
+<div${liveRole(announcement)} data-vm-message class="ds-sr-only"></div>
+<div class="ds-toast" hidden><span>Registro guardado. Es un ejemplo de esta página.</span><button type="button" data-vm-close>Cerrar</button></div>
+</div>`
+  }
+
+  // La muestra y el fragmento copiado ejecutan la misma función.
+  function setupRecipes(root) {
+    for (const control of root.querySelectorAll('[data-focus-inset]')) {
+      control.style.outlineOffset = 'calc(-1 * var(--ds-focus-width))'
+    }
+    for (const recipe of root.querySelectorAll('[data-vm-recipe]:not([data-vm-ready])')) {
+      recipe.dataset.vmReady = ''
+      if (recipe.dataset.vmRecipe === 'tabs') {
+        const tabs = [...recipe.querySelectorAll('[role="tab"]')]
+        const panels = [...recipe.querySelectorAll('[role="tabpanel"]')]
+        let instance = 0
+        while (recipe.ownerDocument.getElementById('vm-tab-' + instance + '-0')) instance += 1
+        function select(index, focus) {
+          tabs.forEach((tab, position) => {
+            const active = position === index
+            tab.setAttribute('aria-selected', String(active))
+            tab.tabIndex = active ? 0 : -1
+            panels[position].hidden = !active
+          })
+          if (focus) tabs[index].focus()
+        }
+        tabs.forEach((tab, index) => {
+          tab.id = 'vm-tab-' + instance + '-' + index
+          const panel = panels[index]
+          panel.id = 'vm-panel-' + instance + '-' + index
+          tab.setAttribute('aria-controls', panel.id)
+          panel.setAttribute('aria-labelledby', tab.id)
+          tab.addEventListener('click', () => select(index, true))
+          tab.addEventListener('keydown', event => {
+            const next = {
+              ArrowLeft: (index + tabs.length - 1) % tabs.length,
+              ArrowRight: (index + 1) % tabs.length,
+              Home: 0,
+              End: tabs.length - 1
+            }[event.key]
+            if (next === undefined) return
+            event.preventDefault()
+            select(next, true)
+          })
+        })
+        select(0, false)
+        continue
+      }
+      const opener = recipe.querySelector('[data-vm-open]')
+      if (recipe.dataset.vmRecipe === 'dialog') {
+        const dialog = recipe.querySelector('dialog')
+        opener.addEventListener('click', () => {
+          opener.focus()
+          dialog.showModal()
+        })
+        dialog.addEventListener('close', () => opener.focus())
+        continue
+      }
+      const toast = recipe.querySelector('.ds-toast')
+      const message = recipe.querySelector('[data-vm-message]')
+      const holds = new Set()
+      let remaining = 6000
+      let started
+      let timer
+      function dismiss() {
+        clearTimeout(timer)
+        const restore = toast.contains(recipe.ownerDocument.activeElement)
+        toast.hidden = true
+        holds.clear()
+        if (restore) opener.focus()
+      }
+      function arm() {
+        clearTimeout(timer)
+        started = Date.now()
+        timer = setTimeout(dismiss, remaining)
+      }
+      function hold(reason) {
+        if (!holds.size) {
+          remaining = Math.max(0, remaining - (Date.now() - started))
+          clearTimeout(timer)
+        }
+        holds.add(reason)
+      }
+      function release(reason) {
+        if (holds.delete(reason) && !holds.size) arm()
+      }
+      opener.addEventListener('click', () => {
+        toast.hidden = false
+        message.textContent = ''
+        requestAnimationFrame(() => {
+          if (!toast.hidden) message.textContent = toast.querySelector('span').textContent
+        })
+        holds.clear()
+        remaining = 6000
+        arm()
+      })
+      toast.querySelector('[data-vm-close]').addEventListener('click', dismiss)
+      toast.addEventListener('mouseenter', () => hold('pointer'))
+      toast.addEventListener('mouseleave', () => release('pointer'))
+      toast.addEventListener('focusin', () => hold('focus'))
+      toast.addEventListener('focusout', event => {
+        if (!toast.contains(event.relatedTarget)) release('focus')
+      })
+    }
+  }
+
+  function recipeSource(markup) {
+    const html = formatPieceHtml(markup)
+    if (!/data-vm-recipe=|data-focus-inset/.test(markup)) return html
+    return html + '\n<script>\n(' + setupRecipes.toString() + ')(document)\n</script>'
+  }
+
   const pieceMarkup = {
-    boton(variant, size, state) {
+    boton(variant, size, state, options) {
+      const { focus, availability } = interaction(state, options)
+      const busy = availability === 'busy'
       const classes = classList(
         'ds-button',
         variant && variant !== 'primary' && 'ds-button--' + variant,
         size && 'ds-button--' + size,
         state === 'hover' && 'is-hover',
-        state === 'focus' && 'is-focus'
+        focus !== 'none' && 'is-focus'
       )
-      const label = state === 'busy' ? 'Guardando…' : buttonLabels[variant] || 'Guardar'
-      return `<button type="button" class="${classes}"${attr('disabled', state === 'disabled')}${state === 'busy' ? ' aria-disabled="true" aria-busy="true"' : ''}>${label}</button>`
+      const label = busy ? 'Guardando…' : buttonLabels[variant] || 'Guardar'
+      const spinner = busy
+        ? '<svg class="ds-spinner" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="30 20"></circle></svg> '
+        : ''
+      return `<button type="button" class="${classes}"${focusInset(focus)}${attr('disabled', availability !== 'enabled')}${busy ? ' aria-busy="true"' : ''}>${spinner}${label}</button>`
     },
-    campo(variant, _size, state) {
+    campo(variant, _size, state, options) {
+      const { focus, availability } = interaction(state, options)
+      const style = focusClass(focus)
+      const inset = focusInset(focus)
       if (variant === 'textarea') {
-        return `<label class="ds-field"><span>Nota</span><textarea class="ds-textarea${state === 'focus' ? ' is-focus' : ''}"${attr('disabled', state === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}>Una línea de contexto.</textarea></label>`
+        return `<label class="ds-field"><span>Nota</span><textarea class="ds-textarea${style}"${inset}${attr('disabled', availability === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}>Una línea de contexto.</textarea></label>`
       }
       if (variant === 'select') {
-        return `<label class="ds-field"><span>Origen</span><select class="ds-select"${attr('disabled', state === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}><option>Archivo local</option></select></label>`
+        return `<label class="ds-field"><span>Origen</span><select class="ds-select${style}"${inset}${attr('disabled', availability === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}><option>Archivo local</option></select></label>`
       }
-      return `<label class="ds-field"><span>Origen</span><input class="ds-input${state === 'focus' ? ' is-focus' : ''}" type="text"${attr('disabled', state === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}></label>`
+      return `<label class="ds-field"><span>Origen</span><input class="ds-input${style}"${inset} type="text"${attr('disabled', availability === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}></label>`
     },
-    eleccion(variant, _size, state) {
-      const disabled = attr('disabled', state === 'disabled')
-      const focus = state === 'focus' ? ' is-focus' : ''
+    eleccion(variant, _size, state, options) {
+      const { focus: focusMode, availability } = interaction(state, options)
+      const disabled = attr('disabled', availability === 'disabled')
+      const focus = focusClass(focusMode)
+      const inset = focusInset(focusMode)
       if (variant === 'radio')
-        return `<label class="ds-radio"><input class="${focus.trim()}" type="radio" name="pieza-radio" checked${disabled}> Lista</label>`
+        return `<label class="ds-radio"><input class="${focus.trim()}"${inset} type="radio" name="pieza-radio" checked${disabled}> Lista</label>`
       if (variant === 'switch')
-        return `<label class="ds-switch"><input type="checkbox" role="switch"${disabled}> Seguir al sistema</label>`
+        return `<label class="ds-switch"><input class="${focus.trim()}"${inset} type="checkbox" role="switch"${disabled}> Seguir al sistema</label>`
       if (variant === 'slider')
-        return `<div class="ds-slider"><label for="brillo-vivo">Brillo</label><input id="brillo-vivo" type="range"${focus ? ' class="is-focus"' : ''} min="0" max="100" value="60"${disabled}><output for="brillo-vivo" aria-hidden="true">60%</output></div>`
-      return `<label class="ds-checkbox"><input class="${focus.trim()}" type="checkbox" checked${disabled}> Conservar el original</label>`
+        return `<div class="ds-slider"><label for="brillo-vivo">Brillo</label><input id="brillo-vivo" type="range"${focus ? ' class="is-focus"' : ''}${inset} min="0" max="100" value="60"${disabled}><output for="brillo-vivo" aria-hidden="true">60%</output></div>`
+      return `<label class="ds-checkbox"><input class="${focus.trim()}"${inset} type="checkbox" checked${disabled}> Conservar el original</label>`
     },
-    insignia(variant, _size, state) {
-      const tone = state || 'neutral'
+    insignia(variant, _size, state, options) {
+      const { tone, announcement } = interaction(state, options)
+      const modifier = tone === 'neutral' ? '' : '--' + tone
       if (variant === 'alert') {
-        const role =
-          tone === 'danger' ? ' role="alert"' : tone === 'success' ? ' role="status"' : ''
-        return `<div class="ds-alert ds-alert--${tone === 'neutral' ? 'info' : tone}"${role}><strong>${tone}.</strong><p>Ejemplo de aviso.</p></div>`
+        return `<div class="ds-alert${modifier ? ' ds-alert' + modifier : ''}"${liveRole(announcement)}><strong>${toneLabels[tone]}.</strong><p>Ejemplo de aviso.</p></div>`
       }
-      const klass = tone === 'neutral' ? 'ds-badge' : `ds-badge ds-badge--${tone}`
-      return `<span class="${klass}">${tone === 'neutral' ? 'neutro' : tone}</span>`
+      return `<span class="ds-badge${modifier ? ' ds-badge' + modifier : ''}">${toneLabels[tone]}</span>`
+    },
+    'aviso-corto'(_variant, _size, state, options) {
+      return recipeToast(interaction(state, options).announcement)
     },
     ficha(variant) {
       if (variant === 'table')
         return `<table class="ds-table"><caption>Ejemplo</caption><thead><tr><th scope="col">Origen</th></tr></thead><tbody><tr><td>teclado</td></tr></tbody></table>`
-      if (variant === 'tabs')
-        return `<div class="ds-tabs"><div role="tablist" aria-label="Vista"><button type="button" role="tab" aria-selected="true">Lista</button></div></div>`
+      if (variant === 'tabs') return recipeTabs()
       return `<div class="ds-card"><h3>ingesta-2026-11-26</h3><p>Ejemplo de ficha.</p></div>`
     },
     confirmar(variant) {
-      if (variant === 'sheet')
-        return `<button type="button" class="ds-button ds-button--outline" data-open-dialog="cajon">Abrir cajón</button>`
-      return `<button type="button" class="ds-button ds-button--outline" data-open-dialog="dialogo">Abrir diálogo</button>`
+      return recipeDialog(variant === 'sheet')
     },
     vacio(variant) {
       if (variant === 'skeleton') return `<span class="ds-skeleton" aria-hidden="true"></span>`
@@ -115,10 +286,10 @@ const VisualManualCatalog = (() => {
     }
   }
 
-  function pieceHtml(id, variant, size, state) {
+  function pieceHtml(id, variant, size, state, options) {
     if (!Object.hasOwn(pieceMarkup, id)) return ''
     const factory = pieceMarkup[id]
-    return factory(variant, size, state)
+    return factory(variant, size, state, options)
   }
 
   function sliderState(unit, raw, rootSize) {
@@ -373,6 +544,8 @@ const VisualManualCatalog = (() => {
     classList,
     attr,
     pieceHtml,
+    recipeSource,
+    setupRecipes,
     sliderState,
     tokenCopyText,
     rowMatches,
