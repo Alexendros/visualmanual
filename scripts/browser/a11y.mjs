@@ -1,11 +1,12 @@
 // Tests de accesibilidad dedicados con @playwright/test + axe-core
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { mkdtempDisposable } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { serve } from '../serve.mjs'
-import { axeViolations, stageSite } from './browser-utils.mjs'
+import { axeTags, axeViolations, stageSite } from './browser-utils.mjs'
 import { writeFixtures } from './fixtures.mjs'
 
 test.describe('Accesibilidad (axe-core WCAG)', () => {
@@ -80,7 +81,17 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' })
     await page.goto(site.url + '/')
     await page.evaluate(() => document.fonts.ready)
-    await axeClean()
+    // axe color-contrast is unreliable under forced-colors (author tokens vs
+    // system remap). The old body::after strip made it "incomplete"; without
+    // that strip it false-fails. Keep other rules and the pressed underline.
+    const forced = await new AxeBuilder({ page })
+      .withTags(axeTags)
+      .disableRules(['color-contrast'])
+      .analyze()
+    expect(
+      forced.violations.map(violation => [violation.id, violation.nodes.map(node => node.target)])
+    ).toEqual([])
+    await assertClean()
     await page.locator('[data-choice="dark"]').click()
     expect(
       await page

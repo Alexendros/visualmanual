@@ -1004,14 +1004,18 @@
     return readingLinePx
   }
   function keepLinkVisible(link) {
+    const menu = link.closest('.rail-menu')
     const rail = link.closest('.rail')
-    if (!rail) return
-    const overflow = getComputedStyle(rail).overflowY
-    if (overflow !== 'auto' && overflow !== 'scroll') return
-    const railBox = rail.getBoundingClientRect()
+    const scrollport = [menu, rail].find(node => {
+      if (!node) return false
+      const overflow = getComputedStyle(node).overflowY
+      return overflow === 'auto' || overflow === 'scroll'
+    })
+    if (!scrollport) return
+    const portBox = scrollport.getBoundingClientRect()
     const box = link.getBoundingClientRect()
-    if (box.top < railBox.top - 1) rail.scrollTop -= railBox.top - box.top
-    else if (box.bottom > railBox.bottom + 1) rail.scrollTop += box.bottom - railBox.bottom
+    if (box.top < portBox.top - 1) scrollport.scrollTop -= portBox.top - box.top
+    else if (box.bottom > portBox.bottom + 1) scrollport.scrollTop += box.bottom - portBox.bottom
   }
   function markSection() {
     if (!sections.length) return

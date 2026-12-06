@@ -30,7 +30,6 @@ export async function runCoreChecks(ctx) {
     assertClean,
     axeClean,
     backgroundAlpha,
-    pseudoBackgroundAlpha,
     controlSpread
   } = ctx
 
@@ -56,7 +55,7 @@ export async function runCoreChecks(ctx) {
       1,
       theme + ' encabezado translúcido'
     )
-    assert.equal(await pseudoBackgroundAlpha('body', '::after'), 1, theme + ' riel translúcido')
+    assert.equal(await backgroundAlpha(page.locator('.rail')), 1, theme + ' riel translúcido')
     await axeClean()
 
     await page.goto(site.url + '/fundamentos.html')
@@ -463,7 +462,7 @@ export async function runCoreChecks(ctx) {
     .evaluate(el => el.getBoundingClientRect().height)
   const desktopVar = await cssPx('--docs-header-height')
   assert(
-    Math.abs(desktopHeader - desktopVar) <= 2,
+    Math.abs(desktopHeader - desktopVar) <= 1,
     'Alto del encabezado de escritorio ' + desktopHeader + ' ≠ ' + desktopVar
   )
   const desktopControls = await controlSpread()
@@ -483,7 +482,7 @@ export async function runCoreChecks(ctx) {
       }
       return {
         header: paint('.docs-header'),
-        rail: paint('body', '::after'),
+        rail: paint('.rail'),
         segment: paint('.segment')
       }
     })
@@ -801,11 +800,11 @@ export async function runCoreChecks(ctx) {
     'page'
   )
   const railSees = await page.evaluate(() => {
-    const rail = document.querySelector('.rail')
+    const menu = document.querySelector('.rail-menu')
     const link = document.querySelector('.rail a[href="#revelar"]')
-    const railBox = rail.getBoundingClientRect()
+    const menuBox = menu.getBoundingClientRect()
     const box = link.getBoundingClientRect()
-    return box.top >= railBox.top - 1 && box.bottom <= railBox.bottom + 1
+    return box.top >= menuBox.top - 1 && box.bottom <= menuBox.bottom + 1
   })
   assert.equal(railSees, true, 'La sección actual queda fuera del riel')
   const frames = await page
