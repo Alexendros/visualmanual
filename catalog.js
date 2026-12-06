@@ -557,29 +557,64 @@
       empty.hidden = any || !filtering
     }
   }
+  const copyFormat = document.getElementById('copiar-formato')
+  function copyContext() {
+    return {
+      theme: document.getElementById('filtro-tema')?.value || 'light',
+      rootSize: parseFloat(getComputedStyle(document.documentElement).fontSize)
+    }
+  }
+  function copyData(row, { theme, rootSize }) {
+    const column = theme === 'dark' ? 6 : 5
+    const name = row.dataset.token
+    const value = row.querySelector(`td:nth-child(${column}) code`)?.textContent?.trim() || ''
+    const hex = row.querySelector(`[data-hex][data-theme="${theme}"]`)?.textContent?.trim() ||
+      (value.startsWith('oklch(') ? VisualManualColor.hex(value) : '')
+    return { name, type: row.dataset.type, value, hex, tailwind: row.dataset.tailwind, rootSize }
+  }
+  function updateCopyFormats() {
+    if (!copyFormat) return
+    const rows = [...document.querySelectorAll('#tokens tr[data-token]')].filter(row => !row.hidden)
+    const context = copyContext()
+    const tokens = rows.map(row => copyData(row, context))
+    const canCopy = (format, token) => VisualManualCatalog.tokenCopyText(format, token) !== null
+    for (const option of copyFormat.options) {
+      option.disabled = option.value !== 'css' && tokens.length > 0 &&
+        !tokens.some(token => canCopy(option.value, token))
+    }
+    const format = copyFormat.value || 'css'
+    for (const [index, row] of rows.entries()) {
+      const button = row.querySelector('[data-copy-token]')
+      const available = canCopy(format, tokens[index])
+      button.setAttribute('aria-disabled', String(!available))
+      button.title = available ? '' : 'El formato seleccionado no está disponible para este token.'
+    }
+  }
   ;['filtro-tokens', 'filtro-grupo', 'filtro-contraste', 'filtro-tema'].forEach(id => {
     const control = document.getElementById(id)
-    control?.addEventListener('input', applyTokenFilters)
-    control?.addEventListener('change', applyTokenFilters)
+    const update = () => {
+      applyTokenFilters()
+      updateCopyFormats()
+    }
+    control?.addEventListener('input', update)
+    control?.addEventListener('change', update)
   })
+  copyFormat?.addEventListener('change', updateCopyFormats)
   applyTokenFilters()
+  updateCopyFormats()
 
-  function copyToken(name) {
-    const format = document.getElementById('copiar-formato')?.value || 'css'
-    const row = document.querySelector(`#tokens tr[data-token="${name}"]`)
-    const theme = document.getElementById('filtro-tema')?.value || 'light'
-    const column = theme === 'dark' ? 6 : 5
-    const value = row?.querySelector(`td:nth-child(${column}) code`)?.textContent?.trim() || ''
-    const hex = row?.querySelector(`[data-hex][data-theme="${theme}"]`)?.textContent?.trim() || ''
-    return navigator.clipboard.writeText(
-      VisualManualCatalog.tokenCopyText(format, name, value, hex)
-    )
-  }
   document.querySelectorAll('[data-copy-token]').forEach(button => {
     let copiedTimer = 0
     button.addEventListener('click', async () => {
+      const value = VisualManualCatalog.tokenCopyText(
+        copyFormat?.value || 'css', copyData(button.closest('tr'), copyContext())
+      )
+      if (value === null) {
+        say('Formato no disponible para ' + button.dataset.copyToken)
+        return
+      }
       try {
-        await copyToken(button.dataset.copyToken)
+        await navigator.clipboard.writeText(value)
         paintCopied(button, true, false)
         window.clearTimeout(copiedTimer)
         copiedTimer = window.setTimeout(() => paintCopied(button, false, false), 1200)

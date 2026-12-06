@@ -17,6 +17,7 @@ import {
   checkReleaseContent,
   checkVersionedStarter
 } from './checks.mjs'
+import { checkTokenExport } from './token-export.mjs'
 
 /**
  * Ejecuta las comprobaciones integrales del sitio sobre el contexto dado.
@@ -247,6 +248,7 @@ export async function runCoreChecks(ctx) {
   await checkVersionedStarter(ctx)
   await checkComponentContracts(ctx)
   await checkContractSearch(ctx)
+  await checkTokenExport(ctx)
   await checkCopiedRecipes(ctx)
   await checkNested404(ctx)
   await checkReleaseContent(ctx)
@@ -573,7 +575,7 @@ export async function runCoreChecks(ctx) {
   for (const [format, expected] of [
     ['oklch', darkValue],
     ['hex', darkHex],
-    ['json', JSON.stringify({ background: darkValue }, null, 2)]
+    ['literal', darkValue]
   ]) {
     await page.locator('#copiar-formato').selectOption(format)
     await background.getByRole('button').click()
@@ -586,7 +588,7 @@ export async function runCoreChecks(ctx) {
   await page.waitForFunction(
     () => document.querySelector('#aviso-breve')?.textContent === 'Copiado: --ds-border'
   )
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'border')
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'border-border')
   assert.equal(
     await page
       .locator('[data-copy-token="--ds-border"]')
@@ -594,6 +596,18 @@ export async function runCoreChecks(ctx) {
     true
   )
   assert.equal(await page.locator('[data-copy-token="--ds-border"]').textContent(), 'Copiado')
+  await page.locator('#copiar-formato').selectOption('hex')
+  const spaceCopy = page.locator('[data-copy-token="--ds-space-4"]')
+  assert.equal(await spaceCopy.getAttribute('aria-disabled'), 'true')
+  await spaceCopy.press('Enter')
+  assert.match(await page.locator('#aviso-breve').textContent(), /Formato no disponible/)
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'border-border')
+  await page.locator('#filtro-tokens').fill('--ds-space-4')
+  assert(await page.locator('#copiar-formato option[value="hex"]').isDisabled())
+  await page.locator('#copiar-formato').selectOption('rem')
+  await spaceCopy.click()
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '1rem')
+  await page.locator('#filtro-tokens').fill('')
 
   await page.locator('#medida-cuerpo').focus()
   await page.keyboard.press('ArrowRight')

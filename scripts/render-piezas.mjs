@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { contracts, syncLegacyCatalog } from './component-registry.mjs'
 import { groupOrder, roles } from './token-roles.mjs'
-import { manifiesto, tokensDePieza, usoComponentes } from './uso-tokens.mjs'
+import { manifiesto, tokenUsage, usoComponentes } from './uso-tokens.mjs'
 import { sustituir } from './utils/replace.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -46,22 +46,26 @@ const huerfanas = Object.keys(usoComponentes).filter(
 assert.deepEqual(huerfanas, [], 'Clases .ds-* sin pieza en piezas.json: ' + huerfanas.join(', '))
 
 // 2. Tokens de una ficha, agrupados por la taxonomía de token-roles.mjs.
-const comunes = /^--ds-(space|text|leading|weight|font|measure)/
-function tokensHtml(pieza) {
-  const porGrupo = new Map()
-  for (const token of [...tokensDePieza(pieza)].filter(t => !comunes.test(t)).sort()) {
-    const grupo = roles[token]?.group
-    assert(grupo, 'Token sin papel: ' + token)
-    porGrupo.set(grupo, [...(porGrupo.get(grupo) ?? []), token])
-  }
-  if (!porGrupo.size) return 'Ninguno propio. Hereda los de las piezas que compone.'
-  return [...porGrupo]
-    .map(([grupo, tokens]) => `${grupo}: ${tokens.map(t => `<code>${t}</code>`).join(', ')}.`)
-    .join(' ')
+const usageOf = new Map(piezas.map(piece => [piece.id, tokenUsage(piece)]))
+const categories = { direct: 'Directos', composed: 'Compuestos', inherited: 'Heredados' }
+const listTokens = tokens =>
+  [...tokens]
+    .sort()
+    .map(token => `<code>${token}</code>`)
+    .join(', ') || 'ninguno'
+function tokensHtml(piece) {
+  return Object.entries(usageOf.get(piece.id))
+    .map(
+      ([key, tokens]) =>
+        `<strong>${categories[key]} (${tokens.size}).</strong> ${listTokens(tokens)}.`
+    )
+    .join('<br>')
 }
 
-// 3. Mapa de piezas.
-const nTokens = pieza => [...tokensDePieza(pieza)].length
+const nTokens = piece =>
+  Object.values(usageOf.get(piece.id))
+    .map(tokens => tokens.size)
+    .join(' / ')
 const clases = pieza =>
   pieza.clases.length
     ? pieza.clases.map(c => `<code>.ds-${c}</code>`).join(' ')
@@ -79,25 +83,27 @@ const filas = familia =>
             </tr>`
     )
     .join('\n')
-// Matriz pieza × grupo de tokens: cuántos tokens de cada grupo usa cada pieza.
-const comunesGrupos = new Set(['Tipografía', 'Espacio'])
-const columnas = groupOrder.filter(g => !comunesGrupos.has(g) && g !== 'Acento')
-const cuenta = (pieza, grupo) =>
-  [...tokensDePieza(pieza)].filter(t => roles[t]?.group === grupo).length
+// La ficha, la tabla y la matriz usan los mismos conjuntos disjuntos.
+const columnas = groupOrder.filter(group => group !== 'Acento')
+const cuenta = (piece, group) =>
+  Object.values(usageOf.get(piece.id)).map(
+    tokens => [...tokens].filter(token => roles[token]?.group === group).length
+  )
 const intensidad = n => (n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3)
 const matriz = `          <h3 id="matriz">Qué toma cada pieza del sistema</h3>
-          <p>Número de tokens de cada grupo que usa la pieza, contados en <code>components.css</code>. Tipografía y espacio los usan todas. Acento no lo usa ninguna: es una capa opcional.</p>
+          <p>En cada celda, directos / compuestos / heredados. La herencia corresponde a un consumidor con <code>body.ds-starter</code>.</p>
           <div class="ds-scroll" tabindex="0" aria-label="Matriz de piezas por grupo de tokens, se desplaza de lado">
           <table class="docs-table heat">
             <thead><tr><th scope="col">Pieza</th>${columnas.map(g => `<th scope="col">${g}</th>`).join('')}</tr></thead>
             <tbody>
 ${piezas
   .map(
-    pieza =>
-      `            <tr><th scope="row"><a href="#${pieza.id}">${esc(pieza.corto ?? pieza.nombre)}</a></th>${columnas
-        .map(g => {
-          const n = cuenta(pieza, g)
-          return `<td class="heat-${intensidad(n)}">${n || '—'}</td>`
+    piece =>
+      `            <tr data-usage-piece="${piece.id}"><th scope="row"><a href="#${piece.id}">${esc(piece.corto ?? piece.nombre)}</a></th>${columnas
+        .map(group => {
+          const counts = cuenta(piece, group)
+          const total = counts.reduce((sum, count) => sum + count, 0)
+          return `<td class="heat-${intensidad(total)}">${counts.join(' / ')}</td>`
         })
         .join('')}</tr>`
   )
@@ -105,10 +111,11 @@ ${piezas
             </tbody>
           </table>
           </div>`
+
 const total = piezas.reduce((n, p) => n + p.clases.length, 0)
 const mapa = `<section class="piece-map" id="mapa" aria-labelledby="mapa-titulo">
           <h2 id="mapa-titulo">Mapa de piezas<a class="anchor" href="#mapa" aria-label="Enlace a Mapa de piezas">#</a></h2>
-          <p>${piezas.length} fichas, ${total} clases raíz <code>.ds-*</code> y ${familias.length} familias. Cada clase pertenece a una sola ficha. Todas usan la escala común de espacio y tipo; la columna cuenta los demás tokens que usa cada pieza.</p>
+          <p>${piezas.length} fichas, ${total} clases raíz <code>.ds-*</code> y ${familias.length} familias. Cada clase pertenece a una sola ficha. Las cifras indican directos / compuestos / heredados. Las referencias directas viven en la regla CSS, las compuestas llegan por alias o por otra pieza y las heredadas dependen del contexto descrito en la matriz.</p>
 ${familias
   .map(
     familia => `          <h3>${esc(familia.nombre)}</h3>
