@@ -2,6 +2,8 @@
 // y los enlaces Anterior/Siguiente de las fichas. Una sola fuente, cero copias a mano.
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { contracts } from './component-registry.mjs'
+import { usoComponentes } from './uso-tokens.mjs'
 import { sustituir } from './utils/replace.mjs'
 import { catalogo, origen, secciones, sitio, version } from './utils/site-data.mjs'
 
@@ -136,6 +138,15 @@ const manifiesto = {
     compose: pieza.compose ?? null,
     corto: pieza.corto ?? null
   })),
+  contratos: contracts.map(unit => ({
+    ...unit,
+    href: `componentes.html#contrato-${unit.id}`,
+    dependencies: {
+      tokens: [...(usoComponentes[unit.of ?? unit.cssClass.slice(3)] ?? [])].sort(),
+      symbols: unit.symbols ?? [],
+      js: unit.js ?? []
+    }
+  })),
   nav: sitio.paginas.map(pagina => ({
     page: pagina.href,
     label: pagina.nombre,
@@ -176,6 +187,9 @@ ${lista(manifiesto.familias, '    ')}
   ],
   "piezas": [
 ${lista(manifiesto.piezas, '    ')}
+  ],
+  "contratos": [
+${lista(manifiesto.contratos, '    ')}
   ],
   "nav": [
 ${nav}

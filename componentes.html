@@ -466,7 +466,18 @@
               <p>El spinner de Guardando… se documenta en Progreso y espera; el botón conserva su comportamiento.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-button" class="ds-details">
+                <summary>Botón <code>.ds-button</code></summary>
+                <p>Estados. reposo, foco, desactivado, ocupado.</p>
+                <p>Teclado. Intro o Espacio activa el botón.</p>
+                <p>Semántica. El texto visible da nombre al botón.</p>
+                <pre><code>&lt;button class="ds-button" type="button"&gt;Guardar&lt;/button&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#mapa" rel="prev" aria-label="Anterior: Mapa de piezas">Anterior: Mapa de piezas</a> <span aria-hidden="true">·</span> <a href="#campo" rel="next" aria-label="Siguiente: Campo">Siguiente: Campo</a></p>
 
 
@@ -544,7 +555,46 @@
               <p>Sin cambios de comportamiento en esta ficha desde v0.2.0.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-field" class="ds-details">
+                <summary>Contenedor de campo <code>.ds-field</code></summary>
+                <p>Estados. normal, con error.</p>
+                <p>Teclado. Tab alcanza el control etiquetado.</p>
+                <p>Semántica. Una etiqueta envuelve el control o se vincula mediante for.</p>
+                <pre><code>&lt;label class="ds-field"&gt;&lt;span&gt;Nombre&lt;/span&gt;&lt;input class="ds-input"&gt;&lt;/label&gt;</code></pre>
+              </details>
+              <details id="contrato-input" class="ds-details">
+                <summary>Entrada de texto <code>.ds-input</code></summary>
+                <p>Estados. vacío, con valor, foco, desactivado, error.</p>
+                <p>Teclado. Tab enfoca y el teclado edita el valor.</p>
+                <p>Semántica. Etiqueta visible. Vincula un error mediante aria-describedby.</p>
+                <pre><code>&lt;label&gt;Nombre &lt;input class="ds-input"&gt;&lt;/label&gt;</code></pre>
+              </details>
+              <details id="contrato-textarea" class="ds-details">
+                <summary>Área de texto <code>.ds-textarea</code></summary>
+                <p>Estados. vacía, con valor, foco, desactivada, error.</p>
+                <p>Teclado. Intro inserta un salto. Tab sale del campo.</p>
+                <p>Semántica. Etiqueta visible y mensaje de error vinculado.</p>
+                <pre><code>&lt;label&gt;Notas &lt;textarea class="ds-textarea"&gt;&lt;/textarea&gt;&lt;/label&gt;</code></pre>
+              </details>
+              <details id="contrato-select" class="ds-details">
+                <summary>Selector <code>.ds-select</code></summary>
+                <p>Estados. cerrado, abierto, foco, desactivado.</p>
+                <p>Teclado. Usa las flechas y la selección nativa del navegador.</p>
+                <p>Semántica. El elemento select conserva su semántica nativa.</p>
+                <pre><code>&lt;label&gt;Estado &lt;select class="ds-select"&gt;&lt;option&gt;Activo&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;</code></pre>
+              </details>
+              <details id="contrato-error" class="ds-details">
+                <summary>Mensaje de error <code>.ds-error</code></summary>
+                <p>Estados. visible.</p>
+                <p>Teclado. El foco se conserva en el campo que se corrige.</p>
+                <p>Semántica. El campo referencia el mensaje con aria-describedby y usa aria-invalid cuando procede.</p>
+                <pre><code>&lt;p class="ds-error" id="error-correo"&gt;Introduce un correo válido.&lt;/p&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#boton" rel="prev" aria-label="Anterior: Botón">Anterior: Botón</a> <span aria-hidden="true">·</span> <a href="#eleccion" rel="next" aria-label="Siguiente: Elección">Siguiente: Elección</a></p>
 
 
@@ -619,7 +669,39 @@
               <p>Sin cambios de comportamiento en esta ficha desde v0.2.0.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-checkbox" class="ds-details">
+                <summary>Casilla <code>.ds-checkbox</code></summary>
+                <p>Estados. sin marcar, marcada, parcial, foco, desactivada.</p>
+                <p>Teclado. Espacio alterna el estado.</p>
+                <p>Semántica. Usa una casilla nativa etiquetada.</p>
+                <pre><code>&lt;label&gt;&lt;input class="ds-checkbox" type="checkbox"&gt; Recibir avisos&lt;/label&gt;</code></pre>
+              </details>
+              <details id="contrato-radio" class="ds-details">
+                <summary>Opción de radio <code>.ds-radio</code></summary>
+                <p>Estados. sin marcar, marcada, foco, desactivada.</p>
+                <p>Teclado. Las flechas eligen dentro del grupo.</p>
+                <p>Semántica. Agrupa las opciones con el mismo name y una leyenda.</p>
+                <pre><code>&lt;label&gt;&lt;input class="ds-radio" type="radio" name="entrega"&gt; Recogida&lt;/label&gt;</code></pre>
+              </details>
+              <details id="contrato-switch" class="ds-details">
+                <summary>Interruptor <code>.ds-switch</code></summary>
+                <p>Estados. apagado, encendido, foco, desactivado.</p>
+                <p>Teclado. Espacio o Intro alterna el estado con el manejador.</p>
+                <p>Semántica. Actualiza aria-checked y conserva el nombre accesible.</p>
+                <pre><code>&lt;button class="ds-switch" type="button" role="switch" aria-checked="false" aria-label="Notificaciones"&gt;&lt;/button&gt;</code></pre>
+              </details>
+              <details id="contrato-slider" class="ds-details">
+                <summary>Deslizador <code>.ds-slider</code></summary>
+                <p>Estados. reposo, foco, desactivado.</p>
+                <p>Teclado. Las flechas cambian el valor y los extremos se alcanzan con Inicio y Fin.</p>
+                <p>Semántica. La entrada range expone valor, rango y nombre de la etiqueta.</p>
+                <pre><code>&lt;label&gt;Volumen &lt;input class="ds-slider" type="range" min="0" max="100"&gt;&lt;/label&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#campo" rel="prev" aria-label="Anterior: Campo">Anterior: Campo</a> <span aria-hidden="true">·</span> <a href="#insignia" rel="next" aria-label="Siguiente: Insignia y aviso">Siguiente: Insignia y aviso</a></p>
 
 
@@ -698,7 +780,39 @@
               <p>Sin cambios de comportamiento en esta ficha desde v0.2.0.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-badge" class="ds-details">
+                <summary>Insignia <code>.ds-badge</code></summary>
+                <p>Estados. normal, con tono.</p>
+                <p>Teclado. Sin acción de teclado propia.</p>
+                <p>Semántica. El texto expresa el estado.</p>
+                <pre><code>&lt;span class="ds-badge"&gt;Pendiente&lt;/span&gt;</code></pre>
+              </details>
+              <details id="contrato-alert" class="ds-details">
+                <summary>Aviso <code>.ds-alert</code></summary>
+                <p>Estados. información, éxito, aviso, peligro.</p>
+                <p>Teclado. El mensaje no mueve el foco.</p>
+                <p>Semántica. Selecciona role=status o role=alert según la urgencia.</p>
+                <pre><code>&lt;p class="ds-alert ds-alert--info" role="status"&gt;Cambios disponibles.&lt;/p&gt;</code></pre>
+              </details>
+              <details id="contrato-dot" class="ds-details">
+                <summary>Indicador puntual <code>.ds-dot</code></summary>
+                <p>Estados. normal, con tono.</p>
+                <p>Teclado. Sin acción de teclado propia.</p>
+                <p>Semántica. Oculta el punto decorativo y expresa el estado con texto.</p>
+                <pre><code>&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt; Pendiente</code></pre>
+              </details>
+              <details id="contrato-status" class="ds-details">
+                <summary>Estado en línea <code>.ds-status</code></summary>
+                <p>Estados. normal, con tono.</p>
+                <p>Teclado. Sin acción de teclado propia.</p>
+                <p>Semántica. El texto comunica el estado sin depender del color.</p>
+                <pre><code>&lt;span class="ds-status"&gt;Disponible&lt;/span&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#eleccion" rel="prev" aria-label="Anterior: Elección">Anterior: Elección</a> <span aria-hidden="true">·</span> <a href="#aviso-corto" rel="next" aria-label="Siguiente: Aviso breve">Siguiente: Aviso breve</a></p>
 
 
@@ -760,7 +874,18 @@
               <p>Se separa de Diálogo y cajón en esta revisión; conserva el aviso que se va solo y se puede cerrar.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-toast" class="ds-details">
+                <summary>Aviso breve <code>.ds-toast</code></summary>
+                <p>Estados. oculto, visible, pausado.</p>
+                <p>Teclado. Tab alcanza Cerrar cuando la receta lo ofrece.</p>
+                <p>Semántica. Usa una región de estado para los avisos no urgentes.</p>
+                <pre><code>&lt;div class="ds-toast" role="status"&gt;Cambios guardados.&lt;/div&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#insignia" rel="prev" aria-label="Anterior: Insignia y aviso">Anterior: Insignia y aviso</a> <span aria-hidden="true">·</span> <a href="#progreso" rel="next" aria-label="Siguiente: Progreso y espera">Siguiente: Progreso y espera</a></p>
 
 
@@ -820,7 +945,25 @@
               <p>Recibe el spinner de Botón en esta revisión: la espera deja de ser una variante del botón.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-progress" class="ds-details">
+                <summary>Progreso <code>.ds-progress</code></summary>
+                <p>Estados. determinado, indeterminado.</p>
+                <p>Teclado. Sin acción de teclado propia.</p>
+                <p>Semántica. Etiqueta el elemento progress.</p>
+                <pre><code>&lt;progress class="ds-progress" aria-label="Importación" value="65" max="100"&gt;&lt;/progress&gt;</code></pre>
+              </details>
+              <details id="contrato-spinner" class="ds-details">
+                <summary>Indicador de espera <code>.ds-spinner</code></summary>
+                <p>Estados. activo.</p>
+                <p>Teclado. Sin acción de teclado propia.</p>
+                <p>Semántica. Acompáñalo de texto de estado o aria-busy en el control.</p>
+                <pre><code>&lt;svg class="ds-spinner" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="8" fill="none" stroke="currentColor"&gt;&lt;/circle&gt;&lt;/svg&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#aviso-corto" rel="prev" aria-label="Anterior: Aviso breve">Anterior: Aviso breve</a> <span aria-hidden="true">·</span> <a href="#vacio" rel="next" aria-label="Siguiente: Vacío">Siguiente: Vacío</a></p>
 
 
@@ -890,7 +1033,25 @@
               <p>El código, la tecla y el icono pasan a la ficha Código, tecla e icono. El texto oculto se documenta en Utilidades.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-empty" class="ds-details">
+                <summary>Estado vacío <code>.ds-empty</code></summary>
+                <p>Estados. vacío, error cuando procede.</p>
+                <p>Teclado. Tab alcanza la acción de recuperación si existe.</p>
+                <p>Semántica. Encabezado y texto explican la situación.</p>
+                <pre><code>&lt;section class="ds-empty"&gt;&lt;h4&gt;Sin registros&lt;/h4&gt;&lt;p&gt;El listado está vacío.&lt;/p&gt;&lt;/section&gt;</code></pre>
+              </details>
+              <details id="contrato-skeleton" class="ds-details">
+                <summary>Esqueleto de carga <code>.ds-skeleton</code></summary>
+                <p>Estados. cargando.</p>
+                <p>Teclado. Sin acción de teclado propia.</p>
+                <p>Semántica. Oculta el esqueleto y usa aria-busy en la región que carga.</p>
+                <pre><code>&lt;span class="ds-skeleton" aria-hidden="true"&gt;&lt;/span&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#progreso" rel="prev" aria-label="Anterior: Progreso y espera">Anterior: Progreso y espera</a> <span aria-hidden="true">·</span> <a href="#ficha" rel="next" aria-label="Siguiente: Ficha">Siguiente: Ficha</a></p>
 
 
@@ -961,7 +1122,32 @@
               <p>La tabla ancha compone <code>.ds-scroll</code> de Utilidades; la ficha conserva card, table y tabs.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-card" class="ds-details">
+                <summary>Tarjeta <code>.ds-card</code></summary>
+                <p>Estados. normal.</p>
+                <p>Teclado. Tab alcanza solo los controles incluidos.</p>
+                <p>Semántica. Un encabezado identifica el contenido.</p>
+                <pre><code>&lt;article class="ds-card"&gt;&lt;h4&gt;Resumen&lt;/h4&gt;&lt;p&gt;Datos del registro.&lt;/p&gt;&lt;/article&gt;</code></pre>
+              </details>
+              <details id="contrato-table" class="ds-details">
+                <summary>Tabla <code>.ds-table</code></summary>
+                <p>Estados. normal, compacta.</p>
+                <p>Teclado. Los controles internos conservan el orden del documento.</p>
+                <p>Semántica. Usa caption y cabeceras nativas con scope.</p>
+                <pre><code>&lt;table class="ds-table"&gt;&lt;caption&gt;Registros&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Nombre&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Origen&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</code></pre>
+              </details>
+              <details id="contrato-tabs" class="ds-details">
+                <summary>Pestañas <code>.ds-tabs</code></summary>
+                <p>Estados. seleccionada, sin seleccionar, foco.</p>
+                <p>Teclado. Las flechas recorren las pestañas. Tab entra en el panel o sigue al control siguiente.</p>
+                <p>Semántica. Cada pestaña controla un panel etiquetado por ella y expone aria-selected.</p>
+                <pre><code>&lt;div class="ds-tabs" role="tablist" aria-label="Vista"&gt;&lt;button type="button" role="tab" id="tab-resumen" aria-selected="true" aria-controls="panel-resumen"&gt;Resumen&lt;/button&gt;&lt;/div&gt;&lt;section role="tabpanel" id="panel-resumen" aria-labelledby="tab-resumen" tabindex="0"&gt;Datos&lt;/section&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#vacio" rel="prev" aria-label="Anterior: Vacío">Anterior: Vacío</a> <span aria-hidden="true">·</span> <a href="#revelar" rel="next" aria-label="Siguiente: Revelar">Siguiente: Revelar</a></p>
 
 
@@ -1021,7 +1207,18 @@
               <p>Sin cambios de comportamiento en esta ficha desde v0.2.0.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-details" class="ds-details">
+                <summary>Revelar contenido <code>.ds-details</code></summary>
+                <p>Estados. cerrado, abierto, foco.</p>
+                <p>Teclado. Intro o Espacio alterna el summary enfocado.</p>
+                <p>Semántica. Details y summary exponen la expansión nativa.</p>
+                <pre><code>&lt;details class="ds-details"&gt;&lt;summary&gt;Detalles&lt;/summary&gt;&lt;p&gt;Información adicional.&lt;/p&gt;&lt;/details&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#ficha" rel="prev" aria-label="Anterior: Ficha">Anterior: Ficha</a> <span aria-hidden="true">·</span> <a href="#codigo-tecla" rel="next" aria-label="Siguiente: Código y tecla">Siguiente: Código y tecla</a></p>
 
 
@@ -1084,7 +1281,32 @@
               <p>El código y la tecla salen de Vacío y carga. El icono se incorpora desde v0.2.0 con la regla palabra + icono + color.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-code" class="ds-details">
+                <summary>Código <code>.ds-code</code></summary>
+                <p>Estados. normal.</p>
+                <p>Teclado. Sin acción de teclado propia.</p>
+                <p>Semántica. Usa code para el fragmento.</p>
+                <pre><code>&lt;code class="ds-code"&gt;--ds-border&lt;/code&gt;</code></pre>
+              </details>
+              <details id="contrato-kbd" class="ds-details">
+                <summary>Tecla <code>.ds-kbd</code></summary>
+                <p>Estados. normal.</p>
+                <p>Teclado. Describe un atajo.</p>
+                <p>Semántica. Usa kbd para nombrar una tecla.</p>
+                <pre><code>&lt;kbd class="ds-kbd"&gt;Esc&lt;/kbd&gt;</code></pre>
+              </details>
+              <details id="contrato-icon" class="ds-details">
+                <summary>Icono <code>.ds-icon</code></summary>
+                <p>Estados. normal, con tono heredado.</p>
+                <p>Teclado. Sin acción de teclado propia.</p>
+                <p>Semántica. El control o texto vecino aporta el significado.</p>
+                <pre><code>&lt;svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;use href="symbols.svg#ds-icon-info"&gt;&lt;/use&gt;&lt;/svg&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#revelar" rel="prev" aria-label="Anterior: Revelar">Anterior: Revelar</a> <span aria-hidden="true">·</span> <a href="#migas" rel="next" aria-label="Siguiente: Migas">Siguiente: Migas</a></p>
 
 
@@ -1153,7 +1375,18 @@
               <p>Pasa a estable en v0.2.0: enlace real, página actual sin enlace, diana 24 px y nombre accesible.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-breadcrumbs" class="ds-details">
+                <summary>Migas de pan <code>.ds-breadcrumbs</code></summary>
+                <p>Estados. enlace, página actual.</p>
+                <p>Teclado. Intro abre el enlace enfocado.</p>
+                <p>Semántica. Nombra la región y marca la página con aria-current.</p>
+                <pre><code>&lt;nav class="ds-breadcrumbs" aria-label="Ruta"&gt;&lt;ol&gt;&lt;li&gt;&lt;a href="/"&gt;Inicio&lt;/a&gt;&lt;/li&gt;&lt;li aria-current="page"&gt;Catálogo&lt;/li&gt;&lt;/ol&gt;&lt;/nav&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#codigo-tecla" rel="prev" aria-label="Anterior: Código y tecla">Anterior: Código y tecla</a> <span aria-hidden="true">·</span> <a href="#paginacion" rel="next" aria-label="Siguiente: Paginación">Siguiente: Paginación</a></p>
 
 
@@ -1223,7 +1456,18 @@
               <p>Pasa a estable en v0.2.0: enlace real, página actual sin enlace, diana 24 px y nombre accesible.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-pagination" class="ds-details">
+                <summary>Paginación <code>.ds-pagination</code></summary>
+                <p>Estados. enlace, página actual, foco.</p>
+                <p>Teclado. Intro abre la página del enlace enfocado.</p>
+                <p>Semántica. Una región etiquetada agrupa enlaces y aria-current identifica la página.</p>
+                <pre><code>&lt;nav class="ds-pagination" aria-label="Paginación"&gt;&lt;a aria-current="page" href="/?pagina=1"&gt;1&lt;/a&gt;&lt;a href="/?pagina=2"&gt;2&lt;/a&gt;&lt;/nav&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#migas" rel="prev" aria-label="Anterior: Migas">Anterior: Migas</a> <span aria-hidden="true">·</span> <a href="#confirmar" rel="next" aria-label="Siguiente: Diálogo">Siguiente: Diálogo</a></p>
 
 
@@ -1299,7 +1543,25 @@
               <p>El aviso breve pasa a su propia ficha. Esta conserva el diálogo y el cajón.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-dialog" class="ds-details">
+                <summary>Diálogo <code>.ds-dialog</code></summary>
+                <p>Estados. cerrado, abierto, foco interno.</p>
+                <p>Teclado. Escape cierra y el foco vuelve al disparador al cerrar.</p>
+                <p>Semántica. Abre el diálogo nativo con showModal y proporciona un nombre.</p>
+                <pre><code>&lt;dialog class="ds-dialog" aria-label="Confirmación"&gt;&lt;form method="dialog"&gt;&lt;button class="ds-button"&gt;Cerrar&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;</code></pre>
+              </details>
+              <details id="contrato-sheet" class="ds-details">
+                <summary>Cajón <code>.ds-dialog--sheet</code></summary>
+                <p>Estados. cerrado, abierto, foco interno.</p>
+                <p>Teclado. Escape cierra y devuelve el foco al disparador.</p>
+                <p>Semántica. Comparte el contrato del diálogo modal.</p>
+                <pre><code>&lt;dialog class="ds-dialog ds-dialog--sheet" aria-label="Detalle"&gt;&lt;form method="dialog"&gt;&lt;button class="ds-button"&gt;Cerrar&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#paginacion" rel="prev" aria-label="Anterior: Paginación">Anterior: Paginación</a> <span aria-hidden="true">·</span> <a href="#glosario-pieza" rel="next" aria-label="Siguiente: Término del glosario">Siguiente: Término del glosario</a></p>
 
 
@@ -1362,7 +1624,18 @@
               <p>Sin cambios de comportamiento en esta ficha desde v0.2.0.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-popover" class="ds-details">
+                <summary>Popover <code>.ds-popover</code></summary>
+                <p>Estados. cerrado, abierto.</p>
+                <p>Teclado. Intro o Espacio abre. Escape cierra.</p>
+                <p>Semántica. Popover nativo con disparador asociado mediante popovertarget.</p>
+                <pre><code>&lt;button type="button" popovertarget="definicion"&gt;Definición&lt;/button&gt;&lt;div class="ds-popover" id="definicion" popover&gt;Información adicional.&lt;/div&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#confirmar" rel="prev" aria-label="Anterior: Diálogo">Anterior: Diálogo</a> <span aria-hidden="true">·</span> <a href="#utilidades" rel="next" aria-label="Siguiente: Utilidades">Siguiente: Utilidades</a></p>
 
 
@@ -1429,7 +1702,32 @@
               <p>El scroll sale de Ficha y se declara aquí; la tabla lo compone. El texto oculto sustituye a <code>.ds-vh</code> desde v0.4.0.</p>
             </div>
           </div>
-        </article>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-sr-only" class="ds-details">
+                <summary>Texto solo para lector <code>.ds-sr-only</code></summary>
+                <p>Estados. normal.</p>
+                <p>Teclado. El texto no añade una parada de tabulación.</p>
+                <p>Semántica. El texto permanece en el árbol de accesibilidad.</p>
+                <pre><code>&lt;span class="ds-sr-only"&gt;Estado de la importación&lt;/span&gt;</code></pre>
+              </details>
+              <details id="contrato-scroll" class="ds-details">
+                <summary>Región desplazable <code>.ds-scroll</code></summary>
+                <p>Estados. reposo, foco, desbordamiento.</p>
+                <p>Teclado. Tab enfoca la región y las flechas desplazan el contenido.</p>
+                <p>Semántica. Nombra la región enfocada.</p>
+                <pre><code>&lt;div class="ds-scroll" tabindex="0" role="region" aria-label="Datos desplazables"&gt;Datos&lt;/div&gt;</code></pre>
+              </details>
+              <details id="contrato-starter" class="ds-details">
+                <summary>Base de página <code>.ds-starter</code></summary>
+                <p>Estados. claro, oscuro.</p>
+                <p>Teclado. Los controles del documento conservan el orden de tabulación.</p>
+                <p>Semántica. La clase no altera los elementos semánticos del documento.</p>
+                <pre><code>&lt;body class="ds-starter"&gt;&lt;main&gt;&lt;h1&gt;Inicio&lt;/h1&gt;&lt;/main&gt;&lt;/body&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
         <p class="next"><a href="#glosario-pieza" rel="prev" aria-label="Anterior: Término del glosario">Anterior: Término del glosario</a> <span aria-hidden="true">·</span> <a href="patrones.html" rel="next" aria-label="Siguiente: Patrones">Siguiente: Patrones</a></p>
 
     </main>

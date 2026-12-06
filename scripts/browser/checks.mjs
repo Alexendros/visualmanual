@@ -129,6 +129,39 @@ export async function checkIsolatedControls(ctx) {
   await assertClean()
 }
 
+export async function checkComponentContracts({ browser, site }) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 800 } })
+  try {
+    const response = await page.request.get(site.url + '/content/manifest.json')
+    assert.equal(response.status(), 200)
+    const { piezas, contratos } = await response.json()
+    assert.equal(piezas.flatMap(piece => piece.clases).length, 32)
+    assert(contratos.some(unit => unit.cssClass === 'ds-starter'))
+    assert.equal(new Set(contratos.map(unit => unit.cssClass)).size, contratos.length)
+    await page.goto(site.url + '/componentes.html')
+    for (const piece of piezas) {
+      await page.locator(`article#${piece.id}`).waitFor()
+    }
+    for (const unit of contratos) {
+      const panel = page.locator(`article#${unit.group} details#contrato-${unit.id}`)
+      const summary = panel.locator('summary')
+      assert.match(await summary.textContent(), new RegExp(unit.cssClass))
+      await summary.press('Enter')
+      assert.equal(await panel.getAttribute('open'), '')
+      assert.equal(await panel.locator('pre code').textContent(), unit.example)
+      const expectedClass = await panel.locator('pre code').evaluate((code, cssClass) => {
+        const example = new DOMParser().parseFromString(code.textContent, 'text/html')
+        return Boolean(example.querySelector('.' + cssClass))
+      }, unit.cssClass)
+      assert(expectedClass, unit.id + ': ejemplo sin elemento para su clase')
+      await summary.press('Enter')
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+  } finally {
+    await page.close()
+  }
+}
+
 export async function checkVersionedStarter(ctx) {
   const { browser, fixture, version } = ctx
   await using directory = await mkdtempDisposable(join(tmpdir(), 'visualmanual-consumer-'))
