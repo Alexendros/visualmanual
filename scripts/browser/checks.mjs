@@ -162,6 +162,55 @@ export async function checkComponentContracts({ browser, site }) {
   }
 }
 
+export async function checkContractSearch({ browser, site }) {
+  const page = await browser.newPage()
+  const cases = [
+    ['.ds-switch', 'switch'],
+    ['interruptor', 'switch'],
+    ['slider', 'slider'],
+    ['boton', 'button'],
+    ['pestañas', 'tabs']
+  ]
+  try {
+    for (const route of [
+      '/',
+      '/fundamentos.html',
+      '/componentes.html',
+      '/patrones.html',
+      '/uso.html'
+    ]) {
+      await page.goto(site.url + route)
+      await page.locator('#abrir-busqueda').click()
+      for (const [query, id] of cases) {
+        await page.locator('#buscar').fill(query)
+        const links = await page
+          .locator('#buscar-resultados a')
+          .evaluateAll(nodes => nodes.map(node => node.href))
+        assert.equal(new Set(links).size, links.length, query + ' duplicado en ' + route)
+        assert.equal(
+          links[0],
+          site.url + '/componentes.html#contrato-' + id,
+          query + ' en ' + route
+        )
+      }
+      await page.keyboard.press('Enter')
+      await page.waitForURL('**/componentes.html#contrato-tabs')
+      await page.locator('#contrato-tabs[open]').waitFor()
+    }
+    await page.goto(site.url + '/uso.html')
+    await page.locator('#abrir-busqueda').click()
+    await page.locator('#buscar').fill('--ds-space-4')
+    await page.keyboard.press('Enter')
+    await page.waitForURL('**/fundamentos.html#token--ds-space-4')
+    assert.equal(
+      await page.locator('#token--ds-space-4').getAttribute('data-token'),
+      '--ds-space-4'
+    )
+  } finally {
+    await page.close()
+  }
+}
+
 export async function checkCopiedRecipes({ browser, site, fixture, version }) {
   const page = await browser.newPage()
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
@@ -235,6 +284,22 @@ ${tabs}${tabs}${busy}${dialog}${drawer}${toast}</main></body></html>`
       await modal.waitFor({ state: 'hidden' })
       assert(await opener.evaluate(node => node === document.activeElement))
     }
+
+    await page.getByRole('button', { name: 'Abrir diálogo' }).press('Enter')
+    const keepsFocus = await page.evaluate(async () => {
+      const dialog = document.querySelector('dialog[open]')
+      const other = [...document.querySelectorAll('[data-vm-open]')].find(
+        button => button.textContent.trim() === 'Abrir cajón'
+      )
+      const closed = new Promise(resolve =>
+        dialog.addEventListener('close', resolve, { once: true })
+      )
+      dialog.close()
+      other.focus()
+      await closed
+      return document.activeElement === other
+    })
+    assert(keepsFocus, 'Cerrar un diálogo no debe recuperar el foco si ya se movió a otro control')
 
     await page.clock.install()
     const show = page.getByRole('button', { name: 'Mostrar aviso' })

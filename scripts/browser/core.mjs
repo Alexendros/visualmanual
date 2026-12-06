@@ -7,6 +7,7 @@ import { axeTags } from './browser-utils.mjs'
 import {
   checkAutomaticViolet,
   checkComponentContracts,
+  checkContractSearch,
   checkCopiedRecipes,
   checkIsolatedControls,
   checkNested404,
@@ -245,6 +246,7 @@ export async function runCoreChecks(ctx) {
   await checkIsolatedControls(ctx)
   await checkVersionedStarter(ctx)
   await checkComponentContracts(ctx)
+  await checkContractSearch(ctx)
   await checkCopiedRecipes(ctx)
   await checkNested404(ctx)
   await checkReleaseContent(ctx)
@@ -511,6 +513,7 @@ export async function runCoreChecks(ctx) {
   assert.match(await selectedResult.textContent(), /^Botón/)
   assert.equal(await page.locator('#buscar-resultados a.is-active mark').textContent(), 'Bot')
   await axeClean()
+  await resultInput.fill('')
   await page.keyboard.press('ArrowDown')
   assert.equal(
     await resultInput.getAttribute('aria-activedescendant'),
@@ -546,7 +549,7 @@ export async function runCoreChecks(ctx) {
   await page.keyboard.press('Control+k')
   await page.locator('#buscar').fill('--ds-font-sans')
   await page.keyboard.press('Enter')
-  await page.waitForURL(/fundamentos\.html#tokens/)
+  await page.waitForURL(/fundamentos\.html#token--ds-font-sans/)
   assert.equal(await page.locator('#busqueda').evaluate(el => el.open), false)
 
   await page.locator('#filtro-tokens').fill('zzzz-sin-token')

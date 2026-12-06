@@ -119,7 +119,7 @@ function row(name) {
   const light = themes.light[name]
   const dark = themes.dark[name]
   const sample = isColor(light) ? `<span class="chip chip-${chipName(name)}"></span>` : '—'
-  return `          <tr data-token="${name}" data-role="${esc(papel)}" data-group="${esc(group)}">
+  return `          <tr id="token${name}" data-token="${name}" data-role="${esc(papel)}" data-group="${esc(group)}">
             <td>${sample}</td>
             <td><div class="token-name"><span><code>${name}</code>${maturity(estado)}</span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="${name}">Copiar</button></div></td>
             <td class="prose">${esc(papel)}<br><span class="usedby">${esc(usadoPor(name))}</span></td>
@@ -182,7 +182,7 @@ const chips = defined
 const index = defined
   .map(
     name =>
-      `    { title: ${JSON.stringify(name)}, href: "fundamentos.html#tokens", kind: ${JSON.stringify(roles[name].papel)} },`
+      `    { title: ${JSON.stringify(name)}, href: ${JSON.stringify('fundamentos.html#token' + name)}, kind: ${JSON.stringify(roles[name].papel)} },`
   )
   .join('\n')
 

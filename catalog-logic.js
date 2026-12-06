@@ -139,7 +139,11 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
           opener.focus()
           dialog.showModal()
         })
-        dialog.addEventListener('close', () => opener.focus())
+        dialog.addEventListener('close', () => {
+          const document = recipe.ownerDocument
+          const focused = document.activeElement
+          if (focused === document.body || dialog.contains(focused)) opener.focus()
+        })
         continue
       }
       const toast = recipe.querySelector('.ds-toast')
@@ -323,28 +327,45 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
     return text || name
   }
 
+  function normalizeSearch(value) {
+    return String(value || '')
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+  }
+
   function rowMatches({ hay, rowGroup, query, group, contrast, mark }) {
-    const needle = (query || '').trim().toLowerCase()
+    const needle = normalizeSearch(query).trim()
     const groupOk = !group || rowGroup === group
-    const queryOk =
-      !needle ||
-      String(hay || '')
-        .toLowerCase()
-        .includes(needle)
+    const queryOk = !needle || normalizeSearch(hay).includes(needle)
     const contrastOk = !contrast || mark === contrast
     return groupOk && queryOk && contrastOk
   }
 
   function searchResults(items, query, limit = 8) {
-    const needle = (query || '').trim().toLowerCase()
+    const needle = normalizeSearch(query).trim()
     const found = items.filter(
       item =>
         !needle ||
-        (item.title + ' ' + (item.kind || '') + ' ' + item.group).toLowerCase().includes(needle)
+        normalizeSearch(
+          [item.title, item.kind, item.group, ...(item.terms || [])].join(' ')
+        ).includes(needle)
     )
     const blocks = []
-    for (const group of ['Tokens', 'Piezas', 'Secciones']) {
-      const chunk = found.filter(item => item.group === group).slice(0, limit)
+    const seen = new Set()
+    const groups =
+      needle && !needle.startsWith('--')
+        ? ['Piezas', 'Tokens', 'Secciones']
+        : ['Tokens', 'Piezas', 'Secciones']
+    for (const group of groups) {
+      const chunk = []
+      for (const item of found.filter(entry => entry.group === group)) {
+        const key = item.key || item.href
+        if (seen.has(key)) continue
+        seen.add(key)
+        chunk.push(item)
+        if (chunk.length >= limit) break
+      }
       if (!chunk.length) continue
       blocks.push({ type: 'group', title: group })
       for (const item of chunk)
@@ -360,11 +381,11 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
   }
 
   function highlight(text, query) {
-    const source = String(text || '')
-    const needle = String(query || '').trim()
+    const source = String(text || '').normalize('NFC')
+    const needle = normalizeSearch(query).trim()
     if (!needle) return [{ text: source, match: false }]
-    const lower = source.toLowerCase()
-    const q = needle.toLowerCase()
+    const lower = normalizeSearch(source)
+    const q = needle
     const parts = []
     let index = 0
     while (index < source.length) {

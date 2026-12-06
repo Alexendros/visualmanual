@@ -159,8 +159,9 @@ assert.equal(emptyQuery.find(block => block.type === 'group').title, 'Tokens')
 const boton = catalog.searchResults(sample, 'bot')
 assert.deepEqual(
   boton.filter(block => block.type === 'item').map(block => block.group),
-  ['Piezas', 'Secciones']
+  ['Piezas']
 )
+assert.equal(catalog.searchResults(sample, 'boton').filter(item => item.type === 'item').length, 1)
 assert.equal(catalog.searchResults(sample, 'zzzz').length, 0)
 assert.equal(
   catalog.searchResults(sample, 'papel').some(block => block.kind === 'papel'),

@@ -31,7 +31,7 @@ for (const unit of units.values()) {
   const error = 'Contrato ' + unit.id
   assert(types.has(unit.type) && groups.has(unit.group), error)
   assert([unit.name, unit.example, unit.keyboard, unit.aria].every(present), error)
-  assert(strings(unit.states) && strings(unit.tests) && strings(unit.aliases), error)
+  assert(strings(unit.states) && strings(unit.tests), error)
   assert(unit.tests.includes('contrato-' + unit.id), error + ': prueba independiente ausente')
   assert.match(unit.cssClass, /^ds-[a-z][a-z0-9-]*$/)
   assert(!classes.has(unit.cssClass), error + ': clase duplicada')
@@ -50,7 +50,7 @@ for (const unit of units.values()) {
       error + ': base inválida'
     )
   }
-  for (const dependency of ['symbols', 'js']) {
+  for (const dependency of ['symbols', 'js', 'aliases', 'taskTerms']) {
     assert(
       unit[dependency] === undefined || strings(unit[dependency]),
       error + ': dependencia inválida'

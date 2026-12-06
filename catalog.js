@@ -360,76 +360,76 @@
 
   const tokenIndex = [
     /* tokens-index:start */
-    { title: "--ds-font-sans", href: "fundamentos.html#tokens", kind: "Interfaz" },
-    { title: "--ds-font-mono", href: "fundamentos.html#tokens", kind: "Datos y código" },
-    { title: "--ds-text-sm", href: "fundamentos.html#tokens", kind: "Texto secundario" },
-    { title: "--ds-text-base", href: "fundamentos.html#tokens", kind: "Cuerpo" },
-    { title: "--ds-text-md", href: "fundamentos.html#tokens", kind: "Título de bloque" },
-    { title: "--ds-text-lg", href: "fundamentos.html#tokens", kind: "Subtítulo" },
-    { title: "--ds-text-xl", href: "fundamentos.html#tokens", kind: "Título de sección" },
-    { title: "--ds-text-2xl", href: "fundamentos.html#tokens", kind: "Escalón de la muestra tipográfica" },
-    { title: "--ds-text-3xl", href: "fundamentos.html#tokens", kind: "Título de página" },
-    { title: "--ds-leading-body", href: "fundamentos.html#tokens", kind: "Interlineado de cuerpo" },
-    { title: "--ds-leading-heading", href: "fundamentos.html#tokens", kind: "Interlineado de títulos" },
-    { title: "--ds-leading-mono", href: "fundamentos.html#tokens", kind: "Interlineado mono" },
-    { title: "--ds-weight-regular", href: "fundamentos.html#tokens", kind: "Peso 400" },
-    { title: "--ds-weight-medium", href: "fundamentos.html#tokens", kind: "Peso 500" },
-    { title: "--ds-weight-semibold", href: "fundamentos.html#tokens", kind: "Peso 600" },
-    { title: "--ds-space-1", href: "fundamentos.html#tokens", kind: "0,25 rem" },
-    { title: "--ds-space-2", href: "fundamentos.html#tokens", kind: "0,5 rem" },
-    { title: "--ds-space-3", href: "fundamentos.html#tokens", kind: "0,75 rem" },
-    { title: "--ds-space-4", href: "fundamentos.html#tokens", kind: "1 rem" },
-    { title: "--ds-space-5", href: "fundamentos.html#tokens", kind: "1,5 rem" },
-    { title: "--ds-space-6", href: "fundamentos.html#tokens", kind: "2 rem" },
-    { title: "--ds-space-8", href: "fundamentos.html#tokens", kind: "3 rem" },
-    { title: "--ds-space-10", href: "fundamentos.html#tokens", kind: "4,5 rem" },
-    { title: "--ds-radius", href: "fundamentos.html#tokens", kind: "Canto de 8 px" },
-    { title: "--ds-radius-sm", href: "fundamentos.html#tokens", kind: "Canto de 6 px" },
-    { title: "--ds-radius-pill", href: "fundamentos.html#tokens", kind: "Píldora" },
-    { title: "--ds-control-height", href: "fundamentos.html#tokens", kind: "Control normal, 36 px" },
-    { title: "--ds-control-height-sm", href: "fundamentos.html#tokens", kind: "Control pequeño, 32 px" },
-    { title: "--ds-control-height-lg", href: "fundamentos.html#tokens", kind: "Control grande, 44 px" },
-    { title: "--ds-target-min", href: "fundamentos.html#tokens", kind: "Diana mínima, 24 px" },
-    { title: "--ds-focus-width", href: "fundamentos.html#tokens", kind: "Grosor del anillo" },
-    { title: "--ds-focus-offset", href: "fundamentos.html#tokens", kind: "Separación del anillo" },
-    { title: "--ds-duration-fast", href: "fundamentos.html#tokens", kind: "Puntero" },
-    { title: "--ds-duration-base", href: "fundamentos.html#tokens", kind: "Cambio de tema" },
-    { title: "--ds-ease-out", href: "fundamentos.html#tokens", kind: "Curva de salida" },
-    { title: "--ds-shadow", href: "fundamentos.html#tokens", kind: "Sombra corta" },
-    { title: "--ds-scrim", href: "fundamentos.html#tokens", kind: "Velo del diálogo" },
-    { title: "--ds-measure", href: "fundamentos.html#tokens", kind: "Medida del párrafo" },
-    { title: "--ds-background", href: "fundamentos.html#tokens", kind: "Lienzo" },
-    { title: "--ds-foreground", href: "fundamentos.html#tokens", kind: "Tinta" },
-    { title: "--ds-card", href: "fundamentos.html#tokens", kind: "Tarjeta" },
-    { title: "--ds-card-foreground", href: "fundamentos.html#tokens", kind: "Tinta de la tarjeta" },
-    { title: "--ds-popover", href: "fundamentos.html#tokens", kind: "Superficie del diálogo" },
-    { title: "--ds-popover-foreground", href: "fundamentos.html#tokens", kind: "Tinta del diálogo" },
-    { title: "--ds-primary", href: "fundamentos.html#tokens", kind: "Relleno del principal" },
-    { title: "--ds-primary-hover", href: "fundamentos.html#tokens", kind: "Puntero del principal" },
-    { title: "--ds-primary-foreground", href: "fundamentos.html#tokens", kind: "Tinta del principal" },
-    { title: "--ds-secondary", href: "fundamentos.html#tokens", kind: "Relleno secundario" },
-    { title: "--ds-secondary-foreground", href: "fundamentos.html#tokens", kind: "Tinta secundaria" },
-    { title: "--ds-muted", href: "fundamentos.html#tokens", kind: "Relleno apagado. Alias de --ds-secondary." },
-    { title: "--ds-muted-foreground", href: "fundamentos.html#tokens", kind: "Tinta suave" },
-    { title: "--ds-wash", href: "fundamentos.html#tokens", kind: "Lavado del puntero" },
-    { title: "--ds-destructive", href: "fundamentos.html#tokens", kind: "Relleno de borrar" },
-    { title: "--ds-destructive-hover", href: "fundamentos.html#tokens", kind: "Puntero de borrar" },
-    { title: "--ds-destructive-foreground", href: "fundamentos.html#tokens", kind: "Tinta de borrar" },
-    { title: "--ds-border", href: "fundamentos.html#tokens", kind: "Borde de control" },
-    { title: "--ds-input", href: "fundamentos.html#tokens", kind: "Alias de --ds-border" },
-    { title: "--ds-separator", href: "fundamentos.html#tokens", kind: "Filete entre regiones. Puede quedar bajo 3:1." },
-    { title: "--ds-ring", href: "fundamentos.html#tokens", kind: "Anillo de foco. Alias de --ds-foreground." },
-    { title: "--ds-success", href: "fundamentos.html#tokens", kind: "Tinta de éxito" },
-    { title: "--ds-success-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de éxito" },
-    { title: "--ds-warning", href: "fundamentos.html#tokens", kind: "Tinta de aviso" },
-    { title: "--ds-warning-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de aviso" },
-    { title: "--ds-danger", href: "fundamentos.html#tokens", kind: "Tinta de peligro" },
-    { title: "--ds-danger-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de peligro" },
-    { title: "--ds-info", href: "fundamentos.html#tokens", kind: "Tinta de info" },
-    { title: "--ds-info-soft", href: "fundamentos.html#tokens", kind: "Fondo suave de info" },
-    { title: "--ds-accent", href: "fundamentos.html#tokens", kind: "Relleno del acento opcional. Solo con data-accent." },
-    { title: "--ds-accent-foreground", href: "fundamentos.html#tokens", kind: "Tinta del acento opcional" },
-    { title: "--ds-accent-soft", href: "fundamentos.html#tokens", kind: "Fondo suave del acento opcional" },
+    { title: "--ds-font-sans", href: "fundamentos.html#token--ds-font-sans", kind: "Interfaz" },
+    { title: "--ds-font-mono", href: "fundamentos.html#token--ds-font-mono", kind: "Datos y código" },
+    { title: "--ds-text-sm", href: "fundamentos.html#token--ds-text-sm", kind: "Texto secundario" },
+    { title: "--ds-text-base", href: "fundamentos.html#token--ds-text-base", kind: "Cuerpo" },
+    { title: "--ds-text-md", href: "fundamentos.html#token--ds-text-md", kind: "Título de bloque" },
+    { title: "--ds-text-lg", href: "fundamentos.html#token--ds-text-lg", kind: "Subtítulo" },
+    { title: "--ds-text-xl", href: "fundamentos.html#token--ds-text-xl", kind: "Título de sección" },
+    { title: "--ds-text-2xl", href: "fundamentos.html#token--ds-text-2xl", kind: "Escalón de la muestra tipográfica" },
+    { title: "--ds-text-3xl", href: "fundamentos.html#token--ds-text-3xl", kind: "Título de página" },
+    { title: "--ds-leading-body", href: "fundamentos.html#token--ds-leading-body", kind: "Interlineado de cuerpo" },
+    { title: "--ds-leading-heading", href: "fundamentos.html#token--ds-leading-heading", kind: "Interlineado de títulos" },
+    { title: "--ds-leading-mono", href: "fundamentos.html#token--ds-leading-mono", kind: "Interlineado mono" },
+    { title: "--ds-weight-regular", href: "fundamentos.html#token--ds-weight-regular", kind: "Peso 400" },
+    { title: "--ds-weight-medium", href: "fundamentos.html#token--ds-weight-medium", kind: "Peso 500" },
+    { title: "--ds-weight-semibold", href: "fundamentos.html#token--ds-weight-semibold", kind: "Peso 600" },
+    { title: "--ds-space-1", href: "fundamentos.html#token--ds-space-1", kind: "0,25 rem" },
+    { title: "--ds-space-2", href: "fundamentos.html#token--ds-space-2", kind: "0,5 rem" },
+    { title: "--ds-space-3", href: "fundamentos.html#token--ds-space-3", kind: "0,75 rem" },
+    { title: "--ds-space-4", href: "fundamentos.html#token--ds-space-4", kind: "1 rem" },
+    { title: "--ds-space-5", href: "fundamentos.html#token--ds-space-5", kind: "1,5 rem" },
+    { title: "--ds-space-6", href: "fundamentos.html#token--ds-space-6", kind: "2 rem" },
+    { title: "--ds-space-8", href: "fundamentos.html#token--ds-space-8", kind: "3 rem" },
+    { title: "--ds-space-10", href: "fundamentos.html#token--ds-space-10", kind: "4,5 rem" },
+    { title: "--ds-radius", href: "fundamentos.html#token--ds-radius", kind: "Canto de 8 px" },
+    { title: "--ds-radius-sm", href: "fundamentos.html#token--ds-radius-sm", kind: "Canto de 6 px" },
+    { title: "--ds-radius-pill", href: "fundamentos.html#token--ds-radius-pill", kind: "Píldora" },
+    { title: "--ds-control-height", href: "fundamentos.html#token--ds-control-height", kind: "Control normal, 36 px" },
+    { title: "--ds-control-height-sm", href: "fundamentos.html#token--ds-control-height-sm", kind: "Control pequeño, 32 px" },
+    { title: "--ds-control-height-lg", href: "fundamentos.html#token--ds-control-height-lg", kind: "Control grande, 44 px" },
+    { title: "--ds-target-min", href: "fundamentos.html#token--ds-target-min", kind: "Diana mínima, 24 px" },
+    { title: "--ds-focus-width", href: "fundamentos.html#token--ds-focus-width", kind: "Grosor del anillo" },
+    { title: "--ds-focus-offset", href: "fundamentos.html#token--ds-focus-offset", kind: "Separación del anillo" },
+    { title: "--ds-duration-fast", href: "fundamentos.html#token--ds-duration-fast", kind: "Puntero" },
+    { title: "--ds-duration-base", href: "fundamentos.html#token--ds-duration-base", kind: "Cambio de tema" },
+    { title: "--ds-ease-out", href: "fundamentos.html#token--ds-ease-out", kind: "Curva de salida" },
+    { title: "--ds-shadow", href: "fundamentos.html#token--ds-shadow", kind: "Sombra corta" },
+    { title: "--ds-scrim", href: "fundamentos.html#token--ds-scrim", kind: "Velo del diálogo" },
+    { title: "--ds-measure", href: "fundamentos.html#token--ds-measure", kind: "Medida del párrafo" },
+    { title: "--ds-background", href: "fundamentos.html#token--ds-background", kind: "Lienzo" },
+    { title: "--ds-foreground", href: "fundamentos.html#token--ds-foreground", kind: "Tinta" },
+    { title: "--ds-card", href: "fundamentos.html#token--ds-card", kind: "Tarjeta" },
+    { title: "--ds-card-foreground", href: "fundamentos.html#token--ds-card-foreground", kind: "Tinta de la tarjeta" },
+    { title: "--ds-popover", href: "fundamentos.html#token--ds-popover", kind: "Superficie del diálogo" },
+    { title: "--ds-popover-foreground", href: "fundamentos.html#token--ds-popover-foreground", kind: "Tinta del diálogo" },
+    { title: "--ds-primary", href: "fundamentos.html#token--ds-primary", kind: "Relleno del principal" },
+    { title: "--ds-primary-hover", href: "fundamentos.html#token--ds-primary-hover", kind: "Puntero del principal" },
+    { title: "--ds-primary-foreground", href: "fundamentos.html#token--ds-primary-foreground", kind: "Tinta del principal" },
+    { title: "--ds-secondary", href: "fundamentos.html#token--ds-secondary", kind: "Relleno secundario" },
+    { title: "--ds-secondary-foreground", href: "fundamentos.html#token--ds-secondary-foreground", kind: "Tinta secundaria" },
+    { title: "--ds-muted", href: "fundamentos.html#token--ds-muted", kind: "Relleno apagado. Alias de --ds-secondary." },
+    { title: "--ds-muted-foreground", href: "fundamentos.html#token--ds-muted-foreground", kind: "Tinta suave" },
+    { title: "--ds-wash", href: "fundamentos.html#token--ds-wash", kind: "Lavado del puntero" },
+    { title: "--ds-destructive", href: "fundamentos.html#token--ds-destructive", kind: "Relleno de borrar" },
+    { title: "--ds-destructive-hover", href: "fundamentos.html#token--ds-destructive-hover", kind: "Puntero de borrar" },
+    { title: "--ds-destructive-foreground", href: "fundamentos.html#token--ds-destructive-foreground", kind: "Tinta de borrar" },
+    { title: "--ds-border", href: "fundamentos.html#token--ds-border", kind: "Borde de control" },
+    { title: "--ds-input", href: "fundamentos.html#token--ds-input", kind: "Alias de --ds-border" },
+    { title: "--ds-separator", href: "fundamentos.html#token--ds-separator", kind: "Filete entre regiones. Puede quedar bajo 3:1." },
+    { title: "--ds-ring", href: "fundamentos.html#token--ds-ring", kind: "Anillo de foco. Alias de --ds-foreground." },
+    { title: "--ds-success", href: "fundamentos.html#token--ds-success", kind: "Tinta de éxito" },
+    { title: "--ds-success-soft", href: "fundamentos.html#token--ds-success-soft", kind: "Fondo suave de éxito" },
+    { title: "--ds-warning", href: "fundamentos.html#token--ds-warning", kind: "Tinta de aviso" },
+    { title: "--ds-warning-soft", href: "fundamentos.html#token--ds-warning-soft", kind: "Fondo suave de aviso" },
+    { title: "--ds-danger", href: "fundamentos.html#token--ds-danger", kind: "Tinta de peligro" },
+    { title: "--ds-danger-soft", href: "fundamentos.html#token--ds-danger-soft", kind: "Fondo suave de peligro" },
+    { title: "--ds-info", href: "fundamentos.html#token--ds-info", kind: "Tinta de info" },
+    { title: "--ds-info-soft", href: "fundamentos.html#token--ds-info-soft", kind: "Fondo suave de info" },
+    { title: "--ds-accent", href: "fundamentos.html#token--ds-accent", kind: "Relleno del acento opcional. Solo con data-accent." },
+    { title: "--ds-accent-foreground", href: "fundamentos.html#token--ds-accent-foreground", kind: "Tinta del acento opcional" },
+    { title: "--ds-accent-soft", href: "fundamentos.html#token--ds-accent-soft", kind: "Fondo suave del acento opcional" },
 /* tokens-index:end */
   ]
 
@@ -598,45 +598,54 @@
   const searchOpener = document.getElementById('abrir-busqueda')
   /* pieces-index:start */
   const pieceCatalog = [
-    ["boton", "Botón"],
-    ["campo", "Campo"],
-    ["eleccion", "Elección"],
-    ["insignia", "Insignia y aviso"],
-    ["aviso-corto", "Aviso breve"],
-    ["progreso", "Progreso y espera"],
-    ["vacio", "Vacío y carga"],
-    ["ficha", "Ficha, tabla y pestañas"],
-    ["revelar", "Revelar"],
-    ["codigo-tecla", "Código, tecla e icono"],
-    ["migas", "Migas"],
-    ["paginacion", "Paginación"],
-    ["confirmar", "Diálogo y cajón"],
-    ["glosario-pieza", "Término del glosario"],
-    ["utilidades", "Utilidades"],
+    {"title":"Botón","href":"componentes.html#contrato-button","section":"boton","terms":[".ds-button","accion","guardar","confirmar","--ds-border","--ds-control-height","--ds-control-height-lg","--ds-control-height-sm","--ds-destructive","--ds-destructive-foreground","--ds-destructive-hover","--ds-duration-fast","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-primary","--ds-primary-foreground","--ds-primary-hover","--ds-radius","--ds-ring","--ds-secondary","--ds-secondary-foreground","--ds-space-2","--ds-space-3","--ds-space-4","--ds-target-min","--ds-text-base","--ds-text-sm","--ds-wash","--ds-weight-medium"]},
+    {"title":"Contenedor de campo","href":"componentes.html#contrato-field","section":"campo","terms":[".ds-field","formulario","etiqueta","--ds-font-sans","--ds-leading-body","--ds-space-1","--ds-text-base","--ds-text-sm","--ds-weight-medium"]},
+    {"title":"Entrada de texto","href":"componentes.html#contrato-input","section":"campo","terms":[".ds-input","campo","escribir","--ds-background","--ds-control-height","--ds-danger","--ds-duration-fast","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-input","--ds-leading-body","--ds-muted-foreground","--ds-radius","--ds-ring","--ds-space-3","--ds-text-base"]},
+    {"title":"Área de texto","href":"componentes.html#contrato-textarea","section":"campo","terms":[".ds-textarea","texto","escribir","--ds-background","--ds-control-height","--ds-danger","--ds-duration-fast","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-input","--ds-leading-body","--ds-muted-foreground","--ds-radius","--ds-ring","--ds-space-2","--ds-space-3","--ds-text-base"]},
+    {"title":"Selector","href":"componentes.html#contrato-select","section":"campo","terms":[".ds-select","elegir","desplegable","--ds-background","--ds-control-height","--ds-control-height-sm","--ds-danger","--ds-duration-fast","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-input","--ds-leading-body","--ds-radius","--ds-ring","--ds-space-2","--ds-space-3","--ds-text-base","--ds-text-sm"]},
+    {"title":"Mensaje de error","href":"componentes.html#contrato-error","section":"campo","terms":[".ds-error","error","validacion","--ds-danger","--ds-font-sans","--ds-leading-body","--ds-text-base","--ds-text-sm"]},
+    {"title":"Casilla","href":"componentes.html#contrato-checkbox","section":"eleccion","terms":[".ds-checkbox","checkbox","marcar","elegir","--ds-control-height","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-ring","--ds-space-3","--ds-text-base"]},
+    {"title":"Opción de radio","href":"componentes.html#contrato-radio","section":"eleccion","terms":[".ds-radio","radio","opcion","elegir","--ds-control-height","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-ring","--ds-space-3","--ds-text-base"]},
+    {"title":"Interruptor","href":"componentes.html#contrato-switch","section":"eleccion","terms":[".ds-switch","switch","activar","elegir","--ds-border","--ds-control-height","--ds-duration-fast","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-muted","--ds-primary","--ds-primary-foreground","--ds-radius-pill","--ds-ring","--ds-space-3","--ds-text-base"]},
+    {"title":"Deslizador","href":"componentes.html#contrato-slider","section":"eleccion","terms":[".ds-slider","slider","rango","ajustar","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-ring","--ds-space-1","--ds-text-base","--ds-text-sm","--ds-weight-medium"]},
+    {"title":"Insignia","href":"componentes.html#contrato-badge","section":"insignia","terms":[".ds-badge","badge","etiqueta","--ds-danger","--ds-danger-soft","--ds-duration-fast","--ds-ease-out","--ds-font-sans","--ds-info","--ds-info-soft","--ds-leading-body","--ds-radius-pill","--ds-secondary","--ds-secondary-foreground","--ds-space-1","--ds-space-2","--ds-success","--ds-success-soft","--ds-text-base","--ds-text-sm","--ds-warning","--ds-warning-soft","--ds-weight-medium"]},
+    {"title":"Aviso","href":"componentes.html#contrato-alert","section":"insignia","terms":[".ds-alert","alerta","informar","--ds-card","--ds-danger","--ds-danger-soft","--ds-duration-fast","--ds-ease-out","--ds-font-sans","--ds-info","--ds-info-soft","--ds-leading-body","--ds-measure","--ds-radius","--ds-separator","--ds-space-1","--ds-space-4","--ds-success","--ds-success-soft","--ds-text-base","--ds-warning","--ds-warning-soft"]},
+    {"title":"Indicador puntual","href":"componentes.html#contrato-dot","section":"insignia","terms":[".ds-dot","punto","estado","--ds-danger","--ds-font-sans","--ds-info","--ds-leading-body","--ds-success","--ds-text-base","--ds-warning"]},
+    {"title":"Estado en línea","href":"componentes.html#contrato-status","section":"insignia","terms":[".ds-status","estado","disponible","--ds-font-sans","--ds-leading-body","--ds-space-2","--ds-target-min","--ds-text-base"]},
+    {"title":"Aviso breve","href":"componentes.html#contrato-toast","section":"aviso-corto","terms":[".ds-toast","toast","notificar","--ds-background","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-radius","--ds-ring","--ds-shadow","--ds-space-3","--ds-space-4","--ds-target-min","--ds-text-base"]},
+    {"title":"Progreso","href":"componentes.html#contrato-progress","section":"progreso","terms":[".ds-progress","progreso","carga","--ds-border","--ds-font-sans","--ds-leading-body","--ds-primary","--ds-radius-pill","--ds-secondary","--ds-space-3","--ds-text-base"]},
+    {"title":"Indicador de espera","href":"componentes.html#contrato-spinner","section":"progreso","terms":[".ds-spinner","spinner","cargando","--ds-font-sans","--ds-leading-body","--ds-text-base"]},
+    {"title":"Estado vacío","href":"componentes.html#contrato-empty","section":"vacio","terms":[".ds-empty","vacio","reintentar","--ds-font-sans","--ds-leading-body","--ds-radius","--ds-separator","--ds-space-5","--ds-text-base"]},
+    {"title":"Esqueleto de carga","href":"componentes.html#contrato-skeleton","section":"vacio","terms":[".ds-skeleton","skeleton","carga","--ds-font-sans","--ds-leading-body","--ds-radius-pill","--ds-space-2","--ds-text-base","--ds-wash"]},
+    {"title":"Tarjeta","href":"componentes.html#contrato-card","section":"ficha","terms":[".ds-card","card","agrupar","--ds-border","--ds-card","--ds-card-foreground","--ds-duration-fast","--ds-ease-out","--ds-font-sans","--ds-leading-body","--ds-radius","--ds-shadow","--ds-space-5","--ds-text-base"]},
+    {"title":"Tabla","href":"componentes.html#contrato-table","section":"ficha","terms":[".ds-table","table","datos","comparar","--ds-control-height-sm","--ds-font-mono","--ds-font-sans","--ds-leading-body","--ds-muted-foreground","--ds-radius","--ds-separator","--ds-space-1","--ds-space-3","--ds-text-base","--ds-text-md","--ds-text-sm","--ds-weight-medium","--ds-weight-semibold"]},
+    {"title":"Pestañas","href":"componentes.html#contrato-tabs","section":"ficha","terms":[".ds-tabs","tabs","panel","navegar","cambiar panel","--ds-control-height","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-muted-foreground","--ds-ring","--ds-separator","--ds-space-1","--ds-space-3","--ds-space-4","--ds-text-base"]},
+    {"title":"Revelar contenido","href":"componentes.html#contrato-details","section":"revelar","terms":[".ds-details","revelar","desplegar","--ds-card","--ds-card-foreground","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-leading-body","--ds-measure","--ds-muted-foreground","--ds-radius","--ds-ring","--ds-separator","--ds-space-3","--ds-space-4","--ds-target-min","--ds-text-base","--ds-weight-medium"]},
+    {"title":"Código","href":"componentes.html#contrato-code","section":"codigo-tecla","terms":[".ds-code","codigo","--ds-card","--ds-font-mono","--ds-font-sans","--ds-leading-body","--ds-leading-mono","--ds-radius","--ds-separator","--ds-space-4","--ds-text-base"]},
+    {"title":"Tecla","href":"componentes.html#contrato-kbd","section":"codigo-tecla","terms":[".ds-kbd","tecla","atajo","--ds-border","--ds-card","--ds-font-mono","--ds-font-sans","--ds-leading-body","--ds-radius-sm","--ds-space-1","--ds-space-2","--ds-text-base","--ds-text-sm"]},
+    {"title":"Icono","href":"componentes.html#contrato-icon","section":"codigo-tecla","terms":[".ds-icon","icono","simbolo","--ds-font-sans","--ds-leading-body","--ds-text-base"]},
+    {"title":"Migas de pan","href":"componentes.html#contrato-breadcrumbs","section":"migas","terms":[".ds-breadcrumbs","migas","ruta","navegar","--ds-focus-offset","--ds-focus-width","--ds-foreground","--ds-muted-foreground","--ds-ring","--ds-space-2"]},
+    {"title":"Paginación","href":"componentes.html#contrato-pagination","section":"paginacion","terms":[".ds-pagination","paginacion","navegar","--ds-background","--ds-border","--ds-control-height","--ds-focus-offset","--ds-focus-width","--ds-foreground","--ds-primary","--ds-primary-foreground","--ds-radius","--ds-ring","--ds-space-2","--ds-space-3","--ds-weight-semibold"]},
+    {"title":"Diálogo","href":"componentes.html#contrato-dialog","section":"confirmar","terms":[".ds-dialog","dialogo","confirmar","borrar","--ds-font-sans","--ds-leading-body","--ds-popover","--ds-popover-foreground","--ds-radius","--ds-scrim","--ds-separator","--ds-shadow","--ds-space-5","--ds-text-base"]},
+    {"title":"Popover","href":"componentes.html#contrato-popover","section":"glosario-pieza","terms":[".ds-popover","popover","glosario","--ds-font-sans","--ds-leading-body","--ds-popover","--ds-popover-foreground","--ds-radius","--ds-separator","--ds-shadow","--ds-space-4","--ds-text-base"]},
+    {"title":"Texto solo para lector","href":"componentes.html#contrato-sr-only","section":"utilidades","terms":[".ds-sr-only","lector","ocultar"]},
+    {"title":"Región desplazable","href":"componentes.html#contrato-scroll","section":"utilidades","terms":[".ds-scroll","scroll","desplazar","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-leading-body","--ds-ring","--ds-text-base"]},
+    {"title":"Base de página","href":"componentes.html#contrato-starter","section":"utilidades","terms":[".ds-starter","plantilla","inicio","--ds-background","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-space-5"]},
+    {"title":"Cajón","href":"componentes.html#contrato-sheet","section":"confirmar","terms":[".ds-dialog--sheet","cajon","detalle","consultar detalle","--ds-font-sans","--ds-leading-body","--ds-popover","--ds-popover-foreground","--ds-radius","--ds-scrim","--ds-separator","--ds-shadow","--ds-space-5","--ds-text-base"]},
   ];
   /* pieces-index:end */
+  const groupedSections = new Set(pieceCatalog.map(item => item.section))
   const searchItems = () => {
-    const items = []
+    const items = pieceCatalog.map(item => ({ ...item, group: 'Piezas' }))
+    const componentsUrl = new URL('componentes.html', location.href)
     document.querySelectorAll('.rail a').forEach(link => {
+      const destination = new URL(link.href)
+      if (destination.pathname === componentsUrl.pathname && groupedSections.has(destination.hash.slice(1))) return
       const title = link.textContent.trim().replace(/#$/, '').trim()
       items.push({ title, href: link.getAttribute('href'), group: 'Secciones' })
     })
-    const pieces = document.querySelectorAll('article.piece[id]')
-    if (pieces.length) {
-      const page = location.pathname.endsWith('componentes.html') ? '' : 'componentes.html'
-      pieces.forEach(piece => {
-        const title = piece.querySelector('h2')?.childNodes[0]?.textContent?.trim() || piece.id
-        items.push({ title, href: page + '#' + piece.id, group: 'Piezas' })
-      })
-    } else {
-      pieceCatalog.forEach(([id, title]) => {
-        items.push({ title, href: 'componentes.html#' + id, group: 'Piezas' })
-      })
-    }
-    tokenIndex.forEach(item =>
-      items.push({ title: item.title, href: item.href, group: 'Tokens', kind: item.kind })
-    )
-    return items
+    tokenIndex.forEach(item => items.push({ ...item, group: 'Tokens' }))
+    return items.map(item => ({ ...item, key: new URL(item.href, location.href).href }))
   }
   let activeIndex = -1
   function resultLinks() {
@@ -1132,6 +1141,10 @@
   function landingTarget(id) {
     const node = document.getElementById(id)
     if (!node) return null
+    if (node.matches('details[id^="contrato-"]')) {
+      node.open = true
+      return node.querySelector('summary')
+    }
     if (node.matches('h1, h2, h3, h4')) return node
     return (
       node.querySelector(

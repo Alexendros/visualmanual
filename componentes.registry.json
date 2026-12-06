@@ -161,7 +161,8 @@
       "keyboard": "Intro o Espacio activa el botón.",
       "aria": "El texto visible da nombre al botón.",
       "tests": ["contrato-button"],
-      "aliases": ["accion", "guardar", "confirmar"]
+      "aliases": ["accion"],
+      "taskTerms": ["guardar", "confirmar"]
     },
     {
       "id": "field",
@@ -239,7 +240,8 @@
       "keyboard": "Espacio alterna el estado.",
       "aria": "Usa una casilla nativa etiquetada.",
       "tests": ["contrato-checkbox"],
-      "aliases": ["checkbox", "elegir", "marcar"]
+      "aliases": ["checkbox"],
+      "taskTerms": ["marcar", "elegir"]
     },
     {
       "id": "radio",
@@ -252,7 +254,8 @@
       "keyboard": "Las flechas eligen dentro del grupo.",
       "aria": "Agrupa las opciones con el mismo name y una leyenda.",
       "tests": ["contrato-radio"],
-      "aliases": ["radio", "elegir", "opcion"]
+      "aliases": ["radio", "opcion"],
+      "taskTerms": ["elegir"]
     },
     {
       "id": "switch",
@@ -265,8 +268,9 @@
       "keyboard": "Espacio o Intro alterna el estado con el manejador.",
       "aria": "Actualiza aria-checked y conserva el nombre accesible.",
       "tests": ["contrato-switch"],
-      "aliases": ["switch", "elegir", "activar"],
-      "js": ["Cambios y foco gestionados por la receta"]
+      "aliases": ["switch"],
+      "js": ["Cambios y foco gestionados por la receta"],
+      "taskTerms": ["activar", "elegir"]
     },
     {
       "id": "slider",
@@ -279,7 +283,8 @@
       "keyboard": "Las flechas cambian el valor y los extremos se alcanzan con Inicio y Fin.",
       "aria": "La entrada range expone valor, rango y nombre de la etiqueta.",
       "tests": ["contrato-slider"],
-      "aliases": ["slider", "rango", "ajustar"]
+      "aliases": ["slider", "rango"],
+      "taskTerms": ["ajustar"]
     },
     {
       "id": "badge",
@@ -423,7 +428,8 @@
       "keyboard": "Los controles internos conservan el orden del documento.",
       "aria": "Usa caption y cabeceras nativas con scope.",
       "tests": ["contrato-table"],
-      "aliases": ["table", "comparar", "datos"]
+      "aliases": ["table", "datos"],
+      "taskTerms": ["comparar"]
     },
     {
       "id": "tabs",
@@ -436,8 +442,9 @@
       "keyboard": "Las flechas recorren las pestañas. Tab entra en el panel o sigue al control siguiente.",
       "aria": "Cada pestaña controla un panel etiquetado por ella y expone aria-selected.",
       "tests": ["contrato-tabs"],
-      "aliases": ["tabs", "navegar", "panel"],
-      "js": ["Cambios y foco gestionados por la receta"]
+      "aliases": ["tabs", "panel"],
+      "js": ["Cambios y foco gestionados por la receta"],
+      "taskTerms": ["navegar", "cambiar panel"]
     },
     {
       "id": "details",
@@ -503,7 +510,8 @@
       "keyboard": "Intro abre el enlace enfocado.",
       "aria": "Nombra la región y marca la página con aria-current.",
       "tests": ["contrato-breadcrumbs"],
-      "aliases": ["migas", "navegar", "ruta"]
+      "aliases": ["migas", "ruta"],
+      "taskTerms": ["navegar"]
     },
     {
       "id": "pagination",
@@ -516,7 +524,8 @@
       "keyboard": "Intro abre la página del enlace enfocado.",
       "aria": "Una región etiquetada agrupa enlaces y aria-current identifica la página.",
       "tests": ["contrato-pagination"],
-      "aliases": ["paginacion", "navegar"]
+      "aliases": ["paginacion"],
+      "taskTerms": ["navegar"]
     },
     {
       "id": "dialog",
@@ -529,8 +538,9 @@
       "keyboard": "Escape cierra y el foco vuelve al disparador al cerrar.",
       "aria": "Abre el diálogo nativo con showModal y proporciona un nombre.",
       "tests": ["contrato-dialog"],
-      "aliases": ["dialogo", "confirmar", "borrar"],
-      "js": ["Cambios y foco gestionados por la receta"]
+      "aliases": ["dialogo"],
+      "js": ["Cambios y foco gestionados por la receta"],
+      "taskTerms": ["confirmar", "borrar"]
     },
     {
       "id": "popover",
@@ -597,7 +607,8 @@
       "aria": "Comparte el contrato del diálogo modal.",
       "tests": ["contrato-sheet"],
       "aliases": ["cajon", "detalle"],
-      "js": ["Cambios y foco gestionados por la receta"]
+      "js": ["Cambios y foco gestionados por la receta"],
+      "taskTerms": ["consultar detalle"]
     }
   ]
 }
