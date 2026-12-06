@@ -243,15 +243,13 @@ textarea {
 
 .rail-group {
   display: block;
-  padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-1);
+  padding: var(--ds-space-3) var(--ds-space-2) var(--ds-space-1) var(--ds-space-3);
   color: var(--ds-muted-foreground);
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: normal;
   line-height: var(--ds-leading-heading);
   overflow-wrap: anywhere;
-  hyphens: auto;
 }
 
 .rail a {

@@ -538,15 +538,22 @@ export async function checkRailStability(ctx) {
           atEnd.lastReachable,
           `Último enlace inalcanzable (${width}px): ` + JSON.stringify(atEnd)
         )
-        const clippedGroups = await page.evaluate(() =>
-          [...document.querySelectorAll('.rail-group')]
-            .filter(el => el.scrollWidth > el.clientWidth + 1)
-            .map(el => el.textContent.trim())
+        const groupIssues = await page.evaluate(() =>
+          [...document.querySelectorAll('.rail-group')].flatMap(el => {
+            const issues = []
+            const text = el.textContent.trim()
+            if (el.scrollWidth > el.clientWidth + 1) issues.push('clip:' + text)
+            if (getComputedStyle(el).textTransform !== 'none') issues.push('upper:' + text)
+            const range = document.createRange()
+            range.selectNodeContents(el)
+            if (range.getClientRects().length > 1) issues.push('wrap:' + text)
+            return issues
+          })
         )
         assert.deepEqual(
-          clippedGroups,
+          groupIssues,
           [],
-          `Etiquetas .rail-group recortadas (${width}px): ` + clippedGroups.join(', ')
+          `Etiquetas .rail-group ilegibles (${width}px): ` + groupIssues.join(', ')
         )
       }
     }
