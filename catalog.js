@@ -187,6 +187,21 @@
     }
   })
 
+  // Actualiza las dos muestras históricas conservando sus destinos y controles.
+  for (const [id, variant, closeId] of [['dialogo', 'dialog', 'cerrar-dialogo'], ['cajon', 'sheet', 'cerrar-cajon']]) {
+    const current = document.getElementById(id)
+    if (!current?.matches('dialog.ds-dialog') || !current.closest('#confirmar')) continue
+    const rendered = new DOMParser().parseFromString(
+      VisualManualCatalog.pieceHtml('confirmar', variant), 'text/html'
+    ).querySelector('dialog')
+    rendered.id = id
+    const cancel = rendered.querySelector('[value="cancel"]')
+    cancel.id = closeId
+    const accept = rendered.querySelector('[value="delete"]')
+    if (accept) accept.id = 'confirmar-dialogo'
+    current.replaceWith(document.importNode(rendered, true))
+  }
+
   document.addEventListener('click', event => {
     const opener = event.target.closest('[data-open-dialog]')
     if (!opener) return
@@ -820,8 +835,10 @@
 
   function renderPiece(id) {
     const values = pieceValues(id)
-    const custom = VisualManualCatalog.pieceIsCustom(values, pieceDefaults(id))
-    const html = VisualManualCatalog.pieceHtml(id, values.variant, values.size, values.state)
+    const announcement = id === 'insignia' ? document.getElementById('insignia-anuncio')?.value : undefined
+    const custom = id === 'aviso-corto' || (announcement && announcement !== 'polite') ||
+      VisualManualCatalog.pieceIsCustom(values, pieceDefaults(id))
+    const html = VisualManualCatalog.pieceHtml(id, values.variant, values.size, values.state, { announcement })
     if (custom && !html) return
     const pair = document.querySelector(`[data-piece-preview="${id}"]`)
     pair?.querySelectorAll('.preview-frame').forEach((frame, index) => {
@@ -840,14 +857,21 @@
       host.replaceChildren(
         ...[...parsed.body.childNodes].map(node => document.importNode(node, true))
       )
-      if (index === 0) host.querySelectorAll('.ds-slider').forEach(wireSlider)
-      else stripCloneRefs(host)
+      if (index === 0) {
+        host.querySelectorAll('.ds-slider').forEach(wireSlider)
+        if (id === 'aviso-corto') {
+          host.querySelector('[data-vm-open]').id = 'mostrar-aviso'
+          host.querySelector('.ds-toast').id = 'aviso'
+          host.querySelector('[data-vm-close]').id = 'cerrar-aviso'
+        }
+        VisualManualCatalog.setupRecipes(host)
+      } else stripCloneRefs(host)
     })
     const code = document.querySelector(`#${id}-panel-html code`)
     if (code) {
       if (!documentedHtml.has(code)) documentedHtml.set(code, code.textContent)
       code.textContent = custom
-        ? VisualManualCatalog.formatPieceHtml(html)
+        ? VisualManualCatalog.recipeSource(html)
         : documentedHtml.get(code)
     }
     const tab = document.getElementById(id + '-html')
@@ -975,6 +999,12 @@
       syncPieceAddress(id)
     })
   })
+  const dialogCode = document.querySelector('#confirmar-panel-html code')
+  if (dialogCode) dialogCode.textContent = VisualManualCatalog.recipeSource(
+    VisualManualCatalog.pieceHtml('confirmar', 'dialog')
+  )
+  if (document.getElementById('aviso-corto')) renderPiece('aviso-corto')
+  document.getElementById('insignia-anuncio')?.addEventListener('change', () => renderPiece('insignia'))
   applyPieceAddress()
 
   const sectionLinks = Array.from(

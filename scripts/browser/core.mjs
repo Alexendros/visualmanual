@@ -7,6 +7,7 @@ import { axeTags } from './browser-utils.mjs'
 import {
   checkAutomaticViolet,
   checkComponentContracts,
+  checkCopiedRecipes,
   checkIsolatedControls,
   checkNested404,
   checkPrint,
@@ -244,6 +245,7 @@ export async function runCoreChecks(ctx) {
   await checkIsolatedControls(ctx)
   await checkVersionedStarter(ctx)
   await checkComponentContracts(ctx)
+  await checkCopiedRecipes(ctx)
   await checkNested404(ctx)
   await checkReleaseContent(ctx)
   await checkRailStability(ctx)
@@ -704,10 +706,12 @@ export async function runCoreChecks(ctx) {
         )
         const probe = document.createElement('div')
         probe.innerHTML = expected
+        VisualManualCatalog.setupRecipes(probe)
+        const normalizeIds = html => html.replace(/vm-(tab|panel)-\d+-/g, 'vm-$1-0-')
         return (
           Boolean(host) &&
           !host.hidden &&
-          host.innerHTML === probe.innerHTML &&
+          normalizeIds(host.innerHTML) === normalizeIds(probe.innerHTML) &&
           catalog.every(child => child.hidden)
         )
       }, control.id)

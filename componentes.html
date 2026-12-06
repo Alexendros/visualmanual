@@ -461,6 +461,7 @@
               <h3>Teclado</h3>
               <table class="docs-table"><caption>Teclado</caption><thead><tr><th scope="col">Tecla</th><th scope="col">Efecto</th></tr></thead><tbody><tr><td>Enter y Espacio</td><td class="prose">Activan el botón.</td></tr><tr><td>Tab</td><td class="prose">El desactivado sale del tabulador. Guardando… se queda.</td></tr></tbody></table>
               <h3>Accesibilidad</h3>
+              <p>Un botón ocupado usa <code>disabled</code> y <code>aria-busy="true"</code>. Si la tarea requiere conservar el foco en el botón, usa <code>aria-disabled="true"</code> y bloquea cada nueva activación en el manejador hasta que termine la operación.</p>
               <p>Es un button. Guardando… lleva aria-disabled y aria-busy, y el clic no hace nada. El icono es aria-hidden y el botón tiene nombre. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
               <h3>Cambios</h3>
               <p>El spinner de Guardando… se documenta en Progreso y espera; el botón conserva su comportamiento.</p>
@@ -749,6 +750,13 @@
                     <option value="info">Info</option>
                   </select>
                 </label>
+                <label class="ds-field"><span>Anuncio</span>
+                  <select class="ds-select" id="insignia-anuncio">
+                    <option value="polite">Cortés</option>
+                    <option value="assertive">Urgente</option>
+                    <option value="none">Sin anuncio</option>
+                  </select>
+                </label>
               </div>
 
               <div class="preview-pair" data-piece-preview="insignia">
@@ -846,10 +854,9 @@
             <div role="tabpanel" id="aviso-corto-panel-vista" aria-labelledby="aviso-corto-vista">
               <div class="preview-pair" data-piece-preview="aviso-corto">
                 <div class="preview-frame" data-theme="light">
-                  <div class="cluster"><button type="button" class="ds-button ds-button--secondary" id="mostrar-aviso" data-open-toast="aviso">Mostrar aviso</button></div>
+                  <div class="cluster"><button type="button" class="ds-button ds-button--secondary" disabled>Mostrar aviso</button></div>
                 </div>
               </div>
-              <div id="aviso-zona" role="status"></div><div id="aviso" data-status-region="aviso-zona" class="ds-toast" hidden><span>Registro guardado. Es un ejemplo de esta página.</span><button type="button" id="cerrar-aviso" data-close-toast>Cerrar</button></div>
               <h3>Estados</h3><div class="state-grid"><figure><p>Cerrado, el disparador espera.</p><figcaption>Cerrado</figcaption></figure><figure><p>Abierto, el aviso flota sobre el borde y se cierra solo.</p><figcaption>Abierto</figcaption></figure></div>
             </div>
             <div role="tabpanel" id="aviso-corto-panel-html" aria-labelledby="aviso-corto-html" hidden>
