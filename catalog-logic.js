@@ -139,7 +139,11 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
           opener.focus()
           dialog.showModal()
         })
-        dialog.addEventListener('close', () => opener.focus())
+        dialog.addEventListener('close', () => {
+          const document = recipe.ownerDocument
+          const focused = document.activeElement
+          if (focused === document.body || dialog.contains(focused)) opener.focus()
+        })
         continue
       }
       const toast = recipe.querySelector('.ds-toast')

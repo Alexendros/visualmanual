@@ -285,6 +285,22 @@ ${tabs}${tabs}${busy}${dialog}${drawer}${toast}</main></body></html>`
       assert(await opener.evaluate(node => node === document.activeElement))
     }
 
+    await page.getByRole('button', { name: 'Abrir diálogo' }).press('Enter')
+    const keepsFocus = await page.evaluate(async () => {
+      const dialog = document.querySelector('dialog[open]')
+      const other = [...document.querySelectorAll('[data-vm-open]')].find(
+        button => button.textContent.trim() === 'Abrir cajón'
+      )
+      const closed = new Promise(resolve =>
+        dialog.addEventListener('close', resolve, { once: true })
+      )
+      dialog.close()
+      other.focus()
+      await closed
+      return document.activeElement === other
+    })
+    assert(keepsFocus, 'Cerrar un diálogo no debe recuperar el foco si ya se movió a otro control')
+
     await page.clock.install()
     const show = page.getByRole('button', { name: 'Mostrar aviso' })
     await show.press('Enter')
