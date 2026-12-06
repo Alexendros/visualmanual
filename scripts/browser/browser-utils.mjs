@@ -38,6 +38,8 @@ export async function stageSite(destination) {
     'icons.svg',
     'og.png',
     'tokens.json',
+    'tokens.index.json',
+    'tokens.resolver.json',
     'tailwind.snippet.js',
     'lista-comprobacion.md',
     'ROADMAP.md',

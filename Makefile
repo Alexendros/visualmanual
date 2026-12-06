@@ -1,4 +1,4 @@
-.PHONY: contrast check check-release tokens assets build check-browser release-assets verify-generated test test-functional test-a11y test-a11y-enterprise test-performance test-visual release-patch release-dry-run release-minor release-major sbom sign bootstrap dev
+.PHONY: contrast check check-dtcg check-release tokens assets build check-browser release-assets verify-generated test test-functional test-a11y test-a11y-enterprise test-performance test-visual release-patch release-dry-run release-minor release-major sbom sign bootstrap dev
 
 bootstrap:
 	npm ci
@@ -39,12 +39,15 @@ verify-generated:
 contrast:
 	node scripts/contrast.mjs
 
-check: verify-generated contrast
+check: verify-generated contrast check-dtcg
 	node scripts/check-catalog.mjs
 	node scripts/check-behavior.mjs
 	node scripts/check-glosario.mjs
 	$(MAKE) check-release
 	./node_modules/.bin/html-validate index.html fundamentos.html componentes.html patrones.html uso.html starter.html 404.html
+
+check-dtcg:
+	npm run check:dtcg
 
 check-release:
 	node scripts/check-release.mjs

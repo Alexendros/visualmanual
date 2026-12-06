@@ -227,15 +227,15 @@ for (const name of defined) {
   }
 }
 
-const tokenJson = JSON.parse(read('tokens.json'))
-const jsonNames = new Set(
-  Object.values(tokenJson.ds).map(token => token.$extensions['com.visualmanual.token'])
-)
+const tokenIndex = JSON.parse(read('tokens.index.json'))
 assert.deepEqual(
-  [...jsonNames].sort(),
+  Object.keys(tokenIndex.byCssVar).sort(),
   [...defined].sort(),
-  'tokens.json no coincide con tokens.css'
+  'El índice de la exportación no coincide con tokens.css'
 )
+for (const [cssVar, { semanticPath }] of Object.entries(tokenIndex.byCssVar)) {
+  assert.equal(tokenIndex.bySemanticPath[semanticPath], cssVar)
+}
 
 const dialogs = [...html.matchAll(/<dialog\b([^>]*)>([\s\S]*?)<\/dialog>/g)]
 assert(dialogs.length >= 1, 'No hay diálogos')

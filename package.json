@@ -7,6 +7,7 @@
     "type-check": "tsc --noEmit",
     "format": "prettier --check \"*.{js,mjs,json,md}\" \"scripts/**/*.mjs\" \"scripts/utils/**/*.mjs\" \"ARCHITECTURE.md\" \"SCRIPTS.md\" \"TESTING.md\" \"RELEASE.md\"",
     "format:write": "prettier --write \"*.{js,mjs,json,md}\" \"scripts/**/*.mjs\" \"scripts/utils/**/*.mjs\" \"ARCHITECTURE.md\" \"SCRIPTS.md\" \"TESTING.md\" \"RELEASE.md\"",
+    "check:dtcg": "designesy-tokens tokens.json",
     "check:generated": "make verify-generated",
     "check:contrast": "make contrast",
     "check:catalog": "node scripts/check-catalog.mjs",
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@designesy/tokens": "0.3.0",
     "@eslint/js": "10.0.1",
     "@playwright/test": "^1.65.2",
     "eslint": "10.16.0",

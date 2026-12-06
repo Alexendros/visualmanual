@@ -35,10 +35,14 @@ const paths = [
   'LICENSE',
   'fonts',
   'tokens.json',
+  ...(Number(version.split('.')[0]) >= 2 ? ['tokens.resolver.json', 'tokens.index.json'] : []),
   'tailwind.snippet.js',
   'icons.svg',
   'symbols.svg',
-  ...new Set([tag, 'v1.0.0', 'v1.0.1', 'v1.0.2'])
+  ...new Set([
+    tag,
+    ...Object.keys(JSON.parse(await readFile('scripts/published-assets.json', 'utf8')))
+  ])
 ]
 for (const path of paths) await cp(path, join(temp.path, path), { recursive: true })
 const verify = () => run('assets.mjs', [], temp.path)
