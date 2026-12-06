@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Huellas SHA-256 públicas de tokens.css en v1.0.0, v1.0.1 y v1.0.2"
+condition = "AND"
+paths = ['''^scripts/published-assets\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"tokens\.css"\s*:\s*"(3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68|3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68|3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68)",?\s*$''']

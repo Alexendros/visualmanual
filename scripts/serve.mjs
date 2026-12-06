@@ -18,12 +18,12 @@ const TYPES = {
 /**
  * Sirve un sitio estático aplicando las cabeceras y redirecciones de vercel.json.
  * @param {string} [directory] - Raíz del sitio a servir
- * @param {{ port?: number }} [options] - Puerto (0 = aleatorio)
+ * @param {{ port?: number, config?: { headers: Array, redirects?: Array } }} [options] - Puerto (0 = aleatorio)
  * @returns {Promise<{ url: string, port: number, close: () => Promise<void> }>}
  */
-export async function serve(directory = process.cwd(), { port = 0 } = {}) {
+export async function serve(directory = process.cwd(), { port = 0, config: optionsConfig } = {}) {
   const root = resolve(directory)
-  const config = JSON.parse(await readFile(resolve(root, 'vercel.json')))
+  const config = optionsConfig ?? JSON.parse(await readFile(resolve(root, 'vercel.json')))
 
   const matches = (source, path) => {
     if (!source.endsWith('/(.*)')) return source === path
@@ -52,7 +52,7 @@ export async function serve(directory = process.cwd(), { port = 0 } = {}) {
       return
     }
     const file = resolve(root, '.' + (path === '/' ? '/index.html' : path))
-    const type = TYPES[extname(file)]
+    const type = path.endsWith('/LICENSE') ? TYPES['.txt'] : TYPES[extname(file)]
     try {
       if (!file.startsWith(root + sep) || !type) throw Error()
       const data = await readFile(file)

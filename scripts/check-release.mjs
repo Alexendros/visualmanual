@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { appendFile, cp, mkdtempDisposable, readFile, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const version = (await readFile('VERSION', 'utf8')).trim()
+const tag = 'v' + version
+const run = (script, args = [], cwd = process.cwd()) => {
+  const result = spawnSync(process.execPath, ['scripts/' + script, ...args], {
+    cwd,
+    encoding: 'utf8'
+  })
+  if (result.error) throw result.error
+  return result
+}
+
+assert.equal(run('version-bump.mjs', ['--verify-tag', tag]).status, 0)
+const mismatch = run('version-bump.mjs', ['--verify-tag', 'v0.0.0'])
+assert.equal(mismatch.status, 1)
+assert.match(mismatch.stderr, /La etiqueta no coincide con VERSION/)
+
+await using temp = await mkdtempDisposable(join(tmpdir(), 'visualmanual-parity-'))
+const paths = [
+  'VERSION',
+  'README.md',
+  'index.html',
+  'uso.html',
+  'scripts/assets.mjs',
+  'scripts/published-assets.json',
+  'starter.html',
+  'starter-theme.js',
+  'tokens.css',
+  'components.css',
+  'LICENSE',
+  'fonts',
+  'tokens.json',
+  'tailwind.snippet.js',
+  'icons.svg',
+  'symbols.svg',
+  ...new Set([tag, 'v1.0.0', 'v1.0.1', 'v1.0.2'])
+]
+for (const path of paths) await cp(path, join(temp.path, path), { recursive: true })
+const verify = () => run('assets.mjs', [], temp.path)
+const baseline = verify()
+assert.equal(baseline.status, 0, baseline.stderr)
+
+for (const [file, failure] of [
+  ['v1.0.2/starter.html', 'Archivo publicado modificado: v1.0.2/starter.html'],
+  [tag + '/starter.html', tag + '/starter.html difiere de la fuente']
+]) {
+  const path = join(temp.path, file)
+  const published = await readFile(path)
+  await appendFile(path, '\n')
+  const result = verify()
+  assert.equal(result.status, 1)
+  assert(result.stderr.includes(failure), result.stderr)
+  await writeFile(path, published)
+}
+
+console.log('Publicación OK · etiqueta y rechazo de divergencias histórica y vigente.')

@@ -9,6 +9,7 @@ import { chromium } from 'playwright'
 import { serve } from '../serve.mjs'
 import { version as releaseVersion } from '../utils/site-data.mjs'
 import { axeViolations, stageSite } from './browser-utils.mjs'
+import { checkVersionedStarter } from './checks.mjs'
 import { writeFixtures } from './fixtures.mjs'
 
 const version = 'v' + releaseVersion
@@ -102,18 +103,7 @@ test.describe('VisualManual funcional', () => {
   })
 
   test('starter.html versionado en ambos temas', async () => {
-    for (const colorScheme of ['dark', 'light']) {
-      await page.emulateMedia({ colorScheme })
-      await page.goto(site.url + `/${version}/starter.html`)
-      await page.evaluate(() => localStorage.clear())
-      await page.waitForLoadState('networkidle')
-      await page.waitForLoadState('networkidle')
-      expect(await page.locator('html').getAttribute('data-theme')).toBe(colorScheme)
-      expect(await page.locator('body').evaluate(el => el.classList.contains('ds-starter'))).toBe(
-        true
-      )
-      await axeClean()
-    }
+    await checkVersionedStarter({ browser, fixture, version })
   })
 
   test('redirecciones raíz 307 y versión inmutable', async () => {
@@ -208,8 +198,8 @@ test.describe('VisualManual funcional', () => {
       '/uso.html'
     ]) {
       await page.goto(site.url + path)
-      expect(await page.locator('.docs-header a.ds-badge').textContent()).toBe('v1.0.2')
-      expect(await page.locator('.site-foot').textContent()).toMatch(/v1\.0\.2/)
+      expect(await page.locator('.docs-header a.ds-badge').textContent()).toBe(version)
+      expect(await page.locator('.site-foot a[href*="uso.html#v"]').textContent()).toBe(version)
       expect(await page.locator('.docs-header').isVisible()).toBe(true)
       expect(await page.locator('.rail').isVisible()).toBe(true)
       expect(await page.locator('.site-foot').isVisible()).toBe(true)

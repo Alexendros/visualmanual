@@ -39,7 +39,7 @@ for (const name of pages) {
   const page = read(name)
   for (const href of pages) assert(page.includes(`href="${href}"`), name + ' sin enlace a ' + href)
 }
-assertThemeScript('starter.html')
+assert.match(read('starter.html'), /<script src="starter-theme\.js" defer><\/script>/)
 assertThemeScript('404.html')
 assert.match(csp, /(?:^|;)\s*style-src 'self'\s*(?:;|$)/)
 

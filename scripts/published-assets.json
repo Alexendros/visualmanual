@@ -1,0 +1,31 @@
+{
+  "v1.0.0": {
+    "components.css": "e9cccc9634b1fc1addddee3535c222ffc93588e7729d4832fadb075eb8747465",
+    "fonts/Geist-Variable.woff2": "28258d0621216948416a859d32487ab6ad1c9effa0d08795698e70be3c917630",
+    "fonts/GeistMono-Variable.woff2": "5bc6413e82be410dc057feccee55160495b999d0fe212b7b6c6499b29b8b1e4a",
+    "fonts/OFL.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+    "sri.json": "87bdad7d1d5ab0bdb60d964458111c320f99f12fbfc77c655b9e243d7a09c032",
+    "starter.html": "a06735ac671a292ebdf373c316bb78a6b9055dbd6f59ae2c69a07b32334285e6",
+    "tokens.css": "3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68"
+  },
+  "v1.0.1": {
+    "LICENSE": "9e0278ed6a82abe8f8eb144ab7b826cfb77e0e4c15c6dc2343421ec658b00274",
+    "components.css": "d52572ece725c78d51edc34a0d894ea97c79c6b72379115b58739e70514bbafe",
+    "fonts/Geist-Variable.woff2": "28258d0621216948416a859d32487ab6ad1c9effa0d08795698e70be3c917630",
+    "fonts/GeistMono-Variable.woff2": "5bc6413e82be410dc057feccee55160495b999d0fe212b7b6c6499b29b8b1e4a",
+    "fonts/OFL.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+    "sri.json": "e8df7f130c26b06d24542805a7c714a90bafaf66f83a53779f164dfc3e0627c2",
+    "starter.html": "105cb372603aee0bff910e8105eae7ee038c51cfa5a62421dda7a3d1a29df2e5",
+    "tokens.css": "3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68"
+  },
+  "v1.0.2": {
+    "LICENSE": "9e0278ed6a82abe8f8eb144ab7b826cfb77e0e4c15c6dc2343421ec658b00274",
+    "components.css": "9b18c37c931a25c87ae75d1bc6614b619b401685864ae16797211a0b0b6c0bf6",
+    "fonts/Geist-Variable.woff2": "28258d0621216948416a859d32487ab6ad1c9effa0d08795698e70be3c917630",
+    "fonts/GeistMono-Variable.woff2": "5bc6413e82be410dc057feccee55160495b999d0fe212b7b6c6499b29b8b1e4a",
+    "fonts/OFL.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+    "sri.json": "db0e1a459b0093dbc707a435ea2187ac02ae7c7401c495002cc8e58915dcf591",
+    "starter.html": "5ea679902434b29a2911a894c02a5b384328e9667e39784ac3fbbfd6b8c4f16a",
+    "tokens.css": "3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68"
+  }
+}

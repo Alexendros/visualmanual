@@ -58,6 +58,9 @@ jobs:
       - name: Check glosario
         run: node scripts/check-glosario.mjs
 
+      - name: Verify release tag and package parity
+        run: make check-release
+
       - name: HTML validation
         run: npx html-validate index.html fundamentos.html componentes.html patrones.html uso.html starter.html 404.html
 

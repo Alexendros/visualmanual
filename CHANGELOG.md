@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.0.3 · 6 dic 2026
+
+- Reparada la preparación y publicación de paquetes versionados.
+- La plantilla se distribuye con selector de tema, sprite, recursos y licencias para uso independiente.
+- La paridad de archivos y la integridad de las versiones anteriores son bloqueantes.
+
 ## 1.0.2 · 4 dic 2026
 
 La guía y el consumo quedan alineados: el script de tema no fuerza claro cuando `localStorage` falla, el snippet se divide en script y enlaces, y la densidad documenta la sombra y la tabla compacta.
