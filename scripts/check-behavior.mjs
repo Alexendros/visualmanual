@@ -349,7 +349,7 @@ for (const [id, groups] of controls) {
         if (state === 'busy') assert.match(markup, /aria-busy="true"/)
         if (state === 'error') assert.match(markup, /aria-invalid="true"/)
         if (variant === 'destructive') assert.match(markup, /ds-button--destructive/)
-        if (variant === 'alert' && state === 'danger') assert.match(markup, /role="alert"/)
+        if (variant === 'alert' && state === 'danger') assert.match(markup, /role="status"/)
       }
     }
   }
@@ -361,6 +361,25 @@ for (const [id, needle] of [
 ]) {
   assert.match(catalog.pieceHtml(id), new RegExp(needle))
   assert.match(html, new RegExp('id="' + id + '"[\\s\\S]*' + needle))
+}
+assert.match(catalog.pieceHtml('boton', 'primary', '', 'busy'), /disabled aria-busy="true"/)
+assert.doesNotMatch(catalog.pieceHtml('insignia', 'alert', '', 'neutral'), /ds-alert--/)
+assert.match(
+  catalog.pieceHtml('insignia', 'alert', '', 'info', { announcement: 'assertive' }),
+  /ds-alert--info" role="alert"/
+)
+assert.doesNotMatch(
+  catalog.pieceHtml('insignia', 'alert', '', 'danger', { announcement: 'none' }),
+  /role=/
+)
+for (const [piece, variant] of [
+  ['campo', 'select'],
+  ['eleccion', 'switch']
+]) {
+  const rest = catalog.pieceHtml(piece, variant, '', '')
+  const focus = catalog.pieceHtml(piece, variant, '', 'focus')
+  assert.doesNotMatch(rest, /is-focus/)
+  assert.match(focus, /is-focus/)
 }
 assert.equal(catalog.pieceHtml('ausente'), '')
 
