@@ -65,19 +65,25 @@ assert.equal(catalog.sliderState('grid', 390, 16).value, 390)
 assert.equal(catalog.sliderState('grid', 790, 16).value, 800)
 assert.equal(catalog.sliderState('grid', 1100, 16).output, '1100 px')
 
-assert.equal(catalog.tokenCopyText('css', '--ds-border', 'oklch(0 0 0)', '#000000'), '--ds-border')
-assert.equal(
-  catalog.tokenCopyText('oklch', '--ds-border', 'oklch(0 0 0)', '#000000'),
-  'oklch(0 0 0)'
-)
-assert.equal(catalog.tokenCopyText('hex', '--ds-border', 'oklch(0 0 0)', '#000000'), '#000000')
-assert.equal(catalog.tokenCopyText('hex', '--ds-border', 'oklch(0 0 0)', ''), '--ds-border')
-assert.equal(catalog.tokenCopyText('tailwind', '--ds-border', 'oklch(0 0 0)', '#000000'), 'border')
-assert.equal(
-  catalog.tokenCopyText('json', '--ds-border', 'oklch(0 0 0)', '#000000'),
-  '{\n  "border": "oklch(0 0 0)"\n}'
-)
-assert.equal(catalog.tokenCopyText('no', '--ds-border', 'oklch(0 0 0)', '#000000'), '--ds-border')
+const borderToken = {
+  name: '--ds-border',
+  type: 'color',
+  value: 'oklch(0 0 0)',
+  hex: '#000000',
+  tailwind: 'border-border'
+}
+assert.equal(catalog.tokenCopyText('css', borderToken), '--ds-border')
+assert.equal(catalog.tokenCopyText('reference', borderToken), 'var(--ds-border)')
+assert.equal(catalog.tokenCopyText('hex', borderToken), '#000000')
+assert.equal(catalog.tokenCopyText('rgb', borderToken), 'rgb(0 0 0)')
+assert.equal(catalog.tokenCopyText('tailwind', borderToken), 'border-border')
+assert.equal(catalog.tokenCopyText('hex', { ...borderToken, hex: '' }), null)
+assert.equal(catalog.tokenCopyText('tailwind', { ...borderToken, value: 'var(--ds-base)' }), null)
+const spaceToken = { name: '--ds-space-4', type: 'dimension', value: '1rem', rootSize: 20 }
+assert.equal(catalog.tokenCopyText('hex', spaceToken), null)
+assert.equal(catalog.tokenCopyText('tailwind', spaceToken), null)
+assert.equal(catalog.tokenCopyText('px', spaceToken), '20px')
+assert.equal(catalog.tokenCopyText('rem', spaceToken), '1rem')
 
 assert.equal(
   catalog.rowMatches({

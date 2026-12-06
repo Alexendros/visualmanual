@@ -1,5 +1,11 @@
 # Cambios
 
+## 2.0.0 · 6 dic 2026
+
+- Exportación DTCG tipada con rutas semánticas, resolución de tema y acento e índice de tokens y componentes.
+- Formatos de copia compatibles con el tipo, la unidad y el tema de cada token.
+- Métricas separadas para referencias directas, compuestas y heredadas.
+
 ## 1.0.3 · 6 dic 2026
 
 - Reparada la preparación y publicación de paquetes versionados.

@@ -9,13 +9,13 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 ```html
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v1.0.3/tokens.css"
+  href="https://visualmanual.alexendros.dev/v2.0.0/tokens.css"
   integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly"
   crossorigin="anonymous"
 />
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v1.0.3/components.css"
+  href="https://visualmanual.alexendros.dev/v2.0.0/components.css"
   integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6"
   crossorigin="anonymous"
 />
@@ -23,7 +23,7 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 
 Descarga el ZIP de [GitHub Releases](https://github.com/Alexendros/visualmanual/releases) o copia la carpeta `vX.Y.Z/` completa. Sirve `starter.html` por HTTP desde esa carpeta. Incluye las hojas, fuentes y licencias, el sprite `symbols.svg`, el JSON de tokens y el adaptador Tailwind. Los recursos en raíz son accesos de conveniencia.
 
-Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `1.0.3`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
+Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.0.0`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
 
 La plantilla usa la preferencia del sistema mediante CSS y permite cambiar el tema de la página con `starter-theme.js`. El propio manual guarda su preferencia con la clave `visualmanual-theme`.
 
@@ -44,11 +44,13 @@ node -e "const fs=require('fs');const c=require('crypto');for(const f of ['token
 
 El hash se calcula sobre los bytes exactos que sirves. Si tu CDN minifica, comprime o añade un salto de línea, el hash cambia. Calcula sobre el fichero que realmente se sirve.
 
+La exportación 2.0.0 incluye `tokens.json` (DTCG), `tokens.resolver.json` (tema y acento) y `tokens.index.json` (rutas CSS y semánticas). Consulta la [migración de tokens](RELEASE.md#migración-de-tokens-a-200).
+
 ## Estrategia de versión
 
 **Contraste de tarjeta contra lienzo:** requisito ≥3:1 en ambos temas, mediante el borde de `.ds-card` con `--ds-border`. No es solo informe. El fondo de la tarjeta puede seguir siendo sutil (1.04:1 en claro y 1.12:1 en oscuro). Cualquier variante de tarjeta sin borde debe cumplir fondo ≥3:1 o no existir. Las tarjetas anidadas conservan su borde propio.
 
-**`starter.html` en la verificación:** la `starter.html` fuente en raíz se valida siempre como bloqueante. Las versiones 1.0.0–1.0.2 se cotejan con sus bytes publicados. Los nuevos paquetes se contrastan con sus fuentes y su SRI. Toda divergencia es bloqueante.
+**`starter.html` en la verificación:** la `starter.html` fuente en raíz se valida siempre como bloqueante. Las versiones 1.0.0–1.0.3 se cotejan con sus bytes publicados. Los nuevos paquetes se contrastan con sus fuentes y su SRI. Toda divergencia es bloqueante.
 
 **Redirecciones:** `/tokens.css` → `/vX.Y.Z/tokens.css`, `/components.css` → `/vX.Y.Z/components.css`. Redirección temporal 302/307. Vercel no aplica cabeceras personalizadas a las redirecciones: sirve `Cache-Control: public, max-age=0, must-revalidate`, que obliga a revalidar en cada uso (equivalente a `no-cache`). Los ficheros en `/vX.Y.Z/` son inmutables y se enlazan en producción siempre con SRI. Nunca enlazar la raíz en producción. `/starter.html` en raíz es fuente, no artefacto de consumo: no redirige.
 

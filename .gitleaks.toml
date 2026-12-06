@@ -10,3 +10,10 @@ condition = "AND"
 paths = ['''^scripts/published-assets\.json$''']
 regexTarget = "line"
 regexes = ['''^\s*"tokens\.css"\s*:\s*"(3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68|3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68|3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68)",?\s*$''']
+
+[[rules.allowlists]]
+description = "Huella SHA-256 pública de tokens.json en v1.0.3"
+condition = "AND"
+paths = ['''^scripts/published-assets\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"tokens\.json"\s*:\s*"392b418f4b135297180f65f4ec50d9de274ec9f5fb098b71b88fc95dc5a8d5b0",?\s*$''']

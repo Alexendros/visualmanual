@@ -315,16 +315,35 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
     return { output: value + '%' }
   }
 
-  function tokenCopyText(format, name, value, hex) {
-    const short = name.slice(5)
-    const text = {
-      css: name,
-      oklch: value,
-      hex: hex || name,
-      tailwind: short,
-      json: JSON.stringify({ [short]: value }, null, 2)
-    }[format]
-    return text || name
+  function tokenCopyText(format, token) {
+    const { name, type, value, hex, tailwind, rootSize } = token
+    if (format === 'css') return name
+    if (format === 'reference') return `var(${name})`
+    if (/^var\(/.test(value)) return null
+    if (format === 'tailwind') return tailwind || null
+    if (format === 'literal') return value || null
+    if (type === 'color') {
+      if (format === 'oklch') return value.startsWith('oklch(') ? value : null
+      if (format === 'hex') return hex || null
+      if (format === 'rgb' && /^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(hex)) {
+        const channels = hex
+          .slice(1, 7)
+          .match(/../g)
+          .map(channel => parseInt(channel, 16))
+        const alpha = value.match(/\/\s*([\d.]+%?)\s*\)/)?.[1]
+        return `rgb(${channels.join(' ')}${alpha ? ' / ' + alpha : ''})`
+      }
+    }
+    if (type === 'dimension' && (format === 'px' || format === 'rem')) {
+      const match = value.match(/^(-?[\d.]+)(px|rem)$/)
+      if (!match || !rootSize) return null
+      const [, raw, unit] = match
+      if (format === unit) return value
+      const converted = unit === 'rem' ? Number(raw) * rootSize : Number(raw) / rootSize
+      return Number(converted.toFixed(7)) + format
+    }
+    if (format === 'number' && ['number', 'fontWeight'].includes(type)) return value
+    return null
   }
 
   function normalizeSearch(value) {

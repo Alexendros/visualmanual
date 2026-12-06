@@ -26,6 +26,7 @@ const files = [
   'starter.html',
   'starter-theme.js',
   'tokens.json',
+  ...(Number(version.split('.')[0]) >= 2 ? ['tokens.resolver.json', 'tokens.index.json'] : []),
   'tailwind.snippet.js',
   ...fonts.map(font => `fonts/${font}`)
 ]

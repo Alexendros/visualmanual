@@ -85,7 +85,7 @@ jobs:
             release/${{ github.ref_name }}/starter-theme.js
             release/${{ github.ref_name }}/sri.json
             release/${{ github.ref_name }}/symbols.svg
-            release/${{ github.ref_name }}/tokens.json
+            release/${{ github.ref_name }}/tokens*.json
             release/${{ github.ref_name }}/tailwind.snippet.js
 
   deploy:

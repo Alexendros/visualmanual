@@ -106,7 +106,12 @@ async function updateMetadata(workspace, next, type) {
 
 async function promote(workspace, backup, names, tag) {
   const changed = []
-  for (const name of new Set([...names, 'symbols.svg'])) {
+  for (const name of new Set([
+    ...names,
+    'symbols.svg',
+    'tokens.resolver.json',
+    'tokens.index.json'
+  ])) {
     const target = new URL(name, root)
     const original = await readFile(target).catch(error => {
       if (error.code !== 'ENOENT') throw error

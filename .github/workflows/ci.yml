@@ -46,6 +46,9 @@ jobs:
       - name: Verify generated outputs (read-only)
         run: make verify-generated
 
+      - name: Validate portable DTCG tokens
+        run: make check-dtcg
+
       - name: Run contrast checks
         run: make contrast
 

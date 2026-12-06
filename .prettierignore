@@ -4,6 +4,8 @@ node_modules/
 package-lock.json
 tailwind.snippet.js
 tokens.json
+tokens.index.json
+tokens.resolver.json
 content/manifest.json
 piezas.json
 sbom.spdx.json

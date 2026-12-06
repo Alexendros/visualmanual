@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import color from '../color.js'
+import { tokenRegistry } from './token-data.mjs'
 import { groupOrder, ratios, roles } from './token-roles.mjs'
 import { themes } from './tokens.mjs'
 import { manifiesto, piezasDeToken, usoGuia } from './uso-tokens.mjs'
@@ -116,10 +117,11 @@ function ratioCell(name) {
 
 function row(name) {
   const { papel, group, estado } = roles[name]
+  const { type, tailwind } = tokenRegistry[name]
   const light = themes.light[name]
   const dark = themes.dark[name]
   const sample = isColor(light) ? `<span class="chip chip-${chipName(name)}"></span>` : '—'
-  return `          <tr id="token${name}" data-token="${name}" data-role="${esc(papel)}" data-group="${esc(group)}">
+  return `          <tr id="token${name}" data-token="${name}" data-role="${esc(papel)}" data-group="${esc(group)}" data-type="${type}"${tailwind ? ` data-tailwind="${tailwind}"` : ''}>
             <td>${sample}</td>
             <td><div class="token-name"><span><code>${name}</code>${maturity(estado)}</span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="${name}">Copiar</button></div></td>
             <td class="prose">${esc(papel)}<br><span class="usedby">${esc(usadoPor(name))}</span></td>
