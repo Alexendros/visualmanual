@@ -91,7 +91,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v1-0-3">v1.0.3</a>
+    <a class="ds-badge" href="uso.html#v2-0-0">v2.0.0</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -187,7 +187,7 @@
         <!-- piezas:start -->
         <section class="piece-map" id="mapa" aria-labelledby="mapa-titulo">
           <h2 id="mapa-titulo">Mapa de piezas<a class="anchor" href="#mapa" aria-label="Enlace a Mapa de piezas">#</a></h2>
-          <p>15 fichas, 32 clases raíz <code>.ds-*</code> y 7 familias. Cada clase pertenece a una sola ficha. Todas usan la escala común de espacio y tipo; la columna cuenta los demás tokens que usa cada pieza.</p>
+          <p>15 fichas, 32 clases raíz <code>.ds-*</code> y 7 familias. Cada clase pertenece a una sola ficha. Las cifras indican directos / compuestos / heredados. Las referencias directas viven en la regla CSS, las compuestas llegan por alias o por otra pieza y las heredadas dependen del contexto descrito en la matriz.</p>
           <h3>Acciones</h3>
           <p>Disparan comandos o navegación de acción (button).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Acciones, se desplaza de lado">
@@ -199,7 +199,7 @@
               <td><code>.ds-button</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>29</td>
+              <td>29 / 0 / 0</td>
             </tr>
             </tbody>
           </table>
@@ -215,14 +215,14 @@
               <td><code>.ds-field</code> <code>.ds-input</code> <code>.ds-textarea</code> <code>.ds-select</code> <code>.ds-error</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>21</td>
+              <td>21 / 1 / 0</td>
             </tr>
             <tr>
               <th scope="row"><a href="#eleccion">Elección</a></th>
               <td><code>.ds-checkbox</code> <code>.ds-radio</code> <code>.ds-switch</code> <code>.ds-slider</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>20</td>
+              <td>20 / 1 / 0</td>
             </tr>
             </tbody>
           </table>
@@ -238,28 +238,28 @@
               <td><code>.ds-badge</code> <code>.ds-alert</code> <code>.ds-dot</code> <code>.ds-status</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>26</td>
+              <td>26 / 0 / 1</td>
             </tr>
             <tr>
               <th scope="row"><a href="#aviso-corto">Aviso breve</a></th>
               <td><code>.ds-toast</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>13</td>
+              <td>13 / 0 / 0</td>
             </tr>
             <tr>
               <th scope="row"><a href="#progreso">Progreso y espera</a></th>
               <td><code>.ds-progress</code> <code>.ds-spinner</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.2.0</td>
-              <td>8</td>
+              <td>8 / 0 / 1</td>
             </tr>
             <tr>
               <th scope="row"><a href="#vacio">Vacío y carga</a></th>
               <td><code>.ds-empty</code> <code>.ds-skeleton</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>9</td>
+              <td>9 / 0 / 1</td>
             </tr>
             </tbody>
           </table>
@@ -275,21 +275,21 @@
               <td><code>.ds-card</code> <code>.ds-table</code> <code>.ds-tabs</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>27</td>
+              <td>27 / 0 / 0</td>
             </tr>
             <tr>
               <th scope="row"><a href="#revelar">Revelar</a></th>
               <td><code>.ds-details</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.2.0</td>
-              <td>16</td>
+              <td>16 / 1 / 0</td>
             </tr>
             <tr>
               <th scope="row"><a href="#codigo-tecla">Código, tecla e icono</a></th>
               <td><code>.ds-code</code> <code>.ds-kbd</code> <code>.ds-icon</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>14</td>
+              <td>14 / 0 / 1</td>
             </tr>
             </tbody>
           </table>
@@ -305,14 +305,14 @@
               <td><code>.ds-breadcrumbs</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.2.0</td>
-              <td>6</td>
+              <td>6 / 0 / 2</td>
             </tr>
             <tr>
               <th scope="row"><a href="#paginacion">Paginación</a></th>
               <td><code>.ds-pagination</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.2.0</td>
-              <td>13</td>
+              <td>13 / 0 / 2</td>
             </tr>
             </tbody>
           </table>
@@ -328,14 +328,14 @@
               <td><code>.ds-dialog</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>10</td>
+              <td>10 / 0 / 0</td>
             </tr>
             <tr>
               <th scope="row"><a href="#glosario-pieza">Término del glosario</a></th>
               <td><code>.ds-popover</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.2.0</td>
-              <td>9</td>
+              <td>9 / 0 / 0</td>
             </tr>
             </tbody>
           </table>
@@ -351,32 +351,32 @@
               <td><code>.ds-sr-only</code> <code>.ds-scroll</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>6</td>
+              <td>6 / 1 / 0</td>
             </tr>
             </tbody>
           </table>
           </div>
           <h3 id="matriz">Qué toma cada pieza del sistema</h3>
-          <p>Número de tokens de cada grupo que usa la pieza, contados en <code>components.css</code>. Tipografía y espacio los usan todas. Acento no lo usa ninguna: es una capa opcional.</p>
+          <p>En cada celda, directos / compuestos / heredados. La herencia corresponde a un consumidor con <code>body.ds-starter</code>.</p>
           <div class="ds-scroll" tabindex="0" aria-label="Matriz de piezas por grupo de tokens, se desplaza de lado">
           <table class="docs-table heat">
-            <thead><tr><th scope="col">Pieza</th><th scope="col">Forma</th><th scope="col">Control</th><th scope="col">Movimiento</th><th scope="col">Elevación</th><th scope="col">Superficies</th><th scope="col">Tinta</th><th scope="col">Acciones</th><th scope="col">Estados</th><th scope="col">Bordes y foco</th></tr></thead>
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Tipografía</th><th scope="col">Espacio</th><th scope="col">Forma</th><th scope="col">Control</th><th scope="col">Movimiento</th><th scope="col">Elevación</th><th scope="col">Superficies</th><th scope="col">Tinta</th><th scope="col">Acciones</th><th scope="col">Estados</th><th scope="col">Bordes y foco</th></tr></thead>
             <tbody>
-            <tr><th scope="row"><a href="#boton">Botón</a></th><td class="heat-1">1</td><td class="heat-2">4</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-1">2</td><td class="heat-2">4</td><td class="heat-2">4</td><td class="heat-0">—</td><td class="heat-2">4</td></tr>
-            <tr><th scope="row"><a href="#campo">Campo</a></th><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-2">4</td></tr>
-            <tr><th scope="row"><a href="#eleccion">Elección</a></th><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-2">3</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-2">4</td></tr>
-            <tr><th scope="row"><a href="#insignia">Insignia y aviso</a></th><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-3">8</td><td class="heat-1">1</td></tr>
-            <tr><th scope="row"><a href="#aviso-corto">Aviso breve</a></th><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-2">3</td></tr>
-            <tr><th scope="row"><a href="#progreso">Progreso y espera</a></th><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-1">1</td></tr>
-            <tr><th scope="row"><a href="#vacio">Vacío</a></th><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td></tr>
-            <tr><th scope="row"><a href="#ficha">Ficha</a></th><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-2">3</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-2">5</td></tr>
-            <tr><th scope="row"><a href="#revelar">Revelar</a></th><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-2">4</td></tr>
-            <tr><th scope="row"><a href="#codigo-tecla">Código y tecla</a></th><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">2</td></tr>
-            <tr><th scope="row"><a href="#migas">Migas</a></th><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">2</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-2">3</td></tr>
-            <tr><th scope="row"><a href="#paginacion">Paginación</a></th><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-2">4</td></tr>
-            <tr><th scope="row"><a href="#confirmar">Diálogo</a></th><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">2</td><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td></tr>
-            <tr><th scope="row"><a href="#glosario-pieza">Término del glosario</a></th><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-1">1</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-1">1</td></tr>
-            <tr><th scope="row"><a href="#utilidades">Utilidades</a></th><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-0">—</td><td class="heat-2">3</td></tr>
+            <tr data-usage-piece="boton"><th scope="row"><a href="#boton">Botón</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
+            <tr data-usage-piece="campo"><th scope="row"><a href="#campo">Campo</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">4 / 1 / 0</td></tr>
+            <tr data-usage-piece="eleccion"><th scope="row"><a href="#eleccion">Elección</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 1 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
+            <tr data-usage-piece="insignia"><th scope="row"><a href="#insignia">Insignia y aviso</a></th><td class="heat-3">6 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 1</td><td class="heat-0">0 / 0 / 0</td><td class="heat-3">8 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
+            <tr data-usage-piece="aviso-corto"><th scope="row"><a href="#aviso-corto">Aviso breve</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td></tr>
+            <tr data-usage-piece="progreso"><th scope="row"><a href="#progreso">Progreso y espera</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">0 / 0 / 1</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
+            <tr data-usage-piece="vacio"><th scope="row"><a href="#vacio">Vacío</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">0 / 0 / 1</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
+            <tr data-usage-piece="ficha"><th scope="row"><a href="#ficha">Ficha</a></th><td class="heat-3">8 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">5 / 0 / 0</td></tr>
+            <tr data-usage-piece="revelar"><th scope="row"><a href="#revelar">Revelar</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">2 / 1 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
+            <tr data-usage-piece="codigo-tecla"><th scope="row"><a href="#codigo-tecla">Código y tecla</a></th><td class="heat-3">6 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">0 / 0 / 1</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td></tr>
+            <tr data-usage-piece="migas"><th scope="row"><a href="#migas">Migas</a></th><td class="heat-1">0 / 0 / 2</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td></tr>
+            <tr data-usage-piece="paginacion"><th scope="row"><a href="#paginacion">Paginación</a></th><td class="heat-2">1 / 0 / 2</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
+            <tr data-usage-piece="confirmar"><th scope="row"><a href="#confirmar">Diálogo</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
+            <tr data-usage-piece="glosario-pieza"><th scope="row"><a href="#glosario-pieza">Término del glosario</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
+            <tr data-usage-piece="utilidades"><th scope="row"><a href="#utilidades">Utilidades</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">0 / 1 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td></tr>
             </tbody>
           </table>
           </div>
@@ -455,7 +455,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Etiqueta</li><li>Relleno de tinta invertida</li><li>Anillo de foco, solo con teclado</li></ol>
               <h3>Tokens</h3>
-              <p>Bordes y foco: <code>--ds-border</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>. Control: <code>--ds-control-height</code>, <code>--ds-control-height-lg</code>, <code>--ds-control-height-sm</code>, <code>--ds-target-min</code>. Acciones: <code>--ds-destructive</code>, <code>--ds-destructive-hover</code>, <code>--ds-primary</code>, <code>--ds-primary-hover</code>. Tinta: <code>--ds-destructive-foreground</code>, <code>--ds-foreground</code>, <code>--ds-primary-foreground</code>, <code>--ds-secondary-foreground</code>. Movimiento: <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>. Forma: <code>--ds-radius</code>. Superficies: <code>--ds-secondary</code>, <code>--ds-wash</code>.</p>
+              <p><strong>Directos (29).</strong> <code>--ds-border</code>, <code>--ds-control-height</code>, <code>--ds-control-height-lg</code>, <code>--ds-control-height-sm</code>, <code>--ds-destructive</code>, <code>--ds-destructive-foreground</code>, <code>--ds-destructive-hover</code>, <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-leading-body</code>, <code>--ds-primary</code>, <code>--ds-primary-foreground</code>, <code>--ds-primary-hover</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-secondary</code>, <code>--ds-secondary-foreground</code>, <code>--ds-space-2</code>, <code>--ds-space-3</code>, <code>--ds-space-4</code>, <code>--ds-target-min</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>, <code>--ds-wash</code>, <code>--ds-weight-medium</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-button</td><td class="prose">Principal</td></tr><tr><td>ds-button--secondary</td><td class="prose">Secundario</td></tr><tr><td>ds-button--outline</td><td class="prose">Contorno</td></tr><tr><td>ds-button--ghost</td><td class="prose">Fantasma</td></tr><tr><td>ds-button--link</td><td class="prose">Enlace</td></tr><tr><td>ds-button--destructive</td><td class="prose">Borrar</td></tr><tr><td>ds-button--sm</td><td class="prose">32 px</td></tr><tr><td>ds-button--lg</td><td class="prose">44 px</td></tr><tr><td>ds-button--icon</td><td class="prose">36 px, con nombre accesible</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -545,7 +545,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Etiqueta</li><li>Campo</li><li>Mensaje de error, unido con aria-describedby</li></ol>
               <h3>Tokens</h3>
-              <p>Superficies: <code>--ds-background</code>. Control: <code>--ds-control-height</code>, <code>--ds-control-height-sm</code>. Estados: <code>--ds-danger</code>. Movimiento: <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>. Bordes y foco: <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-input</code>, <code>--ds-ring</code>. Tinta: <code>--ds-foreground</code>, <code>--ds-muted-foreground</code>. Forma: <code>--ds-radius</code>.</p>
+              <p><strong>Directos (21).</strong> <code>--ds-background</code>, <code>--ds-control-height</code>, <code>--ds-control-height-sm</code>, <code>--ds-danger</code>, <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-input</code>, <code>--ds-leading-body</code>, <code>--ds-muted-foreground</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-space-1</code>, <code>--ds-space-2</code>, <code>--ds-space-3</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>, <code>--ds-weight-medium</code>.<br><strong>Compuestos (1).</strong> <code>--ds-border</code>.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-input</td><td class="prose">Una línea</td></tr><tr><td>ds-textarea</td><td class="prose">Párrafo</td></tr><tr><td>ds-select</td><td class="prose">Lista cerrada</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -659,7 +659,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Control nativo</li><li>Etiqueta de la opción</li></ol>
               <h3>Tokens</h3>
-              <p>Bordes y foco: <code>--ds-border</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>. Control: <code>--ds-control-height</code>. Movimiento: <code>--ds-duration-base</code>, <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>. Tinta: <code>--ds-foreground</code>, <code>--ds-primary-foreground</code>. Superficies: <code>--ds-muted</code>. Acciones: <code>--ds-primary</code>. Forma: <code>--ds-radius-pill</code>.</p>
+              <p><strong>Directos (20).</strong> <code>--ds-border</code>, <code>--ds-control-height</code>, <code>--ds-duration-base</code>, <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-leading-body</code>, <code>--ds-muted</code>, <code>--ds-primary</code>, <code>--ds-primary-foreground</code>, <code>--ds-radius-pill</code>, <code>--ds-ring</code>, <code>--ds-space-1</code>, <code>--ds-space-3</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>, <code>--ds-weight-medium</code>.<br><strong>Compuestos (1).</strong> <code>--ds-secondary</code>.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-checkbox</td><td class="prose">Varias opciones</td></tr><tr><td>ds-radio</td><td class="prose">Una del grupo</td></tr><tr><td>ds-switch</td><td class="prose">Un ajuste</td></tr><tr><td>ds-slider</td><td class="prose">Un rango</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -777,7 +777,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Palabra</li><li>Relleno suave</li><li>Borde del estado</li></ol>
               <h3>Tokens</h3>
-              <p>Superficies: <code>--ds-card</code>, <code>--ds-secondary</code>. Estados: <code>--ds-danger</code>, <code>--ds-danger-soft</code>, <code>--ds-info</code>, <code>--ds-info-soft</code>, <code>--ds-success</code>, <code>--ds-success-soft</code>, <code>--ds-warning</code>, <code>--ds-warning-soft</code>. Movimiento: <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>. Forma: <code>--ds-radius</code>, <code>--ds-radius-pill</code>. Tinta: <code>--ds-secondary-foreground</code>. Bordes y foco: <code>--ds-separator</code>. Control: <code>--ds-target-min</code>.</p>
+              <p><strong>Directos (26).</strong> <code>--ds-card</code>, <code>--ds-danger</code>, <code>--ds-danger-soft</code>, <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>, <code>--ds-font-sans</code>, <code>--ds-info</code>, <code>--ds-info-soft</code>, <code>--ds-leading-body</code>, <code>--ds-measure</code>, <code>--ds-radius</code>, <code>--ds-radius-pill</code>, <code>--ds-secondary</code>, <code>--ds-secondary-foreground</code>, <code>--ds-separator</code>, <code>--ds-space-1</code>, <code>--ds-space-2</code>, <code>--ds-space-4</code>, <code>--ds-success</code>, <code>--ds-success-soft</code>, <code>--ds-target-min</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>, <code>--ds-warning</code>, <code>--ds-warning-soft</code>, <code>--ds-weight-medium</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (1).</strong> <code>--ds-foreground</code>.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-badge</td><td class="prose">Neutro, estable</td></tr><tr><td>ds-badge--info</td><td class="prose">Beta</td></tr><tr><td>ds-badge--warning</td><td class="prose">Retirada o aviso</td></tr><tr><td>ds-badge--success</td><td class="prose">Éxito</td></tr><tr><td>ds-badge--danger</td><td class="prose">Peligro</td></tr><tr><td>ds-alert--success</td><td class="prose">Aviso de éxito</td></tr><tr><td>ds-alert--danger</td><td class="prose">Aviso de peligro</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -870,7 +870,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Mensaje breve</li><li>Cerrar</li><li>Zona de estado</li></ol>
               <h3>Tokens</h3>
-              <p>Superficies: <code>--ds-background</code>. Bordes y foco: <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>. Tinta: <code>--ds-foreground</code>. Forma: <code>--ds-radius</code>. Elevación: <code>--ds-shadow</code>. Control: <code>--ds-target-min</code>.</p>
+              <p><strong>Directos (13).</strong> <code>--ds-background</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-leading-body</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-shadow</code>, <code>--ds-space-3</code>, <code>--ds-space-4</code>, <code>--ds-target-min</code>, <code>--ds-text-base</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-toast</td><td class="prose">Confirmación efímera</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -941,7 +941,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Etiqueta</li><li>Barra determinada o spinner</li><li>Valor o mensaje accesible</li></ol>
               <h3>Tokens</h3>
-              <p>Bordes y foco: <code>--ds-border</code>. Acciones: <code>--ds-primary</code>. Forma: <code>--ds-radius-pill</code>. Superficies: <code>--ds-secondary</code>.</p>
+              <p><strong>Directos (8).</strong> <code>--ds-border</code>, <code>--ds-font-sans</code>, <code>--ds-leading-body</code>, <code>--ds-primary</code>, <code>--ds-radius-pill</code>, <code>--ds-secondary</code>, <code>--ds-space-3</code>, <code>--ds-text-base</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (1).</strong> <code>--ds-foreground</code>.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-progress</td><td class="prose">Avance determinado</td></tr><tr><td>ds-spinner</td><td class="prose">Espera sin porcentaje</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1029,7 +1029,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Título de lo que falta</li><li>Siguiente paso</li><li>Barras del esqueleto</li></ol>
               <h3>Tokens</h3>
-              <p>Forma: <code>--ds-radius</code>, <code>--ds-radius-pill</code>. Bordes y foco: <code>--ds-separator</code>. Superficies: <code>--ds-wash</code>.</p>
+              <p><strong>Directos (9).</strong> <code>--ds-font-sans</code>, <code>--ds-leading-body</code>, <code>--ds-radius</code>, <code>--ds-radius-pill</code>, <code>--ds-separator</code>, <code>--ds-space-2</code>, <code>--ds-space-5</code>, <code>--ds-text-base</code>, <code>--ds-wash</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (1).</strong> <code>--ds-foreground</code>.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-empty</td><td class="prose">Lista sin filas</td></tr><tr><td>ds-skeleton</td><td class="prose">Carga</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1117,7 +1117,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Nombre del registro</li><li>Cuerpo</li><li>Acción</li></ol>
               <h3>Tokens</h3>
-              <p>Bordes y foco: <code>--ds-border</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>, <code>--ds-separator</code>. Superficies: <code>--ds-card</code>. Tinta: <code>--ds-card-foreground</code>, <code>--ds-foreground</code>, <code>--ds-muted-foreground</code>. Control: <code>--ds-control-height</code>, <code>--ds-control-height-sm</code>. Movimiento: <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>. Forma: <code>--ds-radius</code>. Elevación: <code>--ds-shadow</code>.</p>
+              <p><strong>Directos (27).</strong> <code>--ds-border</code>, <code>--ds-card</code>, <code>--ds-card-foreground</code>, <code>--ds-control-height</code>, <code>--ds-control-height-sm</code>, <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-mono</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-leading-body</code>, <code>--ds-muted-foreground</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-separator</code>, <code>--ds-shadow</code>, <code>--ds-space-1</code>, <code>--ds-space-3</code>, <code>--ds-space-4</code>, <code>--ds-space-5</code>, <code>--ds-text-base</code>, <code>--ds-text-md</code>, <code>--ds-text-sm</code>, <code>--ds-weight-medium</code>, <code>--ds-weight-semibold</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-card</td><td class="prose">Ficha</td></tr><tr><td>ds-table</td><td class="prose">Tabla</td></tr><tr><td>ds-tabs</td><td class="prose">Pestañas</td></tr></tbody></table>
               <p>La tabla ancha compone <code>.ds-scroll</code> de <a href="#utilidades">Utilidades</a>.</p>
@@ -1203,7 +1203,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Summary</li><li>Cuerpo</li></ol>
               <h3>Tokens</h3>
-              <p>Superficies: <code>--ds-card</code>. Tinta: <code>--ds-card-foreground</code>, <code>--ds-muted-foreground</code>. Bordes y foco: <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>, <code>--ds-separator</code>. Forma: <code>--ds-radius</code>. Control: <code>--ds-target-min</code>.</p>
+              <p><strong>Directos (16).</strong> <code>--ds-card</code>, <code>--ds-card-foreground</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-leading-body</code>, <code>--ds-measure</code>, <code>--ds-muted-foreground</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-separator</code>, <code>--ds-space-3</code>, <code>--ds-space-4</code>, <code>--ds-target-min</code>, <code>--ds-text-base</code>, <code>--ds-weight-medium</code>.<br><strong>Compuestos (1).</strong> <code>--ds-foreground</code>.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-details</td><td class="prose">Bloque plegable</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1277,7 +1277,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Valor en mono</li><li>Tecla con borde</li><li>Icono con palabra</li></ol>
               <h3>Tokens</h3>
-              <p>Bordes y foco: <code>--ds-border</code>, <code>--ds-separator</code>. Superficies: <code>--ds-card</code>. Forma: <code>--ds-radius</code>, <code>--ds-radius-sm</code>.</p>
+              <p><strong>Directos (14).</strong> <code>--ds-border</code>, <code>--ds-card</code>, <code>--ds-font-mono</code>, <code>--ds-font-sans</code>, <code>--ds-leading-body</code>, <code>--ds-leading-mono</code>, <code>--ds-radius</code>, <code>--ds-radius-sm</code>, <code>--ds-separator</code>, <code>--ds-space-1</code>, <code>--ds-space-2</code>, <code>--ds-space-4</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (1).</strong> <code>--ds-foreground</code>.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-code</td><td class="prose">Valor o bloque literal</td></tr><tr><td>ds-kbd</td><td class="prose">Tecla de un atajo</td></tr><tr><td>ds-icon</td><td class="prose">Icono junto a una palabra</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1371,7 +1371,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Enlaces de los padres</li><li>Separador</li><li>Página actual, sin enlace</li></ol>
               <h3>Tokens</h3>
-              <p>Bordes y foco: <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>. Tinta: <code>--ds-foreground</code>, <code>--ds-muted-foreground</code>.</p>
+              <p><strong>Directos (6).</strong> <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-foreground</code>, <code>--ds-muted-foreground</code>, <code>--ds-ring</code>, <code>--ds-space-2</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (2).</strong> <code>--ds-font-sans</code>, <code>--ds-leading-body</code>.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-breadcrumbs</td><td class="prose">El camino</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1452,7 +1452,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Anterior</li><li>Número actual</li><li>Siguiente</li></ol>
               <h3>Tokens</h3>
-              <p>Superficies: <code>--ds-background</code>. Bordes y foco: <code>--ds-border</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>. Control: <code>--ds-control-height</code>. Tinta: <code>--ds-foreground</code>, <code>--ds-primary-foreground</code>. Acciones: <code>--ds-primary</code>. Forma: <code>--ds-radius</code>.</p>
+              <p><strong>Directos (13).</strong> <code>--ds-background</code>, <code>--ds-border</code>, <code>--ds-control-height</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-foreground</code>, <code>--ds-primary</code>, <code>--ds-primary-foreground</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-space-2</code>, <code>--ds-space-3</code>, <code>--ds-weight-semibold</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (2).</strong> <code>--ds-font-sans</code>, <code>--ds-leading-body</code>.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-pagination</td><td class="prose">La fila de páginas</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1539,7 +1539,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Título</li><li>Hecho</li><li>Acción y cancelar</li><li>Velo</li></ol>
               <h3>Tokens</h3>
-              <p>Superficies: <code>--ds-popover</code>. Tinta: <code>--ds-popover-foreground</code>. Forma: <code>--ds-radius</code>. Elevación: <code>--ds-scrim</code>, <code>--ds-shadow</code>. Bordes y foco: <code>--ds-separator</code>.</p>
+              <p><strong>Directos (10).</strong> <code>--ds-font-sans</code>, <code>--ds-leading-body</code>, <code>--ds-popover</code>, <code>--ds-popover-foreground</code>, <code>--ds-radius</code>, <code>--ds-scrim</code>, <code>--ds-separator</code>, <code>--ds-shadow</code>, <code>--ds-space-5</code>, <code>--ds-text-base</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-dialog</td><td class="prose">Diálogo</td></tr><tr><td>ds-dialog--sheet</td><td class="prose">Cajón</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1620,7 +1620,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Disparador</li><li>Superficie del popover</li><li>Definición corta</li></ol>
               <h3>Tokens</h3>
-              <p>Superficies: <code>--ds-popover</code>. Tinta: <code>--ds-popover-foreground</code>. Forma: <code>--ds-radius</code>. Bordes y foco: <code>--ds-separator</code>. Elevación: <code>--ds-shadow</code>.</p>
+              <p><strong>Directos (9).</strong> <code>--ds-font-sans</code>, <code>--ds-leading-body</code>, <code>--ds-popover</code>, <code>--ds-popover-foreground</code>, <code>--ds-radius</code>, <code>--ds-separator</code>, <code>--ds-shadow</code>, <code>--ds-space-4</code>, <code>--ds-text-base</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-popover</td><td class="prose">Definición flotante</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1698,7 +1698,7 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Texto oculto con recorte</li><li>Región con foco</li><li>Tabla ancha</li></ol>
               <h3>Tokens</h3>
-              <p>Bordes y foco: <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-ring</code>.</p>
+              <p><strong>Directos (6).</strong> <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-leading-body</code>, <code>--ds-ring</code>, <code>--ds-text-base</code>.<br><strong>Compuestos (1).</strong> <code>--ds-foreground</code>.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
               <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-sr-only</td><td class="prose">Texto solo para el lector</td></tr><tr><td>ds-scroll</td><td class="prose">Región que se desplaza de lado</td></tr></tbody></table>
               <h3>Teclado</h3>
@@ -1744,7 +1744,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v1-0-3">v1.0.3</a> · 2026-12-06</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-0">v2.0.0</a> · 2026-12-06</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">
