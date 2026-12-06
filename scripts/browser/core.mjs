@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { axeTags } from './browser-utils.mjs'
 import {
   checkAutomaticViolet,
+  checkComponentContracts,
   checkIsolatedControls,
   checkNested404,
   checkPrint,
@@ -242,6 +243,7 @@ export async function runCoreChecks(ctx) {
   await checkAutomaticViolet(ctx)
   await checkIsolatedControls(ctx)
   await checkVersionedStarter(ctx)
+  await checkComponentContracts(ctx)
   await checkNested404(ctx)
   await checkReleaseContent(ctx)
   await checkRailStability(ctx)

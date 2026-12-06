@@ -58,7 +58,8 @@ El destino de las redirecciones sale de `VERSION`: `make check` falla si `vercel
 
 ```
 sitio.json              # páginas, secciones y datos de security.txt
-piezas.json             # fichas, familias, estados y clases
+componentes.registry.json # contratos de componentes, grupos y familias
+piezas.json             # catálogo agrupado generado desde el registro
 VERSION                 # versión de la biblioteca
 content/manifest.json   # exportación de navegación y catálogo
 DESIGN.md               # reglas de diseño y principios citables
@@ -75,14 +76,14 @@ CHANGELOG.md            # fuente de la sección Cambios
 
 `tokens.css` en la raíz es la fuente que se edita; `vX.Y.Z/tokens.css` es el artefacto inmutable que se publica y se enlaza con SRI. `catalog-logic.js` concentra la lógica sin DOM y `catalog.js` solo aplica efectos; la guía carga primero la lógica y después los efectos.
 
-| Fuente                                    | Salida                                                                             |
-| ----------------------------------------- | ---------------------------------------------------------------------------------- |
-| `tokens.css` y `scripts/token-roles.mjs`  | Temas, reserva sRGB, tabla e índice de tokens, `tokens.json` y snippet de Tailwind |
-| `piezas.json` y `components.css`          | Mapa, metadatos y tokens de cada ficha, cifras de portada                          |
-| `sitio.json`, `piezas.json` e `icons.svg` | Menú, enlaces entre fichas, manifiesto y símbolos embebidos                        |
-| `VERSION` y `CHANGELOG.md`                | Cambios, insignia, pie, sitemap, robots, 404 y security.txt                        |
+| Fuente                                                  | Salida                                                                             |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `tokens.css` y `scripts/token-roles.mjs`                | Temas, reserva sRGB, tabla e índice de tokens, `tokens.json` y snippet de Tailwind |
+| `componentes.registry.json` y `components.css`          | Mapa, metadatos y tokens de cada ficha, cifras de portada                          |
+| `sitio.json`, `componentes.registry.json` e `icons.svg` | Menú, enlaces entre fichas, manifiesto y símbolos embebidos                        |
+| `VERSION` y `CHANGELOG.md`                              | Cambios, insignia, pie, sitemap, robots, 404 y security.txt                        |
 
-Los tokens de cada pieza se derivan de `components.css`. Una clase raíz `.ds-*` nueva exige una entrada en `piezas.json`.
+Los tokens de cada pieza se derivan de `components.css`. Añade las clases raíz nuevas a `componentes.registry.json`. Cada contrato documenta los estados, el teclado y la semántica. `make build` genera el catálogo agrupado y los destinos del manifiesto.
 
 ## Verificación
 

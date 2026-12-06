@@ -5,6 +5,7 @@ package-lock.json
 tailwind.snippet.js
 tokens.json
 content/manifest.json
+piezas.json
 sbom.spdx.json
 sbom.cyclonedx.json
 # catalog.js contiene bloques generados (tokens-index, pieces-index) con su propio formato

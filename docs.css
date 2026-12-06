@@ -2327,3 +2327,8 @@ h3[id],
     grid-template-columns: 1fr !important;
   }
 }
+
+.piece-contracts pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

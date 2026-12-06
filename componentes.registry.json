@@ -1,0 +1,603 @@
+{
+  "version": 1,
+  "familias": [
+    {
+      "id": "actions",
+      "nombre": "Acciones",
+      "papel": "Disparan comandos o navegación de acción (button)."
+    },
+    {
+      "id": "inputs",
+      "nombre": "Entradas",
+      "papel": "Recogen datos o selecciones (field, input, textarea, select, checkbox, radio, switch, slider)."
+    },
+    {
+      "id": "feedback",
+      "nombre": "Estado y retroalimentación",
+      "papel": "Comunican estado, progreso o carga (badge, alert, status, dot, progress, spinner, skeleton, empty, toast)."
+    },
+    {
+      "id": "data-display",
+      "nombre": "Datos y contenido",
+      "papel": "Estructuran y muestran información (card, table, tabs, details, code, kbd, icon)."
+    },
+    {
+      "id": "navigation",
+      "nombre": "Navegación",
+      "papel": "Orientan o cambian de vista/sección (breadcrumbs, pagination)."
+    },
+    {
+      "id": "overlays",
+      "nombre": "Superposiciones",
+      "papel": "Capas sobre el lienzo que gestionan el foco (dialog, popover)."
+    },
+    {
+      "id": "utilities",
+      "nombre": "Utilidades",
+      "papel": "Primitivos transversales de accesibilidad y layout (sr-only, scroll)."
+    }
+  ],
+  "grupos": [
+    {
+      "id": "boton",
+      "nombre": "Botón",
+      "familia": "actions",
+      "estado": "estable",
+      "desde": "0.1.0"
+    },
+    {
+      "id": "campo",
+      "nombre": "Campo",
+      "familia": "inputs",
+      "estado": "estable",
+      "desde": "0.1.0"
+    },
+    {
+      "id": "eleccion",
+      "nombre": "Elección",
+      "familia": "inputs",
+      "estado": "estable",
+      "desde": "0.1.0"
+    },
+    {
+      "id": "insignia",
+      "nombre": "Insignia y aviso",
+      "familia": "feedback",
+      "estado": "estable",
+      "desde": "0.1.0"
+    },
+    {
+      "id": "aviso-corto",
+      "nombre": "Aviso breve",
+      "familia": "feedback",
+      "estado": "estable",
+      "desde": "0.1.0"
+    },
+    {
+      "id": "progreso",
+      "nombre": "Progreso y espera",
+      "familia": "feedback",
+      "estado": "estable",
+      "desde": "0.2.0"
+    },
+    {
+      "id": "vacio",
+      "nombre": "Vacío y carga",
+      "familia": "feedback",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "corto": "Vacío"
+    },
+    {
+      "id": "ficha",
+      "nombre": "Ficha, tabla y pestañas",
+      "familia": "data-display",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "corto": "Ficha",
+      "compose": ["scroll"]
+    },
+    {
+      "id": "revelar",
+      "nombre": "Revelar",
+      "familia": "data-display",
+      "estado": "estable",
+      "desde": "0.2.0"
+    },
+    {
+      "id": "codigo-tecla",
+      "nombre": "Código, tecla e icono",
+      "familia": "data-display",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "corto": "Código y tecla"
+    },
+    {
+      "id": "migas",
+      "nombre": "Migas",
+      "familia": "navigation",
+      "estado": "estable",
+      "desde": "0.2.0"
+    },
+    {
+      "id": "paginacion",
+      "nombre": "Paginación",
+      "familia": "navigation",
+      "estado": "estable",
+      "desde": "0.2.0"
+    },
+    {
+      "id": "confirmar",
+      "nombre": "Diálogo y cajón",
+      "familia": "overlays",
+      "estado": "estable",
+      "desde": "0.1.0",
+      "corto": "Diálogo"
+    },
+    {
+      "id": "glosario-pieza",
+      "nombre": "Término del glosario",
+      "familia": "overlays",
+      "estado": "estable",
+      "desde": "0.2.0"
+    },
+    {
+      "id": "utilidades",
+      "nombre": "Utilidades",
+      "familia": "utilities",
+      "estado": "estable",
+      "desde": "0.1.0"
+    }
+  ],
+  "unidades": [
+    {
+      "id": "button",
+      "name": "Botón",
+      "type": "component",
+      "cssClass": "ds-button",
+      "group": "boton",
+      "example": "<button class=\"ds-button\" type=\"button\">Guardar</button>",
+      "states": ["reposo", "foco", "desactivado", "ocupado"],
+      "keyboard": "Intro o Espacio activa el botón.",
+      "aria": "El texto visible da nombre al botón.",
+      "tests": ["contrato-button"],
+      "aliases": ["accion", "guardar", "confirmar"]
+    },
+    {
+      "id": "field",
+      "name": "Contenedor de campo",
+      "type": "part",
+      "cssClass": "ds-field",
+      "group": "campo",
+      "example": "<label class=\"ds-field\"><span>Nombre</span><input class=\"ds-input\"></label>",
+      "states": ["normal", "con error"],
+      "keyboard": "Tab alcanza el control etiquetado.",
+      "aria": "Una etiqueta envuelve el control o se vincula mediante for.",
+      "tests": ["contrato-field"],
+      "aliases": ["formulario", "etiqueta"]
+    },
+    {
+      "id": "input",
+      "name": "Entrada de texto",
+      "type": "component",
+      "cssClass": "ds-input",
+      "group": "campo",
+      "example": "<label>Nombre <input class=\"ds-input\"></label>",
+      "states": ["vacío", "con valor", "foco", "desactivado", "error"],
+      "keyboard": "Tab enfoca y el teclado edita el valor.",
+      "aria": "Etiqueta visible. Vincula un error mediante aria-describedby.",
+      "tests": ["contrato-input"],
+      "aliases": ["campo", "escribir"]
+    },
+    {
+      "id": "textarea",
+      "name": "Área de texto",
+      "type": "component",
+      "cssClass": "ds-textarea",
+      "group": "campo",
+      "example": "<label>Notas <textarea class=\"ds-textarea\"></textarea></label>",
+      "states": ["vacía", "con valor", "foco", "desactivada", "error"],
+      "keyboard": "Intro inserta un salto. Tab sale del campo.",
+      "aria": "Etiqueta visible y mensaje de error vinculado.",
+      "tests": ["contrato-textarea"],
+      "aliases": ["texto", "escribir"]
+    },
+    {
+      "id": "select",
+      "name": "Selector",
+      "type": "component",
+      "cssClass": "ds-select",
+      "group": "campo",
+      "example": "<label>Estado <select class=\"ds-select\"><option>Activo</option></select></label>",
+      "states": ["cerrado", "abierto", "foco", "desactivado"],
+      "keyboard": "Usa las flechas y la selección nativa del navegador.",
+      "aria": "El elemento select conserva su semántica nativa.",
+      "tests": ["contrato-select"],
+      "aliases": ["elegir", "desplegable"]
+    },
+    {
+      "id": "error",
+      "name": "Mensaje de error",
+      "type": "part",
+      "cssClass": "ds-error",
+      "group": "campo",
+      "example": "<p class=\"ds-error\" id=\"error-correo\">Introduce un correo válido.</p>",
+      "states": ["visible"],
+      "keyboard": "El foco se conserva en el campo que se corrige.",
+      "aria": "El campo referencia el mensaje con aria-describedby y usa aria-invalid cuando procede.",
+      "tests": ["contrato-error"],
+      "aliases": ["error", "validacion"]
+    },
+    {
+      "id": "checkbox",
+      "name": "Casilla",
+      "type": "component",
+      "cssClass": "ds-checkbox",
+      "group": "eleccion",
+      "example": "<label><input class=\"ds-checkbox\" type=\"checkbox\"> Recibir avisos</label>",
+      "states": ["sin marcar", "marcada", "parcial", "foco", "desactivada"],
+      "keyboard": "Espacio alterna el estado.",
+      "aria": "Usa una casilla nativa etiquetada.",
+      "tests": ["contrato-checkbox"],
+      "aliases": ["checkbox", "elegir", "marcar"]
+    },
+    {
+      "id": "radio",
+      "name": "Opción de radio",
+      "type": "component",
+      "cssClass": "ds-radio",
+      "group": "eleccion",
+      "example": "<label><input class=\"ds-radio\" type=\"radio\" name=\"entrega\"> Recogida</label>",
+      "states": ["sin marcar", "marcada", "foco", "desactivada"],
+      "keyboard": "Las flechas eligen dentro del grupo.",
+      "aria": "Agrupa las opciones con el mismo name y una leyenda.",
+      "tests": ["contrato-radio"],
+      "aliases": ["radio", "elegir", "opcion"]
+    },
+    {
+      "id": "switch",
+      "name": "Interruptor",
+      "type": "component",
+      "cssClass": "ds-switch",
+      "group": "eleccion",
+      "example": "<button class=\"ds-switch\" type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"Notificaciones\"></button>",
+      "states": ["apagado", "encendido", "foco", "desactivado"],
+      "keyboard": "Espacio o Intro alterna el estado con el manejador.",
+      "aria": "Actualiza aria-checked y conserva el nombre accesible.",
+      "tests": ["contrato-switch"],
+      "aliases": ["switch", "elegir", "activar"],
+      "js": ["Cambios y foco gestionados por la receta"]
+    },
+    {
+      "id": "slider",
+      "name": "Deslizador",
+      "type": "component",
+      "cssClass": "ds-slider",
+      "group": "eleccion",
+      "example": "<label>Volumen <input class=\"ds-slider\" type=\"range\" min=\"0\" max=\"100\"></label>",
+      "states": ["reposo", "foco", "desactivado"],
+      "keyboard": "Las flechas cambian el valor y los extremos se alcanzan con Inicio y Fin.",
+      "aria": "La entrada range expone valor, rango y nombre de la etiqueta.",
+      "tests": ["contrato-slider"],
+      "aliases": ["slider", "rango", "ajustar"]
+    },
+    {
+      "id": "badge",
+      "name": "Insignia",
+      "type": "component",
+      "cssClass": "ds-badge",
+      "group": "insignia",
+      "example": "<span class=\"ds-badge\">Pendiente</span>",
+      "states": ["normal", "con tono"],
+      "keyboard": "Sin acción de teclado propia.",
+      "aria": "El texto expresa el estado.",
+      "tests": ["contrato-badge"],
+      "aliases": ["badge", "etiqueta"]
+    },
+    {
+      "id": "alert",
+      "name": "Aviso",
+      "type": "component",
+      "cssClass": "ds-alert",
+      "group": "insignia",
+      "example": "<p class=\"ds-alert ds-alert--info\" role=\"status\">Cambios disponibles.</p>",
+      "states": ["información", "éxito", "aviso", "peligro"],
+      "keyboard": "El mensaje no mueve el foco.",
+      "aria": "Selecciona role=status o role=alert según la urgencia.",
+      "tests": ["contrato-alert"],
+      "aliases": ["alerta", "informar"]
+    },
+    {
+      "id": "dot",
+      "name": "Indicador puntual",
+      "type": "part",
+      "cssClass": "ds-dot",
+      "group": "insignia",
+      "example": "<span class=\"ds-dot\" aria-hidden=\"true\"></span> Pendiente",
+      "states": ["normal", "con tono"],
+      "keyboard": "Sin acción de teclado propia.",
+      "aria": "Oculta el punto decorativo y expresa el estado con texto.",
+      "tests": ["contrato-dot"],
+      "aliases": ["punto", "estado"]
+    },
+    {
+      "id": "status",
+      "name": "Estado en línea",
+      "type": "component",
+      "cssClass": "ds-status",
+      "group": "insignia",
+      "example": "<span class=\"ds-status\">Disponible</span>",
+      "states": ["normal", "con tono"],
+      "keyboard": "Sin acción de teclado propia.",
+      "aria": "El texto comunica el estado sin depender del color.",
+      "tests": ["contrato-status"],
+      "aliases": ["estado", "disponible"]
+    },
+    {
+      "id": "toast",
+      "name": "Aviso breve",
+      "type": "component",
+      "cssClass": "ds-toast",
+      "group": "aviso-corto",
+      "example": "<div class=\"ds-toast\" role=\"status\">Cambios guardados.</div>",
+      "states": ["oculto", "visible", "pausado"],
+      "keyboard": "Tab alcanza Cerrar cuando la receta lo ofrece.",
+      "aria": "Usa una región de estado para los avisos no urgentes.",
+      "tests": ["contrato-toast"],
+      "aliases": ["toast", "notificar"],
+      "js": ["Cambios y foco gestionados por la receta"]
+    },
+    {
+      "id": "progress",
+      "name": "Progreso",
+      "type": "component",
+      "cssClass": "ds-progress",
+      "group": "progreso",
+      "example": "<progress class=\"ds-progress\" aria-label=\"Importación\" value=\"65\" max=\"100\"></progress>",
+      "states": ["determinado", "indeterminado"],
+      "keyboard": "Sin acción de teclado propia.",
+      "aria": "Etiqueta el elemento progress.",
+      "tests": ["contrato-progress"],
+      "aliases": ["progreso", "carga"]
+    },
+    {
+      "id": "spinner",
+      "name": "Indicador de espera",
+      "type": "part",
+      "cssClass": "ds-spinner",
+      "group": "progreso",
+      "example": "<svg class=\"ds-spinner\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"none\" stroke=\"currentColor\"></circle></svg>",
+      "states": ["activo"],
+      "keyboard": "Sin acción de teclado propia.",
+      "aria": "Acompáñalo de texto de estado o aria-busy en el control.",
+      "tests": ["contrato-spinner"],
+      "aliases": ["spinner", "cargando"]
+    },
+    {
+      "id": "empty",
+      "name": "Estado vacío",
+      "type": "component",
+      "cssClass": "ds-empty",
+      "group": "vacio",
+      "example": "<section class=\"ds-empty\"><h4>Sin registros</h4><p>El listado está vacío.</p></section>",
+      "states": ["vacío", "error cuando procede"],
+      "keyboard": "Tab alcanza la acción de recuperación si existe.",
+      "aria": "Encabezado y texto explican la situación.",
+      "tests": ["contrato-empty"],
+      "aliases": ["vacio", "reintentar"]
+    },
+    {
+      "id": "skeleton",
+      "name": "Esqueleto de carga",
+      "type": "part",
+      "cssClass": "ds-skeleton",
+      "group": "vacio",
+      "example": "<span class=\"ds-skeleton\" aria-hidden=\"true\"></span>",
+      "states": ["cargando"],
+      "keyboard": "Sin acción de teclado propia.",
+      "aria": "Oculta el esqueleto y usa aria-busy en la región que carga.",
+      "tests": ["contrato-skeleton"],
+      "aliases": ["skeleton", "carga"]
+    },
+    {
+      "id": "card",
+      "name": "Tarjeta",
+      "type": "component",
+      "cssClass": "ds-card",
+      "group": "ficha",
+      "example": "<article class=\"ds-card\"><h4>Resumen</h4><p>Datos del registro.</p></article>",
+      "states": ["normal"],
+      "keyboard": "Tab alcanza solo los controles incluidos.",
+      "aria": "Un encabezado identifica el contenido.",
+      "tests": ["contrato-card"],
+      "aliases": ["card", "agrupar"]
+    },
+    {
+      "id": "table",
+      "name": "Tabla",
+      "type": "component",
+      "cssClass": "ds-table",
+      "group": "ficha",
+      "example": "<table class=\"ds-table\"><caption>Registros</caption><thead><tr><th scope=\"col\">Nombre</th></tr></thead><tbody><tr><td>Origen</td></tr></tbody></table>",
+      "states": ["normal", "compacta"],
+      "keyboard": "Los controles internos conservan el orden del documento.",
+      "aria": "Usa caption y cabeceras nativas con scope.",
+      "tests": ["contrato-table"],
+      "aliases": ["table", "comparar", "datos"]
+    },
+    {
+      "id": "tabs",
+      "name": "Pestañas",
+      "type": "component",
+      "cssClass": "ds-tabs",
+      "group": "ficha",
+      "example": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Vista\"><button type=\"button\" role=\"tab\" id=\"tab-resumen\" aria-selected=\"true\" aria-controls=\"panel-resumen\">Resumen</button></div><section role=\"tabpanel\" id=\"panel-resumen\" aria-labelledby=\"tab-resumen\" tabindex=\"0\">Datos</section>",
+      "states": ["seleccionada", "sin seleccionar", "foco"],
+      "keyboard": "Las flechas recorren las pestañas. Tab entra en el panel o sigue al control siguiente.",
+      "aria": "Cada pestaña controla un panel etiquetado por ella y expone aria-selected.",
+      "tests": ["contrato-tabs"],
+      "aliases": ["tabs", "navegar", "panel"],
+      "js": ["Cambios y foco gestionados por la receta"]
+    },
+    {
+      "id": "details",
+      "name": "Revelar contenido",
+      "type": "component",
+      "cssClass": "ds-details",
+      "group": "revelar",
+      "example": "<details class=\"ds-details\"><summary>Detalles</summary><p>Información adicional.</p></details>",
+      "states": ["cerrado", "abierto", "foco"],
+      "keyboard": "Intro o Espacio alterna el summary enfocado.",
+      "aria": "Details y summary exponen la expansión nativa.",
+      "tests": ["contrato-details"],
+      "aliases": ["revelar", "desplegar"]
+    },
+    {
+      "id": "code",
+      "name": "Código",
+      "type": "component",
+      "cssClass": "ds-code",
+      "group": "codigo-tecla",
+      "example": "<code class=\"ds-code\">--ds-border</code>",
+      "states": ["normal"],
+      "keyboard": "Sin acción de teclado propia.",
+      "aria": "Usa code para el fragmento.",
+      "tests": ["contrato-code"],
+      "aliases": ["codigo"]
+    },
+    {
+      "id": "kbd",
+      "name": "Tecla",
+      "type": "component",
+      "cssClass": "ds-kbd",
+      "group": "codigo-tecla",
+      "example": "<kbd class=\"ds-kbd\">Esc</kbd>",
+      "states": ["normal"],
+      "keyboard": "Describe un atajo.",
+      "aria": "Usa kbd para nombrar una tecla.",
+      "tests": ["contrato-kbd"],
+      "aliases": ["tecla", "atajo"]
+    },
+    {
+      "id": "icon",
+      "name": "Icono",
+      "type": "part",
+      "cssClass": "ds-icon",
+      "group": "codigo-tecla",
+      "example": "<svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"symbols.svg#ds-icon-info\"></use></svg>",
+      "states": ["normal", "con tono heredado"],
+      "keyboard": "Sin acción de teclado propia.",
+      "aria": "El control o texto vecino aporta el significado.",
+      "tests": ["contrato-icon"],
+      "aliases": ["icono", "simbolo"],
+      "symbols": ["ds-icon-info"]
+    },
+    {
+      "id": "breadcrumbs",
+      "name": "Migas de pan",
+      "type": "component",
+      "cssClass": "ds-breadcrumbs",
+      "group": "migas",
+      "example": "<nav class=\"ds-breadcrumbs\" aria-label=\"Ruta\"><ol><li><a href=\"/\">Inicio</a></li><li aria-current=\"page\">Catálogo</li></ol></nav>",
+      "states": ["enlace", "página actual"],
+      "keyboard": "Intro abre el enlace enfocado.",
+      "aria": "Nombra la región y marca la página con aria-current.",
+      "tests": ["contrato-breadcrumbs"],
+      "aliases": ["migas", "navegar", "ruta"]
+    },
+    {
+      "id": "pagination",
+      "name": "Paginación",
+      "type": "component",
+      "cssClass": "ds-pagination",
+      "group": "paginacion",
+      "example": "<nav class=\"ds-pagination\" aria-label=\"Paginación\"><a aria-current=\"page\" href=\"/?pagina=1\">1</a><a href=\"/?pagina=2\">2</a></nav>",
+      "states": ["enlace", "página actual", "foco"],
+      "keyboard": "Intro abre la página del enlace enfocado.",
+      "aria": "Una región etiquetada agrupa enlaces y aria-current identifica la página.",
+      "tests": ["contrato-pagination"],
+      "aliases": ["paginacion", "navegar"]
+    },
+    {
+      "id": "dialog",
+      "name": "Diálogo",
+      "type": "component",
+      "cssClass": "ds-dialog",
+      "group": "confirmar",
+      "example": "<dialog class=\"ds-dialog\" aria-label=\"Confirmación\"><form method=\"dialog\"><button class=\"ds-button\">Cerrar</button></form></dialog>",
+      "states": ["cerrado", "abierto", "foco interno"],
+      "keyboard": "Escape cierra y el foco vuelve al disparador al cerrar.",
+      "aria": "Abre el diálogo nativo con showModal y proporciona un nombre.",
+      "tests": ["contrato-dialog"],
+      "aliases": ["dialogo", "confirmar", "borrar"],
+      "js": ["Cambios y foco gestionados por la receta"]
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "type": "component",
+      "cssClass": "ds-popover",
+      "group": "glosario-pieza",
+      "example": "<button type=\"button\" popovertarget=\"definicion\">Definición</button><div class=\"ds-popover\" id=\"definicion\" popover>Información adicional.</div>",
+      "states": ["cerrado", "abierto"],
+      "keyboard": "Intro o Espacio abre. Escape cierra.",
+      "aria": "Popover nativo con disparador asociado mediante popovertarget.",
+      "tests": ["contrato-popover"],
+      "aliases": ["popover", "glosario"]
+    },
+    {
+      "id": "sr-only",
+      "name": "Texto solo para lector",
+      "type": "utility",
+      "cssClass": "ds-sr-only",
+      "group": "utilidades",
+      "example": "<span class=\"ds-sr-only\">Estado de la importación</span>",
+      "states": ["normal"],
+      "keyboard": "El texto no añade una parada de tabulación.",
+      "aria": "El texto permanece en el árbol de accesibilidad.",
+      "tests": ["contrato-sr-only"],
+      "aliases": ["lector", "ocultar"]
+    },
+    {
+      "id": "scroll",
+      "name": "Región desplazable",
+      "type": "utility",
+      "cssClass": "ds-scroll",
+      "group": "utilidades",
+      "example": "<div class=\"ds-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Datos desplazables\">Datos</div>",
+      "states": ["reposo", "foco", "desbordamiento"],
+      "keyboard": "Tab enfoca la región y las flechas desplazan el contenido.",
+      "aria": "Nombra la región enfocada.",
+      "tests": ["contrato-scroll"],
+      "aliases": ["scroll", "desplazar"]
+    },
+    {
+      "id": "starter",
+      "name": "Base de página",
+      "type": "utility",
+      "cssClass": "ds-starter",
+      "group": "utilidades",
+      "example": "<body class=\"ds-starter\"><main><h1>Inicio</h1></main></body>",
+      "states": ["claro", "oscuro"],
+      "keyboard": "Los controles del documento conservan el orden de tabulación.",
+      "aria": "La clase no altera los elementos semánticos del documento.",
+      "tests": ["contrato-starter"],
+      "aliases": ["plantilla", "inicio"]
+    },
+    {
+      "id": "sheet",
+      "name": "Cajón",
+      "type": "variant",
+      "cssClass": "ds-dialog--sheet",
+      "group": "confirmar",
+      "of": "dialog",
+      "example": "<dialog class=\"ds-dialog ds-dialog--sheet\" aria-label=\"Detalle\"><form method=\"dialog\"><button class=\"ds-button\">Cerrar</button></form></dialog>",
+      "states": ["cerrado", "abierto", "foco interno"],
+      "keyboard": "Escape cierra y devuelve el foco al disparador.",
+      "aria": "Comparte el contrato del diálogo modal.",
+      "tests": ["contrato-sheet"],
+      "aliases": ["cajon", "detalle"],
+      "js": ["Cambios y foco gestionados por la receta"]
+    }
+  ]
+}

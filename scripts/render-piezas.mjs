@@ -2,6 +2,7 @@
 // tokens de cada ficha, y las cifras de la portada. También valida el manifiesto.
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { contracts, syncLegacyCatalog } from './component-registry.mjs'
 import { groupOrder, roles } from './token-roles.mjs'
 import { manifiesto, tokensDePieza, usoComponentes } from './uso-tokens.mjs'
 import { sustituir } from './utils/replace.mjs'
@@ -12,6 +13,8 @@ const { familias, piezas } = manifiesto
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 // 1. Validación del manifiesto contra el CSS y la página.
+const escribir = process.argv.includes('--write')
+syncLegacyCatalog(escribir)
 const componentes = read('componentes.html')
 const reclamadas = new Map()
 for (const pieza of piezas) {
@@ -37,9 +40,8 @@ for (const pieza of piezas) {
     )
   }
 }
-// La base optativa de página se documenta en starter.html y README.md.
 const huerfanas = Object.keys(usoComponentes).filter(
-  raiz => raiz !== 'starter' && !reclamadas.has(raiz)
+  raiz => !contracts.some(unit => unit.cssClass === `ds-${raiz}`)
 )
 assert.deepEqual(huerfanas, [], 'Clases .ds-* sin pieza en piezas.json: ' + huerfanas.join(', '))
 
@@ -162,6 +164,25 @@ for (const pieza of piezas) {
     /(<h3>Tokens<\/h3>\s*<p>)[\s\S]*?(<\/p>)/,
     (_, a, b) => a + tokensHtml(pieza) + b
   )
+  const tarjetas = contracts
+    .filter(unit => unit.group === pieza.id)
+    .map(
+      unit => `              <details id="contrato-${unit.id}" class="ds-details">
+                <summary>${esc(unit.name)} <code>.${unit.cssClass}</code></summary>
+                <p>Estados. ${unit.states.map(esc).join(', ')}.</p>
+                <p>Teclado. ${esc(unit.keyboard)}</p>
+                <p>Semántica. ${esc(unit.aria)}</p>
+                <pre><code>${esc(unit.example)}</code></pre>
+              </details>`
+    )
+    .join('\n')
+  ficha = sustituir(
+    ficha,
+    '<!-- contratos:start -->',
+    '<!-- contratos:end -->',
+    tarjetas.trimStart(),
+    '              '
+  )
   siguiente = siguiente.slice(0, inicio) + ficha + siguiente.slice(fin)
 }
 
@@ -173,7 +194,7 @@ const nuevaPortada = indice.replace(
   `<p id="cifras" data-tokens="${definidos}" data-piezas="${piezas.length}" data-clases="${total}">Incluye ${definidos} tokens, ${piezas.length} piezas con ${total} clases, 2 temas y el contraste WCAG 2.2 AA.</p>`
 )
 
-if (process.argv.includes('--write')) {
+if (escribir) {
   writeFileSync(new URL('componentes.html', root), siguiente)
   writeFileSync(new URL('index.html', root), nuevaPortada)
   writeFileSync(new URL('catalog.js', root), nuevoCatalogoJs)
