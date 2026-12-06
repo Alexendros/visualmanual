@@ -9,23 +9,23 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 ```html
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v1.0.2/tokens.css"
+  href="https://visualmanual.alexendros.dev/v1.0.3/tokens.css"
   integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly"
   crossorigin="anonymous"
 />
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v1.0.2/components.css"
+  href="https://visualmanual.alexendros.dev/v1.0.3/components.css"
   integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6"
   crossorigin="anonymous"
 />
 ```
 
-O copia `v1.0.2/tokens.css`, `v1.0.2/components.css` y `v1.0.2/fonts/` con su licencia (Geist y Geist Mono: SIL OFL en `fonts/OFL.txt`; el resto del repositorio: MIT). `starter.html` muestra la base de página optativa con `body.ds-starter`.
+Descarga el ZIP de [GitHub Releases](https://github.com/Alexendros/visualmanual/releases) o copia la carpeta `vX.Y.Z/` completa. Sirve `starter.html` por HTTP desde esa carpeta. Incluye las hojas, fuentes y licencias, el sprite `symbols.svg`, el JSON de tokens y el adaptador Tailwind. Los recursos en raíz son accesos de conveniencia.
 
-Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `1.0.2`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
+Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `1.0.3`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
 
-El script de tema usa la clave `visualmanual-theme` con los valores `light`, `dark` o `system`. Sin JavaScript, el CSS aplica el tema del sistema con `@media (prefers-color-scheme: dark)`; el script solo evita el destello y respeta la elección guardada.
+La plantilla usa la preferencia del sistema mediante CSS y permite cambiar el tema de la página con `starter-theme.js`. El propio manual guarda su preferencia con la clave `visualmanual-theme`.
 
 ### Integridad (SRI)
 
@@ -48,7 +48,7 @@ El hash se calcula sobre los bytes exactos que sirves. Si tu CDN minifica, compr
 
 **Contraste de tarjeta contra lienzo:** requisito ≥3:1 en ambos temas, mediante el borde de `.ds-card` con `--ds-border`. No es solo informe. El fondo de la tarjeta puede seguir siendo sutil (1.04:1 en claro y 1.12:1 en oscuro). Cualquier variante de tarjeta sin borde debe cumplir fondo ≥3:1 o no existir. Las tarjetas anidadas conservan su borde propio.
 
-**`starter.html` en la verificación:** la `starter.html` fuente en raíz se valida siempre como bloqueante. La copia versionada de 1.0.0 (inmutable) queda en aviso. Desde `1.0.1`, la copia versionada se valida como bloqueante.
+**`starter.html` en la verificación:** la `starter.html` fuente en raíz se valida siempre como bloqueante. Las versiones 1.0.0–1.0.2 se cotejan con sus bytes publicados. Los nuevos paquetes se contrastan con sus fuentes y su SRI. Toda divergencia es bloqueante.
 
 **Redirecciones:** `/tokens.css` → `/vX.Y.Z/tokens.css`, `/components.css` → `/vX.Y.Z/components.css`. Redirección temporal 302/307. Vercel no aplica cabeceras personalizadas a las redirecciones: sirve `Cache-Control: public, max-age=0, must-revalidate`, que obliga a revalidar en cada uso (equivalente a `no-cache`). Los ficheros en `/vX.Y.Z/` son inmutables y se enlazan en producción siempre con SRI. Nunca enlazar la raíz en producción. `/starter.html` en raíz es fuente, no artefacto de consumo: no redirige.
 
@@ -95,11 +95,11 @@ npx playwright install --with-deps chromium
 make check-browser
 ```
 
-`make check` valida el HTML, el hash CSP (también en `starter.html`), la paridad con la paleta de DESIGN.md, los selectores públicos, el espaciado y la cobertura de pares de color en ambos temas. También exige la ficha de cada pieza, la tabla de tokens, el botón de copiar, `tokens.json`, las descargas en local y el título de cada diálogo. Los mínimos son 4,5:1 para texto, 3:1 para bordes de control y foco, y 3:1 para el borde de tarjeta contra el lienzo.
+`make check` valida el HTML, los hashes CSP de los scripts en línea, la paridad con la paleta de DESIGN.md, los selectores públicos, el espaciado y la cobertura de pares de color en ambos temas. También exige la ficha de cada pieza, la tabla de tokens, el botón de copiar, `tokens.json`, las descargas en local y el título de cada diálogo. Los mínimos son 4,5:1 para texto, 3:1 para bordes de control y foco, y 3:1 para el borde de tarjeta contra el lienzo.
 
-**Contraste de tarjeta, `starter.html` y redirecciones:** ver “Estrategia de versión”. El contraste de tarjeta es requisito, no informe. `starter.html` es aviso solo para la copia 1.0.0 inmutable y bloqueante desde `1.0.1`. Las redirecciones son temporales y están listadas en “Estrategia de versión”; su destino se sincroniza desde `VERSION` y `make check` falla si `vercel.json` se queda atrás.
+El contraste de tarjeta, la paridad de la plantilla y las redirecciones de la versión se verifican según la estrategia de versión anterior.
 
-`make check` verifica las salidas generadas en modo lectura. `make build` las actualiza a partir de sus fuentes. Para preparar una nueva versión de la biblioteca, actualiza `VERSION` y ejecuta `make release-assets`. El comando crea una copia nueva y rechaza los directorios ya existentes.
+`make check` verifica las salidas generadas en modo lectura. `make build` las actualiza a partir de sus fuentes. Para preparar una nueva versión de la biblioteca, ejecuta `make release-patch`, `make release-minor` o `make release-major`. `make release-dry-run` ensaya el parche en un directorio temporal.
 
 Edita los valores de origen al principio de `tokens.css` y ejecuta `make tokens` para actualizar las reglas de tema del sistema y la reserva sRGB, incluidas sus transparencias. La página y el CI comparten la conversión y el umbral en `color.js`.
 

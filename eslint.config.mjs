@@ -44,6 +44,7 @@ export default [
       'catalog.js',
       'catalog-logic.js',
       'color.js',
+      'starter-theme.js',
       'scripts/browser/**/*.mjs',
       'scripts/browser.mjs',
       'scripts/font-check.mjs'

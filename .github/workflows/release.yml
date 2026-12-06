@@ -1,241 +1,102 @@
 name: Release
 
 on:
-  workflow_dispatch:
-    inputs:
-      bump:
-        description: 'Tipo de bump semántico'
-        required: true
-        default: 'patch'
-        type: choice
-        options:
-          - patch
-          - minor
-          - major
   push:
     tags:
       - 'v*.*.*'
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  prepare:
-    name: Prepare Release
+  verify:
+    name: Verify and package
     runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-      tag: ${{ steps.tag.outputs.tag }}
-      changelog: ${{ steps.changelog.outputs.changelog }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Bump version and generate assets
-        id: version
+          cache: npm
+      - name: Verify tag and install dependencies
         run: |
-          node scripts/version-bump.mjs ${{ github.event.inputs.bump || 'patch' }}
-          echo "version=$(cat VERSION)" >> $GITHUB_OUTPUT
-          echo "tag=v$(cat VERSION)" >> $GITHUB_OUTPUT
-
-      - name: Generate changelog entry
-        id: changelog
+          node scripts/version-bump.mjs --verify-tag "$GITHUB_REF_NAME"
+          npm ci
+      - name: Verify the tagged package
         run: |
-          node scripts/changelog.mjs > /tmp/changelog-entry.md
-          echo "changelog<<EOF" >> $GITHUB_OUTPUT
-          cat /tmp/changelog-entry.md >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
-
-      - name: Commit and tag release
+          make check
+          make build
+          git diff --exit-code
+      - name: Prepare release files
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add VERSION CHANGELOG.md vercel.json v${{ steps.version.outputs.version }}/
-          git commit -m "chore(release): bump to ${{ steps.version.outputs.version }}"
-          git tag ${{ steps.version.outputs.tag }}
-          git push origin main --follow-tags
+          mkdir -p release
+          zip -q -r "release/visualmanual-$GITHUB_REF_NAME.zip" "$GITHUB_REF_NAME"
+          cp -r "$GITHUB_REF_NAME" release/
+          make sbom
+          cp sbom.spdx.json sbom.cyclonedx.json release/
+          awk -v version="$(cat VERSION)" '
+            /^## / {
+              if (entry) exit
+              entry = $2 == version
+              if (entry) found = 1
+              next
+            }
+            entry
+            END { if (!found) exit 1 }
+          ' CHANGELOG.md > release/notes.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: release/
+          if-no-files-found: error
 
-  build:
-    name: Build Release Assets
-    needs: prepare
+  publish:
+    name: Sign and publish
+    needs: verify
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          ref: ${{ needs.prepare.outputs.tag }}
-          fetch-depth: 0
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build all assets
-        run: make build && make release-assets
-
-      - name: Verify generated outputs
-        run: make verify-generated && make contrast
-
-      - name: Upload release artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-assets-${{ needs.prepare.outputs.tag }}
-          path: |
-            v${{ needs.prepare.outputs.version }}/tokens.css
-            v${{ needs.prepare.outputs.version }}/components.css
-            v${{ needs.prepare.outputs.version }}/fonts/
-            v${{ needs.prepare.outputs.version }}/starter.html
-            v${{ needs.prepare.outputs.version }}/sri.json
-            tokens.json
-            tailwind.snippet.js
-          retention-days: 30
-
-  sbom:
-    name: Generate SBOM
-    needs: prepare
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.prepare.outputs.tag }}
-          fetch-depth: 0
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Generate SBOM
-        run: node scripts/sbom.mjs
-
-      - name: Upload SBOM
-        uses: actions/upload-artifact@v4
-        with:
-          name: sbom-${{ needs.prepare.outputs.tag }}
-          path: |
-            sbom.spdx.json
-            sbom.cyclonedx.json
-          retention-days: 30
-
-  sign:
-    name: Sign Artifacts
-    needs: [prepare, build]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.prepare.outputs.tag }}
-          fetch-depth: 0
-
-      - name: Install cosign
-        uses: sigstore/cosign-installer@v3
-
-      - name: Download release artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: release-assets-${{ needs.prepare.outputs.tag }}
-          path: /tmp/release-assets
-
-      - name: Sign artifacts with cosign keyless
+          name: release-files
+          path: release
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign the package with OIDC
         run: |
-          cosign sign --yes /tmp/release-assets/v${{ needs.prepare.outputs.version }}/tokens.css
-          cosign sign --yes /tmp/release-assets/v${{ needs.prepare.outputs.version }}/components.css
-          echo "Artifacts signed successfully"
-
-  github-release:
-    name: Create GitHub Release
-    needs: [prepare, build, sbom, sign]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+          archive="release/visualmanual-$GITHUB_REF_NAME.zip"
+          cosign sign-blob --yes --bundle "$archive.sigstore.json" "$archive"
+      - uses: softprops/action-gh-release@v2
         with:
-          ref: ${{ needs.prepare.outputs.tag }}
-          fetch-depth: 0
-
-      - name: Download release assets
-        uses: actions/download-artifact@v4
-        with:
-          name: release-assets-${{ needs.prepare.outputs.tag }}
-          path: /tmp/release-assets
-
-      - name: Download SBOM
-        uses: actions/download-artifact@v4
-        with:
-          name: sbom-${{ needs.prepare.outputs.tag }}
-          path: /tmp/sbom
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ needs.prepare.outputs.tag }}
-          name: Release ${{ needs.prepare.outputs.tag }}
-          body: ${{ needs.prepare.outputs.changelog }}
+          body_path: release/notes.md
+          fail_on_unmatched_files: true
           files: |
-            /tmp/release-assets/v${{ needs.prepare.outputs.version }}/tokens.css
-            /tmp/release-assets/v${{ needs.prepare.outputs.version }}/components.css
-            /tmp/release-assets/v${{ needs.prepare.outputs.version }}/fonts/*
-            /tmp/release-assets/v${{ needs.prepare.outputs.version }}/starter.html
-            /tmp/release-assets/v${{ needs.prepare.outputs.version }}/sri.json
-            /tmp/release-assets/tokens.json
-            /tmp/release-assets/tailwind.snippet.js
-            /tmp/sbom/sbom.spdx.json
-            /tmp/sbom/sbom.cyclonedx.json
-          draft: false
-          prerelease: false
+            release/*.zip
+            release/*.sigstore.json
+            release/sbom.*.json
+            release/${{ github.ref_name }}/*.css
+            release/${{ github.ref_name }}/fonts/*
+            release/${{ github.ref_name }}/starter.html
+            release/${{ github.ref_name }}/starter-theme.js
+            release/${{ github.ref_name }}/sri.json
+            release/${{ github.ref_name }}/symbols.svg
+            release/${{ github.ref_name }}/tokens.json
+            release/${{ github.ref_name }}/tailwind.snippet.js
 
-  deploy-vercel:
+  deploy:
     name: Deploy to Vercel
-    needs: github-release
+    needs: publish
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' || contains(github.ref, 'refs/tags/')
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Deploy to Vercel
-        uses: amondnet/vercel-action@v25
+      - uses: actions/checkout@v4
+      - uses: amondnet/vercel-action@v25
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
           vercel-args: '--prod'
-
-  notify:
-    name: Notify
-    needs: github-release
-    runs-on: ubuntu-latest
-    if: always()
-    steps:
-      - name: Notify on success
-        if: needs.github-release.result == 'success'
-        run: |
-          echo "Release ${{ needs.prepare.outputs.tag }} publicada con éxito"
-      - name: Notify on failure
-        if: needs.github-release.result != 'success'
-        run: |
-          echo "Release falló: ${{ needs.github-release.result }}"
-          exit 1

@@ -1,4 +1,4 @@
-.PHONY: contrast check tokens assets build check-browser release-assets verify-generated test test-functional test-a11y test-a11y-enterprise test-performance test-visual release-patch release-minor release-major sbom sign bootstrap dev
+.PHONY: contrast check check-release tokens assets build check-browser release-assets verify-generated test test-functional test-a11y test-a11y-enterprise test-performance test-visual release-patch release-dry-run release-minor release-major sbom sign bootstrap dev
 
 bootstrap:
 	npm ci
@@ -14,14 +14,15 @@ build: tokens
 	$(MAKE) assets
 
 assets:
+	node scripts/tokens-json.mjs --write
 	node scripts/assets.mjs --write
 	node scripts/render-tokens.mjs --write
 	node scripts/render-piezas.mjs --write
 	node scripts/render-sitio.mjs --write
 	node scripts/render-publicacion.mjs --write
-	node scripts/tokens-json.mjs --write
 
 release-assets: tokens
+	node scripts/tokens-json.mjs --write
 	node scripts/assets.mjs --create
 	node scripts/update-vercel-redirects.mjs --write
 
@@ -42,7 +43,11 @@ check: verify-generated contrast
 	node scripts/check-catalog.mjs
 	node scripts/check-behavior.mjs
 	node scripts/check-glosario.mjs
+	$(MAKE) check-release
 	./node_modules/.bin/html-validate index.html fundamentos.html componentes.html patrones.html uso.html starter.html 404.html
+
+check-release:
+	node scripts/check-release.mjs
 
 check-browser:
 	node scripts/browser.mjs
@@ -69,6 +74,9 @@ test-all:
 
 release-patch:
 	node scripts/version-bump.mjs patch
+
+release-dry-run:
+	node scripts/version-bump.mjs patch --dry-run
 
 release-minor:
 	node scripts/version-bump.mjs minor

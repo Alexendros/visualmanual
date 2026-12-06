@@ -1,6 +1,11 @@
 // Comprobaciones nombradas del runner de check-browser.
 // Cada función recibe un contexto (ctx) con page, site, version, browser y helpers.
 import assert from 'node:assert/strict'
+import { cp, mkdtempDisposable } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { serve } from '../serve.mjs'
+import { axeViolations } from './browser-utils.mjs'
 
 export async function checkAutomaticViolet(ctx) {
   const { page, site } = ctx
@@ -125,15 +130,80 @@ export async function checkIsolatedControls(ctx) {
 }
 
 export async function checkVersionedStarter(ctx) {
-  const { page, site, version, axeClean } = ctx
-  for (const colorScheme of ['dark', 'light']) {
-    await page.emulateMedia({ colorScheme })
-    await page.evaluate(() => localStorage.clear())
-    await page.goto(site.url + `/${version}/starter.html`)
-    await page.waitForLoadState('networkidle')
-    assert.equal(await page.locator('html').getAttribute('data-theme'), colorScheme)
-    assert(await page.locator('body').evaluate(el => el.classList.contains('ds-starter')))
-    await axeClean()
+  const { browser, fixture, version } = ctx
+  await using directory = await mkdtempDisposable(join(tmpdir(), 'visualmanual-consumer-'))
+  await cp(join(fixture, version), directory.path, { recursive: true })
+  const consumer = await serve(directory.path, { config: { headers: [] } })
+  try {
+    for (const javaScriptEnabled of [true, false]) {
+      const context = await browser.newContext({ javaScriptEnabled })
+      try {
+        const page = await context.newPage()
+        const failures = []
+        page.on('pageerror', error => failures.push(error.message))
+        page.on('requestfailed', request => failures.push(request.url()))
+        page.on('response', response => {
+          if (response.status() >= 400) failures.push(response.url())
+        })
+        for (const colorScheme of ['light', 'dark']) {
+          await page.emulateMedia({ colorScheme })
+          assert.equal((await page.goto(consumer.url + '/starter.html')).status(), 200)
+          const lightness = () =>
+            page
+              .locator('body')
+              .evaluate(element =>
+                parseFloat(getComputedStyle(element).backgroundColor.match(/^oklch\(([\d.]+)/)[1])
+              )
+          const systemLightness = await lightness()
+          assert.equal(systemLightness > 0.5, colorScheme === 'light')
+          const controls = page.getByRole('group', { name: 'Tema', includeHidden: true })
+          assert.equal(await controls.isVisible(), javaScriptEnabled)
+
+          if (javaScriptEnabled) {
+            for (const [label, expected] of [
+              ['Oscuro', false],
+              ['Claro', true],
+              ['Sistema', colorScheme === 'light']
+            ]) {
+              const button = controls.getByRole('button', { name: label })
+              await button.press('Enter')
+              assert.equal(await button.getAttribute('aria-pressed'), 'true')
+              assert.equal(await controls.locator('[aria-pressed="true"]').count(), 1)
+              assert.equal((await lightness()) > 0.5, expected)
+            }
+            assert.deepEqual(await axeViolations(page), [])
+          }
+
+          await page.getByRole('textbox', { name: 'Origen' }).fill('Ejemplo')
+          assert.equal(await page.getByRole('textbox', { name: 'Origen' }).inputValue(), 'Ejemplo')
+          assert(
+            await page
+              .getByRole('region', { name: 'Datos de ejemplo' })
+              .evaluate(element => parseFloat(getComputedStyle(element).borderTopWidth) > 0)
+          )
+          const icon = page.locator('svg use')
+          assert(await icon.evaluate(element => element.getBBox().width > 0))
+          const links = await page
+            .locator('a[href], link[href], script[src], use[href]')
+            .evaluateAll(nodes =>
+              nodes.map(
+                node =>
+                  new URL(node.getAttribute('href') || node.getAttribute('src'), document.baseURI)
+                    .href
+              )
+            )
+          for (const link of links) {
+            assert.equal(new URL(link).origin, consumer.url)
+            assert.equal((await context.request.get(link)).status(), 200, link)
+          }
+          assert.deepEqual(failures, [])
+        }
+      } finally {
+        await context.close()
+      }
+    }
+  } finally {
+    await consumer.close()
   }
 }
 
@@ -187,7 +257,7 @@ export async function checkNested404(ctx) {
 }
 
 export async function checkReleaseContent(ctx) {
-  const { page, site, browser, assertClean } = ctx
+  const { page, site, version, browser, assertClean } = ctx
   await page.goto(site.url + '/')
   await page.evaluate(() => document.fonts.ready)
 
@@ -321,12 +391,12 @@ export async function checkReleaseContent(ctx) {
     await page.goto(site.url + path)
     assert.equal(
       await page.locator('.docs-header a.ds-badge').textContent(),
-      'v1.0.2',
+      version,
       'Insignia de versión en ' + path
     )
-    assert.match(
-      await page.locator('.site-foot').textContent(),
-      /v1\.0\.2/,
+    assert.equal(
+      await page.locator('.site-foot a[href*="uso.html#v"]').textContent(),
+      version,
       'Pie de versión en ' + path
     )
     assert(await page.locator('.docs-header').isVisible(), 'Falta cabecera en ' + path)

@@ -38,7 +38,7 @@ La tabla de fuentes y salidas está en [README.md](README.md#estructura-del-repo
 
 ## Versiones
 
-La política de versiones está en [CHANGELOG.md](CHANGELOG.md) y en [Uso](uso.html#aplicar). Un renombre de token o clase sube de versión. `make release-assets` crea el directorio correspondiente a `VERSION` y falla si ese directorio ya existe.
+La política de versiones está en [CHANGELOG.md](CHANGELOG.md) y en [Uso](uso.html#aplicar). Un renombre de token o clase sube de versión. Usa `make release-dry-run` para ensayar el siguiente parche. El procedimiento completo de preparación y publicación está en [RELEASE.md](RELEASE.md).
 
 El SRI histórico de `v0.3.0/components.css` que figura en su `sri.json` difiere del hash de la hoja publicada. Para nuevas integraciones, usa los enlaces con SRI de la versión vigente que muestra la guía.
 
