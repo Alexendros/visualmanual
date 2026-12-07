@@ -28,9 +28,9 @@ Se abre el `index.html` en local. El tema sigue al escritorio (claro, oscuro o s
 
 ## Capabilities and Constraints
 
-- Tokens `--ds-*` en OKLCH, con hex de respaldo publicado al lado. La versión publicada es v0.2.0. Las apps de la flota aún no consumen las hojas.
+- Tokens `--ds-*` en OKLCH, con hex de respaldo publicado al lado. La versión vigente se registra en [VERSION](VERSION). Las apps de la flota aún no consumen las hojas.
 - Claro, oscuro y sistema, sin destello al cargar.
-- WCAG 2.2 AA medido en sRGB. EN 301 549 es la misma barra que ya usa iLutex.
+- Objetivo WCAG 2.2 AA para el contenido web, con [evidencia por superficie](ACCESSIBILITY.md).
 - UI en español.
 - No se tocan iLutex, Zedazo, loghub ni machineroom en este paso.
 - Acento opcional apagado por defecto: `data-accent="violet"` solo define `--ds-accent*`. Sin atributo, el cromo calculado no cambia.
@@ -53,4 +53,4 @@ No hay clientes, precios ni métricas que inventar. Los ejemplos de la página (
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA en texto, UI no textual, foco, teclado, diana de 24 px y movimiento reducido. El contraste se calcula en sRGB. APCA puede mostrarse y no decide. La misma barra cubre EN 301 549 cuando una app local embeba esta CSS.
+Las comprobaciones de contraste usan sRGB. El manual prueba pares de texto y controles, reflow, dianas y recorridos de teclado. La evaluación de un consumidor y de los requisitos aplicables de EN 301 549 requiere evidencia de ese producto.

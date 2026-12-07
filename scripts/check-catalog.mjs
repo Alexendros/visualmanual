@@ -280,6 +280,7 @@ try {
   const paths = [
     ...[...stylesheetNames, 'starter.html', 'sri.json'].map(file => versionPath + file),
     '/starter.html',
+    '/ACCESSIBILITY.md',
     '/lista-comprobacion.md',
     '/tokens.json',
     '/tailwind.snippet.js',

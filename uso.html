@@ -325,13 +325,13 @@
           <ul>
             <li><strong>iLutex 3.1.1</strong>: mesa de luz instalada con GTK4 y libadwaita. Carece de un visor HTML donde cargar estas hojas.</li>
             <li><strong>WebKitGTK 2.54.3</strong>: se comprobaron tema oscuro, muestra de color, diálogo, retorno de foco del aviso y etiqueta del deslizador en una ventana GTK4 con WebView.</li>
-            <li><strong>EN 301 549</strong>: la barra del sitio cumple WCAG 2.2 AA, el mismo marco que usa iLutex.</li>
+            <li><strong>EN 301 549</strong>: una evaluación requiere evidencia por edición y superficie del producto.</li>
           </ul>
           <p class="next"><a href="#cambios" rel="prev" aria-label="Anterior: Cambios">Anterior: Cambios</a> <span aria-hidden="true">·</span> <a href="#accesibilidad" rel="next" aria-label="Siguiente: Accesibilidad">Siguiente: Accesibilidad</a></p>
         </section>
         <section id="accesibilidad">
           <h2>Accesibilidad<a class="anchor" href="#accesibilidad" aria-label="Enlace a esta sección">#</a></h2>
-          <p>La barra es WCAG 2.2 AA, la misma de EN 301 549. Véase <a href="#compatibilidad">Compatibilidad</a>.</p>
+          <p>El objetivo web es WCAG 2.2 AA. La <a href="ACCESSIBILITY.md">evidencia publicada</a> identifica qué criterios, superficies y métodos se han comprobado.</p>
           <ul>
             <li>Texto normal 4.5:1. Texto grande 3:1. Borde de control y foco 3:1.</li>
             <li>El ratio se calcula en sRGB aunque el token esté en OKLCH.</li>
@@ -340,7 +340,7 @@
             <li>El tema del sistema se actualiza en caliente si la elección es sistema.</li>
           </ul>
           <h3 id="lector-y-foco">Lector y foco</h3>
-          <p>Cada pieza declara el rol ARIA del control, qué anuncia el lector (nombre, rol y estado) y que el foco sigue el orden del DOM. La tabla tecla → acción vive en la ficha. Al cerrar un diálogo o un aviso, el foco vuelve a quien lo abrió.</p>
+          <p>Las fichas documentan el rol, el nombre, el estado y el manejo con teclado. Las pruebas ejercitan el retorno de foco del diálogo y el aviso. La validación con lector de una tarea completa se hará en el piloto de adopción.</p>
           <p>Antes de publicar una pantalla, recorre la <a href="lista-comprobacion.md">lista de comprobación</a>. El CI comprueba reflow a 320 px y diana de 24 px con <code>make check-browser</code>.</p>
           <p class="note">Comprueba los pares con <code>node scripts/contrast.mjs</code>. Si un par no llega, el script sale con error.</p>
           <p class="next"><a href="#cambios" rel="prev" aria-label="Anterior: Cambios">Anterior: Cambios</a> <span aria-hidden="true">·</span> <a href="#glosario" rel="next" aria-label="Siguiente: Glosario">Siguiente: Glosario</a></p>
