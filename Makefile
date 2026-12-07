@@ -67,7 +67,7 @@ test-a11y-enterprise:
 	npx playwright test scripts/browser/a11y-enterprise.mjs
 
 test-performance:
-	npx playwright test scripts/browser/performance.mjs
+	npx playwright test scripts/browser/performance.mjs --workers=1
 
 test-visual:
 	npx playwright test scripts/browser/visual.mjs --project=chromium
