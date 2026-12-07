@@ -107,18 +107,19 @@ jobs:
           retention-days: 7
 
   browser-tests-matrix:
-    name: Browser Tests (Matrix)
+    name: Browser Tests (Matrix · ${{ matrix.suite }} · ${{ matrix.browser.project }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        project: [a11y, performance]
-        include:
-          - project: a11y
-            browsers: chromium webkit firefox
-          - project: performance
-            browsers: chromium webkit firefox
+        suite: [a11y, performance]
+        browser:
+          - { project: chromium, engine: chromium }
+          - { project: firefox, engine: firefox }
+          - { project: webkit, engine: webkit }
+          - { project: mobile-chrome, engine: chromium }
+          - { project: mobile-safari, engine: webkit }
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -133,19 +134,27 @@ jobs:
         run: npm ci
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps ${{ matrix.browsers }}
+        run: npx playwright install --with-deps ${{ matrix.browser.engine }}
 
       - name: Build site
         run: make build
 
-      - name: Run ${{ matrix.project }} tests
-        run: npx playwright test scripts/browser/${{ matrix.project }}.mjs
+      - name: Run ${{ matrix.suite }} on ${{ matrix.browser.project }}
+        run: npx playwright test scripts/browser/${{ matrix.suite }}.mjs --project=${{ matrix.browser.project }}
+
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence-${{ matrix.suite }}-${{ matrix.browser.project }}
+          path: test-results/**/browser-evidence.json
+          retention-days: 30
 
       - name: Upload Playwright traces on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-traces-${{ matrix.project }}
+          name: playwright-traces-${{ matrix.suite }}-${{ matrix.browser.project }}
           path: test-results/
           retention-days: 7
 
@@ -174,6 +183,14 @@ jobs:
 
       - name: Run visual regression tests
         run: npx playwright test scripts/browser/visual.mjs --project=chromium
+
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence-visual-chromium
+          path: test-results/**/browser-evidence.json
+          retention-days: 30
 
       - name: Upload visual diffs on failure
         if: failure()
@@ -209,6 +226,14 @@ jobs:
       - name: Run accessibility tests
         run: npx playwright test scripts/browser/a11y.mjs --project=chromium
 
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence-accessibility-chromium
+          path: test-results/**/browser-evidence.json
+          retention-days: 30
+
       - name: Upload accessibility report
         if: always()
         uses: actions/upload-artifact@v4
@@ -242,6 +267,14 @@ jobs:
 
       - name: Run performance tests
         run: npx playwright test scripts/browser/performance.mjs --project=chromium
+
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence-budget-chromium
+          path: test-results/**/browser-evidence.json
+          retention-days: 30
 
       - name: Upload performance report
         if: always()

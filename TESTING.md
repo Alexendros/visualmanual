@@ -57,3 +57,9 @@ make check-browser                        # Pruebas de browser (HTTP + desde dis
 ## CI
 
 La CI ejecuta en paralelo: lint-and-verify, browser-tests (Chromium), browser-tests-matrix (WebKit/Firefox), visual-regression, accessibility, performance. Todos deben pasar antes del `ci-gate`.
+
+## Evidencia por proyecto del navegador
+
+CI ejecuta accesibilidad y rendimiento en los proyectos Chromium, Firefox, WebKit, Chrome móvil emulado y Safari móvil emulado. Cada fila instala el motor que usa. La regresión visual compara las capturas de Chromium en los tres tamaños y ambos temas.
+
+Los artefactos `browser-evidence-*` incluyen un JSON por prueba con proyecto, motor, versión, viewport inicial y final, idioma, esquema de color, fecha y commit. Un fallo de lanzamiento hace fallar la fila. Si un motor carece de una capacidad de emulación, la prueba específica queda omitida con su motivo. Los resultados históricos de WebKitGTK siguen siendo evidencia manual separada.

@@ -1,67 +1,46 @@
 // Tests de accesibilidad dedicados con @playwright/test + axe-core
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
-import { mkdtempDisposable } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { chromium } from 'playwright'
-import { serve } from '../serve.mjs'
-import { axeTags, axeViolations, stageSite } from './browser-utils.mjs'
-import { writeFixtures } from './fixtures.mjs'
+import { axeTags, axeViolations } from './browser-utils.mjs'
+import { expect, test as projectTest } from './project-fixtures.mjs'
 
-test.describe('Accesibilidad (axe-core WCAG)', () => {
-  let directory
-  let fixture
-  let site
-  let browser
-  let context
-  let page
-  const errors = []
-
-  test.beforeAll(async () => {
-    directory = await mkdtempDisposable(join(tmpdir(), 'visualmanual-a11y-'))
-    fixture = directory.path
-    await stageSite(fixture)
-    await writeFixtures(fixture)
-    site = await serve(fixture)
-    browser = await chromium.launch()
-    context = await browser.newContext({ reducedMotion: 'reduce' })
-    await context.addInitScript(() => {
+const test = projectTest.extend({
+  assertClean: async ({ page }, use) => {
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.addInitScript(() => {
       window.cspViolations = []
-      document.addEventListener('securitypolicyviolation', e =>
-        window.cspViolations.push(e.effectiveDirective)
+      document.addEventListener('securitypolicyviolation', event =>
+        window.cspViolations.push(event.effectiveDirective)
       )
     })
-    page = await context.newPage()
-    page.on('pageerror', error => errors.push(error.message))
-  })
-
-  test.afterAll(async () => {
-    await context.close()
-    await browser.close()
-    await site.close()
-    await directory.dispose?.()
-  })
-
-  const assertClean = async () => {
-    expect(errors).toEqual([])
-    expect(await page.evaluate(() => window.cspViolations)).toEqual([])
+    await use(async () => {
+      expect(errors).toEqual([])
+      expect(await page.evaluate(() => window.cspViolations)).toEqual([])
+    })
   }
-  const axeClean = async () => {
-    expect(await axeViolations(page)).toEqual([])
-    await assertClean()
-  }
+})
+test.use({ reducedMotion: 'reduce' })
 
-  test('homepage: axe-core clean en claro y oscuro', async () => {
+async function axeClean(page, assertClean) {
+  expect(await axeViolations(page)).toEqual([])
+  await assertClean()
+}
+
+test.describe('Accesibilidad (axe-core WCAG)', () => {
+  test('homepage: axe-core clean en claro y oscuro', async ({
+    page,
+    suiteSite: site,
+    assertClean
+  }) => {
     for (const scheme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' })
       await page.goto(site.url)
       await page.evaluate(() => document.fonts.ready)
-      await axeClean()
+      await axeClean(page, assertClean)
     }
   })
 
-  test('todas las páginas: axe-core clean', async () => {
+  test('todas las páginas: axe-core clean', async ({ page, suiteSite: site, assertClean }) => {
     for (const path of [
       '/fundamentos.html',
       '/componentes.html',
@@ -73,13 +52,21 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
       await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
       await page.goto(site.url + path)
       await page.evaluate(() => document.fonts.ready)
-      await axeClean()
+      await axeClean(page, assertClean)
     }
   })
 
-  test('forced colors mode (Windows High Contrast)', async () => {
+  test('forced colors mode (Windows High Contrast)', async ({
+    page,
+    suiteSite: site,
+    assertClean
+  }) => {
     await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' })
     await page.goto(site.url + '/')
+    test.skip(
+      !(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)),
+      'El motor no emula colores forzados'
+    )
     await page.evaluate(() => document.fonts.ready)
     // axe color-contrast is unreliable under forced-colors (author tokens vs
     // system remap). The old body::after strip made it "incomplete"; without
@@ -100,17 +87,21 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     ).toBe('underline')
   })
 
-  test('reduced motion: sin animaciones', async () => {
+  test('reduced motion: sin animaciones', async ({ page, suiteSite: site, assertClean }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(site.url + '/')
     await page.evaluate(() => document.fonts.ready)
     expect(
       await page.locator('.hero--lead').evaluate(el => getComputedStyle(el).animationName)
     ).toBe('none')
-    await axeClean()
+    await axeClean(page, assertClean)
   })
 
-  test('navegación por teclado completa en home', async () => {
+  test('navegación por teclado completa en home', async ({
+    page,
+    suiteSite: site,
+    assertClean
+  }) => {
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
     await page.goto(site.url + '/')
     await page.evaluate(() => document.fonts.ready)
@@ -124,7 +115,11 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     await assertClean()
   })
 
-  test('dialogo: focus trap y restauración de foco', async () => {
+  test('dialogo: focus trap y restauración de foco', async ({
+    page,
+    suiteSite: site,
+    assertClean
+  }) => {
     await page.goto(site.url + '/componentes.html')
     await page.locator('#abrir-dialogo').focus()
     await page.keyboard.press('Enter')
@@ -133,10 +128,14 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     ).toBe(true)
     await page.keyboard.press('Escape')
     expect(await page.evaluate(() => document.activeElement.id)).toBe('abrir-dialogo')
-    await axeClean()
+    await axeClean(page, assertClean)
   })
 
-  test('cajon: focus trap y restauración de foco', async () => {
+  test('cajon: focus trap y restauración de foco', async ({
+    page,
+    suiteSite: site,
+    assertClean
+  }) => {
     await page.goto(site.url + '/componentes.html')
     await page.locator('#abrir-cajon').focus()
     await page.keyboard.press('Enter')
@@ -145,10 +144,14 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     ).toBe(true)
     await page.keyboard.press('Escape')
     expect(await page.evaluate(() => document.activeElement.id)).toBe('abrir-cajon')
-    await axeClean()
+    await axeClean(page, assertClean)
   })
 
-  test('formularios: estados disabled con estilo consistente', async () => {
+  test('formularios: estados disabled con estilo consistente', async ({
+    page,
+    suiteSite: site,
+    assertClean
+  }) => {
     await page.goto(site.url + '/controles.html')
     const disabledControls = page.locator('input:disabled, textarea:disabled, select:disabled')
     const disabledStyles = await disabledControls.evaluateAll(nodes =>
@@ -161,37 +164,41 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     for (const style of disabledStyles) {
       expect(style).toEqual({ opacity: '0.55', cursor: 'not-allowed' })
     }
-    await axeClean()
+    await axeClean(page, assertClean)
   })
 
-  test('slider: anuncio de rol y valor', async () => {
+  test('slider: anuncio de rol y valor', async ({ page, suiteSite: site, assertClean }) => {
     await page.goto(site.url + '/componentes.html')
     const slider = page.getByRole('slider', { name: 'Brillo', exact: true })
     await slider.focus()
     await page.keyboard.press('ArrowRight')
     expect(await page.locator('output[for="brillo-rango"]').textContent()).toBe('61%')
-    await axeClean()
+    await axeClean(page, assertClean)
   })
 
-  test('buscador: ARIA combobox y listbox', async () => {
+  test('buscador: ARIA combobox y listbox', async ({ page, suiteSite: site, assertClean }) => {
     await page.goto(site.url + '/')
     await page.keyboard.press('Control+k')
     await page.locator('#buscar').fill('bot')
     const resultList = page.getByRole('listbox')
     expect(await resultList.isVisible()).toBe(true)
     expect(await page.locator('#buscar').getAttribute('aria-expanded')).toBe('true')
-    await axeClean()
+    await axeClean(page, assertClean)
   })
 
-  test('tabs: keyboard navigation ArrowRight', async () => {
+  test('tabs: keyboard navigation ArrowRight', async ({ page, suiteSite: site, assertClean }) => {
     await page.goto(site.url + '/duplicado.html')
     await page.locator('#tab-lista-dos').focus()
     await page.keyboard.press('ArrowRight')
     expect(await page.evaluate(() => document.activeElement.id)).toBe('tab-detalle-dos')
-    await axeClean()
+    await axeClean(page, assertClean)
   })
 
-  test('color contrast: borde de tarjeta ≥3:1 y texto ≥4.5:1', async () => {
+  test('color contrast: borde de tarjeta ≥3:1 y texto ≥4.5:1', async ({
+    page,
+    suiteSite: site,
+    assertClean
+  }) => {
     await page.goto(site.url + '/')
     await page.evaluate(() => document.fonts.ready)
     const ratios = await page.evaluate(() => {
@@ -229,6 +236,6 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     expect(ratios.cardExists).toBe(true)
     if (ratios.borderVsCanvas !== null) expect(ratios.borderVsCanvas).toBeGreaterThanOrEqual(3)
     if (ratios.textVsCard !== null) expect(ratios.textVsCard).toBeGreaterThanOrEqual(4.5)
-    await axeClean()
+    await axeClean(page, assertClean)
   })
 })

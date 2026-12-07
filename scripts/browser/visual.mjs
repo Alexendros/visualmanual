@@ -1,5 +1,5 @@
 // Tests de regresión visual con screenshots comparados contra baseline
-import { expect, test } from '@playwright/test'
+import { expect, test } from './project-fixtures.mjs'
 
 const VIEWPORTS = [
   { name: 'mobile', width: 320, height: 800 },
