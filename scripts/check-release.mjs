@@ -64,12 +64,14 @@ for (const [file, failure] of [
   await writeFile(path, published)
 }
 
-const prefix = '/' + tag
+const fixtureTag = 'v2.999.999'
+const fixtureDirectory = join(temp.path, fixtureTag)
+await cp(join(temp.path, tag), fixtureDirectory, { recursive: true })
 const fixture = await serve(temp.path, {
   config: {
     headers: [
       {
-        source: prefix + '/(.*)',
+        source: '/' + fixtureTag + '/(.*)',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
           { key: 'Access-Control-Allow-Origin', value: '*' }
@@ -79,11 +81,16 @@ const fixture = await serve(temp.path, {
   }
 })
 try {
-  assert((await verifyProductionRelease(tag, tag, fixture.url)) >= 2)
-  await appendFile(join(temp.path, tag, 'starter.html'), 'divergencia controlada')
+  assert((await verifyProductionRelease(tag, fixtureTag, fixture.url)) >= 2)
+  await appendFile(join(fixtureDirectory, 'starter.html'), 'divergencia controlada')
   await assert.rejects(
-    verifyProductionRelease(tag, tag, fixture.url),
+    verifyProductionRelease(tag, fixtureTag, fixture.url),
     /starter.html.*bytes distintos/
+  )
+  await writeFile(join(fixtureDirectory, 'unexpected.txt'), '')
+  await assert.rejects(
+    verifyProductionRelease(fixtureDirectory, fixtureTag, fixture.url),
+    /Inventario inesperado/
   )
 } finally {
   await fixture.close()

@@ -4,12 +4,30 @@ import { join, relative } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 
+const production = 'https://visualmanual.alexendros.dev'
+const publicFiles = [
+  'LICENSE',
+  'components.css',
+  'fonts/Geist-Variable.woff2',
+  'fonts/GeistMono-Variable.woff2',
+  'fonts/OFL.txt',
+  'sri.json',
+  'starter-theme.js',
+  'starter.html',
+  'symbols.svg',
+  'tailwind.snippet.js',
+  'tokens.css',
+  'tokens.json'
+]
+
 export async function verifyProductionRelease(directory, version, origin) {
   assert.match(version, /^v\d+\.\d+\.\d+$/)
-  const files = (await readdir(directory, { recursive: true, withFileTypes: true }))
-    .filter(entry => entry.isFile())
+  const files = [...publicFiles]
+  if (!version.startsWith('v1.')) files.push('tokens.index.json', 'tokens.resolver.json')
+  const actual = (await readdir(directory, { recursive: true, withFileTypes: true }))
+    .filter(entry => !entry.isDirectory())
     .map(entry => relative(directory, join(entry.parentPath, entry.name)))
-  assert(files.includes('sri.json') && files.includes('starter.html'), 'Paquete local incompleto')
+  assert.deepEqual(actual.sort(), files.toSorted(), 'Inventario inesperado en el paquete local')
 
   const checks = await Promise.allSettled(
     files.map(async file => {
@@ -33,12 +51,12 @@ export async function verifyProductionRelease(directory, version, origin) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const version = 'v' + (await readFile(new URL('../VERSION', import.meta.url), 'utf8')).trim()
-  const origin = process.argv[2] ?? 'https://visualmanual.alexendros.dev'
+  const version = process.argv[2]
+  assert(version, 'Indica la etiqueta vX.Y.Z')
   const attempts = process.env.CI ? 24 : 1
   for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
-      const count = await verifyProductionRelease(version, version, origin)
+      const count = await verifyProductionRelease(version, version, production)
       console.log(
         `Producción sirve los ${count} archivos de ${version} con paridad byte a byte, caché inmutable y CORS.`
       )

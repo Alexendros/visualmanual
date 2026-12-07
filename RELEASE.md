@@ -7,7 +7,7 @@
 
 Usa un parche para correcciones compatibles, una versión menor para piezas nuevas compatibles y una versión mayor para cambios incompatibles en clases, tokens o selectores públicos.
 
-El flujo comprueba que la etiqueta apunta a un commit integrado en `main`. El paso de verificación espera a que el dominio sirva el paquete con su caché inmutable y sus cabeceras CORS. Puedes repetir la comprobación desde el repositorio con `node scripts/verify-production-release.mjs`.
+El flujo comprueba que la etiqueta apunta a un commit integrado en `main`. El paso de verificación espera a que el dominio sirva el paquete con su caché inmutable y sus cabeceras CORS. Puedes repetir la comprobación de la versión 2.0.0 desde el repositorio con `node scripts/verify-production-release.mjs v2.0.0`.
 
 ## Contenido y paridad
 

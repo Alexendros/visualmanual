@@ -102,4 +102,4 @@ jobs:
         with:
           node-version-file: '.nvmrc'
       - name: Verify the tagged package on the production domain
-        run: node scripts/verify-production-release.mjs
+        run: node scripts/verify-production-release.mjs "$GITHUB_REF_NAME"
