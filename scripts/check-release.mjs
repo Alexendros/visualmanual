@@ -3,6 +3,8 @@ import { spawnSync } from 'node:child_process'
 import { appendFile, cp, mkdtempDisposable, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { serve } from './serve.mjs'
+import { verifyProductionRelease } from './verify-production-release.mjs'
 
 const version = (await readFile('VERSION', 'utf8')).trim()
 const tag = 'v' + version
@@ -60,6 +62,31 @@ for (const [file, failure] of [
   assert.equal(result.status, 1)
   assert(result.stderr.includes(failure), result.stderr)
   await writeFile(path, published)
+}
+
+const prefix = '/' + tag
+const fixture = await serve(temp.path, {
+  config: {
+    headers: [
+      {
+        source: prefix + '/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+          { key: 'Access-Control-Allow-Origin', value: '*' }
+        ]
+      }
+    ]
+  }
+})
+try {
+  assert((await verifyProductionRelease(tag, tag, fixture.url)) >= 2)
+  await appendFile(join(temp.path, tag, 'starter.html'), 'divergencia controlada')
+  await assert.rejects(
+    verifyProductionRelease(tag, tag, fixture.url),
+    /starter.html.*bytes distintos/
+  )
+} finally {
+  await fixture.close()
 }
 
 console.log('Publicación OK · etiqueta y rechazo de divergencias histórica y vigente.')

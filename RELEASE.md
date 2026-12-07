@@ -3,9 +3,11 @@
 1. Ejecuta `make release-dry-run` para ensayar el siguiente parche. Genera y valida el paquete en un directorio temporal sin modificar los archivos del repositorio.
 2. Ejecuta `make release-patch`, `make release-minor` o `make release-major` para preparar la versión. El comando prepara el paquete, actualiza las referencias del manual y deja los cambios para revisión.
 3. Ejecuta `make check && make check-browser`. Integra en `main` el paquete y todas las salidas generadas.
-4. Tras autorizar la publicación, etiqueta el commit integrado como `vX.Y.Z` y sube la etiqueta. GitHub Actions comprueba que la etiqueta coincide con `VERSION`, valida el commit etiquetado, adjunta el ZIP, su firma y el SBOM, y despliega ese mismo commit en Vercel.
+4. Tras autorizar la publicación, etiqueta el commit integrado como `vX.Y.Z` y sube la etiqueta. GitHub Actions comprueba que la etiqueta coincide con `VERSION`, valida el commit etiquetado, adjunta el ZIP, su firma y el SBOM, y comprueba los bytes del paquete en producción. La integración Git de Vercel despliega desde `main`.
 
 Usa un parche para correcciones compatibles, una versión menor para piezas nuevas compatibles y una versión mayor para cambios incompatibles en clases, tokens o selectores públicos.
+
+El flujo comprueba que la etiqueta apunta a un commit integrado en `main`. El paso de verificación espera a que el dominio sirva el paquete con su caché inmutable y sus cabeceras CORS. Puedes repetir la comprobación desde el repositorio con `node scripts/verify-production-release.mjs`.
 
 ## Contenido y paridad
 

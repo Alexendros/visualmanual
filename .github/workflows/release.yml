@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
@@ -25,6 +27,7 @@ jobs:
       - name: Verify tag and install dependencies
         run: |
           node scripts/version-bump.mjs --verify-tag "$GITHUB_REF_NAME"
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
           npm ci
       - name: Verify the tagged package
         run: |
@@ -88,15 +91,15 @@ jobs:
             release/${{ github.ref_name }}/tokens*.json
             release/${{ github.ref_name }}/tailwind.snippet.js
 
-  deploy:
-    name: Deploy to Vercel
+  production:
+    name: Verify delivery in Vercel
     needs: publish
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - uses: amondnet/vercel-action@v25
+      - uses: actions/setup-node@v4
         with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-args: '--prod'
+          node-version-file: '.nvmrc'
+      - name: Verify the tagged package on the production domain
+        run: node scripts/verify-production-release.mjs
