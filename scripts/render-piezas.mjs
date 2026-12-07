@@ -211,7 +211,7 @@ const indice = read('index.html')
 const definidos = new Set(read('tokens.css').match(/--ds-[\w-]+/g)).size
 const nuevaPortada = indice.replace(
   /<p id="cifras"[^>]*>[^<]*<\/p>/,
-  `<p id="cifras" data-tokens="${definidos}" data-piezas="${piezas.length}" data-clases="${total}">Incluye ${definidos} tokens, ${piezas.length} piezas con ${total} clases, 2 temas y el contraste WCAG 2.2 AA.</p>`
+  `<p id="cifras" data-tokens="${definidos}" data-piezas="${piezas.length}" data-clases="${total}">Incluye ${definidos} tokens, ${piezas.length} piezas con ${total} clases, 2 temas y comprobaciones de contraste.</p>`
 )
 
 if (escribir) {

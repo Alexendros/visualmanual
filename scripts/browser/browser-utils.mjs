@@ -43,6 +43,7 @@ export async function stageSite(destination) {
     'tailwind.snippet.js',
     'lista-comprobacion.md',
     'ROADMAP.md',
+    'ACCESSIBILITY.md',
     'piezas.json',
     'sitio.json',
     'content',
