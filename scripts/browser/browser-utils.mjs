@@ -44,6 +44,7 @@ export async function stageSite(destination) {
     'lista-comprobacion.md',
     'ROADMAP.md',
     'ACCESSIBILITY.md',
+    'ADOPTIONS.md',
     'piezas.json',
     'sitio.json',
     'content',

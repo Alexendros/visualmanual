@@ -281,6 +281,7 @@ try {
     ...[...stylesheetNames, 'starter.html', 'sri.json'].map(file => versionPath + file),
     '/starter.html',
     '/ACCESSIBILITY.md',
+    '/ADOPTIONS.md',
     '/lista-comprobacion.md',
     '/tokens.json',
     '/tailwind.snippet.js',
