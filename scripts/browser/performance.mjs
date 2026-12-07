@@ -1,10 +1,7 @@
 // Tests de rendimiento: Core Web Vitals con umbrales "Good"
-import { expect, test } from '@playwright/test'
-import { mkdtempDisposable } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { chromium } from 'playwright'
-import { serve } from '../serve.mjs'
+import { expect, test } from './project-fixtures.mjs'
+
+test.use({ reducedMotion: 'reduce' })
 
 const THRESHOLDS = {
   LCP_MAX_MS: 2500,
@@ -18,32 +15,7 @@ const THRESHOLDS = {
 const PAGES = ['/', '/fundamentos.html', '/componentes.html', '/patrones.html', '/uso.html']
 
 test.describe('Performance Budget', () => {
-  let directory
-  let fixture
-  let site
-  let browser
-  let context
-  let page
-
-  test.beforeAll(async () => {
-    directory = await mkdtempDisposable(join(tmpdir(), 'visualmanual-perf-'))
-    fixture = directory.path
-    const { stageSite } = await import('./browser-utils.mjs')
-    await stageSite(fixture)
-    site = await serve(fixture)
-    browser = await chromium.launch()
-    context = await browser.newContext({ reducedMotion: 'reduce' })
-    page = await context.newPage()
-  })
-
-  test.afterAll(async () => {
-    await context.close()
-    await browser.close()
-    await site.close()
-    await directory.dispose?.()
-  })
-
-  const getMetrics = async () => {
+  const getMetrics = async page => {
     return page.evaluate(() => {
       const navigation = performance.getEntriesByType('navigation')[0]
       const paint = performance.getEntriesByType('paint')
@@ -69,23 +41,23 @@ test.describe('Performance Budget', () => {
   }
 
   for (const path of PAGES) {
-    test(`${path}: Core Web Vitals dentro del presupuesto`, async () => {
+    test(`${path}: Core Web Vitals dentro del presupuesto`, async ({ page, suiteSite: site }) => {
       await page.goto(site.url + path)
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(1000)
-      const metrics = await getMetrics()
+      const metrics = await getMetrics(page)
       console.log(`${path} metrics:`, JSON.stringify(metrics))
       assertMetrics(metrics, path)
     })
   }
 
-  test('homepage: métricas en claro y oscuro', async () => {
+  test('homepage: métricas en claro y oscuro', async ({ page, suiteSite: site }) => {
     for (const scheme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme: scheme })
       await page.goto(site.url + '/')
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(1000)
-      const metrics = await getMetrics()
+      const metrics = await getMetrics(page)
       assertMetrics(metrics, `homepage ${scheme}`)
     }
   })

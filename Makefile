@@ -70,7 +70,7 @@ test-performance:
 	npx playwright test scripts/browser/performance.mjs
 
 test-visual:
-	npx playwright test scripts/browser/visual.mjs
+	npx playwright test scripts/browser/visual.mjs --project=chromium
 
 test-all:
 	npx playwright test
