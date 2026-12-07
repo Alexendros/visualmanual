@@ -140,14 +140,16 @@ jobs:
         run: make build
 
       - name: Run ${{ matrix.suite }} on ${{ matrix.browser.project }}
-        run: npx playwright test scripts/browser/${{ matrix.suite }}.mjs --project=${{ matrix.browser.project }}
+        run: npx playwright test scripts/browser/${{ matrix.suite }}.mjs --project=${{ matrix.browser.project }} --workers=1
 
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: browser-evidence-${{ matrix.suite }}-${{ matrix.browser.project }}
-          path: test-results/**/browser-evidence.json
+          path: |
+            test-results/**/browser-evidence.json
+            test-results/**/performance-*.json
           retention-days: 30
 
       - name: Upload Playwright traces on failure
@@ -160,7 +162,7 @@ jobs:
 
   visual-regression-matrix:
     name: Visual Regression (Chromium)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -197,7 +199,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: visual-diffs
-          path: visual-diffs/
+          path: test-results/**/*-diff.png
           retention-days: 7
 
   accessibility:
@@ -266,14 +268,16 @@ jobs:
         run: make build
 
       - name: Run performance tests
-        run: npx playwright test scripts/browser/performance.mjs --project=chromium
+        run: npx playwright test scripts/browser/performance.mjs --project=chromium --workers=1
 
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: browser-evidence-budget-chromium
-          path: test-results/**/browser-evidence.json
+          path: |
+            test-results/**/browser-evidence.json
+            test-results/**/performance-*.json
           retention-days: 30
 
       - name: Upload performance report

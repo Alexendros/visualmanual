@@ -4,6 +4,7 @@
 // inicialización: catalog-logic.js solo define; catalog.js solo ejecuta.
 ;(function () {
   const root = document.documentElement
+  const themeProbes = new Map()
   const announce = document.getElementById('tema-aviso')
   const buttons = Array.from(document.querySelectorAll('.segment button'))
 
@@ -83,16 +84,18 @@
   paint(root.dataset.themeChoice || 'system', false)
 
   function themeProbe(themeName) {
-    let probe = document.getElementById('theme-probe')
-    if (!probe) {
-      probe = document.createElement('div')
-      probe.id = 'theme-probe'
+    if (!themeProbes.has(themeName)) {
+      const probe = document.createElement('div')
       probe.hidden = true
+      probe.dataset.theme = themeName
       document.body.appendChild(probe)
+      themeProbes.set(themeName, probe)
     }
-    probe.dataset.theme = themeName
-    if (root.dataset.accent) probe.dataset.accent = root.dataset.accent
-    else delete probe.dataset.accent
+    const probe = themeProbes.get(themeName)
+    if (probe.dataset.accent !== root.dataset.accent) {
+      if (root.dataset.accent) probe.dataset.accent = root.dataset.accent
+      else delete probe.dataset.accent
+    }
     return probe
   }
 
@@ -106,45 +109,62 @@
   }
 
   function measure() {
-    document.querySelectorAll('[data-hex]').forEach(node => {
-      const raw = getComputedStyle(measureScope(node)).getPropertyValue(node.dataset.hex).trim()
-      if (!raw) return
-      node.textContent = VisualManualColor.hex(raw)
-    })
-    document.querySelectorAll('[data-ratio]').forEach(node => {
+    // Prepara ambos contextos de color antes de consultar el CSS. Escribe el
+    // nuevo texto después de las lecturas para evitar recalcular por cada fila.
+    const hexNodes = [...document.querySelectorAll('[data-hex]')]
+    const ratioNodes = [...document.querySelectorAll('[data-ratio]')]
+    const scopes = new Map([...hexNodes, ...ratioNodes].map(node => [node, measureScope(node)]))
+    const styles = new Map()
+    const property = (element, name) => {
+      if (!styles.has(element)) styles.set(element, { style: getComputedStyle(element), values: new Map() })
+      const { style, values } = styles.get(element)
+      if (!values.has(name)) values.set(name, style.getPropertyValue(name).trim())
+      return values.get(name)
+    }
+
+    const updates = []
+    for (const node of hexNodes) {
+      const raw = property(scopes.get(node), node.dataset.hex)
+      if (raw) updates.push([node, VisualManualColor.hex(raw)])
+    }
+    for (const node of ratioNodes) {
       const themeName = node.dataset.theme
-      const style = getComputedStyle(measureScope(node))
-      const fg = style.getPropertyValue(node.dataset.fg).trim()
-      const bg = style.getPropertyValue(node.dataset.bg).trim()
-      if (!fg || !bg) return
+      const scope = scopes.get(node)
+      const fg = property(scope, node.dataset.fg)
+      const bg = property(scope, node.dataset.bg)
+      if (!fg || !bg) continue
       const value = VisualManualColor.contrast(fg, bg)
       const min = Number(node.dataset.min || 0)
-      node.textContent = value.toFixed(2) + ':1'
+      updates.push([node, value.toFixed(2) + ':1'])
       const mark = themeName
         ? node.parentElement?.querySelector(`[data-pass][data-theme="${themeName}"]`)
         : node.parentElement?.querySelector('[data-pass]')
-      if (mark) mark.textContent = passLabel(value, min)
-    })
-    const rootSize = parseFloat(getComputedStyle(root).fontSize) || 16
+      if (mark) updates.push([mark, passLabel(value, min)])
+    }
+    const rootSize = parseFloat(property(root, 'font-size')) || 16
+    const typography = []
     document.querySelectorAll('[data-type-token]').forEach(row => {
-      const style = getComputedStyle(root)
-      const rem = style.getPropertyValue(row.dataset.typeToken).trim()
-      const leading = style.getPropertyValue(row.dataset.leading).trim()
+      const rem = property(root, row.dataset.typeToken)
+      const leading = property(root, row.dataset.leading)
       const remNode = row.querySelector('[data-type-rem]')
       const pxNode = row.querySelector('[data-type-px]')
       const leadingNode = row.querySelector('[data-type-leading]')
-      if (remNode) remNode.textContent = rem
-      if (leadingNode) leadingNode.textContent = leading
+      if (remNode) updates.push([remNode, rem])
+      if (leadingNode) updates.push([leadingNode, leading])
       if (pxNode) {
         const remValue = parseFloat(rem)
-        pxNode.textContent = Number.isFinite(remValue)
-          ? Math.round(remValue * rootSize) + ' px'
-          : ''
+        updates.push([pxNode, Number.isFinite(remValue) ? Math.round(remValue * rootSize) + ' px' : ''])
       }
       const mono = row.querySelector('.type-mono')
       const sample = row.querySelector('.type-sample > p:not(.type-mono)')
-      if (mono && sample) mono.style.fontSize = getComputedStyle(sample).fontSize
+      if (mono && sample) typography.push([mono, property(sample, 'font-size')])
     })
+    for (const [node, text] of updates) {
+      if (node.textContent !== text) node.textContent = text
+    }
+    for (const [node, fontSize] of typography) {
+      if (node.style.fontSize !== fontSize) node.style.fontSize = fontSize
+    }
   }
 
   document.querySelectorAll('[role="tablist"]').forEach(list => {

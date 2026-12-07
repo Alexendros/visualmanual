@@ -202,14 +202,22 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
     await page.goto(site.url + '/')
     await page.evaluate(() => document.fonts.ready)
     const ratios = await page.evaluate(() => {
-      const toRgb = value => {
-        const match = value.match(/oklch\(([^)]+)\)/)
-        if (match) {
-          // getComputedStyle puede serializar oklch; se delega el cálculo exacto a contrast.mjs.
-          return null
-        }
-        const nums = value.match(/[\d.]+/g)?.map(Number) || []
-        return nums.length >= 3 ? { r: nums[0], g: nums[1], b: nums[2] } : null
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = 1
+      const context = canvas.getContext('2d')
+      function toRgb(value) {
+        if (!context || !CSS.supports('color', value)) throw Error('Color CSS no medible: ' + value)
+        context.clearRect(0, 0, 1, 1)
+        context.fillStyle = '#010203'
+        context.fillStyle = value
+        const first = context.fillStyle
+        context.fillStyle = '#040506'
+        context.fillStyle = value
+        if (context.fillStyle !== first) throw Error('El lienzo no interpreta el color: ' + value)
+        context.fillRect(0, 0, 1, 1)
+        const [r, g, b, alpha] = context.getImageData(0, 0, 1, 1).data
+        if (alpha !== 255) throw Error('El contraste requiere colores opacos: ' + value)
+        return { r, g, b }
       }
       const linear = channel => {
         const v = channel / 255
@@ -218,7 +226,6 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
       const luminance = ({ r, g, b }) =>
         0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
       const contrast = (a, b) => {
-        if (!a || !b) return null
         const hi = Math.max(luminance(a), luminance(b))
         const lo = Math.min(luminance(a), luminance(b))
         return (hi + 0.05) / (lo + 0.05)
@@ -234,8 +241,8 @@ test.describe('Accesibilidad (axe-core WCAG)', () => {
       }
     })
     expect(ratios.cardExists).toBe(true)
-    if (ratios.borderVsCanvas !== null) expect(ratios.borderVsCanvas).toBeGreaterThanOrEqual(3)
-    if (ratios.textVsCard !== null) expect(ratios.textVsCard).toBeGreaterThanOrEqual(4.5)
+    expect(ratios.borderVsCanvas).toBeGreaterThanOrEqual(3)
+    expect(ratios.textVsCard).toBeGreaterThanOrEqual(4.5)
     await axeClean(page, assertClean)
   })
 })
