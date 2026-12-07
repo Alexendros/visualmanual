@@ -3,6 +3,8 @@ import { spawnSync } from 'node:child_process'
 import { appendFile, cp, mkdtempDisposable, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { serve } from './serve.mjs'
+import { verifyProductionRelease } from './verify-production-release.mjs'
 
 const version = (await readFile('VERSION', 'utf8')).trim()
 const tag = 'v' + version
@@ -60,6 +62,38 @@ for (const [file, failure] of [
   assert.equal(result.status, 1)
   assert(result.stderr.includes(failure), result.stderr)
   await writeFile(path, published)
+}
+
+const fixtureTag = 'v2.999.999'
+const fixtureDirectory = join(temp.path, fixtureTag)
+await cp(join(temp.path, tag), fixtureDirectory, { recursive: true })
+const fixture = await serve(temp.path, {
+  config: {
+    headers: [
+      {
+        source: '/' + fixtureTag + '/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+          { key: 'Access-Control-Allow-Origin', value: '*' }
+        ]
+      }
+    ]
+  }
+})
+try {
+  assert((await verifyProductionRelease(tag, fixtureTag, fixture.url)) >= 2)
+  await appendFile(join(fixtureDirectory, 'starter.html'), 'divergencia controlada')
+  await assert.rejects(
+    verifyProductionRelease(tag, fixtureTag, fixture.url),
+    /starter.html.*bytes distintos/
+  )
+  await writeFile(join(fixtureDirectory, 'unexpected.txt'), '')
+  await assert.rejects(
+    verifyProductionRelease(fixtureDirectory, fixtureTag, fixture.url),
+    /Inventario inesperado/
+  )
+} finally {
+  await fixture.close()
 }
 
 console.log('Publicación OK · etiqueta y rechazo de divergencias histórica y vigente.')
