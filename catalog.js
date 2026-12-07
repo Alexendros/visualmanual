@@ -4,6 +4,7 @@
 // inicialización: catalog-logic.js solo define; catalog.js solo ejecuta.
 ;(function () {
   const root = document.documentElement
+  const themeProbes = new Map()
   const announce = document.getElementById('tema-aviso')
   const buttons = Array.from(document.querySelectorAll('.segment button'))
 
@@ -82,7 +83,6 @@
   })
   paint(root.dataset.themeChoice || 'system', false)
 
-  const themeProbes = new Map()
   function themeProbe(themeName) {
     if (!themeProbes.has(themeName)) {
       const probe = document.createElement('div')
