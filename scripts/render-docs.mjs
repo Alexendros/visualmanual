@@ -46,9 +46,9 @@ function colorRoles(css, name) {
   const slug = hover ? name.slice(0, -6) : name
   const base = slug.split('-')[0]
   const mode = slug.slice(base.length + 1)
-  const root = '.ds-' + base
-  const selector = !mode || mode === 'primary' ? root : root + '--' + mode
-  const selectors = [root, selector]
+  const rootSelector = '.ds-' + base
+  const selector = !mode || mode === 'primary' ? rootSelector : rootSelector + '--' + mode
+  const selectors = [rootSelector, selector]
   if (hover) selectors.push(selector + ':hover')
 
   const values = {}
@@ -110,8 +110,8 @@ export function renderDesign(source, stylesheet, valueFor = cssTokenValue) {
 const block = (source, name, content, indent) =>
   sustituir(source, `<!-- ${name}:start -->`, `<!-- ${name}:end -->`, content, indent)
 
-function renderPatterns(source, patterns, pieces, componentsSource) {
-  const byId = new Map(pieces.map(unit => [unit.id, unit]))
+function renderPatterns(source, patterns, units, componentsSource) {
+  const unitsById = new Map(units.map(unit => [unit.id, unit]))
   const identifiers = new Set()
   let html = source
 
@@ -132,8 +132,8 @@ function renderPatterns(source, patterns, pieces, componentsSource) {
         components.length === new Set(components).size,
       'Componentes inválidos: ' + id
     )
-    const links = components.map(component => {
-      const unit = byId.get(component)
+    const componentLinks = components.map(component => {
+      const unit = unitsById.get(component)
       const anchor = 'contrato-' + component
       assert(
         unit && componentsSource.includes(`id="${anchor}"`),
@@ -142,18 +142,18 @@ function renderPatterns(source, patterns, pieces, componentsSource) {
       return `<a href="componentes.html#${anchor}">${escape(unit.name)}</a>`
     })
     const summary = [
-      `<p><strong>Tarea.</strong> ${escape(task)}. ${escape(context)} ${links.join(', ')}.</p>`,
+      `<p><strong>Tarea.</strong> ${escape(task)}. ${escape(context)} ${componentLinks.join(', ')}.</p>`,
       `<p><strong>Salida.</strong> ${escape(outcomes)} <strong>Recuperación.</strong> ${escape(recovery)}</p>`
     ].join('\n          ')
     html = block(html, 'patron-' + id, summary, '          ')
   }
-  const links = patterns.map(
+  const indexItems = patterns.map(
     pattern => `<li><a href="#${pattern.id}">${escape(pattern.title)}</a></li>`
   )
   return block(
     html,
     'patrones-indice',
-    `<ul>\n${links.map(link => '            ' + link).join('\n')}\n          </ul>`,
+    `<ul>\n${indexItems.map(link => '            ' + link).join('\n')}\n          </ul>`,
     '          '
   )
 }

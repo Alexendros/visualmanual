@@ -30,15 +30,15 @@ function renderContractMaturity(unit) {
       `<p data-contract-evidence>Pruebas ${tests.map(test => `<code>${esc(test)}</code>`).join(', ')}. Versión ${version}, <time datetime="${date}">${date}</time>. ${esc(scope)}</p>`
     )
   }
-  const adoptionsHtml = adoptions.map(
+  const adoptionItems = adoptions.map(
     ({ product, screen, version, date, exceptions, evidence }) => {
       const details = exceptions.length ? ` Excepciones. ${exceptions.map(esc).join(' · ')}.` : ''
       return `<li>${esc(product)}, ${esc(screen)}, v${version}, <time datetime="${date}">${date}</time>.${details} <a href="https://github.com/Alexendros/visualmanual/blob/main/${evidence}">Registro de adopción</a>.</li>`
     }
   )
   result.push(
-    adoptionsHtml.length
-      ? `<ul data-contract-adoptions>${adoptionsHtml.join('')}</ul>`
+    adoptionItems.length
+      ? `<ul data-contract-adoptions>${adoptionItems.join('')}</ul>`
       : '<p data-contract-adoptions>Sin adopciones registradas.</p>'
   )
   return result.join('\n                ')

@@ -19,7 +19,12 @@ const html = pages.map(read).join('\n')
 
 const stableContract = contracts.find(unit => unit.technicalMaturity === 'stable')
 assert(stableContract, 'Falta un contrato estable para verificar la madurez')
-for (const [changes, message] of [
+const rejectsMaturity = (changes, pattern, register) =>
+  assert.throws(
+    () => validateContractMaturity({ ...stableContract, ...changes }, register),
+    pattern
+  )
+for (const [changes, pattern] of [
   [{ technicalMaturity: 'publicado' }, /madurez técnica/],
   [{ compatPolicy: 'latest' }, /política de compatibilidad/],
   [{ evidence: undefined }, /fecha de evidencia/],
@@ -30,22 +35,14 @@ for (const [changes, message] of [
   [{ tests: [] }, /prueba independiente/],
   [{ adoptions: undefined }, /lista de adopciones/]
 ]) {
-  assert.throws(() => validateContractMaturity({ ...stableContract, ...changes }), message)
+  rejectsMaturity(changes, pattern)
 }
 validateContractMaturity({
   ...stableContract,
   technicalMaturity: 'experimental',
   evidence: undefined
 })
-assert.throws(
-  () =>
-    validateContractMaturity({
-      ...stableContract,
-      technicalMaturity: 'frozen',
-      evidence: undefined
-    }),
-  /fecha de evidencia/
-)
+rejectsMaturity({ technicalMaturity: 'frozen', evidence: undefined }, /fecha de evidencia/)
 const testAdoption = {
   product: 'Consumidor de prueba',
   screen: '/ejecuciones',
@@ -58,6 +55,8 @@ const testRecord = { ...testAdoption, status: 'integrated', contracts: [stableCo
 const testEvidence = '## Consumidor de prueba\n\n<!-- adoption: integrated -->\n'
 const contractIds = contracts.map(unit => unit.id)
 const testRegister = indexAdoptions([testRecord], contractIds, testEvidence)
+const rejectsAdoption = (changes, pattern) =>
+  rejectsMaturity({ adoptions: [{ ...testAdoption, ...changes }] }, pattern, testRegister)
 validateContractMaturity({ ...stableContract, adoptions: [testAdoption] }, testRegister)
 assert.throws(
   () => indexAdoptions([testRecord], contractIds, '## Consumidor de prueba\n\nPiloto local.'),
@@ -81,11 +80,8 @@ assert.throws(
   () => validateContractMaturity({ ...otherContract, adoptions: [testAdoption] }, testRegister),
   /distintas del registro integrado/
 )
-assert.throws(
-  () => validateContractMaturity({ ...stableContract, adoptions: [] }, testRegister),
-  /distintas del registro integrado/
-)
-for (const [changes, message] of [
+rejectsMaturity({ adoptions: [] }, /distintas del registro integrado/, testRegister)
+for (const [changes, pattern] of [
   [{ screen: '' }, /producto o pantalla/],
   [{ version: 'latest' }, /versión de adopción/],
   [{ date: '2026-11-31' }, /fecha de adopción/],
@@ -97,14 +93,7 @@ for (const [changes, message] of [
   [{ exceptions: ['Excepción inventada'] }, /distintas del registro integrado/],
   [{ evidence: 'ADOPTIONS.md#sin-registro' }, /distintas del registro integrado/]
 ]) {
-  assert.throws(
-    () =>
-      validateContractMaturity(
-        { ...stableContract, adoptions: [{ ...testAdoption, ...changes }] },
-        testRegister
-      ),
-    message
-  )
+  rejectsAdoption(changes, pattern)
 }
 assert.throws(
   () =>
