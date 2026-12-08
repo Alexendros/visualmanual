@@ -1,5 +1,11 @@
 # Cambios
 
+## 2.0.1 · 7 dic 2026
+
+- Madurez técnica, política de compatibilidad y adopciones registradas por contrato.
+- Documentación y catálogo de patrones sincronizados con la edición, los selectores y los roles de token.
+- Verificación de integridad del paquete 2.0.0 y de la entrega del siguiente paquete en producción.
+
 ## 2.0.0 · 6 dic 2026
 
 - Exportación DTCG tipada con rutas semánticas, resolución de tema y acento e índice de tokens y componentes.

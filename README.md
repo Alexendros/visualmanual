@@ -9,13 +9,13 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 ```html
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.0.0/tokens.css"
+  href="https://visualmanual.alexendros.dev/v2.0.1/tokens.css"
   integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly"
   crossorigin="anonymous"
 />
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.0.0/components.css"
+  href="https://visualmanual.alexendros.dev/v2.0.1/components.css"
   integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6"
   crossorigin="anonymous"
 />
@@ -23,7 +23,7 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 
 Descarga el ZIP de [GitHub Releases](https://github.com/Alexendros/visualmanual/releases) o copia la carpeta `vX.Y.Z/` completa. Sirve `starter.html` por HTTP desde esa carpeta. Incluye las hojas, fuentes y licencias, el sprite `symbols.svg`, el JSON de tokens y el adaptador Tailwind. Los recursos en raíz son accesos de conveniencia.
 
-Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.0.0`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
+Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.0.1`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
 
 La plantilla usa la preferencia del sistema mediante CSS y permite cambiar el tema de la página con `starter-theme.js`. El propio manual guarda su preferencia con la clave `visualmanual-theme`.
 

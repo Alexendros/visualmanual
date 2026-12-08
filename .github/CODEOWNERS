@@ -1,1 +1,16 @@
 * @Alexendros
+
+# Contratos, biblioteca y verificaciones
+/componentes.registry.json @Alexendros
+/components.css @Alexendros
+/tokens.css @Alexendros
+/scripts/ @Alexendros
+
+# Manual y adopciones
+/*.html @Alexendros
+/DESIGN.md @Alexendros
+/ADOPTIONS.md @Alexendros
+
+# Integración y publicación
+/.github/ @Alexendros
+/RELEASE.md @Alexendros

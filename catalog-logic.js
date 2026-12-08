@@ -374,8 +374,8 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
     const seen = new Set()
     const groups =
       needle && !needle.startsWith('--')
-        ? ['Piezas', 'Tokens', 'Secciones']
-        : ['Tokens', 'Piezas', 'Secciones']
+        ? ['Piezas', 'Patrones', 'Tokens', 'Secciones']
+        : ['Tokens', 'Piezas', 'Patrones', 'Secciones']
     for (const group of groups) {
       const chunk = []
       for (const item of found.filter(entry => entry.group === group)) {

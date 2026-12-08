@@ -682,16 +682,29 @@
     {"title":"Migas de pan","href":"componentes.html#contrato-breadcrumbs","section":"migas","terms":[".ds-breadcrumbs","migas","ruta","navegar","--ds-focus-offset","--ds-focus-width","--ds-foreground","--ds-muted-foreground","--ds-ring","--ds-space-2"]},
     {"title":"Paginación","href":"componentes.html#contrato-pagination","section":"paginacion","terms":[".ds-pagination","paginacion","navegar","--ds-background","--ds-border","--ds-control-height","--ds-focus-offset","--ds-focus-width","--ds-foreground","--ds-primary","--ds-primary-foreground","--ds-radius","--ds-ring","--ds-space-2","--ds-space-3","--ds-weight-semibold"]},
     {"title":"Diálogo","href":"componentes.html#contrato-dialog","section":"confirmar","terms":[".ds-dialog","dialogo","confirmar","borrar","--ds-font-sans","--ds-leading-body","--ds-popover","--ds-popover-foreground","--ds-radius","--ds-scrim","--ds-separator","--ds-shadow","--ds-space-5","--ds-text-base"]},
-    {"title":"Popover","href":"componentes.html#contrato-popover","section":"glosario-pieza","terms":[".ds-popover","popover","glosario","--ds-font-sans","--ds-leading-body","--ds-popover","--ds-popover-foreground","--ds-radius","--ds-separator","--ds-shadow","--ds-space-4","--ds-text-base"]},
+    {"title":"Popover","href":"componentes.html#contrato-popover","section":"glosario-pieza","terms":[".ds-popover","popover","glosario","información contextual","ayuda contextual","--ds-font-sans","--ds-leading-body","--ds-popover","--ds-popover-foreground","--ds-radius","--ds-separator","--ds-shadow","--ds-space-4","--ds-text-base"]},
     {"title":"Texto solo para lector","href":"componentes.html#contrato-sr-only","section":"utilidades","terms":[".ds-sr-only","lector","ocultar"]},
     {"title":"Región desplazable","href":"componentes.html#contrato-scroll","section":"utilidades","terms":[".ds-scroll","scroll","desplazar","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-leading-body","--ds-ring","--ds-text-base"]},
     {"title":"Base de página","href":"componentes.html#contrato-starter","section":"utilidades","terms":[".ds-starter","plantilla","inicio","--ds-background","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-space-5"]},
     {"title":"Cajón","href":"componentes.html#contrato-sheet","section":"confirmar","terms":[".ds-dialog--sheet","cajon","detalle","consultar detalle","--ds-font-sans","--ds-leading-body","--ds-popover","--ds-popover-foreground","--ds-radius","--ds-scrim","--ds-separator","--ds-shadow","--ds-space-5","--ds-text-base"]},
   ];
   /* pieces-index:end */
+  /* patterns-index:start */
+  const patternCatalog = [
+    {"title":"Formulario corto","href":"patrones.html#formulario-corto","terms":["Guardar un dato"]},
+    {"title":"Confirmar borrado","href":"patrones.html#confirmar-borrado","terms":["Eliminar un registro"]},
+    {"title":"Lista","href":"patrones.html#lista","terms":["Consultar registros"]},
+    {"title":"Resultado","href":"patrones.html#resultado","terms":["Comprobar el resultado de una acción"]},
+    {"title":"Formulario","href":"patrones.html#formulario","terms":["Enviar varios datos"]},
+    {"title":"Página no disponible","href":"patrones.html#paginas","terms":["Recuperarse de una vista inaccesible"]},
+  ]
+  /* patterns-index:end */
   const groupedSections = new Set(pieceCatalog.map(item => item.section))
   const searchItems = () => {
-    const items = pieceCatalog.map(item => ({ ...item, group: 'Piezas' }))
+    const items = [
+      ...pieceCatalog.map(item => ({ ...item, group: 'Piezas' })),
+      ...patternCatalog.map(item => ({ ...item, group: 'Patrones' }))
+    ]
     const componentsUrl = new URL('componentes.html', location.href)
     document.querySelectorAll('.rail a').forEach(link => {
       const destination = new URL(link.href)

@@ -2,13 +2,18 @@
 
 <!-- impeccable:product-schema 1 -->
 
+<!-- edicion:start -->
+
+Edición [v2.0.1](https://github.com/Alexendros/visualmanual/releases/tag/v2.0.1). 5 páginas, 15 fichas y 7 familias. [Cambios de esta edición](uso.html#v2-0-1).
+<!-- edicion:end -->
+
 ## Platform
 
 web
 
 ## Stack
 
-HTML, CSS y un script propio. Sin framework y sin servicio. La página se abre en el navegador. Lo decidió el plan aprobado: catálogo estático, sin Storybook.
+Catálogo estático de HTML, CSS y JavaScript. Se abre desde disco o desde el sitio publicado.
 
 ## Users
 
@@ -16,11 +21,11 @@ Alexendros, cuando va a construir o a retocar la interfaz de sus programas y qui
 
 ## Product Purpose
 
-Un sistema de diseño único para las interfaces de la flota, visible en una página. El éxito de este paso es poder recorrer componentes, estados, colores, interlineado y contraste, y salir sabiendo qué hay que cumplir. Las apps (iLutex, Zedazo, loghub, machineroom) no cambian todavía.
+El manual documenta los tokens, contratos de componentes, patrones y reglas para las interfaces web de la flota. La biblioteca publica hojas versionadas que se pueden instalar por separado.
 
 ## Positioning
 
-La hoja de tokens se distribuye para navegador. El catálogo también se ha probado desde disco en WebKitGTK 2.54.3. La mesa de luz de iLutex 3.1.1 utiliza controles nativos de GTK4 y libadwaita. No hay una piel para la web y otra para el escritorio. GTK y la terminal se nombran como traducciones posteriores, no como una segunda marca.
+La hoja de tokens se distribuye para navegador. La mesa de luz de iLutex 3.1.1 utiliza controles nativos de GTK4 y libadwaita. GTK y la terminal se contemplan como posibles traducciones de los contratos web. Los ensayos históricos de WebKitGTK se registran en [Verificación](README.md#verificación).
 
 ## Operating Context
 
@@ -28,12 +33,12 @@ Se abre el `index.html` en local. El tema sigue al escritorio (claro, oscuro o s
 
 ## Capabilities and Constraints
 
-- Tokens `--ds-*` en OKLCH, con hex de respaldo publicado al lado. La versión vigente se registra en [VERSION](VERSION). Las apps de la flota aún no consumen las hojas.
+- Tokens `--ds-*` en OKLCH con reserva sRGB y exportación DTCG. Las hojas se publican desde la versión fijada en [VERSION](VERSION).
 - Claro, oscuro y sistema, sin destello al cargar.
 - Objetivo WCAG 2.2 AA para el contenido web, con [evidencia por superficie](ACCESSIBILITY.md).
 - UI en español.
-- No se tocan iLutex, Zedazo, loghub ni machineroom en este paso.
-- Acento opcional apagado por defecto: `data-accent="violet"` solo define `--ds-accent*`. Sin atributo, el cromo calculado no cambia.
+- El alcance de cada integración de la flota figura en [Adopciones](ADOPTIONS.md).
+- El atributo `data-accent="violet"` activa el acento opcional mediante `--ds-accent*`. El campo neutro es el valor predeterminado.
 
 ## Brand Commitments
 
@@ -41,7 +46,7 @@ El nombre del sistema es VisualManual. El oficio pedido es el de los productos d
 
 ## Evidence on Hand
 
-No hay clientes, precios ni métricas que inventar. Los ejemplos de la página (una fila de registro, una tabla de tres líneas) son sintéticos y van marcados como ejemplo. Las cuatro apps existen en el taller y no se modifican.
+Los ejemplos del manual usan datos sintéticos. El [piloto de Zedazo](ADOPTIONS.md#zedazo--ejecuciones) registra la versión instalada, las excepciones y el recorrido verificado.
 
 ## Product Principles
 

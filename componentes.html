@@ -91,7 +91,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v2-0-0">v2.0.0</a>
+    <a class="ds-badge" href="uso.html#v2-0-1">v2.0.1</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -160,15 +160,15 @@
         <a class="rail-sub" href="#paginacion">Paginación</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="#confirmar">Diálogo</a>
-        <a class="rail-sub" href="#glosario-pieza">Término del glosario</a>
+        <a class="rail-sub" href="#glosario-pieza">Popover</a>
         <span class="rail-group">Utilidades</span>
         <a class="rail-sub" href="#utilidades">Utilidades</a>
         <a href="patrones.html">Patrones</a>
         <a class="rail-sub" href="patrones.html#patrones">Vista general</a>
         <a class="rail-sub" href="patrones.html#formulario">Formulario</a>
         <a class="rail-sub" href="patrones.html#paginas">Páginas</a>
-        <a class="rail-sub" href="patrones.html#conjunto">En conjunto</a>
-        <a class="rail-sub" href="patrones.html#escribir">Escribir</a>
+        <a class="rail-sub" href="patrones.html#conjunto">Ejemplo ensamblado</a>
+        <a class="rail-sub" href="patrones.html#escribir">Directrices de contenido</a>
         <a href="uso.html">Uso</a>
         <a class="rail-sub" href="uso.html#aplicar">Aplicar</a>
         <a class="rail-sub" href="uso.html#cambios">Cambios</a>
@@ -192,7 +192,7 @@
           <p>Disparan comandos o navegación de acción (button).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Acciones, se desplaza de lado">
           <table class="docs-table">
-            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado de la ficha</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
             <tr>
               <th scope="row"><a href="#boton">Botón</a></th>
@@ -208,7 +208,7 @@
           <p>Recogen datos o selecciones (field, input, textarea, select, checkbox, radio, switch, slider).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Entradas, se desplaza de lado">
           <table class="docs-table">
-            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado de la ficha</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
             <tr>
               <th scope="row"><a href="#campo">Campo</a></th>
@@ -231,7 +231,7 @@
           <p>Comunican estado, progreso o carga (badge, alert, status, dot, progress, spinner, skeleton, empty, toast).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Estado y retroalimentación, se desplaza de lado">
           <table class="docs-table">
-            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado de la ficha</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
             <tr>
               <th scope="row"><a href="#insignia">Insignia y aviso</a></th>
@@ -268,7 +268,7 @@
           <p>Estructuran y muestran información (card, table, tabs, details, code, kbd, icon).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Datos y contenido, se desplaza de lado">
           <table class="docs-table">
-            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado de la ficha</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
             <tr>
               <th scope="row"><a href="#ficha">Ficha, tabla y pestañas</a></th>
@@ -298,7 +298,7 @@
           <p>Orientan o cambian de vista/sección (breadcrumbs, pagination).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Navegación, se desplaza de lado">
           <table class="docs-table">
-            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado de la ficha</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
             <tr>
               <th scope="row"><a href="#migas">Migas</a></th>
@@ -321,17 +321,17 @@
           <p>Capas sobre el lienzo que gestionan el foco (dialog, popover).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Superposiciones, se desplaza de lado">
           <table class="docs-table">
-            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado de la ficha</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
             <tr>
-              <th scope="row"><a href="#confirmar">Diálogo y cajón</a></th>
+              <th scope="row"><a href="#confirmar">Diálogo de confirmación</a></th>
               <td><code>.ds-dialog</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
               <td>10 / 0 / 0</td>
             </tr>
             <tr>
-              <th scope="row"><a href="#glosario-pieza">Término del glosario</a></th>
+              <th scope="row"><a href="#glosario-pieza">Popover</a></th>
               <td><code>.ds-popover</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.2.0</td>
@@ -344,7 +344,7 @@
           <p>Primitivos transversales de accesibilidad y layout (sr-only, scroll).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Utilidades, se desplaza de lado">
           <table class="docs-table">
-            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado de la ficha</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
             <tr>
               <th scope="row"><a href="#utilidades">Utilidades</a></th>
@@ -375,7 +375,7 @@
             <tr data-usage-piece="migas"><th scope="row"><a href="#migas">Migas</a></th><td class="heat-1">0 / 0 / 2</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td></tr>
             <tr data-usage-piece="paginacion"><th scope="row"><a href="#paginacion">Paginación</a></th><td class="heat-2">1 / 0 / 2</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
             <tr data-usage-piece="confirmar"><th scope="row"><a href="#confirmar">Diálogo</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
-            <tr data-usage-piece="glosario-pieza"><th scope="row"><a href="#glosario-pieza">Término del glosario</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
+            <tr data-usage-piece="glosario-pieza"><th scope="row"><a href="#glosario-pieza">Popover</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
             <tr data-usage-piece="utilidades"><th scope="row"><a href="#utilidades">Utilidades</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">0 / 1 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td></tr>
             </tbody>
           </table>
@@ -385,7 +385,7 @@
         <article class="piece" id="boton">
           <div class="piece-copy">
             <h2>Botón<a class="anchor" href="#boton" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Acciones · desde 0.1.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Acciones · desde 0.1.0</span></p>
             <p>Lanza la acción de la pantalla. El principal va en tinta invertida y borrar lleva el rojo.</p>
             <p><strong>Por qué.</strong> Un principal por pantalla, en tinta invertida: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p3">DESIGN.md#p3</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -474,6 +474,10 @@
                 <p>Estados. reposo, foco, desactivado, ocupado.</p>
                 <p>Teclado. Intro o Espacio activa el botón.</p>
                 <p>Semántica. El texto visible da nombre al botón.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-button</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;button class="ds-button" type="button"&gt;Guardar&lt;/button&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -485,7 +489,7 @@
         <article class="piece" id="campo">
           <div class="piece-copy">
             <h2>Campo<a class="anchor" href="#campo" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Entradas · desde 0.1.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Entradas · desde 0.1.0</span></p>
             <p>Pide un dato en una línea, en un párrafo o en una lista corta.</p>
             <p><strong>Por qué.</strong> El control nativo manda y el error se lee en el sitio: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p1">DESIGN.md#p1</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -563,6 +567,10 @@
                 <p>Estados. normal, con error.</p>
                 <p>Teclado. Tab alcanza el control etiquetado.</p>
                 <p>Semántica. Una etiqueta envuelve el control o se vincula mediante for.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-field</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;label class="ds-field"&gt;&lt;span&gt;Nombre&lt;/span&gt;&lt;input class="ds-input"&gt;&lt;/label&gt;</code></pre>
               </details>
               <details id="contrato-input" class="ds-details">
@@ -570,6 +578,10 @@
                 <p>Estados. vacío, con valor, foco, desactivado, error.</p>
                 <p>Teclado. Tab enfoca y el teclado edita el valor.</p>
                 <p>Semántica. Etiqueta visible. Vincula un error mediante aria-describedby.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-input</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;label&gt;Nombre &lt;input class="ds-input"&gt;&lt;/label&gt;</code></pre>
               </details>
               <details id="contrato-textarea" class="ds-details">
@@ -577,6 +589,10 @@
                 <p>Estados. vacía, con valor, foco, desactivada, error.</p>
                 <p>Teclado. Intro inserta un salto. Tab sale del campo.</p>
                 <p>Semántica. Etiqueta visible y mensaje de error vinculado.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-textarea</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;label&gt;Notas &lt;textarea class="ds-textarea"&gt;&lt;/textarea&gt;&lt;/label&gt;</code></pre>
               </details>
               <details id="contrato-select" class="ds-details">
@@ -584,6 +600,10 @@
                 <p>Estados. cerrado, abierto, foco, desactivado.</p>
                 <p>Teclado. Usa las flechas y la selección nativa del navegador.</p>
                 <p>Semántica. El elemento select conserva su semántica nativa.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-select</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;label&gt;Estado &lt;select class="ds-select"&gt;&lt;option&gt;Activo&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;</code></pre>
               </details>
               <details id="contrato-error" class="ds-details">
@@ -591,6 +611,10 @@
                 <p>Estados. visible.</p>
                 <p>Teclado. El foco se conserva en el campo que se corrige.</p>
                 <p>Semántica. El campo referencia el mensaje con aria-describedby y usa aria-invalid cuando procede.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-error</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;p class="ds-error" id="error-correo"&gt;Introduce un correo válido.&lt;/p&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -602,7 +626,7 @@
         <article class="piece" id="eleccion">
           <div class="piece-copy">
             <h2>Elección<a class="anchor" href="#eleccion" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Entradas · desde 0.1.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Entradas · desde 0.1.0</span></p>
             <p>Marca una opción, elige una dentro del grupo, sigue un ajuste o mueve un valor.</p>
             <p><strong>Por qué.</strong> La respuesta ya está en pantalla; el control nativo basta: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p1">DESIGN.md#p1</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -677,6 +701,10 @@
                 <p>Estados. sin marcar, marcada, parcial, foco, desactivada.</p>
                 <p>Teclado. Espacio alterna el estado.</p>
                 <p>Semántica. Usa una casilla nativa etiquetada.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-checkbox</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;label&gt;&lt;input class="ds-checkbox" type="checkbox"&gt; Recibir avisos&lt;/label&gt;</code></pre>
               </details>
               <details id="contrato-radio" class="ds-details">
@@ -684,6 +712,10 @@
                 <p>Estados. sin marcar, marcada, foco, desactivada.</p>
                 <p>Teclado. Las flechas eligen dentro del grupo.</p>
                 <p>Semántica. Agrupa las opciones con el mismo name y una leyenda.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-radio</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;label&gt;&lt;input class="ds-radio" type="radio" name="entrega"&gt; Recogida&lt;/label&gt;</code></pre>
               </details>
               <details id="contrato-switch" class="ds-details">
@@ -691,6 +723,10 @@
                 <p>Estados. apagado, encendido, foco, desactivado.</p>
                 <p>Teclado. Espacio o Intro alterna el estado con el manejador.</p>
                 <p>Semántica. Actualiza aria-checked y conserva el nombre accesible.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-switch</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;button class="ds-switch" type="button" role="switch" aria-checked="false" aria-label="Notificaciones"&gt;&lt;/button&gt;</code></pre>
               </details>
               <details id="contrato-slider" class="ds-details">
@@ -698,6 +734,10 @@
                 <p>Estados. reposo, foco, desactivado.</p>
                 <p>Teclado. Las flechas cambian el valor y los extremos se alcanzan con Inicio y Fin.</p>
                 <p>Semántica. La entrada range expone valor, rango y nombre de la etiqueta.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-slider</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;label&gt;Volumen &lt;input class="ds-slider" type="range" min="0" max="100"&gt;&lt;/label&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -709,7 +749,7 @@
         <article class="piece" id="insignia">
           <div class="piece-copy">
             <h2>Insignia y aviso<a class="anchor" href="#insignia" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y retroalimentación · desde 0.1.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Estado y retroalimentación · desde 0.1.0</span></p>
             <p>La insignia resume un estado con una palabra. El aviso lo explica en una frase.</p>
             <p><strong>Por qué.</strong> El color nombra el estado y la palabra va siempre con él: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p2">DESIGN.md#p2</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -795,6 +835,10 @@
                 <p>Estados. normal, con tono.</p>
                 <p>Teclado. Sin acción de teclado propia.</p>
                 <p>Semántica. El texto expresa el estado.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-badge</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;span class="ds-badge"&gt;Pendiente&lt;/span&gt;</code></pre>
               </details>
               <details id="contrato-alert" class="ds-details">
@@ -802,6 +846,10 @@
                 <p>Estados. información, éxito, aviso, peligro.</p>
                 <p>Teclado. El mensaje no mueve el foco.</p>
                 <p>Semántica. Selecciona role=status o role=alert según la urgencia.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-alert</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;p class="ds-alert ds-alert--info" role="status"&gt;Cambios disponibles.&lt;/p&gt;</code></pre>
               </details>
               <details id="contrato-dot" class="ds-details">
@@ -809,6 +857,10 @@
                 <p>Estados. normal, con tono.</p>
                 <p>Teclado. Sin acción de teclado propia.</p>
                 <p>Semántica. Oculta el punto decorativo y expresa el estado con texto.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-dot</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;span class="ds-dot" aria-hidden="true"&gt;&lt;/span&gt; Pendiente</code></pre>
               </details>
               <details id="contrato-status" class="ds-details">
@@ -816,6 +868,10 @@
                 <p>Estados. normal, con tono.</p>
                 <p>Teclado. Sin acción de teclado propia.</p>
                 <p>Semántica. El texto comunica el estado sin depender del color.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-status</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;span class="ds-status"&gt;Disponible&lt;/span&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -827,7 +883,7 @@
         <article class="piece" id="aviso-corto">
           <div class="piece-copy">
             <h2>Aviso breve<a class="anchor" href="#aviso-corto" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y retroalimentación · desde 0.1.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Estado y retroalimentación · desde 0.1.0</span></p>
             <p>Confirma que un gesto terminó sin mover al usuario de la página. Se va solo y se puede cerrar.</p>
             <p><strong>Por qué.</strong> Lo que se puede perder cabe en un aviso que no pide atención: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p4">DESIGN.md#p4</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -878,7 +934,7 @@
               <h3>Accesibilidad</h3>
               <p>La zona y el aviso usan role=status, así que el lector anuncia el mensaje sin robar el foco. El cierre devuelve el foco al disparador. El aviso se pausa con el puntero o el foco encima. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
               <h3>Cambios</h3>
-              <p>Se separa de Diálogo y cajón en esta revisión; conserva el aviso que se va solo y se puede cerrar.</p>
+              <p>El aviso se puede cerrar o dejar que desaparezca por sí solo.</p>
             </div>
           </div>
           <div class="piece-contracts">
@@ -888,6 +944,10 @@
                 <p>Estados. oculto, visible, pausado.</p>
                 <p>Teclado. Tab alcanza Cerrar cuando la receta lo ofrece.</p>
                 <p>Semántica. Usa una región de estado para los avisos no urgentes.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-toast</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;div class="ds-toast" role="status"&gt;Cambios guardados.&lt;/div&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -899,7 +959,7 @@
         <article class="piece" id="progreso">
           <div class="piece-copy">
             <h2>Progreso y espera<a class="anchor" href="#progreso" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y retroalimentación · desde 0.2.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Estado y retroalimentación · desde 0.2.0</span></p>
             <p>El progreso muestra un avance conocido. El spinner acompaña una espera sin porcentaje.</p>
             <p><strong>Por qué.</strong> El avance se lee sin inventar una barra, y la espera tiene nombre: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p8">DESIGN.md#p8</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -959,6 +1019,10 @@
                 <p>Estados. determinado, indeterminado.</p>
                 <p>Teclado. Sin acción de teclado propia.</p>
                 <p>Semántica. Etiqueta el elemento progress.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-progress</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;progress class="ds-progress" aria-label="Importación" value="65" max="100"&gt;&lt;/progress&gt;</code></pre>
               </details>
               <details id="contrato-spinner" class="ds-details">
@@ -966,6 +1030,10 @@
                 <p>Estados. activo.</p>
                 <p>Teclado. Sin acción de teclado propia.</p>
                 <p>Semántica. Acompáñalo de texto de estado o aria-busy en el control.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-spinner</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;svg class="ds-spinner" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="8" fill="none" stroke="currentColor"&gt;&lt;/circle&gt;&lt;/svg&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -977,7 +1045,7 @@
         <article class="piece" id="vacio">
           <div class="piece-copy">
             <h2>Vacío y carga<a class="anchor" href="#vacio" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Estado y retroalimentación · desde 0.1.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Estado y retroalimentación · desde 0.1.0</span></p>
             <p>El vacío dice que la lista espera la primera fila. La carga reserva el hueco mientras el listado llega.</p>
             <p><strong>Por qué.</strong> Los huecos son estados de primera clase, no un hueco en blanco: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p4">DESIGN.md#p4</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -1047,6 +1115,10 @@
                 <p>Estados. vacío, error cuando procede.</p>
                 <p>Teclado. Tab alcanza la acción de recuperación si existe.</p>
                 <p>Semántica. Encabezado y texto explican la situación.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-empty</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;section class="ds-empty"&gt;&lt;h4&gt;Sin registros&lt;/h4&gt;&lt;p&gt;El listado está vacío.&lt;/p&gt;&lt;/section&gt;</code></pre>
               </details>
               <details id="contrato-skeleton" class="ds-details">
@@ -1054,6 +1126,10 @@
                 <p>Estados. cargando.</p>
                 <p>Teclado. Sin acción de teclado propia.</p>
                 <p>Semántica. Oculta el esqueleto y usa aria-busy en la región que carga.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-skeleton</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;span class="ds-skeleton" aria-hidden="true"&gt;&lt;/span&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -1065,7 +1141,7 @@
         <article class="piece" id="ficha">
           <div class="piece-copy">
             <h2>Ficha, tabla y pestañas<a class="anchor" href="#ficha" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Datos y contenido · desde 0.1.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Datos y contenido · desde 0.1.0</span></p>
             <p>La ficha resume un registro, la tabla compara filas y las pestañas cambian la vista en la misma página.</p>
             <p><strong>Por qué.</strong> La profundidad es la tarjeta sobre el lienzo, no un segundo cromo: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p5">DESIGN.md#p5</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -1136,6 +1212,10 @@
                 <p>Estados. normal.</p>
                 <p>Teclado. Tab alcanza solo los controles incluidos.</p>
                 <p>Semántica. Un encabezado identifica el contenido.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-card</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;article class="ds-card"&gt;&lt;h4&gt;Resumen&lt;/h4&gt;&lt;p&gt;Datos del registro.&lt;/p&gt;&lt;/article&gt;</code></pre>
               </details>
               <details id="contrato-table" class="ds-details">
@@ -1143,6 +1223,10 @@
                 <p>Estados. normal, compacta.</p>
                 <p>Teclado. Los controles internos conservan el orden del documento.</p>
                 <p>Semántica. Usa caption y cabeceras nativas con scope.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-table</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;table class="ds-table"&gt;&lt;caption&gt;Registros&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Nombre&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Origen&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</code></pre>
               </details>
               <details id="contrato-tabs" class="ds-details">
@@ -1150,6 +1234,10 @@
                 <p>Estados. seleccionada, sin seleccionar, foco.</p>
                 <p>Teclado. Las flechas recorren las pestañas. Tab entra en el panel o sigue al control siguiente.</p>
                 <p>Semántica. Cada pestaña controla un panel etiquetado por ella y expone aria-selected.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-tabs</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;div class="ds-tabs" role="tablist" aria-label="Vista"&gt;&lt;button type="button" role="tab" id="tab-resumen" aria-selected="true" aria-controls="panel-resumen"&gt;Resumen&lt;/button&gt;&lt;/div&gt;&lt;section role="tabpanel" id="panel-resumen" aria-labelledby="tab-resumen" tabindex="0"&gt;Datos&lt;/section&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -1161,7 +1249,7 @@
         <article class="piece" id="revelar">
           <div class="piece-copy">
             <h2>Revelar<a class="anchor" href="#revelar" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Datos y contenido · desde 0.2.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Datos y contenido · desde 0.2.0</span></p>
             <p>Muestra u oculta un bloque con details nativo.</p>
             <p><strong>Por qué.</strong> El pliegue es el control nativo: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p1">DESIGN.md#p1</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -1221,6 +1309,10 @@
                 <p>Estados. cerrado, abierto, foco.</p>
                 <p>Teclado. Intro o Espacio alterna el summary enfocado.</p>
                 <p>Semántica. Details y summary exponen la expansión nativa.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-details</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;details class="ds-details"&gt;&lt;summary&gt;Detalles&lt;/summary&gt;&lt;p&gt;Información adicional.&lt;/p&gt;&lt;/details&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -1232,7 +1324,7 @@
         <article class="piece" id="codigo-tecla">
           <div class="piece-copy">
             <h2>Código, tecla e icono<a class="anchor" href="#codigo-tecla" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Datos y contenido · desde 0.1.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Datos y contenido · desde 0.1.0</span></p>
             <p>El código enseña un valor literal. La tecla muestra un atajo. El icono acompaña una palabra, nunca la sustituye.</p>
             <p><strong>Por qué.</strong> El dato se lee en mono y el icono no carga solo con el significado: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p2">DESIGN.md#p2</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -1295,6 +1387,10 @@
                 <p>Estados. normal.</p>
                 <p>Teclado. Sin acción de teclado propia.</p>
                 <p>Semántica. Usa code para el fragmento.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-code</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;code class="ds-code"&gt;--ds-border&lt;/code&gt;</code></pre>
               </details>
               <details id="contrato-kbd" class="ds-details">
@@ -1302,6 +1398,10 @@
                 <p>Estados. normal.</p>
                 <p>Teclado. Describe un atajo.</p>
                 <p>Semántica. Usa kbd para nombrar una tecla.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-kbd</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;kbd class="ds-kbd"&gt;Esc&lt;/kbd&gt;</code></pre>
               </details>
               <details id="contrato-icon" class="ds-details">
@@ -1309,6 +1409,10 @@
                 <p>Estados. normal, con tono heredado.</p>
                 <p>Teclado. Sin acción de teclado propia.</p>
                 <p>Semántica. El control o texto vecino aporta el significado.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-icon</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;use href="symbols.svg#ds-icon-info"&gt;&lt;/use&gt;&lt;/svg&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -1320,7 +1424,7 @@
         <article class="piece" id="migas">
           <div class="piece-copy">
             <h2>Migas<a class="anchor" href="#migas" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Navegación · desde 0.2.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Navegación · desde 0.2.0</span></p>
             <p>Dicen dónde está la página dentro de un recorrido corto.</p>
             <p><strong>Por qué.</strong> El camino es un nav corto, no un segundo menú: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p6">DESIGN.md#p6</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -1389,6 +1493,10 @@
                 <p>Estados. enlace, página actual.</p>
                 <p>Teclado. Intro abre el enlace enfocado.</p>
                 <p>Semántica. Nombra la región y marca la página con aria-current.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-breadcrumbs</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;nav class="ds-breadcrumbs" aria-label="Ruta"&gt;&lt;ol&gt;&lt;li&gt;&lt;a href="/"&gt;Inicio&lt;/a&gt;&lt;/li&gt;&lt;li aria-current="page"&gt;Catálogo&lt;/li&gt;&lt;/ol&gt;&lt;/nav&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -1400,7 +1508,7 @@
         <article class="piece" id="paginacion">
           <div class="piece-copy">
             <h2>Paginación<a class="anchor" href="#paginacion" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Navegación · desde 0.2.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Navegación · desde 0.2.0</span></p>
             <p>Pasa de una página de resultados a otra.</p>
             <p><strong>Por qué.</strong> Cada salto es un enlace real con diana de 24 px: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p7">DESIGN.md#p7</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -1470,6 +1578,10 @@
                 <p>Estados. enlace, página actual, foco.</p>
                 <p>Teclado. Intro abre la página del enlace enfocado.</p>
                 <p>Semántica. Una región etiquetada agrupa enlaces y aria-current identifica la página.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-pagination</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;nav class="ds-pagination" aria-label="Paginación"&gt;&lt;a aria-current="page" href="/?pagina=1"&gt;1&lt;/a&gt;&lt;a href="/?pagina=2"&gt;2&lt;/a&gt;&lt;/nav&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -1483,8 +1595,8 @@
 
         <article class="piece" id="confirmar">
           <div class="piece-copy">
-            <h2>Diálogo y cajón<a class="anchor" href="#confirmar" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Superposiciones · desde 0.1.0</span></p>
+            <h2>Diálogo de confirmación<a class="anchor" href="#confirmar" aria-label="Enlace a esta sección">#</a></h2>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Superposiciones · desde 0.1.0</span></p>
             <p>El diálogo pide confirmación. El cajón muestra un detalle al borde.</p>
             <p><strong>Por qué.</strong> Confirmar no se disfraza: el control nativo y el velo bastan: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p1">DESIGN.md#p1</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -1503,7 +1615,7 @@
             </div>
           </div>
           <div class="ds-tabs">
-            <div role="tablist" aria-label="Diálogo y cajón">
+            <div role="tablist" aria-label="Diálogo de confirmación">
               <button type="button" role="tab" id="confirmar-vista" aria-controls="confirmar-panel-vista" aria-selected="true">Vista previa</button>
               <button type="button" role="tab" id="confirmar-html" aria-controls="confirmar-panel-html" aria-selected="false" tabindex="-1">HTML</button>
               <button type="button" role="tab" id="confirmar-notas" aria-controls="confirmar-panel-notas" aria-selected="false" tabindex="-1">Notas</button>
@@ -1557,6 +1669,10 @@
                 <p>Estados. cerrado, abierto, foco interno.</p>
                 <p>Teclado. Escape cierra y el foco vuelve al disparador al cerrar.</p>
                 <p>Semántica. Abre el diálogo nativo con showModal y proporciona un nombre.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-dialog</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;dialog class="ds-dialog" aria-label="Confirmación"&gt;&lt;form method="dialog"&gt;&lt;button class="ds-button"&gt;Cerrar&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;</code></pre>
               </details>
               <details id="contrato-sheet" class="ds-details">
@@ -1564,18 +1680,22 @@
                 <p>Estados. cerrado, abierto, foco interno.</p>
                 <p>Teclado. Escape cierra y devuelve el foco al disparador.</p>
                 <p>Semántica. Comparte el contrato del diálogo modal.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-sheet</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;dialog class="ds-dialog ds-dialog--sheet" aria-label="Detalle"&gt;&lt;form method="dialog"&gt;&lt;button class="ds-button"&gt;Cerrar&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;</code></pre>
               </details>
               <!-- contratos:end -->
             </div>
           </article>
-        <p class="next"><a href="#paginacion" rel="prev" aria-label="Anterior: Paginación">Anterior: Paginación</a> <span aria-hidden="true">·</span> <a href="#glosario-pieza" rel="next" aria-label="Siguiente: Término del glosario">Siguiente: Término del glosario</a></p>
+        <p class="next"><a href="#paginacion" rel="prev" aria-label="Anterior: Paginación">Anterior: Paginación</a> <span aria-hidden="true">·</span> <a href="#glosario-pieza" rel="next" aria-label="Siguiente: Popover">Siguiente: Popover</a></p>
 
 
         <article class="piece" id="glosario-pieza">
           <div class="piece-copy">
-            <h2>Término del glosario<a class="anchor" href="#glosario-pieza" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Superposiciones · desde 0.2.0</span></p>
+            <h2>Popover<a class="anchor" href="#glosario-pieza" aria-label="Enlace a esta sección">#</a></h2>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Superposiciones · desde 0.2.0</span></p>
             <p>Abre la definición de Croma, Filete, Velo o Cromo sin salir de la página.</p>
             <p><strong>Por qué.</strong> La definición vive junto a la palabra, con el popover nativo: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p1">DESIGN.md#p1</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -1594,7 +1714,7 @@
             </div>
           </div>
           <div class="ds-tabs">
-            <div role="tablist" aria-label="Término del glosario">
+            <div role="tablist" aria-label="Popover">
               <button type="button" role="tab" id="glosario-pieza-vista" aria-controls="glosario-pieza-panel-vista" aria-selected="true">Vista previa</button>
               <button type="button" role="tab" id="glosario-pieza-html" aria-controls="glosario-pieza-panel-html" aria-selected="false" tabindex="-1">HTML</button>
               <button type="button" role="tab" id="glosario-pieza-notas" aria-controls="glosario-pieza-panel-notas" aria-selected="false" tabindex="-1">Notas</button>
@@ -1638,6 +1758,10 @@
                 <p>Estados. cerrado, abierto.</p>
                 <p>Teclado. Intro o Espacio abre. Escape cierra.</p>
                 <p>Semántica. Popover nativo con disparador asociado mediante popovertarget.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-popover</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;button type="button" popovertarget="definicion"&gt;Definición&lt;/button&gt;&lt;div class="ds-popover" id="definicion" popover&gt;Información adicional.&lt;/div&gt;</code></pre>
               </details>
               <!-- contratos:end -->
@@ -1649,7 +1773,7 @@
         <article class="piece" id="utilidades">
           <div class="piece-copy">
             <h2>Utilidades<a class="anchor" href="#utilidades" aria-label="Enlace a esta sección">#</a></h2>
-            <p><span class="ds-badge">estable</span> <span class="piece-meta">Utilidades · desde 0.1.0</span></p>
+            <p><span class="ds-badge">estable</span> <span class="piece-meta">Ficha · Utilidades · desde 0.1.0</span></p>
             <p>El texto oculto existe para el lector y no para la vista. La región desplazable contiene una tabla ancha sin romper la página.</p>
             <p><strong>Por qué.</strong> La accesibilidad y el desborde se resuelven con dos primitivas, no con estilos sueltos: <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p2">DESIGN.md#p2</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
           </div>
@@ -1716,6 +1840,10 @@
                 <p>Estados. normal.</p>
                 <p>Teclado. El texto no añade una parada de tabulación.</p>
                 <p>Semántica. El texto permanece en el árbol de accesibilidad.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-sr-only</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;span class="ds-sr-only"&gt;Estado de la importación&lt;/span&gt;</code></pre>
               </details>
               <details id="contrato-scroll" class="ds-details">
@@ -1723,6 +1851,10 @@
                 <p>Estados. reposo, foco, desbordamiento.</p>
                 <p>Teclado. Tab enfoca la región y las flechas desplazan el contenido.</p>
                 <p>Semántica. Nombra la región enfocada.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-scroll</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;div class="ds-scroll" tabindex="0" role="region" aria-label="Datos desplazables"&gt;Datos&lt;/div&gt;</code></pre>
               </details>
               <details id="contrato-starter" class="ds-details">
@@ -1730,12 +1862,16 @@
                 <p>Estados. claro, oscuro.</p>
                 <p>Teclado. Los controles del documento conservan el orden de tabulación.</p>
                 <p>Semántica. La clase no altera los elementos semánticos del documento.</p>
+                <p data-contract-maturity="stable">Madurez técnica. estable.</p>
+                <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
+                <p data-contract-evidence>Pruebas <code>contrato-starter</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
                 <pre><code>&lt;body class="ds-starter"&gt;&lt;main&gt;&lt;h1&gt;Inicio&lt;/h1&gt;&lt;/main&gt;&lt;/body&gt;</code></pre>
               </details>
               <!-- contratos:end -->
             </div>
           </article>
-        <p class="next"><a href="#glosario-pieza" rel="prev" aria-label="Anterior: Término del glosario">Anterior: Término del glosario</a> <span aria-hidden="true">·</span> <a href="patrones.html" rel="next" aria-label="Siguiente: Patrones">Siguiente: Patrones</a></p>
+        <p class="next"><a href="#glosario-pieza" rel="prev" aria-label="Anterior: Popover">Anterior: Popover</a> <span aria-hidden="true">·</span> <a href="patrones.html" rel="next" aria-label="Siguiente: Patrones">Siguiente: Patrones</a></p>
 
     </main>
   </div>
@@ -1744,7 +1880,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-0">v2.0.0</a> · 2026-12-06</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-1">v2.0.1</a> · 2026-12-07</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

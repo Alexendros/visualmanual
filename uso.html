@@ -91,7 +91,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v2-0-0">v2.0.0</a>
+    <a class="ds-badge" href="uso.html#v2-0-1">v2.0.1</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -160,15 +160,15 @@
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
-        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
+        <a class="rail-sub" href="componentes.html#glosario-pieza">Popover</a>
         <span class="rail-group">Utilidades</span>
         <a class="rail-sub" href="componentes.html#utilidades">Utilidades</a>
         <a href="patrones.html">Patrones</a>
         <a class="rail-sub" href="patrones.html#patrones">Vista general</a>
         <a class="rail-sub" href="patrones.html#formulario">Formulario</a>
         <a class="rail-sub" href="patrones.html#paginas">Páginas</a>
-        <a class="rail-sub" href="patrones.html#conjunto">En conjunto</a>
-        <a class="rail-sub" href="patrones.html#escribir">Escribir</a>
+        <a class="rail-sub" href="patrones.html#conjunto">Ejemplo ensamblado</a>
+        <a class="rail-sub" href="patrones.html#escribir">Directrices de contenido</a>
         <a href="uso.html" aria-current="page">Uso</a>
         <a class="rail-sub" href="#aplicar">Aplicar</a>
         <a class="rail-sub" href="#cambios">Cambios</a>
@@ -188,12 +188,12 @@
           <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
           <p>Estos dos archivos son el sistema. Enlázalos en este orden.</p>
           <div class="cluster">
-            <a class="ds-button" href="v2.0.0/tokens.css" download>Descargar tokens.css</a>
-            <a class="ds-button ds-button--outline" href="v2.0.0/components.css" download>Descargar components.css</a>
+            <a class="ds-button" href="v2.0.1/tokens.css" download>Descargar tokens.css</a>
+            <a class="ds-button ds-button--outline" href="v2.0.1/components.css" download>Descargar components.css</a>
           </div>
           <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.0/components.css" integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.1/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.1/components.css" integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p><a class="ds-button ds-button--outline" href="https://github.com/Alexendros/visualmanual/releases">Descargar paquete versionado</a></p>
           <p>Sirve <code>starter.html</code> por HTTP desde la carpeta extraída. Incluye un campo, un icono y una tarjeta. Para usar los iconos de las recetas, referencia <code>symbols.svg#ds-icon-info</code> desde <code>&lt;use&gt;</code> con el identificador de cada símbolo.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;!DOCTYPE html&gt;
@@ -242,6 +242,12 @@
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
           <!-- cambios:start -->
+          <h3 id="v2-0-1">2.0.1 · 7 dic 2026<a class="anchor" href="#v2-0-1" aria-label="Enlace a 2.0.1 · 7 dic 2026">#</a></h3>
+          <ul>
+            <li>Madurez técnica, política de compatibilidad y adopciones registradas por contrato.</li>
+            <li>Documentación y catálogo de patrones sincronizados con la edición, los selectores y los roles de token.</li>
+            <li>Verificación de integridad del paquete 2.0.0 y de la entrega del siguiente paquete en producción.</li>
+          </ul>
           <h3 id="v2-0-0">2.0.0 · 6 dic 2026<a class="anchor" href="#v2-0-0" aria-label="Enlace a 2.0.0 · 6 dic 2026">#</a></h3>
           <ul>
             <li>Exportación DTCG tipada con rutas semánticas, resolución de tema y acento e índice de tokens y componentes.</li>
@@ -373,7 +379,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-0">v2.0.0</a> · 2026-12-06</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-1">v2.0.1</a> · 2026-12-07</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

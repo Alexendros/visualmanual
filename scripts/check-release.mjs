@@ -8,6 +8,7 @@ import { verifyProductionRelease } from './verify-production-release.mjs'
 
 const version = (await readFile('VERSION', 'utf8')).trim()
 const tag = 'v' + version
+const publishedAssets = JSON.parse(await readFile('scripts/published-assets.json', 'utf8'))
 const run = (script, args = [], cwd = process.cwd()) => {
   const result = spawnSync(process.execPath, ['scripts/' + script, ...args], {
     cwd,
@@ -41,10 +42,7 @@ const paths = [
   'tailwind.snippet.js',
   'icons.svg',
   'symbols.svg',
-  ...new Set([
-    tag,
-    ...Object.keys(JSON.parse(await readFile('scripts/published-assets.json', 'utf8')))
-  ])
+  ...new Set([tag, ...Object.keys(publishedAssets)])
 ]
 for (const path of paths) await cp(path, join(temp.path, path), { recursive: true })
 const verify = () => run('assets.mjs', [], temp.path)
@@ -53,7 +51,12 @@ assert.equal(baseline.status, 0, baseline.stderr)
 
 for (const [file, failure] of [
   ['v1.0.2/starter.html', 'Archivo publicado modificado: v1.0.2/starter.html'],
-  [tag + '/starter.html', tag + '/starter.html difiere de la fuente']
+  [
+    tag + '/starter.html',
+    Object.hasOwn(publishedAssets, tag)
+      ? 'Archivo publicado modificado: ' + tag + '/starter.html'
+      : tag + '/starter.html difiere de la fuente'
+  ]
 ]) {
   const path = join(temp.path, file)
   const published = await readFile(path)

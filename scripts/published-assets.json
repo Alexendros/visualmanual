@@ -41,5 +41,21 @@
     "tailwind.snippet.js": "6afaa0f182e03e68b3140248bf4860f37571d7f766e693d0118216aba199e1e5",
     "tokens.css": "3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68",
     "tokens.json": "392b418f4b135297180f65f4ec50d9de274ec9f5fb098b71b88fc95dc5a8d5b0"
+  },
+  "v2.0.0": {
+    "LICENSE": "9e0278ed6a82abe8f8eb144ab7b826cfb77e0e4c15c6dc2343421ec658b00274",
+    "components.css": "9b18c37c931a25c87ae75d1bc6614b619b401685864ae16797211a0b0b6c0bf6",
+    "fonts/Geist-Variable.woff2": "28258d0621216948416a859d32487ab6ad1c9effa0d08795698e70be3c917630",
+    "fonts/GeistMono-Variable.woff2": "5bc6413e82be410dc057feccee55160495b999d0fe212b7b6c6499b29b8b1e4a",
+    "fonts/OFL.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+    "sri.json": "db0e1a459b0093dbc707a435ea2187ac02ae7c7401c495002cc8e58915dcf591",
+    "starter-theme.js": "bc0d90a5d9fc9a8c4cdc260d76d0c79a367217b854bfd35d5e61f6e303b574af",
+    "starter.html": "b6ff191c164bcb0c66d531ab8f3432446cfebca51139da1509ee213a5bb83bb1",
+    "symbols.svg": "44c8b9ae1c107b1fca3ae7a030fe83df10ae488fe13fdb98ca4d75853ce31e6a",
+    "tailwind.snippet.js": "814fae7dc991fbf015462a37b8142127db52e35de4ce21f78f8731ca5781ea1d",
+    "tokens.css": "3f775a1c821917455718b0234c9216f197f4df51b0713175dc05a6b0bc09eb68",
+    "tokens.index.json": "1ac2081f38f5515132569ad633e92878be519a50c0667a829257f65d09a34b99",
+    "tokens.json": "a2014f8a7cb0526b1b8feb1c68d0936143926cae143d7dd671c563141f93c33c",
+    "tokens.resolver.json": "2b9dd3eb271ca56e258dd206d7a79467658f8c6d971a0790cc79e4778cb2f87e"
   }
 }

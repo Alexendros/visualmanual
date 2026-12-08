@@ -4,7 +4,9 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import postcss from 'postcss'
 import parseSelectors from 'postcss-selector-parser'
+import { contracts, indexAdoptions, validateContractMaturity } from './component-registry.mjs'
 import { pairs } from './pairs.mjs'
+import { designPalette } from './render-docs.mjs'
 import { serve } from './serve.mjs'
 import { roles } from './token-roles.mjs'
 import { themes } from './tokens.mjs'
@@ -14,6 +16,105 @@ import { PATHS, REGEX, THRESHOLDS } from './utils/constants.mjs'
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
 const pages = PATHS.PAGES
 const html = pages.map(read).join('\n')
+
+const stableContract = contracts.find(unit => unit.technicalMaturity === 'stable')
+assert(stableContract, 'Falta un contrato estable para verificar la madurez')
+for (const [changes, message] of [
+  [{ technicalMaturity: 'publicado' }, /madurez técnica/],
+  [{ compatPolicy: 'latest' }, /política de compatibilidad/],
+  [{ evidence: undefined }, /fecha de evidencia/],
+  [{ evidence: { ...stableContract.evidence, date: '2026-02-29' } }, /fecha de evidencia/],
+  [{ evidence: { ...stableContract.evidence, version: 'latest' } }, /versión de evidencia/],
+  [{ evidence: { ...stableContract.evidence, version: ['2.0.0'] } }, /versión de evidencia/],
+  [{ evidence: { ...stableContract.evidence, scope: ' ' } }, /alcance de evidencia/],
+  [{ tests: [] }, /prueba independiente/],
+  [{ adoptions: undefined }, /lista de adopciones/]
+]) {
+  assert.throws(() => validateContractMaturity({ ...stableContract, ...changes }), message)
+}
+validateContractMaturity({
+  ...stableContract,
+  technicalMaturity: 'experimental',
+  evidence: undefined
+})
+assert.throws(
+  () =>
+    validateContractMaturity({
+      ...stableContract,
+      technicalMaturity: 'frozen',
+      evidence: undefined
+    }),
+  /fecha de evidencia/
+)
+const testAdoption = {
+  product: 'Consumidor de prueba',
+  screen: '/ejecuciones',
+  version: '2.0.0',
+  date: '2024-02-29',
+  exceptions: [],
+  evidence: 'ADOPTIONS.md#consumidor-de-prueba'
+}
+const testRecord = { ...testAdoption, status: 'integrated', contracts: [stableContract.id] }
+const testEvidence = '## Consumidor de prueba\n\n<!-- adoption: integrated -->\n'
+const contractIds = contracts.map(unit => unit.id)
+const testRegister = indexAdoptions([testRecord], contractIds, testEvidence)
+validateContractMaturity({ ...stableContract, adoptions: [testAdoption] }, testRegister)
+assert.throws(
+  () => indexAdoptions([testRecord], contractIds, '## Consumidor de prueba\n\nPiloto local.'),
+  /evidencia de adopción integrada/
+)
+assert.throws(
+  () => indexAdoptions([{ ...testRecord, status: 'pilot' }], contractIds, testEvidence),
+  /se requiere una adopción integrada/
+)
+assert.throws(
+  () =>
+    indexAdoptions(
+      [{ ...testRecord, contracts: ['contrato-inexistente'] }],
+      contractIds,
+      testEvidence
+    ),
+  /contrato desconocido/
+)
+const otherContract = contracts.find(unit => unit.id !== stableContract.id)
+assert.throws(
+  () => validateContractMaturity({ ...otherContract, adoptions: [testAdoption] }, testRegister),
+  /distintas del registro integrado/
+)
+assert.throws(
+  () => validateContractMaturity({ ...stableContract, adoptions: [] }, testRegister),
+  /distintas del registro integrado/
+)
+for (const [changes, message] of [
+  [{ screen: '' }, /producto o pantalla/],
+  [{ version: 'latest' }, /versión de adopción/],
+  [{ date: '2026-11-31' }, /fecha de adopción/],
+  [{ exceptions: 'Ninguna' }, /excepciones de adopción/],
+  [{ product: 'Consumidor inventado' }, /distintas del registro integrado/],
+  [{ screen: '/pantalla-inventada' }, /distintas del registro integrado/],
+  [{ version: '2.0.1' }, /distintas del registro integrado/],
+  [{ date: '2024-03-01' }, /distintas del registro integrado/],
+  [{ exceptions: ['Excepción inventada'] }, /distintas del registro integrado/],
+  [{ evidence: 'ADOPTIONS.md#sin-registro' }, /distintas del registro integrado/]
+]) {
+  assert.throws(
+    () =>
+      validateContractMaturity(
+        { ...stableContract, adoptions: [{ ...testAdoption, ...changes }] },
+        testRegister
+      ),
+    message
+  )
+}
+assert.throws(
+  () =>
+    validateContractMaturity(
+      { ...stableContract, adoptions: [testAdoption, testAdoption] },
+      testRegister
+    ),
+  /adopción duplicada/
+)
+
 const csp = JSON.parse(read('vercel.json')).headers[0].headers.find(
   h => h.key === 'Content-Security-Policy'
 ).value
@@ -47,17 +148,7 @@ const documented = new Set(html.match(REGEX.TOKEN))
 const defined = new Set(read('tokens.css').match(REGEX.TOKEN))
 for (const name of defined) assert(documented.has(name), 'Token sin documentar: ' + name)
 
-const expected = {}
-for (const [theme, props] of Object.entries(themes)) {
-  for (const [key, raw] of Object.entries(props)) {
-    const alias = raw.match(/^var\((--ds-[\w-]+)\)$/)
-    const value = alias ? props[alias[1]] : raw
-    if (!value.startsWith('oklch(') || key === '--ds-scrim') continue
-    if (theme === 'light' && key.startsWith('--ds-destructive') && value === themes.dark[key])
-      continue
-    expected[(theme === 'light' ? 'light-' : '') + key.slice(5)] = value
-  }
-}
+const expected = designPalette()
 const frontmatter = read('DESIGN.md').split('\ncolors:\n')[1].split('\ntypography:')[0]
 const actual = Object.fromEntries(
   [...frontmatter.matchAll(/^ {2}([\w-]+): ['"]([^'"]+)['"]$/gm)].map(m => m.slice(1))

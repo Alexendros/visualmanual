@@ -2,8 +2,7 @@
 name: VisualManual
 description: 'VisualManual. Chroma-0 neutrals, inverted ink, shadcn grammar.'
 colors:
-  # Unprefixed keys are the night field, the reference. light-* keys are the day field.
-  # Destructive is the same OKLCH in both themes and is listed once.
+  # Sin prefijo para oscuro. light-* para claro.
   background: 'oklch(0.141 0 0)'
   foreground: 'oklch(0.985 0 0)'
   card: 'oklch(0.21 0 0)'
@@ -18,13 +17,13 @@ colors:
   muted: 'oklch(0.274 0 0)'
   muted-foreground: 'oklch(0.712 0 0)'
   wash: 'oklch(0.32 0 0)'
+  destructive: 'oklch(0.577 0.215 27)'
+  destructive-hover: 'oklch(0.48 0.18 27)'
+  destructive-foreground: 'oklch(0.985 0 0)'
   border: 'oklch(0.712 0 0)'
   input: 'oklch(0.712 0 0)'
   separator: 'oklch(0.32 0 0)'
   ring: 'oklch(0.985 0 0)'
-  destructive: 'oklch(0.577 0.215 27)'
-  destructive-hover: 'oklch(0.48 0.18 27)'
-  destructive-foreground: 'oklch(0.985 0 0)'
   success: 'oklch(0.787 0.104 158)'
   success-soft: 'oklch(0.28 0.04 158)'
   warning: 'oklch(0.781 0.156 72)'
@@ -291,7 +290,7 @@ components:
     height: '1.5rem'
   card:
     backgroundColor: '{colors.card}'
-    textColor: '{colors.foreground}'
+    textColor: '{colors.card-foreground}'
     rounded: '{rounded.md}'
     padding: '1.5rem'
 ---
@@ -313,7 +312,7 @@ Rejected, and not available as alternatives: cream paper, the hard print shadow,
 - Night tool. Dark is the reference field. The default follows the OS.
 - Neutrals are chroma 0. Primary is inverted ink, not a hue. Optional accent via `data-accent` only.
 - Chromatic color only for éxito, aviso, peligro, and info, plus the destructive action.
-- Self-hosted Geist and Geist Mono. One modular 1.25 scale. One density. Measure 68ch.
+- Self-hosted Geist and Geist Mono. One modular 1.25 scale. Measure 68ch.
 - Radius 8px on controls and cards. One shadow, 0 1px 2px. Depth is the card on the canvas.
 - WCAG 2.2 AA, measured in sRGB. OKLCH stays the color source.
 
@@ -330,7 +329,7 @@ The palette is a chroma-0 instrument. Unprefixed keys are the night field. `ligh
 
 - **Night canvas** (`oklch(0.141 0 0)`): the reference ground. Day canvas is `oklch(1 0 0)`.
 - **Near-white ink** (`oklch(0.985 0 0)`): text and icons on the night field. Day ink is `oklch(0.141 0 0)`.
-- **Raised panel** (`oklch(0.21 0 0)`): cards, popovers, and the dialog on the night field. Day card is `oklch(0.985 0 0)`. Day popover is `oklch(1 0 0)`. Card text uses the foreground ink. `card-foreground` matches that ink and the card does not paint a second color.
+- **Raised panel** (`oklch(0.21 0 0)`): cards, popovers, and the dialog on the night field. Day card is `oklch(0.985 0 0)`. Day popover is `oklch(1 0 0)`. Card text follows the color role declared by the card contract above.
 - **Night fill** (`oklch(0.274 0 0)`): secondary button and muted surface at night. Day fill is `oklch(0.967 0 0)`.
 - **Quiet ink** (`oklch(0.712 0 0)` at night, `oklch(0.442 0 0)` by day): secondary text, placeholders, captions. It is not a lighter fashion gray.
 - **Hover wash** (`oklch(0.32 0 0)` at night, `oklch(0.94 0 0)` by day): the hover surface on secondary, outline, and ghost. It is not a brand accent.
@@ -383,21 +382,21 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 
 **The One Face Rule.** UI text is self-hosted Geist, with system-ui, sans-serif as the fallback. Data, code, and keys are self-hosted Geist Mono, with ui-monospace, monospace as the fallback. Do not swap either face. Weights in use are 400, 500, and 600.
 
-**The Measure Rule.** Body copy stays within 68ch, at 1rem and line-height 1.5. Headings use line-height 1.25 and letter-spacing -0.02em. Mono uses line-height 1.45. There is one density.
+**The Measure Rule.** Body copy stays within 68ch, at 1rem and line-height 1.5. Headings use line-height 1.25 and letter-spacing -0.02em. Mono uses line-height 1.45.
 
 ## Layout
 
 The shell has a sticky header with the name and theme controls. From 960px the body is a grid: a sticky rail 15rem wide, then one column capped at 64rem. Below 960px the section list is a native disclosure below the header. The sticky offsets follow the measured header height and account for the collapsed section list on mobile. Section spacing uses the upper steps of the shared scale. At 800px the column padding tightens and the state samples stack. From 1100px a component piece places the copy beside the live sample. Below 1100px the sample stays under the copy.
 
-The pages are Empieza, Fundamentos, Componentes, Patrones, and Uso. Empieza holds the opening specimen and Principios. Fundamentos holds Color, Tipo, and Medida. Componentes holds each piece with its states and its keys. There is no separate states section. Patrones holds Formulario, Páginas, En conjunto, and Escribir. Uso holds Aplicar, Cambios, Compatibilidad, Accesibilidad, and Glosario. Color is one generated table. Prose stays within the measure. Specimens stay within the column.
+The pages are Empieza, Fundamentos, Componentes, Patrones, and Uso. Empieza holds the opening specimen and Principios. Fundamentos holds Color, Tipo, and Medida. Componentes holds each piece with its states and keyboard interactions. Patrones indexes task recipes, an example page, and the assembled screen. The writing guidance lives in [Directrices de contenido](CONTENIDO.md). Uso holds Aplicar, Cambios, Compatibilidad, Accesibilidad, and Glosario. Color is one generated table. Prose stays within the measure. Specimens stay within the column.
 
-The spacing scale is 0.25, 0.5, 0.75, 1, 1.5, 2, 3, and 4.5 rem. Component padding uses these steps. Clusters wrap on a 0.5rem gap. There is one density. No compact mode.
+The spacing scale is 0.25, 0.5, 0.75, 1, 1.5, 2, 3, and 4.5 rem. Component padding uses these steps. Clusters wrap on a 0.5rem gap. A compact table applies its density within its own collection.
 
 The first paint uses the theme already resolved from the stored choice or the operating system, so the canvas does not flash from one field to the other.
 
 ### Named Rules
 
-**The One Sheet Rule.** The catalog was exercised from disk in WebKitGTK 2.54.3. There is no second grid and no second density. GTK and the terminal are later translations, not components here.
+**The One Sheet Rule.** The catalog was exercised from disk in WebKitGTK 2.54.3. The same layout grid holds standard and compact collections. GTK and terminal translations remain future work.
 
 ## Elevation & Depth
 
@@ -444,7 +443,7 @@ A status chip, not a button. Pill, minimum height 24px (1.5rem), padding 0 0.5re
 
 ### Cards
 
-The card is the raised panel: 8px radius, 1px border token, the short shadow, padding 1.5rem. Text is the foreground ink. A card title is the title size. The card does not lift further on hover.
+The card is the raised panel with an 8px radius, a 1px control border, the short shadow, and 1.5rem of padding. Its text color comes from the CSS role linked in the card contract. A card title is the title size. Its elevation stays constant.
 
 ### Inputs
 
@@ -473,6 +472,8 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 ### Named Rules
 
 **The Target Rule.** Nothing clickable is under 24px (1.5rem). The default button is 36px (2.25rem), the small button is 32px (2rem), the large button is 44px (2.75rem), and the icon button is a 36px square. The link action and the toast dismiss use the 24px floor as their minimum height.
+
+**Height, density, and emphasis.** Control height follows the control's size. A standard form uses 36px. A compact collection uses a 32px base row height via `.ds-table--compact`, including beside a standard form. Rows can grow when the content wraps. The 44px action is an emphasis option for the primary action of a task or region. Use the same height on controls that share a row and play equivalent roles.
 
 **The Focus Rule.** The keyboard focus ring is 2px, offset 2px, in the current ink. Hover changes color in 150ms. A theme change crossfades ground, ink, and borders in 250ms with cubic-bezier(0.16, 1, 0.3, 1). prefers-reduced-motion collapses those durations to 0.01ms and stops the spinner.
 
@@ -516,9 +517,9 @@ Neutrals en chroma 0, en ambos temas. La acción principal se pinta con tinta in
 
 <a name="p3"></a>
 
-### p3 — Un principal por pantalla
+### p3 — Un principal por tarea o región
 
-Una sola acción principal por vista, en tinta invertida, sin competir con secundarios ni con el acento opcional.
+Cada tarea o región tiene una acción principal en tinta invertida. Una confirmación modal constituye su propia tarea mientras está abierta. Tamaño y acento son decisiones independientes del rango de la acción.
 
 <a name="p4"></a>
 
@@ -560,6 +561,6 @@ Color and the token list are one generated table. Fixed decisions do not change 
 
 Below 960px the section list is a native disclosure. From 960px it is a sticky rail. The same links appear on every page.
 
-Each component piece follows one order: title and maturity, what it does, when to use it, when not to, the alternative, then Vista previa (the live sample and a state grid), HTML, and Notas (anatomy, variants, keys, accessibility). Wording lives only in Escribir. The shared focus ring and 24px target live only in Accesibilidad. A piece may still state a size that is its own, such as the button heights.
+Each component piece identifies its purpose, usage, alternative, live sample, code, and contract. The [content guidelines](CONTENIDO.md) cover labels, errors, and status wording. Accesibilidad documents the shared focus and target checks.
 
-Patrones names four compositions and points at the live pieces. It does not draw them a second time. The full screen is only En conjunto. Aplicar links the two stylesheets. v0.1.0 is published: that URL does not change, and renaming a token or a class bumps the version. The fleet apps still do not consume the sheets. A piece is not removed until this catalog names its replacement. Glosario defines only the terms these pages use. Cromo is the frame. Croma is OKLCH intensity.
+[Patrones](patrones.html) renders recipe examples and links each one to its component contracts. The registry records task, context, components, outcomes, and recovery. The intake screen is an assembled example. [Aplicar](uso.html#aplicar) links the stylesheets for the current edition. Published URLs remain immutable, and [RELEASE.md](RELEASE.md) defines version changes. [Adopciones](ADOPTIONS.md) records consumer integrations. The glossary defines the vocabulary used in the manual.
