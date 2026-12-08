@@ -27,3 +27,5 @@ coverage/
 
 # Environment
 .env.local
+
+.cursor/
