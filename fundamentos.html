@@ -91,7 +91,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v2-0-0">v2.0.0</a>
+    <a class="ds-badge" href="uso.html#v2-0-1">v2.0.1</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -160,15 +160,15 @@
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
-        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
+        <a class="rail-sub" href="componentes.html#glosario-pieza">Popover</a>
         <span class="rail-group">Utilidades</span>
         <a class="rail-sub" href="componentes.html#utilidades">Utilidades</a>
         <a href="patrones.html">Patrones</a>
         <a class="rail-sub" href="patrones.html#patrones">Vista general</a>
         <a class="rail-sub" href="patrones.html#formulario">Formulario</a>
         <a class="rail-sub" href="patrones.html#paginas">Páginas</a>
-        <a class="rail-sub" href="patrones.html#conjunto">En conjunto</a>
-        <a class="rail-sub" href="patrones.html#escribir">Escribir</a>
+        <a class="rail-sub" href="patrones.html#conjunto">Ejemplo ensamblado</a>
+        <a class="rail-sub" href="patrones.html#escribir">Directrices de contenido</a>
         <a href="uso.html">Uso</a>
         <a class="rail-sub" href="uso.html#aplicar">Aplicar</a>
         <a class="rail-sub" href="uso.html#cambios">Cambios</a>
@@ -482,7 +482,7 @@
           <tr id="token--ds-space-5" data-token="--ds-space-5" data-role="1,5 rem" data-group="Espacio" data-type="dimension">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-space-5</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-5">Copiar</button></div></td>
-            <td class="prose">1,5 rem<br><span class="usedby">Usan: Vacío y carga, Ficha, tabla y pestañas, Diálogo y cajón.</span></td>
+            <td class="prose">1,5 rem<br><span class="usedby">Usan: Vacío y carga, Ficha, tabla y pestañas, Diálogo de confirmación.</span></td>
             <td class="prose">—</td>
             <td><code>1.5rem</code></td>
             <td><code>1.5rem</code></td>
@@ -626,7 +626,7 @@
           <tr id="token--ds-shadow" data-token="--ds-shadow" data-role="Sombra corta" data-group="Elevación" data-type="shadow">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-shadow</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-shadow">Copiar</button></div></td>
-            <td class="prose">Sombra corta<br><span class="usedby">Usan: Aviso breve, Ficha, tabla y pestañas, Diálogo y cajón, Término del glosario.</span></td>
+            <td class="prose">Sombra corta<br><span class="usedby">Usan: Aviso breve, Ficha, tabla y pestañas, Diálogo de confirmación, Popover.</span></td>
             <td class="prose">—</td>
             <td><code>0 1px 2px oklch(0.141 0 0 / 0.06)</code></td>
             <td><code>0 1px 2px oklch(0 0 0 / 0.4)</code></td>
@@ -636,7 +636,7 @@
           <tr id="token--ds-scrim" data-token="--ds-scrim" data-role="Velo del diálogo" data-group="Elevación" data-type="color" data-tailwind="bg-scrim">
             <td><span class="chip chip-scrim"></span></td>
             <td><div class="token-name"><span><code>--ds-scrim</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-scrim">Copiar</button></div></td>
-            <td class="prose">Velo del diálogo<br><span class="usedby">Usan: Diálogo y cajón.</span></td>
+            <td class="prose">Velo del diálogo<br><span class="usedby">Usan: Diálogo de confirmación.</span></td>
             <td class="prose">—</td>
             <td><code>oklch(0 0 0 / 0.55)</code></td>
             <td><code>oklch(0 0 0 / 0.55)</code></td>
@@ -667,7 +667,7 @@
           <tr id="token--ds-popover" data-token="--ds-popover" data-role="Superficie del diálogo" data-group="Superficies" data-type="color" data-tailwind="bg-popover">
             <td><span class="chip chip-popover"></span></td>
             <td><div class="token-name"><span><code>--ds-popover</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-popover">Copiar</button></div></td>
-            <td class="prose">Superficie del diálogo<br><span class="usedby">Usan: Diálogo y cajón, Término del glosario.</span></td>
+            <td class="prose">Superficie del diálogo<br><span class="usedby">Usan: Diálogo de confirmación, Popover.</span></td>
             <td class="prose">—</td>
             <td><code>oklch(1 0 0)</code></td>
             <td><code>oklch(0.21 0 0)</code></td>
@@ -728,7 +728,7 @@
           <tr id="token--ds-popover-foreground" data-token="--ds-popover-foreground" data-role="Tinta del diálogo" data-group="Tinta" data-type="color" data-tailwind="text-popover-foreground">
             <td><span class="chip chip-popover-foreground"></span></td>
             <td><div class="token-name"><span><code>--ds-popover-foreground</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-popover-foreground">Copiar</button></div></td>
-            <td class="prose">Tinta del diálogo<br><span class="usedby">Usan: Diálogo y cajón, Término del glosario.</span></td>
+            <td class="prose">Tinta del diálogo<br><span class="usedby">Usan: Diálogo de confirmación, Popover.</span></td>
             <td class="prose">igual a <code>--ds-foreground</code></td>
             <td><code>oklch(0.141 0 0)</code></td>
             <td><code>oklch(0.985 0 0)</code></td>
@@ -1291,7 +1291,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-0">v2.0.0</a> · 2026-12-06</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-1">v2.0.1</a> · 2026-12-07</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

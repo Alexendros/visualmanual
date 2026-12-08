@@ -20,6 +20,7 @@ assets:
 	node scripts/render-piezas.mjs --write
 	node scripts/render-sitio.mjs --write
 	node scripts/render-publicacion.mjs --write
+	node scripts/render-docs.mjs --write
 
 release-assets: tokens
 	node scripts/tokens-json.mjs --write
@@ -33,6 +34,8 @@ verify-generated:
 	node scripts/render-piezas.mjs
 	node scripts/render-sitio.mjs
 	node scripts/render-publicacion.mjs
+	node scripts/render-docs.mjs
+	node scripts/check-docs.mjs
 	node scripts/tokens-json.mjs
 	node scripts/update-vercel-redirects.mjs
 

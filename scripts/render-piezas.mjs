@@ -11,6 +11,38 @@ const root = new URL('../', import.meta.url)
 const read = name => readFileSync(new URL(name, root), 'utf8')
 const { familias, piezas } = manifiesto
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const maturityLabel = { experimental: 'experimental', stable: 'estable', frozen: 'congelada' }
+const compatibilityLabel = {
+  patch: 'Correcciones compatibles en parches',
+  minor: 'Ampliaciones compatibles en versiones menores',
+  major: 'Cambios incompatibles solo en versiones mayores'
+}
+
+function renderContractMaturity(unit) {
+  const { technicalMaturity, compatPolicy, evidence, adoptions, tests } = unit
+  const result = [
+    `<p data-contract-maturity="${technicalMaturity}">Madurez técnica. ${maturityLabel[technicalMaturity]}.</p>`,
+    `<p data-contract-compatibility="${compatPolicy}">Compatibilidad. ${compatibilityLabel[compatPolicy]}.</p>`
+  ]
+  if (evidence) {
+    const { date, version, scope } = evidence
+    result.push(
+      `<p data-contract-evidence>Pruebas ${tests.map(test => `<code>${esc(test)}</code>`).join(', ')}. Versión ${version}, <time datetime="${date}">${date}</time>. ${esc(scope)}</p>`
+    )
+  }
+  const adoptionsHtml = adoptions.map(
+    ({ product, screen, version, date, exceptions, evidence }) => {
+      const details = exceptions.length ? ` Excepciones. ${exceptions.map(esc).join(' · ')}.` : ''
+      return `<li>${esc(product)}, ${esc(screen)}, v${version}, <time datetime="${date}">${date}</time>.${details} <a href="https://github.com/Alexendros/visualmanual/blob/main/${evidence}">Registro de adopción</a>.</li>`
+    }
+  )
+  result.push(
+    adoptionsHtml.length
+      ? `<ul data-contract-adoptions>${adoptionsHtml.join('')}</ul>`
+      : '<p data-contract-adoptions>Sin adopciones registradas.</p>'
+  )
+  return result.join('\n                ')
+}
 
 // 1. Validación del manifiesto contra el CSS y la página.
 const escribir = process.argv.includes('--write')
@@ -122,7 +154,7 @@ ${familias
           <p>${esc(familia.papel)}</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de ${esc(familia.nombre)}, se desplaza de lado">
           <table class="docs-table">
-            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
+            <thead><tr><th scope="col">Pieza</th><th scope="col">Clases</th><th scope="col">Estado de la ficha</th><th scope="col">Desde</th><th scope="col">Tokens</th></tr></thead>
             <tbody>
 ${filas(familia)}
             </tbody>
@@ -178,7 +210,7 @@ for (const pieza of piezas) {
   let ficha = siguiente.slice(inicio, fin)
   ficha = ficha.replace(
     /<p><span class="ds-badge[^"]*">[^<]*<\/span>(?: <span class="piece-meta">[^<]*<\/span>)?<\/p>/,
-    `<p><span class="ds-badge">${pieza.estado}</span> <span class="piece-meta">${esc(familia)} · desde ${pieza.desde}</span></p>`
+    `<p><span class="ds-badge">${pieza.estado}</span> <span class="piece-meta">Ficha · ${esc(familia)} · desde ${pieza.desde}</span></p>`
   )
   ficha = ficha.replace(
     /(<h3>Tokens<\/h3>\s*<p>)[\s\S]*?(<\/p>)/,
@@ -192,6 +224,7 @@ for (const pieza of piezas) {
                 <p>Estados. ${unit.states.map(esc).join(', ')}.</p>
                 <p>Teclado. ${esc(unit.keyboard)}</p>
                 <p>Semántica. ${esc(unit.aria)}</p>
+                ${renderContractMaturity(unit)}
                 <pre><code>${esc(unit.example)}</code></pre>
               </details>`
     )

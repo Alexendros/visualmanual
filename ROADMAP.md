@@ -1,14 +1,19 @@
 # Roadmap — VisualManual
 
-## Decidido (v0.2.0, publicado)
+## Edición vigente
 
-- Sitio estático multipágina (Empieza, Fundamentos, Componentes, Uso) con navegación única generada desde `sitio.json` y `piezas.json`.
-- Hojas versionadas e inmunes en `/vX.Y.Z/` con SRI (`/v0.1.0/` y `/v0.2.0/`).
-- Capa de tokens `--ds/*` (claro/oscuro) con alias `var()` para duplicados de valor (`--ds-muted`, `--ds-ring`).
-- Acento opcional (`data-accent`, `--ds-accent*`, estado `opcional`, sin consumidor de librería).
-- 12 piezas con ficha propia, estado de madurez y «Por qué» citable a ancla (`DESIGN.md#p1..#p8`).
-- Puerta de calidad: `make check` (contraste AA, CSP en todas las páginas, html-validate, manifest, tokens estables no huérfanos) e idempotencia (`make build && git diff --exit-code`) en CI.
-- Release `v0.2.0` publicada en GitHub.
+<!-- edicion:start -->
+
+Edición [v2.0.1](https://github.com/Alexendros/visualmanual/releases/tag/v2.0.1). 5 páginas, 15 fichas y 7 familias. [Cambios de esta edición](uso.html#v2-0-1).
+<!-- edicion:end -->
+
+- La navegación parte de `sitio.json` y del [registro de componentes](componentes.registry.json).
+- Las hojas se distribuyen en `/vX.Y.Z/` con SRI. La raíz apunta a la edición vigente.
+- `make check` y `make check-browser` verifican el catálogo, los contratos y los recorridos. La CI comprueba que regenerar el sitio deja los mismos archivos.
+
+## Decisiones de v0.2.0 · 1 de diciembre de 2026
+
+El catálogo salió con cuatro páginas y 12 fichas. La navegación compartida, las hojas versionadas y el acento opcional pasaron al sitio multipágina. El historial completo se conserva en [Cambios](CHANGELOG.md).
 
 ## Siguiente hito
 
@@ -16,7 +21,6 @@
 
 El despliegue de la biblioteca en iLutex, Zedazo, loghub y machineroom sigue pendiente.
 
-## No está en este hito
+## Fuera del hito de adopción
 
 - Tokens `--vm-*` documentados como contrato público (siguen siendo solo documentación).
-- Nueva versión de hojas (solo sube si se renombra un token o una clase).

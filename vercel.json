@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/tokens.css",
-      "destination": "/v2.0.0/tokens.css",
+      "destination": "/v2.0.1/tokens.css",
       "permanent": false
     },
     {
       "source": "/components.css",
-      "destination": "/v2.0.0/components.css",
+      "destination": "/v2.0.1/components.css",
       "permanent": false
     }
   ],
@@ -125,6 +125,19 @@
     },
     {
       "source": "/v2.0.0/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/v2.0.1/(.*)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",

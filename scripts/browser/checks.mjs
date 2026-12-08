@@ -148,12 +148,54 @@ export async function checkComponentContracts({ browser, site }) {
       assert.match(await summary.textContent(), new RegExp(unit.cssClass))
       await summary.press('Enter')
       assert.equal(await panel.getAttribute('open'), '')
+      assert.equal(
+        await panel.locator('[data-contract-maturity]').getAttribute('data-contract-maturity'),
+        unit.technicalMaturity
+      )
+      assert.equal(
+        await panel
+          .locator('[data-contract-compatibility]')
+          .getAttribute('data-contract-compatibility'),
+        unit.compatPolicy
+      )
+      if (unit.evidence) {
+        const evidence = panel.locator('[data-contract-evidence]')
+        assert.equal(await evidence.locator('time').getAttribute('datetime'), unit.evidence.date)
+        assert((await evidence.textContent()).includes(unit.evidence.scope))
+        assert.deepEqual(await evidence.locator('code').allTextContents(), unit.tests)
+      }
+      const adoptions = panel.locator('[data-contract-adoptions]')
+      if (unit.adoptions.length) {
+        const dates = await adoptions
+          .locator('time')
+          .evaluateAll(times => times.map(time => time.getAttribute('datetime')))
+        assert.deepEqual(
+          dates,
+          unit.adoptions.map(adoption => adoption.date)
+        )
+        for (const [position, adoption] of unit.adoptions.entries()) {
+          const item = adoptions.locator('li').nth(position)
+          assert(
+            (await item.textContent()).includes(
+              `${adoption.product}, ${adoption.screen}, v${adoption.version}`
+            )
+          )
+          assert((await item.locator('a').getAttribute('href')).endsWith('/' + adoption.evidence))
+        }
+      } else {
+        assert.equal(await adoptions.textContent(), 'Sin adopciones registradas.')
+      }
       assert.equal(await panel.locator('pre code').textContent(), unit.example)
       const expectedClass = await panel.locator('pre code').evaluate((code, cssClass) => {
         const example = new DOMParser().parseFromString(code.textContent, 'text/html')
         return Boolean(example.querySelector('.' + cssClass))
       }, unit.cssClass)
       assert(expectedClass, unit.id + ': ejemplo sin elemento para su clase')
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        320,
+        unit.id + ': ficha abierta con desborde'
+      )
       await summary.press('Enter')
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
@@ -169,6 +211,7 @@ export async function checkContractSearch({ browser, site }) {
     ['interruptor', 'switch'],
     ['slider', 'slider'],
     ['boton', 'button'],
+    ['información contextual', 'popover'],
     ['pestañas', 'tabs']
   ]
   try {
@@ -206,6 +249,14 @@ export async function checkContractSearch({ browser, site }) {
       await page.locator('#token--ds-space-4').getAttribute('data-token'),
       '--ds-space-4'
     )
+    await page.goto(site.url + '/')
+    await page.locator('#abrir-busqueda').click()
+    await page.locator('#buscar').fill('Confirmar borrado')
+    await page.keyboard.press('Enter')
+    await page.waitForURL('**/patrones.html#confirmar-borrado')
+    await page.locator('a[href="componentes.html#contrato-dialog"]').click()
+    await page.waitForURL('**/componentes.html#contrato-dialog')
+    await page.locator('#contrato-dialog[open]').waitFor()
   } finally {
     await page.close()
   }
@@ -606,6 +657,13 @@ export async function checkReleaseContent(ctx) {
     .first()
     .evaluate(el => el.getBoundingClientRect().height)
   assert(Math.abs(rowHeight - 32) <= 1, 'La tabla compacta no mide 32 px: ' + rowHeight)
+  const inputHeight = await compact
+    .getByRole('textbox', { name: 'Origen del formulario' })
+    .evaluate(element => element.getBoundingClientRect().height)
+  assert(
+    Math.abs(inputHeight - 36) <= 1,
+    'La tabla compacta altera el tamaño del campo: ' + inputHeight
+  )
 
   const fallback = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' })
   try {

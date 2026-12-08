@@ -91,7 +91,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v2-0-0">v2.0.0</a>
+    <a class="ds-badge" href="uso.html#v2-0-1">v2.0.1</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -160,15 +160,15 @@
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
-        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
+        <a class="rail-sub" href="componentes.html#glosario-pieza">Popover</a>
         <span class="rail-group">Utilidades</span>
         <a class="rail-sub" href="componentes.html#utilidades">Utilidades</a>
         <a href="patrones.html">Patrones</a>
         <a class="rail-sub" href="patrones.html#patrones">Vista general</a>
         <a class="rail-sub" href="patrones.html#formulario">Formulario</a>
         <a class="rail-sub" href="patrones.html#paginas">Páginas</a>
-        <a class="rail-sub" href="patrones.html#conjunto">En conjunto</a>
-        <a class="rail-sub" href="patrones.html#escribir">Escribir</a>
+        <a class="rail-sub" href="patrones.html#conjunto">Ejemplo ensamblado</a>
+        <a class="rail-sub" href="patrones.html#escribir">Directrices de contenido</a>
         <a href="uso.html">Uso</a>
         <a class="rail-sub" href="uso.html#aplicar">Aplicar</a>
         <a class="rail-sub" href="uso.html#cambios">Cambios</a>
@@ -182,12 +182,14 @@
     <main class="column" id="contenido">
         <section id="empieza" class="chapter">
           <div class="hero hero--lead">
-            <p class="hero-kicker">Manual de la flota</p>
+            <!-- edicion:start -->
+            <p class="hero-kicker">Manual de la flota · <a href="uso.html#v2-0-1">v2.0.1</a></p>
+            <!-- edicion:end -->
             <h1 class="hero-brand">VisualManual<a class="anchor" href="#empieza" aria-label="Enlace a esta sección">#</a></h1>
             <p class="lede">Tokens, piezas y reglas para que las interfaces se vean de la misma familia.</p>
             <div class="cluster hero-cta">
-              <a class="ds-button" href="v2.0.0/tokens.css" download>Descargar tokens.css</a>
-              <a class="ds-button ds-button--outline" href="v2.0.0/components.css" download>Descargar components.css</a>
+              <a class="ds-button" href="v2.0.1/tokens.css" download>Descargar tokens.css</a>
+              <a class="ds-button ds-button--outline" href="v2.0.1/components.css" download>Descargar components.css</a>
               <a class="ds-button ds-button--ghost" href="https://github.com/Alexendros/visualmanual">GitHub</a>
             </div>
           </div>
@@ -218,8 +220,8 @@
   })();
 &lt;/script&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-script">Copiar</button></div>
               <p class="code-label" id="snippet-links">Enlaces de hojas, después del script</p>
-              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.0/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.0/components.css" integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-links">Copiar</button></div>
+              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.1/tokens.css" integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.1/components.css" integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-links">Copiar</button></div>
               <p class="note">Si sirves tu copia, recalcula <code>integrity</code> para esos bytes exactos; no copies el hash de aquí. Si el SRI falla, el navegador bloquea la hoja. Ejemplo: <code>openssl dgst -sha384 -binary tokens.css | openssl base64 -A</code>.</p>
               <p class="note">La clave de consumidor es <code>visualmanual-theme</code> con los valores <code>light</code>, <code>dark</code> o <code>system</code>. Sin JavaScript, el CSS aplica el tema del sistema con <code>@media (prefers-color-scheme: dark)</code>; el script solo evita el destello y respeta la elección guardada. El snippet escribe <code>data-theme</code>; si añades un conmutador, guarda la misma clave y actualiza ese atributo. La guía usa además <code>data-theme-choice</code> para su control interno, pero el snippet de consumo no lo necesita.</p>
             </section>
@@ -255,7 +257,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
               <a href="index.html" aria-current="page"><strong>Empieza</strong><span>Qué es, los cinco pasos y el criterio.</span></a>
               <a href="fundamentos.html"><strong>Fundamentos</strong><span>Color, tipo, medida, iconos, rejilla y movimiento.</span></a>
               <a href="componentes.html"><strong>Componentes</strong><span>Cuándo sí, cuándo no, y la pieza viva.</span></a>
-              <a href="patrones.html"><strong>Patrones</strong><span>Formulario, estados, pantalla completa y texto.</span></a>
+              <a href="patrones.html"><strong>Patrones</strong><span>Recetas por tarea, estados y un ejemplo ensamblado.</span></a>
               <a href="uso.html"><strong>Uso</strong><span>Enlazar las hojas, cambios y glosario.</span></a>
             </nav>
           </div>
@@ -264,8 +266,8 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
         <section id="principios" class="chapter">
           <h2 class="chapter-title">Principios<a class="anchor" href="#principios" aria-label="Enlace a Principios">#</a></h2>
           <p>Ambos temas son de referencia con igual exigencia de contraste (texto 4.5:1, bordes 3:1, tarjeta contra lienzo ≥3:1). El valor por defecto sigue al sistema hasta que elijas uno en el conmutador Claro/Oscuro/Sistema de la cabecera.</p>
-          <h3 id="un-principal">Un principal</h3>
-          <p>En una pantalla hay un botón principal; el resto baja de rango. <strong>Token:</strong> <code>--ds-primary</code> / <code>--ds-secondary</code>. <strong>Roto por:</strong> destacar más de una acción a la vez.</p>
+          <h3 id="un-principal">Un principal por tarea o región</h3>
+          <p>Cada tarea o región tiene una acción principal. Una confirmación modal es una tarea propia mientras está abierta. Usa <code>--ds-primary</code> para la acción principal y <code>--ds-secondary</code> para las secundarias.</p>
           <div class="comparacion pair">
             <article class="ejemplo ejemplo--si">
               <figure>
@@ -337,8 +339,8 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
               </figure>
             </article>
           </div>
-          <h3 id="una-densidad">Una densidad</h3>
-          <p>Una sola densidad, un solo canto y una sola sombra. <strong>Tokens:</strong> <code>--ds-control-height</code> (36 px), <code>--ds-control-height-sm</code> (32 px, solo tabla compacta y controles secundarios) y <code>--ds-control-height-lg</code> (44 px, solo acciones de énfasis); <code>--ds-radius</code> (8 px) y <code>--ds-shadow</code> (una sola sombra por tema). <strong>Roto por:</strong> mezclar tamaños sin motivo o inventar una segunda sombra.</p>
+          <h3 id="una-densidad">Altura, densidad y énfasis</h3>
+          <p>La altura se elige por control. Usa <code>--ds-control-height</code> (36 px) en el formulario normal y <code>--ds-control-height-sm</code> (32 px) en controles compactos. La densidad se elige por colección. Reserva <code>--ds-control-height-lg</code> (44 px) para enfatizar una acción. Los controles equivalentes de una misma fila conservan su altura.</p>
           <div class="comparacion pair">
             <article class="ejemplo ejemplo--si">
               <figure>
@@ -362,14 +364,22 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
               </figure>
             </article>
           </div>
-          <p class="note">Excepción única: la tabla compacta usa <code>--ds-control-height-sm</code> (32 px) en sus filas para ganar densidad. No es una segunda escala: es el mismo sistema en su escalón pequeño y no autoriza mezclar 32, 36 y 44 px en la misma pantalla.</p>
+          <p class="note">Una tabla compacta usa una altura base de 32 px junto a un formulario normal de 36 px. Las filas pueden crecer si el contenido ocupa más de una línea. Aplica <code>.ds-table--compact</code> a la tabla.</p>
           <details class="ds-details snippet">
             <summary>Ver ejemplo de tabla compacta</summary>
-            <table class="ds-table ds-table--compact">
-              <caption>Tabla compacta: la única excepción de densidad.</caption>
-              <thead><tr><th scope="col">Origen</th><th scope="col">Estado</th></tr></thead>
-              <tbody><tr><td>teclado</td><td>éxito</td></tr><tr><td>red</td><td>aviso</td></tr></tbody>
-            </table>
+            <div class="preview-pair">
+              <div>
+                <label class="ds-field">
+                  <span>Origen del formulario</span>
+                  <input class="ds-input" type="text" name="origen-densidad">
+                </label>
+              </div>
+              <table class="ds-table ds-table--compact">
+                <caption>Tabla compacta con altura base de 32 px.</caption>
+                <thead><tr><th scope="col">Origen</th><th scope="col">Estado</th></tr></thead>
+                <tbody><tr><td>teclado</td><td>éxito</td></tr><tr><td>red</td><td>aviso</td></tr></tbody>
+              </table>
+            </div>
             <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;table class="ds-table ds-table--compact"&gt;
   &lt;caption&gt;Últimas tres ejecuciones&lt;/caption&gt;
   &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Origen&lt;/th&gt;&lt;th scope="col"&gt;Estado&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
@@ -387,7 +397,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-0">v2.0.0</a> · 2026-12-06</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-1">v2.0.1</a> · 2026-12-07</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

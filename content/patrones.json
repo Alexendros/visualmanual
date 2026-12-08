@@ -1,0 +1,56 @@
+[
+  {
+    "id": "formulario-corto",
+    "title": "Formulario corto",
+    "task": "Guardar un dato",
+    "context": "Una operación sencilla requiere un solo campo.",
+    "components": ["field", "input", "button"],
+    "outcomes": "El dato se guarda o se conserva el valor anterior al cancelar.",
+    "recovery": "Si el valor falla, explica cómo corregirlo junto al campo."
+  },
+  {
+    "id": "confirmar-borrado",
+    "title": "Confirmar borrado",
+    "task": "Eliminar un registro",
+    "context": "Una acción destructiva requiere identificar el registro y explicar la consecuencia.",
+    "components": ["dialog", "button", "toast"],
+    "outcomes": "Al confirmar se elimina el registro. Cancelar o pulsar Escape lo conserva.",
+    "recovery": "Si falla el borrado, conserva el registro y permite reintentar. Tras el éxito, enfoca un control útil y anuncia el resultado."
+  },
+  {
+    "id": "lista",
+    "title": "Lista",
+    "task": "Consultar registros",
+    "context": "Una colección asíncrona puede estar cargando, vacía, con datos o en error.",
+    "components": ["table", "status", "empty", "skeleton", "alert"],
+    "outcomes": "Muestra filas y estados con texto, o explica por qué la lista está vacía.",
+    "recovery": "Permite reintentar tras un error y conserva los filtros vigentes."
+  },
+  {
+    "id": "resultado",
+    "title": "Resultado",
+    "task": "Comprobar el resultado de una acción",
+    "context": "Un mensaje persistente explica un resultado que sigue siendo relevante. Un aviso breve confirma una acción terminada.",
+    "components": ["alert", "toast"],
+    "outcomes": "El mensaje indica el éxito, el problema o el cambio de estado.",
+    "recovery": "Si la acción es recuperable, ofrece el siguiente paso junto al mensaje."
+  },
+  {
+    "id": "formulario",
+    "title": "Formulario",
+    "task": "Enviar varios datos",
+    "context": "Varios campos deben validarse juntos al enviar.",
+    "components": ["field", "input", "textarea", "error", "button"],
+    "outcomes": "Se acepta el formulario válido o se indican los campos pendientes.",
+    "recovery": "Conserva lo escrito, enfoca el primer campo inválido y explica cómo corregirlo."
+  },
+  {
+    "id": "paginas",
+    "title": "Página no disponible",
+    "task": "Recuperarse de una vista inaccesible",
+    "context": "La ruta no existe, falta permiso o falla la carga.",
+    "components": ["empty", "alert", "button"],
+    "outcomes": "La página identifica la causa y ofrece una opción de salida.",
+    "recovery": "Ofrece volver a una ruta válida, pedir acceso o volver a intentar la carga según el caso."
+  }
+]

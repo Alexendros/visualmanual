@@ -91,7 +91,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v2-0-0">v2.0.0</a>
+    <a class="ds-badge" href="uso.html#v2-0-1">v2.0.1</a>
     <div class="header-tools">
       <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
       <label class="ds-field lens-field">
@@ -160,15 +160,15 @@
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
-        <a class="rail-sub" href="componentes.html#glosario-pieza">Término del glosario</a>
+        <a class="rail-sub" href="componentes.html#glosario-pieza">Popover</a>
         <span class="rail-group">Utilidades</span>
         <a class="rail-sub" href="componentes.html#utilidades">Utilidades</a>
         <a href="patrones.html" aria-current="page">Patrones</a>
         <a class="rail-sub" href="#patrones">Vista general</a>
         <a class="rail-sub" href="#formulario">Formulario</a>
         <a class="rail-sub" href="#paginas">Páginas</a>
-        <a class="rail-sub" href="#conjunto">En conjunto</a>
-        <a class="rail-sub" href="#escribir">Escribir</a>
+        <a class="rail-sub" href="#conjunto">Ejemplo ensamblado</a>
+        <a class="rail-sub" href="#escribir">Directrices de contenido</a>
         <a href="uso.html">Uso</a>
         <a class="rail-sub" href="uso.html#aplicar">Aplicar</a>
         <a class="rail-sub" href="uso.html#cambios">Cambios</a>
@@ -182,13 +182,25 @@
     <main class="column" id="contenido">
         <header class="page-lead">
           <h1>Patrones</h1>
-          <p class="lede">Cómo se juntan las piezas: formulario, estados, pantalla completa y texto.</p>
+          <p class="lede">Recetas para tareas concretas, con contratos, resultados y pasos de recuperación.</p>
         </header>
         <section id="patrones" class="chapter">
           <h2 class="chapter-title">Patrones<a class="anchor" href="#patrones" aria-label="Enlace a esta sección">#</a></h2>
-          <p>Cada patrón junta piezas de <a href="componentes.html">Componentes</a> y las dibuja aquí.</p>
-          <h3>Formulario corto</h3>
-          <p>Un campo, un principal y cancelar en contorno. Vive en <a href="componentes.html#campo">Campo</a>.</p>
+          <!-- patrones-indice:start -->
+          <ul>
+            <li><a href="#formulario-corto">Formulario corto</a></li>
+            <li><a href="#confirmar-borrado">Confirmar borrado</a></li>
+            <li><a href="#lista">Lista</a></li>
+            <li><a href="#resultado">Resultado</a></li>
+            <li><a href="#formulario">Formulario</a></li>
+            <li><a href="#paginas">Página no disponible</a></li>
+          </ul>
+          <!-- patrones-indice:end -->
+          <h3 id="formulario-corto">Formulario corto</h3>
+          <!-- patron-formulario-corto:start -->
+          <p><strong>Tarea.</strong> Guardar un dato. Una operación sencilla requiere un solo campo. <a href="componentes.html#contrato-field">Contenedor de campo</a>, <a href="componentes.html#contrato-input">Entrada de texto</a>, <a href="componentes.html#contrato-button">Botón</a>.</p>
+          <p><strong>Salida.</strong> El dato se guarda o se conserva el valor anterior al cancelar. <strong>Recuperación.</strong> Si el valor falla, explica cómo corregirlo junto al campo.</p>
+          <!-- patron-formulario-corto:end -->
           <form class="stack" novalidate>
             <label class="ds-field">
               <span>Origen</span>
@@ -199,21 +211,27 @@
               <button type="button" class="ds-button ds-button--outline">Cancelar</button>
             </div>
           </form>
-          <h3>Confirmar un borrado</h3>
-          <p>El diálogo nombra el registro. Vive en <a href="componentes.html#confirmar">Diálogo</a>.</p>
+          <h3 id="confirmar-borrado">Confirmar borrado</h3>
+          <!-- patron-confirmar-borrado:start -->
+          <p><strong>Tarea.</strong> Eliminar un registro. Una acción destructiva requiere identificar el registro y explicar la consecuencia. <a href="componentes.html#contrato-dialog">Diálogo</a>, <a href="componentes.html#contrato-button">Botón</a>, <a href="componentes.html#contrato-toast">Aviso breve</a>.</p>
+          <p><strong>Salida.</strong> Al confirmar se elimina el registro. Cancelar o pulsar Escape lo conserva. <strong>Recuperación.</strong> Si falla el borrado, conserva el registro y permite reintentar. Tras el éxito, enfoca un control útil y anuncia el resultado.</p>
+          <!-- patron-confirmar-borrado:end -->
           <div class="cluster">
             <button type="button" class="ds-button ds-button--destructive" data-open-dialog="patron-borrar">Eliminar registro</button>
           </div>
-          <dialog class="ds-dialog" id="patron-borrar" aria-labelledby="patron-borrar-titulo">
+          <dialog class="ds-dialog" id="patron-borrar" aria-labelledby="patron-borrar-titulo" aria-describedby="patron-borrar-descripcion">
             <h2 id="patron-borrar-titulo">Eliminar registro</h2>
-            <p>Se quita el ejemplo «ingesta-2026-11-26».</p>
+            <p id="patron-borrar-descripcion">Se quitaría el registro «ingesta-2026-11-26». Esta demostración usa datos sintéticos.</p>
             <div class="cluster">
               <button type="button" class="ds-button ds-button--destructive" data-close-dialog>Eliminar</button>
-              <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cancelar</button>
+              <button type="button" class="ds-button ds-button--outline" data-close-dialog autofocus>Cancelar</button>
             </div>
           </dialog>
-          <h3>Lista</h3>
-          <p>Sin filas, el <a href="componentes.html#vacio">vacío</a>. Con filas, cada estado lleva su palabra. La tabla está en <a href="componentes.html#ficha">Ficha</a>.</p>
+          <h3 id="lista">Lista</h3>
+          <!-- patron-lista:start -->
+          <p><strong>Tarea.</strong> Consultar registros. Una colección asíncrona puede estar cargando, vacía, con datos o en error. <a href="componentes.html#contrato-table">Tabla</a>, <a href="componentes.html#contrato-status">Estado en línea</a>, <a href="componentes.html#contrato-empty">Estado vacío</a>, <a href="componentes.html#contrato-skeleton">Esqueleto de carga</a>, <a href="componentes.html#contrato-alert">Aviso</a>.</p>
+          <p><strong>Salida.</strong> Muestra filas y estados con texto, o explica por qué la lista está vacía. <strong>Recuperación.</strong> Permite reintentar tras un error y conserva los filtros vigentes.</p>
+          <!-- patron-lista:end -->
           <div class="ds-empty">
             <svg class="ds-icon empty-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-empty"></use></svg>
             <h3>No hay registros en este origen</h3>
@@ -233,8 +251,11 @@
               </tbody>
             </table>
           </section>
-          <h3>Resultado</h3>
-          <p>El aviso se queda en el sitio. El aviso breve confirma un gesto que ya terminó. Vive en <a href="componentes.html#insignia">Insignia y aviso</a> y en <a href="componentes.html#aviso-corto">Aviso breve</a>.</p>
+          <h3 id="resultado">Resultado</h3>
+          <!-- patron-resultado:start -->
+          <p><strong>Tarea.</strong> Comprobar el resultado de una acción. Un mensaje persistente explica un resultado que sigue siendo relevante. Un aviso breve confirma una acción terminada. <a href="componentes.html#contrato-alert">Aviso</a>, <a href="componentes.html#contrato-toast">Aviso breve</a>.</p>
+          <p><strong>Salida.</strong> El mensaje indica el éxito, el problema o el cambio de estado. <strong>Recuperación.</strong> Si la acción es recuperable, ofrece el siguiente paso junto al mensaje.</p>
+          <!-- patron-resultado:end -->
           <div class="ds-alert ds-alert--success" role="status">
             <strong>Guardado.</strong>
             <p>El registro ya está en la lista.</p>
@@ -251,7 +272,10 @@
         </section>
         <section id="formulario">
           <h2>Formulario<a class="anchor" href="#formulario" aria-label="Enlace a esta sección">#</a></h2>
-          <p>Varios campos. Al enviar, el foco va al primer inválido. El error dice qué falla y qué hacer.</p>
+          <!-- patron-formulario:start -->
+          <p><strong>Tarea.</strong> Enviar varios datos. Varios campos deben validarse juntos al enviar. <a href="componentes.html#contrato-field">Contenedor de campo</a>, <a href="componentes.html#contrato-input">Entrada de texto</a>, <a href="componentes.html#contrato-textarea">Área de texto</a>, <a href="componentes.html#contrato-error">Mensaje de error</a>, <a href="componentes.html#contrato-button">Botón</a>.</p>
+          <p><strong>Salida.</strong> Se acepta el formulario válido o se indican los campos pendientes. <strong>Recuperación.</strong> Conserva lo escrito, enfoca el primer campo inválido y explica cómo corregirlo.</p>
+          <!-- patron-formulario:end -->
           <form class="stack" data-check novalidate>
             <div class="ds-field">
               <label for="form-origen">Origen. Obligatorio.</label>
@@ -272,7 +296,10 @@
         </section>
         <section id="paginas">
           <h2>Páginas<a class="anchor" href="#paginas" aria-label="Enlace a esta sección">#</a></h2>
-          <p>Tres huecos. Cada uno usa el vacío y, si hace falta, el aviso de peligro.</p>
+          <!-- patron-paginas:start -->
+          <p><strong>Tarea.</strong> Recuperarse de una vista inaccesible. La ruta no existe, falta permiso o falla la carga. <a href="componentes.html#contrato-empty">Estado vacío</a>, <a href="componentes.html#contrato-alert">Aviso</a>, <a href="componentes.html#contrato-button">Botón</a>.</p>
+          <p><strong>Salida.</strong> La página identifica la causa y ofrece una opción de salida. <strong>Recuperación.</strong> Ofrece volver a una ruta válida, pedir acceso o volver a intentar la carga según el caso.</p>
+          <!-- patron-paginas:end -->
           <h3>No encontrada</h3>
           <div class="ds-empty"><h3>Esta página no está</h3><p>La dirección no coincide con ninguna vista.</p><a class="ds-button" href="index.html">Volver a Empieza</a></div>
           <h3>Sin permiso</h3>
@@ -284,8 +311,8 @@
           <p class="next"><a href="#formulario" rel="prev" aria-label="Anterior: Formulario">Anterior: Formulario</a> <span aria-hidden="true">·</span> <a href="#conjunto" rel="next" aria-label="Siguiente: En conjunto">Siguiente: En conjunto</a></p>
         </section>
         <section id="conjunto">
-          <h2>En conjunto<a class="anchor" href="#conjunto" aria-label="Enlace a esta sección">#</a></h2>
-          <p>Una pantalla de ingesta, solo con piezas del catálogo. El tema de la cabecera también cambia esta vista.</p>
+          <h2>Ejemplo ensamblado<a class="anchor" href="#conjunto" aria-label="Enlace a esta sección">#</a></h2>
+          <p>La pantalla sintética de ingesta reúne filtrado, una tabla compacta, estados y el <a href="#confirmar-borrado">patrón de confirmar borrado</a>. El tema de la cabecera también cambia esta vista.</p>
           <div class="conjunto" data-lens-target>
             <header class="cluster">
               <strong>Ingesta</strong>
@@ -295,7 +322,7 @@
             <label class="ds-field"><span>Filtrar origen</span><input class="ds-input" type="search" autocomplete="off"></label>
             <div class="ds-alert ds-alert--warning"><strong>Fuente tardía.</strong><p>Una fila llegó fuera de la ventana prevista.</p></div>
             <div class="ds-scroll" tabindex="0" aria-label="Ingesta de ejemplo, se desplaza de lado">
-              <table class="ds-table">
+              <table class="ds-table ds-table--compact">
                 <caption>Ejemplo de ingesta, con filas inventadas.</caption>
                 <thead><tr><th scope="col">Hora</th><th scope="col">Origen</th><th scope="col">Nivel</th><th scope="col">Mensaje</th></tr></thead>
                 <tbody>
@@ -318,16 +345,8 @@
           <p class="next"><a href="#paginas" rel="prev" aria-label="Anterior: Páginas">Anterior: Páginas</a> <span aria-hidden="true">·</span> <a href="#escribir" rel="next" aria-label="Siguiente: Escribir">Siguiente: Escribir</a></p>
         </section>
         <section id="escribir">
-          <h2>Escribir<a class="anchor" href="#escribir" aria-label="Enlace a esta sección">#</a></h2>
-          <p>El texto es parte de la pieza. Se escribe en español, en frase corta, con la mayúscula de una frase.</p>
-          <ul>
-            <li><strong>Botón.</strong> Un verbo: Guardar, Cancelar, Eliminar. El de icono lleva nombre accesible.</li>
-            <li><strong>Campo.</strong> La etiqueta nombra el dato. El error dice qué falla y qué hacer.</li>
-            <li><strong>Elección.</strong> La etiqueta es la opción. Los radios de un grupo comparten nombre.</li>
-            <li><strong>Estado.</strong> Una palabra: éxito, aviso, peligro, info.</li>
-            <li><strong>Vacío.</strong> Dice qué falta y ofrece el siguiente paso.</li>
-            <li><strong>Borrar.</strong> El diálogo nombra el objeto. El botón dice Eliminar.</li>
-          </ul>
+          <h2>Directrices de contenido<a class="anchor" href="#escribir" aria-label="Enlace a esta sección">#</a></h2>
+          <p>Consulta las <a href="CONTENIDO.md">directrices de contenido</a> para redactar acciones, etiquetas, errores y estados.</p>
           <p class="next"><a href="#conjunto" rel="prev" aria-label="Anterior: En conjunto">Anterior: En conjunto</a> <span aria-hidden="true">·</span> <a href="uso.html" rel="next" aria-label="Siguiente: Uso">Siguiente: Uso</a></p>
         </section>
     </main>
@@ -337,7 +356,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-0">v2.0.0</a> · 2026-12-06</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-1">v2.0.1</a> · 2026-12-07</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

@@ -182,7 +182,7 @@
     },
     {
       "id": "confirmar",
-      "nombre": "Diálogo y cajón",
+      "nombre": "Diálogo de confirmación",
       "familia": "overlays",
       "estado": "estable",
       "desde": "0.1.0",
@@ -193,7 +193,7 @@
     },
     {
       "id": "glosario-pieza",
-      "nombre": "Término del glosario",
+      "nombre": "Popover",
       "familia": "overlays",
       "estado": "estable",
       "desde": "0.2.0",
