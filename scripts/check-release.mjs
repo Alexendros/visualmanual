@@ -9,6 +9,7 @@ import { verifyProductionRelease } from './verify-production-release.mjs'
 const version = (await readFile('VERSION', 'utf8')).trim()
 const tag = 'v' + version
 const publishedAssets = JSON.parse(await readFile('scripts/published-assets.json', 'utf8'))
+const tagIsPublished = Object.hasOwn(publishedAssets, tag)
 const run = (script, args = [], cwd = process.cwd()) => {
   const result = spawnSync(process.execPath, ['scripts/' + script, ...args], {
     cwd,
@@ -53,7 +54,7 @@ for (const [file, failure] of [
   ['v1.0.2/starter.html', 'Archivo publicado modificado: v1.0.2/starter.html'],
   [
     tag + '/starter.html',
-    Object.hasOwn(publishedAssets, tag)
+    tagIsPublished
       ? 'Archivo publicado modificado: ' + tag + '/starter.html'
       : tag + '/starter.html difiere de la fuente'
   ]

@@ -8,10 +8,10 @@ const types = new Set(['component', 'variant', 'part', 'pattern', 'utility'])
 const maturityLevels = new Set(['experimental', 'stable', 'frozen'])
 const compatibilityLevels = new Set(['patch', 'minor', 'major'])
 const slug = /^[a-z][a-z0-9-]*$/
-const version = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/
+const versionPattern = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/
 const present = value => typeof value === 'string' && value.trim().length > 0
 const strings = list => Array.isArray(list) && list.length > 0 && list.every(present)
-const validVersion = value => typeof value === 'string' && version.test(value)
+const validVersion = value => typeof value === 'string' && versionPattern.test(value)
 function integratedSections(markdown) {
   return new Set(
     [
@@ -61,7 +61,7 @@ export function indexAdoptions(records, contractIds, markdown = read('ADOPTIONS.
   for (const record of records) {
     assert(record && typeof record === 'object' && !Array.isArray(record), 'Adopción inválida')
     const { status, contracts: contractRefs, ...adoption } = record
-    const error = 'Adopción ' + adoption.product
+    const error = 'Adopción ' + (present(adoption.product) ? adoption.product : 'sin producto')
     assert.equal(status, 'integrated', error + ': se requiere una adopción integrada')
     const key = adoptionKey(adoption, error)
     assert(sections.has(adoption.evidence), error + ': evidencia de adopción integrada ausente')
