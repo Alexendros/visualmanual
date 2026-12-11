@@ -303,7 +303,7 @@ components:
 
 VisualManual is a night tool for building interfaces, not a brand campaign. The pinned line is «VisualManual, con el oficio de los productos de SpaceXAI y la gramática de shadcn.» The craft is the working surface of those products. The grammar is the component set: a primary action, a quiet secondary, an outline, a ghost, a link, and a destructive action, with fields, badges, and cards that behave the same way in every theme.
 
-The field is neutral and chroma 0. Primary is inverted ink, not a hue. Brand accent is an optional `data-accent` layer that only sets `--ds-accent*`; default is none. Dark is the reference field. The default follows the operating system, and claro, oscuro, or sistema can be forced. The first paint uses the resolved theme. Chromatic color is reserved for éxito, aviso, peligro, and info, and for the destructive action. Depth is the card sitting on the canvas, plus one short shadow. The catalog was exercised from disk in WebKitGTK 2.54.3. Labels are Spanish.
+The field is neutral and chroma 0. Primary is inverted ink, not a hue. Brand accent is an optional `data-accent` layer that only sets `--ds-accent*`; default is none. Dark is the reference field. The default follows the operating system, and claro, oscuro, or sistema can be forced. The first paint uses the resolved theme. Chromatic color is reserved for éxito, aviso, peligro, and info, and for the destructive action. Depth is the card sitting on the canvas, plus one short shadow. The 1px edge in the border token, at 3:1 or more against its ground, is the signature: edges you can see, with no soft shadows and no ghost cards. The catalog was exercised from disk in WebKitGTK 2.54.3. Labels are Spanish.
 
 Rejected, and not available as alternatives: cream paper, the hard print shadow, Adwaita as the target look, and a SpaceX marketing costume (photography, billboard uppercase, a pure #000 canvas). GTK and the terminal are later translations. They are not components of this sheet.
 
@@ -312,9 +312,26 @@ Rejected, and not available as alternatives: cream paper, the hard print shadow,
 - Night tool. Dark is the reference field. The default follows the OS.
 - Neutrals are chroma 0. Primary is inverted ink, not a hue. Optional accent via `data-accent` only.
 - Chromatic color only for éxito, aviso, peligro, and info, plus the destructive action.
+- The visible edge is the signature: 1px in the border token, at least 3:1 against its ground. No soft shadow, no ghost card.
+- Focus is a 2px ring, offset 2px, in the current ink, with no exception. Forced colors follow the system Highlight; selection swaps ink and canvas.
+- Motion is one curve and two durations: 150ms for the press and the switch thumb, 250ms for the theme crossfade.
 - Self-hosted Geist and Geist Mono. One modular 1.25 scale. Measure 68ch.
 - Radius 8px on controls and cards. One shadow, 0 1px 2px. Depth is the card on the canvas.
 - WCAG 2.2 AA, measured in sRGB. OKLCH stays the color source.
+
+## Manifiesto
+
+VisualManual es una herramienta nocturna para construir interfaces, no una campaña de marca. Se lee como la mesa de trabajo de quien va a tocar una pantalla: tokens, piezas y reglas, sin argumento de venta. El campo oscuro es la referencia porque el trabajo ocurre de noche; el claro se resuelve sobre él.
+
+Se niega a ser un escaparate. Cada negativa tiene su principio:
+
+- Sin un menú de producto que sustituya al control nativo, sin tooltip decorativo y sin avatar: el control nativo manda (p1).
+- Sin acento de marca por defecto: tinta invertida y croma 0; el acento es una capa opcional con `data-accent` (p2).
+- Sin versales de escaparate ni lienzo negro puro: el campo es neutro y la tipografía trabaja a su tamaño, no a la escala de un cartel (p2; véanse The One Face Rule y The Measure Rule).
+- Sin fotografía: la profundidad es la tarjeta sobre el lienzo, no una imagen de ambiente (p5).
+- Sin sombra dura de imprenta ni tarjeta fantasma: el borde de 1px con ≥3:1 es la firma (p5).
+
+Los principios p1–p8 se citan por referencia y no se repiten aquí. Viven en [Principios](#principios).
 
 ## Colors
 
@@ -354,7 +371,7 @@ Chroma lives here and nowhere else.
 
 **The State Color Rule.** Neutrals stay at chroma 0. Chroma is allowed only for éxito, aviso, peligro, and info, and for the destructive action. The color is never the only signal. The word is always there.
 
-**The Three-to-One Edge Rule.** A control border meets 3:1 against its ground. The separator may be quieter and must not be the only edge of a control. The secondary button uses the border token as its edge. Skeleton bars are block boxes painted with that same border token.
+**The Three-to-One Edge Rule.** A control border meets 3:1 against its ground. That visible 1px edge is the signature of the sheet: edges you can see, with no soft shadow and no ghost card. The separator may be quieter and must not be the only edge of a control. The secondary button uses the border token as its edge. Skeleton bars are block boxes painted with that same border token.
 
 ## Typography
 
@@ -422,9 +439,21 @@ Controls draw a 1px solid edge in the border token. Region dividers and table ro
 
 **The Eight Pixel Rule.** The shared corner is 8px (0.5rem) on buttons, fields, cards, alerts, dialogs, tables, toasts, and empty states. The 6px step (0.375rem) is only the rail link, the key, and the swatch. The pill is the badge, the theme segment, the switch track, and the skeleton caps. Buttons, fields, cards, and dialogs do not take a pill. The drawer sheet is square on its outer edge.
 
+## Motion
+
+Motion is one gesture, not a repertoire. The curve is `--ds-ease-out`, `cubic-bezier(0.16, 1, 0.3, 1)`. There are two durations: 150ms for the press and the switch thumb, and 250ms for the theme crossfade, which is the signature gesture. The only documented exception is the waiting spinner: 700ms, linear, and it stops under reduced motion. A new animation cannot use another curve or duration without a registered decision in this sheet.
+
+`prefers-reduced-motion` collapses both durations to 0.01ms and stops the spinner. The crossfade covers every surface with a ground, ink, or border, including hover and a theme change; the layout and the shadow do not animate on hover.
+
+### Named Rules
+
+<a name="the-one-curve-rule"></a>
+
+**The One Curve Rule.** One curve, `--ds-ease-out` (cubic-bezier(0.16, 1, 0.3, 1)), and two durations: 150ms for the press and the switch thumb, 250ms for the theme crossfade. The spinner is the documented exception at 700ms linear. No new animation adds a curve or a duration without a registered decision.
+
 ## Components
 
-Native controls first. What is drawn on top does not change the role. The interface language is Spanish. A press and the switch thumb move in 150ms. Ground, ink, borders and shadows crossfade in 250ms with cubic-bezier(0.16, 1, 0.3, 1), including hover and a theme change, so no surface changes abruptly. `prefers-reduced-motion` collapses the durations to 0.01ms and stops the spinner. Keyboard focus is a 2px ring, offset 2px, in the current ink. Pointer focus does not keep a second outline.
+Native controls first. What is drawn on top does not change the role. The interface language is Spanish. A press and the switch thumb move in 150ms. Ground, ink, borders and shadows crossfade in 250ms with cubic-bezier(0.16, 1, 0.3, 1), including hover and a theme change, so no surface changes abruptly. `prefers-reduced-motion` collapses the durations to 0.01ms and stops the spinner. Keyboard focus is the signature: a 2px ring, offset 2px, in the current ink, on every focusable element, without exception. In forced-colors mode the ring uses the system Highlight. Pointer focus does not keep a second outline, and selection swaps ink and canvas as part of the same gesture.
 
 ### Buttons
 
@@ -475,7 +504,9 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 
 **Height, density, and emphasis.** Control height follows the control's size. A standard form uses 36px. A compact collection uses a 32px base row height via `.ds-table--compact`, including beside a standard form. Rows can grow when the content wraps. The 44px action is an emphasis option for the primary action of a task or region. Use the same height on controls that share a row and play equivalent roles.
 
-**The Focus Rule.** The keyboard focus ring is 2px, offset 2px, in the current ink, on every focusable element of the library, including the links inside a card, alert, disclosure or toast. A press and the switch thumb move in 150ms. Ground, ink, borders and shadows crossfade in 250ms with cubic-bezier(0.16, 1, 0.3, 1), including a theme change. Selection swaps ink and canvas. prefers-reduced-motion collapses those durations to 0.01ms and stops the spinner.
+<a name="the-focus-rule"></a>
+
+**The Focus Rule.** Keyboard focus is the signature of the library: a 2px ring, offset 2px, in the current ink, on every focusable element, including the links inside a card, alert, disclosure or toast. There is no exception: no control hides the ring, and no colored glow replaces it. In forced-colors mode the ring keeps its 2px width and offset and takes the system Highlight color; the toast dismiss control keeps canvas ink outside that mode. Selection swaps ink and canvas as part of the same gesture. A press and the switch thumb move in 150ms. Ground, ink, borders and shadows crossfade in 250ms with cubic-bezier(0.16, 1, 0.3, 1), including a theme change. prefers-reduced-motion collapses those durations to 0.01ms and stops the spinner.
 
 ## Do's and Don'ts
 
@@ -486,6 +517,8 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 - **Do** follow the OS unless claro or oscuro is forced, and paint the resolved theme on first paint.
 - **Do** measure WCAG 2.2 AA in sRGB. Text at least 4.5:1. Large text, control borders, and the focus ring at least 3:1. Leave OKLCH as the source.
 - **Do** give the secondary button the border token as its edge, and paint skeleton bars as block boxes in that token.
+- **Do** keep the 1px edge at 3:1 and the 2px focus ring as the two visible signatures of the sheet.
+- **Do** keep one curve and two durations, and register any new motion decision before it ships.
 - **Do** use the self-hosted Geist and Geist Mono files. system-ui and ui-monospace are fallbacks only. Write the labels in Spanish.
 
 ### Don't:
@@ -493,7 +526,9 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 - **Don't** use cream paper, a hard offset print shadow, or Adwaita as the target look.
 - **Don't** costume the interface as SpaceX marketing: no photography, no billboard uppercase, no pure #000 canvas.
 - **Don't** paint chrome with a brand accent by default. Optional accent is `data-accent` on `--ds-accent*` only. Chroma in the base field stays for éxito, aviso, peligro, info, and destructive.
-- **Don't** let the separator be the only edge of a control.
+- **Don't** let the separator be the only edge of a control. A panel edged only with the separator is a ghost card, not a card.
+- **Don't** hide focus behind a colored glow, drop the ring, or keep a second pointer outline.
+- **Don't** add an animation with a curve or duration outside The One Curve Rule.
 - **Don't** put a pill radius on a button, a field, a card, or a dialog.
 - **Don't** draw a clickable control under 24px, and don't swap the typefaces.
 - **Don't** specify GTK widgets or a terminal theme as components of this system. They are later translations.
@@ -531,7 +566,7 @@ El vacío, la carga y el aviso breve son estados, no omisiones. Tienen ficha pro
 
 ### p5 — La profundidad es la tarjeta sobre el lienzo
 
-La tarjeta se lee sobre el fondo, no como un segundo cromo. Sombra corta y borde suave definen el borde.
+La tarjeta se lee sobre el fondo, no como un segundo cromo. Sombra corta y borde de 1 px en el token de borde (≥3:1) definen el borde. «Suave» significa sin sombra dura de imprenta, no borde tenue.
 
 <a name="p6"></a>
 
@@ -561,6 +596,6 @@ Color and the token list are one generated table. Fixed decisions do not change 
 
 Below 960px the section list is a native disclosure. From 960px it is a sticky rail. The same links appear on every page.
 
-Each component piece identifies its purpose, usage, alternative, live sample, code, and contract. The [content guidelines](CONTENIDO.md) cover labels, errors, and status wording. Accesibilidad documents the shared focus and target checks.
+Each component piece identifies its purpose, usage, alternative, live sample, code, and contract. When a piece needs behavior that CSS cannot carry, the piece also states the consumer conduct and points to the reference recipe; the package itself ships no behavior JavaScript. The [content guidelines](CONTENIDO.md) cover labels, errors, and status wording. Accesibilidad documents the shared focus and target checks.
 
 [Patrones](patrones.html) renders recipe examples and links each one to its component contracts. The registry records task, context, components, outcomes, and recovery. The intake screen is an assembled example. [Aplicar](uso.html#aplicar) links the stylesheets for the current edition. Published URLs remain immutable, and [RELEASE.md](RELEASE.md) defines version changes. [Adopciones](ADOPTIONS.md) records consumer integrations. The glossary defines the vocabulary used in the manual.

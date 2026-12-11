@@ -333,7 +333,9 @@
       "aria": "Actualiza aria-checked y conserva el nombre accesible.",
       "tests": ["contrato-switch"],
       "aliases": ["switch"],
-      "js": ["Cambios y foco gestionados por la receta"],
+      "js": [
+        "Receta del consumidor: la casilla nativa con role=switch lleva el estado; si dibujas el pomo, refleja aria-checked y el cambio con Espacio o Intro."
+      ],
       "taskTerms": ["activar", "elegir"],
       "technicalMaturity": "stable",
       "compatPolicy": "major",
@@ -462,7 +464,9 @@
       "aria": "Usa una región de estado para los avisos no urgentes.",
       "tests": ["contrato-toast"],
       "aliases": ["toast", "notificar"],
-      "js": ["Cambios y foco gestionados por la receta"],
+      "js": [
+        "Receta del consumidor: cierra solo a los 6 s, pausa la cuenta con el puntero o el foco y devuelve el foco al disparador al cerrar."
+      ],
       "technicalMaturity": "stable",
       "compatPolicy": "major",
       "evidence": {
@@ -611,7 +615,9 @@
       "aria": "Cada pestaña controla un panel etiquetado por ella y expone aria-selected.",
       "tests": ["contrato-tabs"],
       "aliases": ["tabs", "panel"],
-      "js": ["Cambios y foco gestionados por la receta"],
+      "js": [
+        "Receta del consumidor: roving tabindex con flechas, Inicio y Fin; aria-selected y el panel visible cambian juntos."
+      ],
       "taskTerms": ["navegar", "cambiar panel"],
       "technicalMaturity": "stable",
       "compatPolicy": "major",
@@ -763,7 +769,9 @@
       "aria": "Abre el diálogo nativo con showModal y proporciona un nombre.",
       "tests": ["contrato-dialog"],
       "aliases": ["dialogo"],
-      "js": ["Cambios y foco gestionados por la receta"],
+      "js": [
+        "Receta del consumidor: abre con showModal, cierra con Escape y devuelve el foco al disparador."
+      ],
       "taskTerms": ["confirmar", "borrar"],
       "technicalMaturity": "stable",
       "compatPolicy": "major",
@@ -872,7 +880,9 @@
       "aria": "Comparte el contrato del diálogo modal.",
       "tests": ["contrato-sheet"],
       "aliases": ["cajon", "detalle"],
-      "js": ["Cambios y foco gestionados por la receta"],
+      "js": [
+        "Receta del consumidor: comparte el diálogo modal; cierra con Escape y devuelve el foco al disparador."
+      ],
       "taskTerms": ["consultar detalle"],
       "technicalMaturity": "stable",
       "compatPolicy": "major",

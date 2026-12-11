@@ -231,6 +231,38 @@ postcss.parse(read('components.css')).walkRules(rule => {
   )
 })
 
+// El borde y el foco son las firmas de la hoja: la regla nombrada existe y la guía la enuncia.
+const design = read('DESIGN.md')
+assert.match(
+  design,
+  /\*\*The Three-to-One Edge Rule\.\*\*[\s\S]*edges you can see, with no soft shadow and no ghost card/,
+  'DESIGN.md no enuncia el borde visible como firma'
+)
+assert.match(design, /\*\*The Focus Rule\.\*\*/, 'DESIGN.md sin la regla nombrada de foco')
+assert.match(
+  design,
+  /2px ring, offset 2px[\s\S]*no exception/,
+  'La regla de foco no enuncia el anillo de 2 px con offset 2 px sin excepciones'
+)
+assert.match(
+  design,
+  /forced-colors mode[\s\S]*Highlight/,
+  'La regla de foco no documenta el contraste forzado'
+)
+assert.match(
+  design,
+  /Selection swaps ink and canvas/,
+  'La regla de foco no incluye la selección tinta/lienzo'
+)
+assert.match(
+  design,
+  /\*\*The One Curve Rule\.\*\*/,
+  'DESIGN.md sin la regla nombrada de movimiento'
+)
+assert.match(html, /anillo de foco de 2 px con offset 2 px/, 'La guía no enuncia el anillo de foco')
+assert.match(html, /DESIGN\.md#the-focus-rule/, 'La guía no enlaza la regla de foco')
+assert.match(html, /DESIGN\.md#the-one-curve-rule/, 'La guía no enlaza la regla de movimiento')
+
 // La clase pública que no aparece en la guía es una clase sin ficha ni muestra.
 const publicClasses = new Set()
 postcss.parse(read('components.css')).walkRules(rule => {
@@ -316,6 +348,15 @@ assert(read('patrones.html').includes('id="patron-borrar"'), 'Falta el patrón d
 
 // Estados del botón: el contrato y su rejilla comparten el mismo conjunto.
 const pieceHtml = read('componentes.html')
+// Todo contrato que declara conducta propia entrega el párrafo «Conducta» en su ficha.
+for (const unit of contracts.filter(unit => unit.js)) {
+  const bloque =
+    pieceHtml.match(new RegExp(`<details id="contrato-${unit.id}"[\\s\\S]*?</details>`))?.[0] ?? ''
+  assert(bloque, 'Falta el contrato ' + unit.id)
+  assert(bloque.includes('data-contract-behavior'), unit.id + ' sin párrafo de conducta')
+  assert(bloque.includes('Receta del consumidor'), unit.id + ' no nombra la receta del consumidor')
+  assert(bloque.includes('catalog-logic.js'), unit.id + ' no señala catalog-logic.js')
+}
 const buttonBody =
   pieceHtml.match(/<article class="piece" id="boton">([\s\S]*?)<\/article>/)?.[1] ?? ''
 const buttonGrid = buttonBody.match(/<div class="state-grid">([\s\S]*?)<\/div>/)?.[1] ?? ''
