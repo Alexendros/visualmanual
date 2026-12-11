@@ -73,17 +73,11 @@ body::before {
   min-width: 0;
 }
 
-::selection {
-  background: var(--ds-foreground);
-  color: var(--ds-background);
-}
-
 * {
   scrollbar-color: var(--ds-border) transparent;
 }
 
 :focus-visible,
-.is-focus,
 .is-landed {
   outline: var(--ds-focus-width) solid var(--ds-ring);
   outline-offset: var(--ds-focus-offset);
@@ -2331,4 +2325,14 @@ h3[id],
 .piece-contracts pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .docs-header {
+    transition:
+      background-color var(--ds-duration-base) var(--ds-ease-out),
+      color var(--ds-duration-base) var(--ds-ease-out),
+      border-color var(--ds-duration-base) var(--ds-ease-out);
+  }
 }

@@ -20,6 +20,12 @@ const guia = (group, papel) => ({ ...row(group, papel), alcance: 'guía' })
 export const roles = {
   '--ds-font-sans': row('Tipografía', 'Interfaz'),
   '--ds-font-mono': row('Tipografía', 'Datos y código'),
+  '--ds-text-xs': {
+    group: 'Tipografía',
+    papel: 'Escalón reservado, 0.64 rem. Revisión 2027-05-30.',
+    estado: 'reservado',
+    alcance: 'guía'
+  },
   '--ds-text-sm': row('Tipografía', 'Texto secundario'),
   '--ds-text-base': row('Tipografía', 'Cuerpo'),
   '--ds-text-md': row('Tipografía', 'Título de bloque'),

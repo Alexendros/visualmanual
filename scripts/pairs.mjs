@@ -33,6 +33,7 @@ export const pairs = [
   ['--ds-background', '--ds-foreground', 4.5, 'aviso breve', true],
   ['--ds-border', '--ds-background', 3, 'borde', true],
   ['--ds-border', '--ds-card', 3, 'borde sobre tarjeta', true],
+  ['--ds-border', '--ds-popover', 3, 'borde del diálogo contra su fondo', true],
   ['--ds-ring', '--ds-background', 3, 'foco', true],
   ['--ds-ring', '--ds-card', 3, 'foco sobre tarjeta', true],
   ['--ds-ring', '--ds-destructive', 3, 'foco sobre destructivo', true],

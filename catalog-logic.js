@@ -240,6 +240,8 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
         return `<label class="ds-switch"><input class="${focus.trim()}"${inset} type="checkbox" role="switch"${disabled}> Seguir al sistema</label>`
       if (variant === 'slider')
         return `<div class="ds-slider"><label for="brillo-vivo">Brillo</label><input id="brillo-vivo" type="range"${focus ? ' class="is-focus"' : ''}${inset} min="0" max="100" value="60"${disabled}><output for="brillo-vivo" aria-hidden="true">60%</output></div>`
+      if (state === 'partial')
+        return `<label class="ds-checkbox"><input class="${focus.trim()}"${inset} type="checkbox" data-indeterminate${disabled}> Parcial</label>`
       return `<label class="ds-checkbox"><input class="${focus.trim()}"${inset} type="checkbox" checked${disabled}> Conservar el original</label>`
     },
     insignia(variant, _size, state, options) {
@@ -255,7 +257,7 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
     },
     ficha(variant) {
       if (variant === 'table')
-        return `<table class="ds-table"><caption>Ejemplo</caption><thead><tr><th scope="col">Origen</th></tr></thead><tbody><tr><td>teclado</td></tr></tbody></table>`
+        return `<table class="ds-table"><caption>Ejemplo</caption><thead><tr><th scope="col">Hora</th><th scope="col">Origen</th></tr></thead><tbody><tr><td class="ds-table__time">09:14:02</td><td>teclado</td></tr></tbody></table>`
       if (variant === 'tabs') return recipeTabs()
       return `<div class="ds-card"><h3>ingesta-2026-11-26</h3><p>Ejemplo de ficha.</p></div>`
     },

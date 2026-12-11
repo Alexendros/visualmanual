@@ -370,6 +370,10 @@ for (const [id, needle] of [
   assert.match(html, new RegExp('id="' + id + '"[\\s\\S]*' + needle))
 }
 assert.match(catalog.pieceHtml('boton', 'primary', '', 'busy'), /disabled aria-busy="true"/)
+assert.match(catalog.pieceHtml('eleccion', 'check', '', 'partial'), /data-indeterminate/)
+assert.match(catalog.pieceHtml('eleccion', 'check', '', 'partial'), /class="ds-checkbox"/)
+assert.match(html, /<progress class="ds-progress" max="100">/)
+assert.match(html, /data-indeterminate/)
 assert.doesNotMatch(catalog.pieceHtml('insignia', 'alert', '', 'neutral'), /ds-alert--/)
 assert.match(
   catalog.pieceHtml('insignia', 'alert', '', 'info', { announcement: 'assertive' }),

@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 export const DUPLICATE_TABS = `<div class="ds-tabs"><div role="tablist" aria-label="Otra vista">
-  <button role="tab" id="tab-lista-dos" aria-controls="lista-dos" aria-selected="true">Lista</button>
+  <button role="tab" class="is-focus" id="tab-lista-dos" aria-controls="lista-dos" aria-selected="true">Lista</button>
   <button role="tab" id="tab-detalle-dos" aria-controls="detalle-dos" aria-selected="false" tabindex="-1">Detalle</button>
 </div><div role="tabpanel" id="lista-dos">Lista</div><div role="tabpanel" id="detalle-dos" hidden>Detalle</div></div>`
 
@@ -23,9 +23,11 @@ const controles = () => `<!doctype html><html lang="es">
 ${STYLESHEETS}
 <body>
   ${DUPLICATE_TABS}
-  <nav class="ds-pagination" aria-label="Páginas"><a href="#uno">1</a><a href="#dos" aria-current="page">2</a><span aria-current="page">3</span></nav>
-  <nav class="ds-breadcrumbs" aria-label="Ruta"><a class="ds-button ds-button--link" href="/">Inicio</a></nav>
-  <details class="ds-details"><summary>Detalles</summary></details>
+  <nav class="ds-pagination" aria-label="Páginas"><a class="is-focus" href="#uno">1</a><a href="#dos" aria-current="page">2</a><span aria-current="page">3</span></nav>
+  <nav class="ds-breadcrumbs" aria-label="Ruta"><a class="ds-button ds-button--link is-focus" href="/">Inicio</a></nav>
+  <details class="ds-details"><summary class="is-focus">Detalles</summary></details>
+  <article class="ds-card"><a class="is-focus" href="#muestra">Enlace en tarjeta</a></article>
+  <div class="ds-alert"><a class="is-focus" href="#muestra">Enlace en aviso</a></div>
   <label class="ds-switch"><input type="checkbox">Interruptor</label>
   <input class="ds-input" aria-label="Entrada" disabled>
   <textarea class="ds-textarea" aria-label="Texto" disabled></textarea>

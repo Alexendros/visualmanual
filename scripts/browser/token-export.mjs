@@ -93,7 +93,7 @@ export async function checkTokenExport({ browser, site, version }) {
       return response.json()
     })
     const [base, resolver, index] = await Promise.all(assets)
-    assert.equal(Object.keys(index.byCssVar).length, 70)
+    assert.equal(Object.keys(index.byCssVar).length, 71)
     for (const theme of ['light', 'dark']) {
       for (const accent of ['none', 'violet']) {
         await page.goto(site.url + '/' + version + '/starter.html')
@@ -150,7 +150,9 @@ export async function checkTokenExport({ browser, site, version }) {
           '--ds-muted-foreground',
           '--ds-focus-width',
           '--ds-ring',
-          '--ds-focus-offset'
+          '--ds-focus-offset',
+          '--ds-duration-base',
+          '--ds-ease-out'
         ],
         composed: [],
         inherited: ['--ds-font-sans', '--ds-leading-body']

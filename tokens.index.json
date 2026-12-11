@@ -1,5 +1,5 @@
 {
-  "version": "2.0.1",
+  "version": "2.0.2",
   "byCssVar": {
     "--ds-font-sans": {
       "cssVar": "--ds-font-sans",
@@ -49,6 +49,21 @@
         "ficha": "direct",
         "codigo-tecla": "direct"
       }
+    },
+    "--ds-text-xs": {
+      "cssVar": "--ds-text-xs",
+      "semanticPath": "type.size.xs",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "reserved",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "reservado",
+      "components": {}
     },
     "--ds-text-sm": {
       "cssVar": "--ds-text-sm",
@@ -627,11 +642,13 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "insignia": "direct",
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
         "migas": "direct",
         "paginacion": "direct",
+        "glosario-pieza": "direct",
         "utilidades": "direct"
       }
     },
@@ -652,11 +669,13 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "insignia": "direct",
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
         "migas": "direct",
         "paginacion": "direct",
+        "glosario-pieza": "direct",
         "utilidades": "direct"
       }
     },
@@ -695,10 +714,7 @@
       "status": "estable",
       "components": {
         "boton": "direct",
-        "campo": "direct",
-        "eleccion": "direct",
-        "insignia": "direct",
-        "ficha": "direct"
+        "eleccion": "direct"
       }
     },
     "--ds-duration-base": {
@@ -715,7 +731,20 @@
       ],
       "status": "estable",
       "components": {
-        "eleccion": "direct"
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "progreso": "direct",
+        "vacio": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "migas": "direct",
+        "paginacion": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
       }
     },
     "--ds-ease-out": {
@@ -736,7 +765,16 @@
         "campo": "direct",
         "eleccion": "direct",
         "insignia": "direct",
-        "ficha": "direct"
+        "aviso-corto": "direct",
+        "progreso": "direct",
+        "vacio": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "migas": "direct",
+        "paginacion": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
       }
     },
     "--ds-background": {
@@ -830,8 +868,7 @@
       ],
       "status": "estable",
       "components": {
-        "boton": "direct",
-        "vacio": "direct"
+        "boton": "direct"
       }
     },
     "--ds-success-soft": {
@@ -936,7 +973,7 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
-        "insignia": "inherited",
+        "insignia": "composed",
         "aviso-corto": "direct",
         "progreso": "inherited",
         "vacio": "inherited",
@@ -945,6 +982,7 @@
         "codigo-tecla": "inherited",
         "migas": "direct",
         "paginacion": "direct",
+        "glosario-pieza": "composed",
         "utilidades": "composed"
       }
     },
@@ -1260,10 +1298,15 @@
         "boton": "direct",
         "campo": "composed",
         "eleccion": "direct",
+        "insignia": "direct",
         "progreso": "direct",
+        "vacio": "direct",
         "ficha": "direct",
+        "revelar": "direct",
         "codigo-tecla": "direct",
-        "paginacion": "direct"
+        "paginacion": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
       }
     },
     "--ds-input": {
@@ -1297,13 +1340,8 @@
       ],
       "status": "estable",
       "components": {
-        "insignia": "direct",
-        "vacio": "direct",
         "ficha": "direct",
-        "revelar": "direct",
-        "codigo-tecla": "direct",
-        "confirmar": "direct",
-        "glosario-pieza": "direct"
+        "codigo-tecla": "direct"
       }
     },
     "--ds-muted": {
@@ -1340,11 +1378,13 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "insignia": "direct",
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
         "migas": "direct",
         "paginacion": "direct",
+        "glosario-pieza": "direct",
         "utilidades": "direct"
       }
     }
@@ -1352,6 +1392,7 @@
   "bySemanticPath": {
     "type.family.sans": "--ds-font-sans",
     "type.family.mono": "--ds-font-mono",
+    "type.size.xs": "--ds-text-xs",
     "type.size.sm": "--ds-text-sm",
     "type.size.base": "--ds-text-base",
     "type.size.md": "--ds-text-md",

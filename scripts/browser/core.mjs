@@ -276,6 +276,8 @@ export async function runCoreChecks(ctx) {
   const pressedTransform = async () => {
     await searchButton.hover()
     await page.mouse.down()
+    // El pulsado se asienta con la transición de 150 ms.
+    await page.waitForTimeout(200)
     const transform = await searchButton.evaluate(el => getComputedStyle(el).transform)
     await page.mouse.move(0, 0)
     await page.mouse.up()
