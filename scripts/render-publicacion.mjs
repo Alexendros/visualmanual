@@ -168,6 +168,7 @@ const selectorTema = fragmentoDeInicio(
   /<div class="segment" role="group" aria-label="Tema">[\s\S]*?<\/div>/,
   'el selector de tema'
 )
+const selectorTemaHtml = '      ' + selectorTema
 const avisoTema = fragmentoDeInicio(/<p id="tema-aviso"[^>]*><\/p>/, 'el anuncio de tema')
 const scriptsCatalogo = [...inicio.matchAll(/<script\s+src="([^"]+)"[^>]*><\/script[^>]*>/gi)]
   .map(([, src]) => `  <script src="/${src}"></script>`)
@@ -191,7 +192,9 @@ archivos['404.html'] = `<!DOCTYPE html>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="docs-header docs-header--error">
     <a class="mark" href="/">VisualManual</a>
-    ${selectorTema.replace(/^ {2}/gm, '')}
+    <div class="header-tools">
+${selectorTemaHtml}
+    </div>
   </header>
   ${avisoTema}
   <main class="column" id="contenido">
