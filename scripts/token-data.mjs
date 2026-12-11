@@ -84,14 +84,68 @@ function classify(short) {
   ]
 }
 
-function tailwindClass(short, type, purpose) {
-  if (type === 'color') {
-    const utility = { fill: 'bg', text: 'text', border: 'border', focus: 'outline' }[purpose]
-    return utility + '-' + short
+const fontWeightPrefix = '--ds-weight-'
+const fontSizePrefix = '--ds-text-'
+const heightKeys = {
+  '--ds-control-height': 'control',
+  '--ds-control-height-sm': 'control-sm',
+  '--ds-control-height-lg': 'control-lg',
+  '--ds-target-min': 'target-min'
+}
+
+// Clave estable dentro del grupo de tema de Tailwind. La misma función alimenta
+// el snippet y la clase que copia la tabla, así que no pueden divergir.
+export function tailwindSlot({ cssVar, type, purpose, property }) {
+  if (type === 'color') return { group: 'colors', key: cssVar.slice(5) }
+  if (property === 'font-family')
+    return { group: 'fontFamily', key: cssVar.slice('--ds-font-'.length) }
+  if (purpose === 'shape')
+    return {
+      group: 'borderRadius',
+      key: cssVar === '--ds-radius' ? 'ds' : cssVar.slice('--ds-radius-'.length)
+    }
+  if (purpose === 'spacing')
+    return { group: 'spacing', key: 'space-' + cssVar.slice('--ds-space-'.length) }
+  if (property === 'font-size')
+    return { group: 'fontSize', key: cssVar.slice(fontSizePrefix.length) }
+  if (property === 'font-weight')
+    return { group: 'fontWeight', key: cssVar.slice(fontWeightPrefix.length) }
+  if (Object.hasOwn(heightKeys, cssVar)) return { group: 'height', key: heightKeys[cssVar] }
+  if (type === 'shadow')
+    return {
+      group: 'boxShadow',
+      key: cssVar === '--ds-shadow' ? 'ds' : cssVar.slice('--ds-shadow-'.length)
+    }
+  if (type === 'duration')
+    return { group: 'transitionDuration', key: cssVar.slice('--ds-duration-'.length) }
+  if (type === 'cubicBezier')
+    return { group: 'transitionTimingFunction', key: cssVar.slice('--ds-ease-'.length) }
+  if (property === 'letter-spacing')
+    return { group: 'letterSpacing', key: cssVar.slice(5).replace(/^tracking-/, '') }
+  return null
+}
+
+const tailwindPrefix = {
+  fontFamily: 'font',
+  borderRadius: 'rounded',
+  spacing: 'p',
+  fontSize: 'text',
+  fontWeight: 'font',
+  height: 'h',
+  boxShadow: 'shadow',
+  transitionDuration: 'duration',
+  transitionTimingFunction: 'ease',
+  letterSpacing: 'tracking'
+}
+
+function tailwindClass(token) {
+  const slot = tailwindSlot(token)
+  if (!slot) return undefined
+  if (slot.group === 'colors') {
+    const utility = { fill: 'bg', text: 'text', border: 'border', focus: 'outline' }[token.purpose]
+    return utility + '-' + slot.key
   }
-  if (type === 'fontFamily') return short
-  const radii = { radius: 'rounded-ds', 'radius-sm': 'rounded-sm', 'radius-pill': 'rounded-pill' }
-  return radii[short]
+  return tailwindPrefix[slot.group] + '-' + slot.key
 }
 
 export const tokenRegistry = Object.fromEntries(
@@ -123,7 +177,7 @@ export const tokenRegistry = Object.fromEntries(
         status: role.estado,
         description: role.papel,
         values,
-        tailwind: tailwindClass(short, type, purpose)
+        tailwind: tailwindClass({ cssVar, type, purpose, property })
       }
     ]
   })

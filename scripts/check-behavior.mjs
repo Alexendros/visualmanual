@@ -3,10 +3,16 @@ import { readFileSync } from 'node:fs'
 import postcss from 'postcss'
 import catalog from '../catalog-logic.js'
 import color from '../color.js'
+import { tailwindSlot, tokenRegistry } from './token-data.mjs'
 import { themes } from './tokens.mjs'
 import { PATHS, THRESHOLDS } from './utils/constants.mjs'
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
+// El snippet no declara tipo de módulo en package.json; el data URL lo evalúa
+// como ESM sin activar el aviso de reinterpretación de Node.
+const { theme: tailwindTheme } = await import(
+  'data:text/javascript,' + encodeURIComponent(read('tailwind.snippet.js'))
+)
 
 assert.equal(color.contrast('#000000', '#ffffff').toFixed(2), '21.00')
 assert.equal(color.contrast('#ffffff', '#000000').toFixed(2), '21.00')
@@ -79,11 +85,78 @@ assert.equal(catalog.tokenCopyText('rgb', borderToken), 'rgb(0 0 0)')
 assert.equal(catalog.tokenCopyText('tailwind', borderToken), 'border-border')
 assert.equal(catalog.tokenCopyText('hex', { ...borderToken, hex: '' }), null)
 assert.equal(catalog.tokenCopyText('tailwind', { ...borderToken, value: 'var(--ds-base)' }), null)
-const spaceToken = { name: '--ds-space-4', type: 'dimension', value: '1rem', rootSize: 20 }
+const spaceToken = {
+  name: '--ds-space-4',
+  type: 'dimension',
+  value: '1rem',
+  rootSize: 20,
+  tailwind: tokenRegistry['--ds-space-4'].tailwind
+}
 assert.equal(catalog.tokenCopyText('hex', spaceToken), null)
-assert.equal(catalog.tokenCopyText('tailwind', spaceToken), null)
+assert.equal(catalog.tokenCopyText('tailwind', spaceToken), 'p-space-4')
 assert.equal(catalog.tokenCopyText('px', spaceToken), '20px')
 assert.equal(catalog.tokenCopyText('rem', spaceToken), '1rem')
+
+// Adaptador Tailwind: claves estables, valores por variable y tipografía con
+// el interlineado y el peso del sistema.
+for (const [cssVar, tailwind] of [
+  ['--ds-text-base', 'text-base'],
+  ['--ds-control-height', 'h-control'],
+  ['--ds-shadow', 'shadow-ds'],
+  ['--ds-duration-fast', 'duration-fast'],
+  ['--ds-ease-out', 'ease-out']
+]) {
+  assert.equal(tokenRegistry[cssVar].tailwind, tailwind, cssVar)
+}
+assert.equal(tailwindTheme.spacing['space-4'], 'var(--ds-space-4)')
+assert.equal(tailwindTheme.height.control, 'var(--ds-control-height)')
+assert.equal(tailwindTheme.height['target-min'], 'var(--ds-target-min)')
+assert.equal(tailwindTheme.fontWeight.semibold, 'var(--ds-weight-semibold)')
+assert.equal(tailwindTheme.boxShadow.ds, 'var(--ds-shadow)')
+assert.equal(tailwindTheme.transitionDuration.fast, 'var(--ds-duration-fast)')
+assert.equal(tailwindTheme.transitionTimingFunction.out, 'var(--ds-ease-out)')
+assert.deepEqual(tailwindTheme.fontSize.base, [
+  'var(--ds-text-base)',
+  { lineHeight: 'var(--ds-leading-body)', fontWeight: 'var(--ds-weight-regular)' }
+])
+assert.deepEqual(tailwindTheme.fontSize.xl, [
+  'var(--ds-text-xl)',
+  { lineHeight: 'var(--ds-leading-heading)', fontWeight: 'var(--ds-weight-semibold)' }
+])
+for (const [group, entries] of Object.entries(tailwindTheme)) {
+  for (const [key, value] of Object.entries(entries)) {
+    const raw = Array.isArray(value) ? value[0] : value
+    assert.match(raw, /^var\(--ds-[\w-]+\)$/, group + '.' + key)
+  }
+}
+for (const [key, [, options]] of Object.entries(tailwindTheme.fontSize)) {
+  assert.match(options.lineHeight, /^var\(--ds-leading-[\w-]+\)$/, key)
+  assert.match(options.fontWeight, /^var\(--ds-weight-[\w-]+\)$/, key)
+}
+// El mapeo de letter-spacing es genérico: no exige que el token exista todavía.
+assert.deepEqual(
+  tailwindSlot({
+    cssVar: '--ds-tracking-label',
+    type: 'dimension',
+    purpose: 'typography',
+    property: 'letter-spacing'
+  }),
+  { group: 'letterSpacing', key: 'label' }
+)
+
+const tokenIndex = JSON.parse(read('tokens.index.json'))
+for (const cssVar of ['--ds-accent', '--ds-accent-foreground', '--ds-accent-soft']) {
+  assert.equal(
+    tokenIndex.byCssVar[cssVar].sourcePath,
+    'internal.accent.' + cssVar.slice(5),
+    cssVar + ' sin ruta de la fuente interna'
+  )
+}
+assert.equal(tokenIndex.byCssVar['--ds-border'].sourcePath, undefined)
+const baseTokens = JSON.parse(read('tokens.json'))
+assert(baseTokens.internal.accent.accent, 'tokens.json sin fuente interna del acento')
+const violet = JSON.parse(read('tokens.resolver.json')).modifiers.accent.contexts.violet[0]
+assert.equal(violet.color.accent.background.$value, '{internal.accent.accent}')
 
 assert.equal(
   catalog.rowMatches({
