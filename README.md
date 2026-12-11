@@ -23,6 +23,8 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 
 Descarga el ZIP de [GitHub Releases](https://github.com/Alexendros/visualmanual/releases) o copia la carpeta `vX.Y.Z/` completa. Sirve `starter.html` por HTTP desde esa carpeta. Incluye las hojas, fuentes y licencias, el sprite `symbols.svg`, el JSON de tokens y el adaptador Tailwind. Los recursos en raíz son accesos de conveniencia.
 
+La biblioteca es CSS. El paquete no distribuye JavaScript de conducta: el aviso breve, las pestañas, el diálogo, el cajón y el interruptor son recetas del consumidor. Cada ficha declara la suya y `catalog-logic.js` de esta guía sirve de implementación de referencia.
+
 Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.0.2`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
 
 La plantilla usa la preferencia del sistema mediante CSS y permite cambiar el tema de la página con `starter-theme.js`. El propio manual guarda su preferencia con la clave `visualmanual-theme`.
