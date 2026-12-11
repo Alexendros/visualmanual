@@ -116,15 +116,17 @@ El contraste de tarjeta, la paridad de la plantilla y las redirecciones de la ve
 
 Edita los valores de origen al principio de `tokens.css` y ejecuta `make tokens` para actualizar las reglas de tema del sistema y la reserva sRGB, incluidas sus transparencias. La página y el CI comparten la conversión y el umbral en `color.js`.
 
-Última pasada: 2026-12-04. Las filas de Chromium 149 y Orca 51.2 se conservan como registro histórico; la pasada actual usó Chromium 159.0.8154.6 con Playwright 1.65.1.
+Última pasada: 2026-12-11. Las filas de Chromium 149 y Orca 51.2 se conservan como registro histórico; la pasada actual usó Chromium 159.0.8154.6 con Playwright 1.65.1.
 
 | Entorno                                                | Comprobación                                                                                                                                |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chromium 159.0.8154.6 y Playwright 1.65.1 (2026-12-04) | `make check`, `make check-browser`, axe, reflow 320 px, foco, tema, copia y CLS 0                                                           |
+| Chromium 159.0.8154.6 y Playwright 1.65.1 (2026-12-11) | `make check`, `make check-browser`, funcional 27, axe 12, enterprise 4, rendimiento 8, visual 34, reflow 320 px, foco, tema, copia y CLS 0  |
 | Chromium 149.0.7827.55 por HTTP local (histórico)      | CSP de Vercel, claro y oscuro, axe, teclado, foco, colores forzados y movimiento reducido                                                   |
 | Chromium 149.0.7827.55 desde disco (histórico)         | Catálogo, diálogo y página consumidora. Tema del sistema con JavaScript desactivado                                                         |
 | Orca 51.2 y Chromium 149.0.7827.55 (histórico)         | Al enfocar se anunció «Brillo», el rol y el valor inicial. Flecha derecha cambió de 60 a 61 y produjo un único «61» en la salida de voz.    |
 | WebKitGTK 2.54.3 desde disco (histórico)               | En una ventana GTK4 con WebView se comprobaron tema oscuro, muestra de color, diálogo, retorno de foco del aviso y etiqueta del deslizador. |
+
+WebKit, Firefox y los viewports móviles se ejecutan en la CI; el host local solo tiene Chromium instalado.
 
 `node scripts/font-check.mjs` mide el desplazamiento de diseño y las transferencias de fuentes al abrir y recargar la guía en un servidor local. Admite como argumento otra copia del sitio para comparar revisiones.
 
