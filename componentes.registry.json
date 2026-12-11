@@ -170,7 +170,19 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "Zedazo",
+          "screen": "/ejecuciones",
+          "version": "2.1.0",
+          "date": "2026-12-11",
+          "exceptions": [
+            "El instalador adapta los selectores de raíz y tema de tokens.css para acotar las variables a los componentes del piloto.",
+            "El paquete v2.0.0 anterior se conserva como artefacto vendido inmutable."
+          ],
+          "evidence": "ADOPTIONS.md#zedazo--ejecuciones"
+        }
+      ]
     },
     {
       "id": "field",
@@ -408,7 +420,19 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "Zedazo",
+          "screen": "/ejecuciones",
+          "version": "2.1.0",
+          "date": "2026-12-11",
+          "exceptions": [
+            "El instalador adapta los selectores de raíz y tema de tokens.css para acotar las variables a los componentes del piloto.",
+            "El paquete v2.0.0 anterior se conserva como artefacto vendido inmutable."
+          ],
+          "evidence": "ADOPTIONS.md#zedazo--ejecuciones"
+        }
+      ]
     },
     {
       "id": "dot",
@@ -474,7 +498,19 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "Zedazo",
+          "screen": "/ejecuciones",
+          "version": "2.1.0",
+          "date": "2026-12-11",
+          "exceptions": [
+            "El instalador adapta los selectores de raíz y tema de tokens.css para acotar las variables a los componentes del piloto.",
+            "El paquete v2.0.0 anterior se conserva como artefacto vendido inmutable."
+          ],
+          "evidence": "ADOPTIONS.md#zedazo--ejecuciones"
+        }
+      ]
     },
     {
       "id": "progress",
@@ -780,7 +816,19 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "Zedazo",
+          "screen": "/ejecuciones",
+          "version": "2.1.0",
+          "date": "2026-12-11",
+          "exceptions": [
+            "El instalador adapta los selectores de raíz y tema de tokens.css para acotar las variables a los componentes del piloto.",
+            "El paquete v2.0.0 anterior se conserva como artefacto vendido inmutable."
+          ],
+          "evidence": "ADOPTIONS.md#zedazo--ejecuciones"
+        }
+      ]
     },
     {
       "id": "popover",
