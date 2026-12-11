@@ -1162,6 +1162,49 @@
       }
     })
     if (currentLink) keepLinkVisible(currentLink)
+    placeRailRule(currentLink)
+    markStuckTitles()
+  }
+  // Regla de lectura: una sola marca de 2 px que se desliza al enlace actual del
+  // riel. Sin JavaScript queda la marca fija de cada enlace.
+  const railLinks = document.querySelector('.rail-links')
+  let railRule = null
+  if (railLinks) {
+    railRule = document.createElement('span')
+    railRule.className = 'rail-rule'
+    railRule.setAttribute('aria-hidden', 'true')
+    railLinks.prepend(railRule)
+    railLinks.classList.add('has-rail-rule')
+  }
+  function placeRailRule(link) {
+    if (!railRule) return
+    const target =
+      link && link.offsetParent ? link : railLinks.querySelector('a[aria-current="page"]')
+    if (!target || !target.offsetParent) {
+      railRule.classList.remove('is-placed')
+      return
+    }
+    const height = Math.round(target.offsetHeight * 0.5)
+    const top = target.offsetTop + Math.round((target.offsetHeight - height) / 2)
+    railRule.style.height = `${height}px`
+    railRule.style.transform = `translateY(${top}px)`
+    railRule.classList.add('is-placed')
+  }
+  // Títulos fijos: solo cuando están pegados bajo la cabecera toman fondo y
+  // filete; en reposo dejan ver la retícula del lienzo.
+  const stickyTitles = [
+    ...document.querySelectorAll('.chapter-title, .column > section > h2:first-of-type')
+  ]
+  if (stickyTitles.length) root.classList.add('has-stuck-watch')
+  function markStuckTitles() {
+    if (!stickyTitles.length) return
+    const line = readingLine() - parseFloat(getComputedStyle(root).fontSize || '16')
+    for (const title of stickyTitles) {
+      const box = title.getBoundingClientRect()
+      const section = title.parentElement.getBoundingClientRect()
+      const stuck = box.top <= line + 1 && section.bottom > box.bottom + 1 && section.top < line
+      title.classList.toggle('is-stuck', stuck)
+    }
   }
   let markFrame = 0
   function scheduleMark(resetLine) {
@@ -1212,7 +1255,8 @@
   window.addEventListener('resize', () => scheduleMark(true))
   window.addEventListener('load', () => {
     scheduleMark(true)
-    landFromHash()
+    landFromHash(true)
+    markReady()
   })
   markSection()
 
@@ -1241,7 +1285,7 @@
     )
   }
 
-  function land(id) {
+  function land(id, instant = false) {
     const target = landingTarget(id)
     if (!target) return
     if (railMenu && VisualManualCatalog.collapseRail(railMq.matches)) {
@@ -1257,19 +1301,26 @@
       target.dataset.landBound = 'true'
       target.addEventListener('blur', () => target.classList.remove('is-landed'))
     }
+    // Al cargar con ancla el salto es inmediato: el desplazamiento suave solo
+    // acompaña a los saltos dentro de la página, cuando ya hay contexto.
+    const behavior = instant ? 'instant' : 'auto'
     const anchor = document.getElementById(id) || target
-    anchor.scrollIntoView({ block: 'start' })
+    anchor.scrollIntoView({ block: 'start', behavior })
     const box = target.getBoundingClientRect()
     const edge = readingLine()
     if (box.top < edge - 1 || box.bottom > window.innerHeight - 1) {
-      target.scrollIntoView({ block: 'start' })
+      target.scrollIntoView({ block: 'start', behavior })
     }
     target.focus({ preventScroll: true })
   }
 
-  function landFromHash() {
+  function landFromHash(instant = false) {
     const id = hashId()
-    if (id && document.getElementById(id)) land(id)
+    if (id && document.getElementById(id)) land(id, instant)
+  }
+
+  function markReady() {
+    requestAnimationFrame(() => document.documentElement.classList.add('is-ready'))
   }
 
   document.addEventListener('click', event => {
@@ -1284,5 +1335,6 @@
     else land(id)
   })
 
-  landFromHash()
+  landFromHash(true)
+  if (document.readyState === 'complete') markReady()
 })()

@@ -378,7 +378,7 @@ h3[id] {
 
 .page-lead {
   max-width: var(--ds-measure);
-  margin: 0 0 var(--ds-space-10);
+  margin: 0 0 var(--ds-space-8);
   padding-bottom: var(--ds-space-6);
   border-bottom: 1px solid var(--ds-separator);
 }
@@ -387,7 +387,7 @@ h3[id] {
   margin-top: 0;
   max-width: 100%;
   font-size: clamp(1.65rem, 8vw, calc(var(--ds-text-3xl) * 1.05));
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
@@ -1000,7 +1000,7 @@ a {
   padding: var(--ds-space-4);
   background: var(--ds-card);
   color: var(--ds-card-foreground);
-  border: 1px solid var(--ds-separator);
+  border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius);
 }
 
@@ -1713,10 +1713,9 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
   margin: 0;
   max-width: none;
   color: var(--ds-muted-foreground);
+  font-family: var(--ds-font-mono);
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-medium);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .hero-brand {
@@ -1724,7 +1723,7 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
   max-width: 100%;
   font-size: clamp(1.75rem, 9vw, calc(var(--ds-text-3xl) * 1.18));
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
@@ -2271,7 +2270,7 @@ h3:focus-within .anchor,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-lens="motion"]) {
+  html.is-ready:not([data-lens="motion"]) {
     scroll-behavior: smooth;
   }
 
@@ -2572,5 +2571,148 @@ h3[id],
       background-color var(--ds-duration-base) var(--ds-ease-out),
       color var(--ds-duration-base) var(--ds-ease-out),
       border-color var(--ds-duration-base) var(--ds-ease-out);
+  }
+}
+
+/* ── Instrumento de medida (2.2.0) ─────────────────────────────────────────
+   La guía mide en vez de adornar: reglas de 2 px en tinta, cotas en mono y
+   valores leídos del propio sistema. Un movimiento, una curva y 150/250 ms. */
+
+html.has-stuck-watch :is(.chapter-title, .column > section > h2:first-of-type) {
+  background: transparent;
+}
+
+html.has-stuck-watch :is(.chapter-title, .column > section > h2:first-of-type).is-stuck {
+  background:
+    linear-gradient(var(--ds-separator), var(--ds-separator)) bottom / 100% 1px no-repeat,
+    var(--ds-background);
+}
+
+.rail-links {
+  position: relative;
+}
+
+.rail-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ds-focus-width);
+  height: 0;
+  background: var(--ds-foreground);
+  border-radius: var(--ds-radius-pill);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rail-rule.is-placed {
+  opacity: 1;
+}
+
+.has-rail-rule a::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-lens="motion"]) .rail-rule.is-placed {
+    transition:
+      transform var(--ds-duration-base) var(--ds-ease-out),
+      height var(--ds-duration-base) var(--ds-ease-out),
+      opacity var(--ds-duration-fast) var(--ds-ease-out);
+  }
+}
+
+@media (forced-colors: active) {
+  .rail-rule {
+    background: Highlight;
+  }
+}
+
+/* Patrones: cada receta lleva su índice de medida en mono y un filete que la
+   separa de la anterior; el ejemplo vivo se monta sobre el banco de pruebas. */
+#patrones {
+  counter-reset: receta;
+}
+
+#patrones > h3[id] {
+  counter-increment: receta;
+  display: flex;
+  align-items: baseline;
+  gap: var(--ds-space-3);
+  margin-top: var(--ds-space-8);
+  padding-top: var(--ds-space-5);
+  border-top: 1px solid var(--ds-separator);
+}
+
+#patrones > h3[id]::before {
+  content: "R" counter(receta, decimal-leading-zero) / "";
+  color: var(--ds-muted-foreground);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-regular);
+  letter-spacing: normal;
+}
+
+#patrones > form,
+#formulario > form {
+  max-width: 28rem;
+  padding: var(--ds-space-5);
+  background: var(--ds-card);
+  color: var(--ds-card-foreground);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+}
+
+/* Tablas de medida: las cifras no se parten y la primera columna queda fija
+   al desplazar de lado, como el canto de una regla. */
+.heat th,
+.heat td {
+  white-space: nowrap;
+}
+
+.heat td {
+  padding-inline: var(--ds-space-2);
+}
+
+.heat tbody th,
+.heat thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background:
+    linear-gradient(var(--ds-separator), var(--ds-separator)) right / 1px 100% no-repeat,
+    var(--ds-background);
+}
+
+#tokens .docs-table .token-name code {
+  white-space: nowrap;
+}
+
+#tokens .docs-table th,
+#tokens .docs-table td {
+  padding-inline: var(--ds-space-2);
+}
+
+#tokens .docs-table td > code,
+#tokens .docs-table td.mono {
+  font-size: var(--ds-text-sm);
+}
+
+#tokens .docs-table .token-name {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-1);
+}
+
+@media print {
+  .heat th,
+  .heat td,
+  #tokens .docs-table .token-name code {
+    white-space: normal;
+  }
+
+  .heat tbody th,
+  .heat thead th:first-child {
+    position: static;
   }
 }

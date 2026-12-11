@@ -65,11 +65,17 @@ export async function runCoreChecks(ctx) {
     await page.goto(site.url + '/fundamentos.html')
     await page.evaluate(() => document.fonts.ready)
     assert.equal(await page.locator('html').getAttribute('data-theme'), theme)
-    assert.equal(
-      await backgroundAlpha(page.locator('.chapter-title').first()),
-      1,
-      theme + ' título translúcido'
+    // En reposo el título deja ver la retícula; pegado bajo la cabecera es opaco.
+    const stuckTitle = page.locator('.chapter-title').nth(1)
+    await stuckTitle.evaluate(el => {
+      el.parentElement.scrollIntoView({ block: 'start', behavior: 'instant' })
+      window.scrollBy({ top: 200, behavior: 'instant' })
+    })
+    await page.waitForFunction(() =>
+      document.querySelectorAll('.chapter-title')[1].classList.contains('is-stuck')
     )
+    assert.equal(await backgroundAlpha(stuckTitle), 1, theme + ' título translúcido')
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
     assert.match(await page.locator('[data-hex]').first().textContent(), /^#[a-f0-9]{6}$/)
     await axeClean()
 
