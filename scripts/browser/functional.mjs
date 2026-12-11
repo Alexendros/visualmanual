@@ -597,4 +597,164 @@ test.describe('VisualManual funcional', () => {
     })
     expect(smallTargets.length).toBe(0)
   })
+
+  test('cabecera: una sola fila con marca, páginas y acciones a 1280', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(site.url + '/componentes.html')
+    await page.evaluate(() => document.fonts.ready)
+    const banda = await page.evaluate(() => {
+      const caja = selector => {
+        const box = document.querySelector(selector).getBoundingClientRect()
+        return { left: box.left, right: box.right, top: box.top, bottom: box.bottom }
+      }
+      return {
+        header: caja('.docs-header'),
+        marca: caja('.docs-header > .mark'),
+        paginas: caja('.header-pages'),
+        acciones: caja('.header-tools'),
+        insignia: caja('.docs-header > .ds-badge')
+      }
+    })
+    expect(banda.header.bottom - banda.header.top).toBeLessThan(100)
+    for (const caja of [banda.marca, banda.paginas, banda.acciones, banda.insignia]) {
+      expect(caja.top).toBeGreaterThanOrEqual(banda.header.top - 1)
+      expect(caja.bottom).toBeLessThanOrEqual(banda.header.bottom + 1)
+    }
+    expect(banda.marca.right).toBeLessThanOrEqual(banda.paginas.left)
+    expect(banda.paginas.right).toBeLessThanOrEqual(banda.acciones.left)
+    expect(banda.acciones.right).toBeLessThanOrEqual(banda.insignia.left)
+    const enlaces = page.locator('.header-pages a')
+    expect(await enlaces.count()).toBe(5)
+    for (let i = 0; i < 5; i++) expect(await enlaces.nth(i).isVisible()).toBe(true)
+  })
+
+  test('cabecera: las cinco páginas y la actual marcada', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(site.url + '/')
+    const destinos = [
+      'index.html',
+      'fundamentos.html',
+      'componentes.html',
+      'patrones.html',
+      'uso.html'
+    ]
+    expect(
+      await page
+        .locator('.header-pages a')
+        .evaluateAll(links => links.map(link => link.getAttribute('href')))
+    ).toEqual(destinos)
+    expect(await page.locator('.header-pages a[aria-current="page"]').getAttribute('href')).toBe(
+      'index.html'
+    )
+    await page.locator('.header-pages a', { hasText: 'Fundamentos' }).click()
+    await page.waitForURL(/fundamentos\.html$/)
+    expect(await page.locator('.header-pages a[aria-current="page"]').getAttribute('href')).toBe(
+      'fundamentos.html'
+    )
+  })
+
+  test('cabecera: menú móvil abre y cierra a 320 sin mover el contenido', async () => {
+    await page.setViewportSize({ width: 320, height: 800 })
+    await page.goto(site.url + '/')
+    const resumen = page.locator('.header-menu > summary')
+    const enlaces = page.locator('.header-pages a')
+    expect(await resumen.isVisible()).toBe(true)
+    expect(await enlaces.first().isVisible()).toBe(false)
+    const antes = await page.evaluate(() => ({
+      header: document.querySelector('.docs-header').getBoundingClientRect().height,
+      main: document.querySelector('main').getBoundingClientRect().top
+    }))
+    await resumen.click()
+    expect(await page.locator('.header-menu').evaluate(el => el.open)).toBe(true)
+    expect(await enlaces.first().isVisible()).toBe(true)
+    const abierto = await page.evaluate(() => {
+      const header = document.querySelector('.docs-header').getBoundingClientRect()
+      const panel = document.querySelector('.header-pages').getBoundingClientRect()
+      return {
+        header: header.height,
+        main: document.querySelector('main').getBoundingClientRect().top,
+        panel: panel.top,
+        headerBottom: header.bottom
+      }
+    })
+    expect(Math.abs(abierto.header - antes.header)).toBeLessThanOrEqual(1)
+    expect(Math.abs(abierto.main - antes.main)).toBeLessThanOrEqual(1)
+    expect(abierto.panel).toBeGreaterThanOrEqual(abierto.headerBottom - 1)
+    await resumen.click()
+    expect(await page.locator('.header-menu').evaluate(el => el.open)).toBe(false)
+    expect(await enlaces.first().isVisible()).toBe(false)
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
+      )
+    ).toBe(false)
+  })
+
+  test('cabecera: una fila a 960 con el menú de páginas en la banda', async () => {
+    await page.setViewportSize({ width: 960, height: 900 })
+    await page.goto(site.url + '/')
+    const banda = await page.evaluate(() => {
+      const header = document.querySelector('.docs-header').getBoundingClientRect()
+      const cajas = ['.mark', '.header-menu', '.header-tools', '.docs-header > .ds-badge'].map(
+        selector => {
+          const box = document.querySelector(selector).getBoundingClientRect()
+          return { top: box.top, bottom: box.bottom }
+        }
+      )
+      return { top: header.top, bottom: header.bottom, height: header.height, cajas }
+    })
+    expect(banda.height).toBeLessThan(100)
+    for (const caja of banda.cajas) {
+      expect(caja.top).toBeGreaterThanOrEqual(banda.top - 1)
+      expect(caja.bottom).toBeLessThanOrEqual(banda.bottom + 1)
+    }
+    expect(await page.locator('.header-menu > summary').isVisible()).toBe(true)
+    expect(await page.locator('.header-pages a').first().isVisible()).toBe(false)
+  })
+
+  test('cabecera: sticky al hacer scroll en escritorio y en móvil', async () => {
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(site.url + '/componentes.html')
+      await page.evaluate(() => window.scrollTo(0, 1600))
+      await page.waitForTimeout(100)
+      const sticky = await page.evaluate(() => {
+        const header = document.querySelector('.docs-header').getBoundingClientRect()
+        return { top: header.top, height: header.height, left: header.left, right: header.right }
+      })
+      expect(Math.abs(sticky.top)).toBeLessThanOrEqual(1)
+      expect(sticky.height).toBeGreaterThan(0)
+      expect(sticky.left).toBeLessThanOrEqual(1)
+      expect(sticky.right).toBeGreaterThanOrEqual(width - 1)
+    }
+  })
+
+  test('cabecera: foco visible con teclado en todos los controles', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(site.url + '/')
+    await page.locator('.skip').focus()
+    const focos = []
+    for (let paso = 0; paso < 20; paso++) {
+      await page.keyboard.press('Tab')
+      const foco = await page.evaluate(() => {
+        const el = document.activeElement
+        if (!el || !el.closest('.docs-header')) return null
+        const css = getComputedStyle(el)
+        return {
+          etiqueta: el.id || el.getAttribute('data-choice') || el.textContent.trim().slice(0, 20),
+          estilo: css.outlineStyle,
+          ancho: parseFloat(css.outlineWidth),
+          desfase: parseFloat(css.outlineOffset)
+        }
+      })
+      if (!foco) break
+      focos.push(foco)
+    }
+    expect(focos.length).toBeGreaterThanOrEqual(12)
+    for (const foco of focos) {
+      expect(foco.estilo).not.toBe('none')
+      expect(foco.ancho).toBeGreaterThanOrEqual(2)
+      expect(foco.desfase).toBe(2)
+    }
+  })
 })
