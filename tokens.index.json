@@ -1197,6 +1197,7 @@
         "dark/violet"
       ],
       "status": "opcional",
+      "sourcePath": "internal.accent.accent",
       "components": {
         "boton": "direct"
       }
@@ -1214,6 +1215,7 @@
         "dark/violet"
       ],
       "status": "opcional",
+      "sourcePath": "internal.accent.accent-foreground",
       "components": {
         "boton": "direct"
       }
@@ -1231,6 +1233,7 @@
         "dark/violet"
       ],
       "status": "opcional",
+      "sourcePath": "internal.accent.accent-soft",
       "components": {}
     },
     "--ds-success": {

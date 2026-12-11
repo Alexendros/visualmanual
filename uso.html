@@ -227,6 +227,35 @@
 }</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p>Ese borde es <code>--ds-border</code>. El filete entre regiones es <code>--ds-separator</code>.</p>
           <p>También se generan <a href="tokens.json" download>tokens.json</a> y un <a href="tailwind.snippet.js" download>snippet de Tailwind</a>. Los dos salen de <code>tokens.css</code>.</p>
+          <h3>Adaptador de Tailwind</h3>
+          <p><code>tailwind.snippet.js</code> exporta un objeto <code>theme</code> para <code>tailwind.config.js</code>. No es una hoja de clases: cada valor es <code>var(--ds-*)</code>, así que el tema claro u oscuro y el acento siguen cambiando en tiempo de ejecución. Cubre:</p>
+          <ul>
+            <li><strong>colors</strong>: todos los colores de la paleta, incluido el acento opcional, con clases <code>bg-*</code>, <code>text-*</code>, <code>border-*</code> y <code>outline-*</code>.</li>
+            <li><strong>fontFamily</strong>: <code>font-sans</code> y <code>font-mono</code>.</li>
+            <li><strong>borderRadius</strong>: <code>rounded-ds</code>, <code>rounded-sm</code> y <code>rounded-pill</code>.</li>
+            <li><strong>spacing</strong>: las ocho paradas de <code>--ds-space-*</code> como <code>space-1</code>, <code>space-2</code>, <code>space-3</code>, <code>space-4</code>, <code>space-5</code>, <code>space-6</code>, <code>space-8</code> y <code>space-10</code>. Se usan en <code>p-space-4</code>, <code>m-space-2</code> o <code>gap-space-3</code>.</li>
+            <li><strong>fontSize</strong>: <code>text-xs</code> a <code>text-3xl</code>, con <code>lineHeight</code> y <code>fontWeight</code> del sistema. Los escalones bajos (<code>xs</code>, <code>sm</code>, <code>base</code>) usan <code>--ds-leading-body</code> y <code>--ds-weight-regular</code>; <code>xs</code> sigue reservado. Los títulos (<code>md</code> a <code>3xl</code>) usan <code>--ds-leading-heading</code> y <code>--ds-weight-semibold</code>.</li>
+            <li><strong>fontWeight</strong>: <code>font-regular</code>, <code>font-medium</code> y <code>font-semibold</code>.</li>
+            <li><strong>height</strong>: <code>h-control</code>, <code>h-control-sm</code>, <code>h-control-lg</code> y <code>h-target-min</code>.</li>
+            <li><strong>boxShadow</strong>: <code>shadow-ds</code>.</li>
+            <li><strong>transitionDuration</strong> y <strong>transitionTimingFunction</strong>: <code>duration-fast</code>, <code>duration-base</code> y <code>ease-out</code>.</li>
+            <li><strong>letterSpacing</strong>: cualquier token cuya propiedad sea <code>letter-spacing</code>. La clave pierde el prefijo <code>tracking-</code>: si el paquete incorpora <code>--ds-tracking-label</code>, aparece como <code>tracking-label</code>.</li>
+          </ul>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>import { theme } from "./tailwind.snippet.js";
+
+export default {
+  content: ["./**/*.html"],
+  theme: { extend: theme }
+};</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <p>Un ejemplo con espaciado, tipografía y control del sistema:</p>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;article class="bg-card p-space-6 shadow-ds"&gt;
+  &lt;h2 class="text-xl"&gt;Tokens del sistema&lt;/h2&gt;
+  &lt;p class="text-base text-muted-foreground"&gt;Cuerpo con el interlineado del sistema.&lt;/p&gt;
+  &lt;button type="button" class="h-control px-space-3 font-medium"&gt;Guardar&lt;/button&gt;
+&lt;/article&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <h3>Acento en las exportaciones</h3>
+          <p>El acento es opcional y tiene dos rutas que no se contradicen. En <code>tokens.json</code> la fuente base del modificador vive en <code>internal.accent.accent</code>, <code>internal.accent.accent-foreground</code> e <code>internal.accent.accent-soft</code>; las rutas públicas <code>color.accent.*</code> no aparecen en el tema base. El conjunto <code>violet</code> de <code>tokens.resolver.json</code> publica el modificador <code>accent=violet</code> y enlaza cada ruta pública con su fuente interna.</p>
+          <p><code>tokens.index.json</code> conserva la ruta pública en <code>byCssVar["--ds-accent"].semanticPath</code> y añade <code>sourcePath</code> con la fuente base, por ejemplo <code>internal.accent.accent</code>. Un consumidor que resuelva con el índice usa <code>semanticPath</code> para saber qué nombre activa el modificador y <code>sourcePath</code> para leer su fuente en <code>tokens.json</code>; quien use el resolver aplica <code>theme=light|dark</code> y <code>accent=none|violet</code> y obtiene la misma pareja. Con <code>accent=none</code> no hay valor público de acento que inventar. Los nombres CSS y las rutas públicas existentes no cambian.</p>
           <h3>Soporte de popover</h3>
           <table class="docs-table">
             <caption>Popover nativo</caption>

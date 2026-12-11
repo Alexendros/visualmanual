@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { dtcgValue, tokenRegistry } from './token-data.mjs'
+import { dtcgValue, tailwindSlot, tokenRegistry } from './token-data.mjs'
 import { tokenUsageIndex } from './uso-tokens.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -30,7 +30,12 @@ for (const token of tokens) {
   const { cssVar, semanticPath, type, purpose, property, scope, optional, modes, status } = token
   const metadata = { cssVar, semanticPath, type, purpose, property, scope, optional, modes, status }
   bySemanticPath[semanticPath] = cssVar
-  byCssVar[cssVar] = { ...metadata, components: usage[cssVar] ?? {} }
+  const sourcePath = optional ? 'internal.accent.' + cssVar.slice(5) : undefined
+  byCssVar[cssVar] = {
+    ...metadata,
+    ...(sourcePath ? { sourcePath } : {}),
+    components: usage[cssVar] ?? {}
+  }
   if (type === 'web') {
     web[semanticPath] = { ...metadata, value: token.values.light }
     continue
@@ -44,7 +49,6 @@ for (const token of tokens) {
   const dark = dtcgValue(token, 'dark')
   if (optional) {
     // Solo el modificador violeta añade el nombre público. El tema cambia su fuente.
-    const sourcePath = 'internal.accent.' + cssVar.slice(5)
     const source = value => ({
       ...plainToken(type, value),
       $description: 'Fuente interna del modificador violeta: ' + token.description
@@ -83,21 +87,64 @@ const exports = {
   'tokens.index.json': { version, byCssVar, bySemanticPath }
 }
 
-const colors = tokens.filter(token => token.type === 'color')
+// El paso de cuerpo a título usa solo tokens existentes: interlineado y peso
+// del sistema, sin valores literales inventados.
+const fontSizeOptions = {
+  xs: ['body', 'regular'],
+  sm: ['body', 'regular'],
+  base: ['body', 'regular'],
+  md: ['heading', 'semibold'],
+  lg: ['heading', 'semibold'],
+  xl: ['heading', 'semibold'],
+  '2xl': ['heading', 'semibold'],
+  '3xl': ['heading', 'semibold']
+}
+const tailwind = {
+  colors: [],
+  fontFamily: [],
+  borderRadius: [],
+  spacing: [],
+  fontSize: [],
+  fontWeight: [],
+  height: [],
+  boxShadow: [],
+  transitionDuration: [],
+  transitionTimingFunction: [],
+  letterSpacing: []
+}
+for (const token of tokens) {
+  const slot = tailwindSlot(token)
+  if (!slot) continue
+  assert(
+    !tailwind[slot.group].some(([key]) => key === slot.key),
+    'Clave Tailwind duplicada en ' + slot.group + ': ' + slot.key
+  )
+  const value = 'var(' + token.cssVar + ')'
+  if (slot.group !== 'fontSize') {
+    tailwind[slot.group].push([slot.key, JSON.stringify(value)])
+    continue
+  }
+  const options = fontSizeOptions[slot.key]
+  assert(options, 'Falta interlineado y peso para --ds-text-' + slot.key)
+  const [leading, weight] = options
+  assert(tokenRegistry['--ds-leading-' + leading], 'Interlineado inexistente: ' + leading)
+  assert(tokenRegistry['--ds-weight-' + weight], 'Peso inexistente: ' + weight)
+  tailwind.fontSize.push([
+    slot.key,
+    `[${JSON.stringify(value)}, { lineHeight: ${JSON.stringify('var(--ds-leading-' + leading + ')')}, fontWeight: ${JSON.stringify('var(--ds-weight-' + weight + ')')} }]`
+  ])
+}
+const groups = Object.entries(tailwind)
+  .filter(([, entries]) => entries.length)
+  .map(
+    ([name, entries]) =>
+      `  ${name}: {\n${entries
+        .map(([key, value]) => `    ${JSON.stringify(key)}: ${value},`)
+        .join('\n')}\n  },`
+  )
 const snippet = `/** VisualManual ${version}. Generado desde tokens.css. No editar. */
 export const theme = {
-  colors: {
-${colors.map(({ cssVar }) => `    ${JSON.stringify(cssVar.slice(5))}: "var(${cssVar})",`).join('\n')}
-  },
-  fontFamily: {
-    sans: "var(--ds-font-sans)",
-    mono: "var(--ds-font-mono)",
-  },
-  borderRadius: {
-    ds: "var(--ds-radius)",
-    sm: "var(--ds-radius-sm)",
-    pill: "var(--ds-radius-pill)",
-  },
+${groups.join('\n')}
 };
 `
 
