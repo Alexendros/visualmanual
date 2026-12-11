@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import postcss from 'postcss'
 import parseSelectors from 'postcss-selector-parser'
 import { contracts, indexAdoptions, validateContractMaturity } from './component-registry.mjs'
-import { pairs } from './pairs.mjs'
+import { accentPairs, pairs } from './pairs.mjs'
 import { designPalette } from './render-docs.mjs'
 import { serve } from './serve.mjs'
 import { roles } from './token-roles.mjs'
@@ -164,7 +164,9 @@ function isScoped(selector) {
 }
 
 const textPairs = new Set(
-  pairs.filter(([, , min]) => min >= THRESHOLDS.CONTRAST_TEXT).map(([fg, bg]) => fg + '/' + bg)
+  [...pairs, ...accentPairs]
+    .filter(([, , min]) => min >= THRESHOLDS.CONTRAST_TEXT)
+    .map(([fg, bg]) => fg + '/' + bg)
 )
 // Reglas globales deliberadas: la selección de texto es del documento, no de una pieza.
 const globalSelectors = new Set(['::selection'])
@@ -212,6 +214,21 @@ postcss.parse(read('components.css')).walkRules(rule => {
 assert(
   cardBorder && cardBorder.includes('var(--ds-border)'),
   '.ds-card debe usar var(--ds-border) como borde'
+)
+
+// El acento tiene un solo consumidor firma: el botón de acento.
+const accentConsumer = /^\.ds-button--accent(?![\w-])/
+postcss.parse(read('components.css')).walkDecls(decl => {
+  if (!decl.value.includes('var(--ds-accent')) return
+  const rule = decl.parent
+  assert(
+    rule.type === 'rule' && rule.selectors.every(selector => accentConsumer.test(selector.trim())),
+    'El acento solo lo consume .ds-button--accent: ' + (rule.selector ?? rule.name)
+  )
+})
+assert(
+  read('components.css').includes('.ds-button--accent'),
+  'Falta .ds-button--accent, el consumidor firma del acento'
 )
 
 // El filete sutil solo separa regiones dentro de una superficie. Cualquier otro

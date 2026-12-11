@@ -1,12 +1,6 @@
 import color from '../color.js'
-import { pairs } from './pairs.mjs'
+import { accentPairs, pairs } from './pairs.mjs'
 import { themes } from './tokens.mjs'
-
-const accentPairs = [
-  ['--ds-accent-foreground', '--ds-accent', 4.5, 'acento violeta', true],
-  ['--ds-accent', '--ds-background', 4.5, 'acento sobre lienzo', true],
-  ['--ds-accent', '--ds-accent-soft', 4.5, 'acento sobre suave', true]
-]
 
 const { light, dark } = themes
 let failed = 0

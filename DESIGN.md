@@ -224,6 +224,20 @@ components:
     rounded: '{rounded.md}'
     padding: '0 1rem'
     height: '2.25rem'
+  button-accent:
+    backgroundColor: '{colors.accent}'
+    textColor: '{colors.accent-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
+  button-accent-hover:
+    backgroundColor: '{colors.accent}'
+    textColor: '{colors.accent-foreground}'
+    typography: '{typography.control}'
+    rounded: '{rounded.md}'
+    padding: '0 1rem'
+    height: '2.25rem'
   button-sm:
     backgroundColor: '{colors.primary}'
     textColor: '{colors.primary-foreground}'
@@ -375,6 +389,7 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 - **Body** (400, 1rem, 1.5): running text, held to 68ch.
 - **Label** (500, 0.8rem, 1.5): field labels, badges, secondary copy, and captions. A table header at this size is semibold (600).
 - **Mono** (400, 0.92em, 1.45): data, code, and keys, in Geist Mono.
+- **Label tracking** (0.08em, `--ds-tracking-label`): only the small navigation labels set in versals. It is the boundary: body copy, headings, buttons, and field labels never take tracking.
 - **Ramp step still shown, not a role:** 2.441rem (`--ds-text-2xl`) stays on the type specimen.
 - **Reserved:** 0.64rem (`--ds-text-xs`) is registered as reserved and appears only in the type specimen; it has no role until the review on 2027-05-30.
 
@@ -383,6 +398,8 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 **The One Face Rule.** UI text is self-hosted Geist, with system-ui, sans-serif as the fallback. Data, code, and keys are self-hosted Geist Mono, with ui-monospace, monospace as the fallback. Do not swap either face. Weights in use are 400, 500, and 600.
 
 **The Measure Rule.** Body copy stays within 68ch, at 1rem and line-height 1.5. Headings use line-height 1.25 and letter-spacing -0.02em. Mono uses line-height 1.45.
+
+**The Label Tracking Rule.** Versals with tracking are admitted only on small navigation labels. `--ds-tracking-label` (0.08em) is the boundary; no body copy, heading, button, or field label takes letter-spacing. The token serves the header and nowhere else.
 
 ## Layout
 
@@ -428,14 +445,15 @@ Native controls first. What is drawn on top does not change the role. The interf
 
 ### Buttons
 
-Restrained and immediate. Five ways to act, plus a destructive action. Radius 8px (0.5rem). Weight 500. Default height 36px (2.25rem), padding 0 1rem. Small is 32px (2rem), padding 0 0.75rem, at 0.8rem. Large is 44px (2.75rem), padding 0 1rem. The icon button is a 36px square with padding 0. Disabled is opacity 0.45, not clickable, and not in the tab order. A loading button stays in the tab order with aria-disabled and aria-busy, keeps the visible label «Guardando…» at full opacity on its fill, and a click does nothing. Its progress cursor is tied to aria-busy. It does not use pointer-events: none. The spinner turns in 700ms, linear, and stops when motion is reduced.
+Restrained and immediate. Five ways to act, plus a destructive action. Radius 8px (0.5rem). Weight 500. Default height 36px (2.25rem), padding 0 1rem. Small is 32px (2rem), padding 0 0.75rem, at 0.8rem. Large is 44px (2.75rem), padding 0 1rem. The icon button is square with padding 0 at every size: 36px, 32px, and 44px. Disabled is opacity 0.45, not clickable, and not in the tab order. A loading button stays in the tab order with aria-disabled and aria-busy, keeps the visible label «Guardando…» at full opacity on its fill, and a click does nothing. Its progress cursor is tied to aria-busy. It does not use pointer-events: none. The spinner turns in 700ms, linear, and stops when motion is reduced.
 
 - **Primary:** inverted ink on the primary-foreground ink. Hover uses the primary hover ink. Border is transparent.
 - **Secondary:** the fill token, foreground ink, and the border token as its edge. Hover washes with the wash surface. The border stays.
 - **Outline:** transparent ground, foreground ink, border token. Hover washes with the wash surface.
 - **Ghost:** transparent ground, no visible edge, foreground ink. Hover washes with the wash surface.
 - **Link:** transparent, underlined, underline offset 0.18em, minimum height 24px (1.5rem), padding 0. Hover does not add a fill.
-- **Destructive:** the destructive fill and its near-white label. Hover uses the deeper destructive ink. It is the only chromatic button.
+- **Destructive:** the destructive fill and its near-white label. Hover uses the deeper destructive ink. It is the only chromatic action in the base field.
+- **Accent:** the accent fill and its accent label, with a transparent border. It is the only signature consumer of `--ds-accent*`, and it follows one accent per view, never two. Hover darkens the fill with `filter: brightness(0.92)`, so no second accent token is needed. It takes the base radius, height, and weight.
 
 ### Badges
 
@@ -448,6 +466,8 @@ The card is the raised panel with an 8px radius, a 1px control border, the short
 ### Inputs
 
 A field is a native input, textarea, or select. Height 36px (2.25rem), padding 0 0.75rem, 8px radius, 1px input edge (the border token), canvas ground, foreground ink. Placeholder is the quiet ink at full opacity. The label above is 0.8rem medium. Invalid sets `aria-invalid`, turns the edge to peligro, and shows an error in that same ink at 0.8rem. The error is text, not color alone. A textarea starts at 6.5rem and can grow vertically.
+
+A field does change size. Small is 32px and large is 44px, the same steps as the button, on input and select. A textarea scales its start height instead: 4.5rem small, 6.5rem default, 8rem large, and it still grows vertically. Radius, edge, ground, and ink do not change with size. Keep one size per row and never mix sizes on controls that play the same role.
 
 Checkbox and radio are native, 24px (1.5rem), accented with the foreground ink. The switch is a 2.75rem by 1.5rem pill, edged with the border token, thumb in the foreground ink. Checked, it takes primary ink. The slider is native, 24px tall, accented with the foreground ink.
 
@@ -471,7 +491,9 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 
 ### Named Rules
 
-**The Target Rule.** Nothing clickable is under 24px (1.5rem). The default button is 36px (2.25rem), the small button is 32px (2rem), the large button is 44px (2.75rem), and the icon button is a 36px square. The link action and the toast dismiss use the 24px floor as their minimum height.
+**The Target Rule.** Nothing clickable is under 24px (1.5rem). The default button is 36px (2.25rem), the small button is 32px (2rem), the large button is 44px (2.75rem), and the icon button is a square at 36, 32, or 44px. The link action and the toast dismiss use the 24px floor as their minimum height.
+
+**The Accent Rule.** One accent per view, never two. `--ds-accent*` is optional and arrives only with `data-accent`; its single signature consumer is `.ds-button--accent`. The rest of the interface stays neutral and the accent never becomes chrome.
 
 **Height, density, and emphasis.** Control height follows the control's size. A standard form uses 36px. A compact collection uses a 32px base row height via `.ds-table--compact`, including beside a standard form. Rows can grow when the content wraps. The 44px action is an emphasis option for the primary action of a task or region. Use the same height on controls that share a row and play equivalent roles.
 
@@ -486,13 +508,14 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 - **Do** follow the OS unless claro or oscuro is forced, and paint the resolved theme on first paint.
 - **Do** measure WCAG 2.2 AA in sRGB. Text at least 4.5:1. Large text, control borders, and the focus ring at least 3:1. Leave OKLCH as the source.
 - **Do** give the secondary button the border token as its edge, and paint skeleton bars as block boxes in that token.
+- **Do** give the accent one consumer, `.ds-button--accent`, and keep one accent per view.
 - **Do** use the self-hosted Geist and Geist Mono files. system-ui and ui-monospace are fallbacks only. Write the labels in Spanish.
 
 ### Don't:
 
 - **Don't** use cream paper, a hard offset print shadow, or Adwaita as the target look.
 - **Don't** costume the interface as SpaceX marketing: no photography, no billboard uppercase, no pure #000 canvas.
-- **Don't** paint chrome with a brand accent by default. Optional accent is `data-accent` on `--ds-accent*` only. Chroma in the base field stays for éxito, aviso, peligro, info, and destructive.
+- **Don't** paint chrome with a brand accent by default. Optional accent is `data-accent` on `--ds-accent*` only. Chroma in the base field stays for éxito, aviso, peligro, info, and destructive. The single signature consumer is `.ds-button--accent`; a second accent control in the same view is a defect.
 - **Don't** let the separator be the only edge of a control.
 - **Don't** put a pill radius on a button, a field, a card, or a dialog.
 - **Don't** draw a clickable control under 24px, and don't swap the typefaces.

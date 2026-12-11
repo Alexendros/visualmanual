@@ -1052,7 +1052,7 @@ export async function runCoreChecks(ctx) {
   await page.locator('[data-piece-id="campo"][data-piece-control="state"]').selectOption('error')
   assert.equal(new URL(page.url()).search, '?pieza=campo&variante=textarea&estado=error')
   assert.equal(new URL(page.url()).hash, '#campo')
-  assert.equal(await page.locator('#campo-muestra').textContent(), 'Muestra: Párrafo, Error.')
+  assert.equal(await page.locator('#campo-muestra').textContent(), 'Muestra: Párrafo, Normal, Error.')
   assert.equal(
     await page
       .locator('[data-piece-preview="campo"] [data-piece-live] textarea[aria-invalid="true"]')

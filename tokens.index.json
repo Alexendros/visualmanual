@@ -311,6 +311,21 @@
         "paginacion": "direct"
       }
     },
+    "--ds-tracking-label": {
+      "cssVar": "--ds-tracking-label",
+      "semanticPath": "type.tracking.label",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "letter-spacing",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
     "--ds-measure": {
       "cssVar": "--ds-measure",
       "semanticPath": "size.text.measure",
@@ -412,6 +427,7 @@
       "status": "estable",
       "components": {
         "boton": "direct",
+        "campo": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "ficha": "direct",
@@ -602,7 +618,8 @@
       ],
       "status": "estable",
       "components": {
-        "boton": "direct"
+        "boton": "direct",
+        "campo": "direct"
       }
     },
     "--ds-target-min": {
@@ -1180,7 +1197,9 @@
         "dark/violet"
       ],
       "status": "opcional",
-      "components": {}
+      "components": {
+        "boton": "direct"
+      }
     },
     "--ds-accent-foreground": {
       "cssVar": "--ds-accent-foreground",
@@ -1195,7 +1214,9 @@
         "dark/violet"
       ],
       "status": "opcional",
-      "components": {}
+      "components": {
+        "boton": "direct"
+      }
     },
     "--ds-accent-soft": {
       "cssVar": "--ds-accent-soft",
@@ -1406,6 +1427,7 @@
     "type.leading.mono": "--ds-leading-mono",
     "type.weight.medium": "--ds-weight-medium",
     "type.weight.semibold": "--ds-weight-semibold",
+    "type.tracking.label": "--ds-tracking-label",
     "size.text.measure": "--ds-measure",
     "space.scale.1": "--ds-space-1",
     "space.scale.2": "--ds-space-2",

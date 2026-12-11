@@ -52,6 +52,7 @@ const families = [
   ['text-', 'dimension', 'type.size.', 'typography', 'font-size'],
   ['leading-', 'number', 'type.leading.', 'typography', 'line-height'],
   ['weight-', 'fontWeight', 'type.weight.', 'typography', 'font-weight'],
+  ['tracking-', 'dimension', 'type.tracking.', 'typography', 'letter-spacing'],
   ['space-', 'dimension', 'space.scale.', 'spacing', 'padding/margin/gap'],
   ['radius', 'dimension', 'size.radius.', 'shape', 'border-radius'],
   ['duration-', 'duration', 'motion.duration.', 'duration', 'transition-duration']
@@ -150,7 +151,7 @@ const amount = (raw, units, zeroUnit) => {
   assert(match, 'Magnitud CSS no admitida: ' + raw)
   return { value: Number(match[1]), unit: match[2] }
 }
-const dimension = raw => amount(raw, 'px|rem', 'px')
+const dimension = raw => amount(raw, 'px|rem|em', 'px')
 
 function parseColor(raw) {
   const match = raw.match(

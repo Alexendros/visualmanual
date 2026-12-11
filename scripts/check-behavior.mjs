@@ -317,6 +317,29 @@ assert.equal(
   ].join('\n')
 )
 assert.equal(
+  catalog.formatPieceHtml(catalog.pieceHtml('campo', 'input', 'sm', '')),
+  [
+    '<label class="ds-field">',
+    '  <span>Origen</span>',
+    '  <input class="ds-input ds-input--sm" type="text">',
+    '</label>'
+  ].join('\n')
+)
+assert.equal(
+  catalog.formatPieceHtml(catalog.pieceHtml('campo', 'textarea', 'lg', '')),
+  [
+    '<label class="ds-field">',
+    '  <span>Nota</span>',
+    '  <textarea class="ds-textarea ds-textarea--lg">Una línea de contexto.</textarea>',
+    '</label>'
+  ].join('\n')
+)
+assert.match(
+  catalog.pieceHtml('campo', 'select', 'sm', 'disabled'),
+  /class="ds-select ds-select--sm" disabled/
+)
+assert.doesNotMatch(catalog.pieceHtml('campo', 'input', '', ''), /--sm|--lg/)
+assert.equal(
   catalog.formatPieceHtml(
     '<div class="ds-tabs"><div role="tablist"><button type="button">Lista</button></div></div>'
   ),
@@ -370,6 +393,23 @@ for (const [id, needle] of [
   assert.match(html, new RegExp('id="' + id + '"[\\s\\S]*' + needle))
 }
 assert.match(catalog.pieceHtml('boton', 'primary', '', 'busy'), /disabled aria-busy="true"/)
+assert.match(
+  catalog.pieceHtml('boton', 'icon', 'sm', ''),
+  /class="ds-button ds-button--icon ds-button--sm" aria-label="Cerrar"/
+)
+assert.doesNotMatch(catalog.pieceHtml('boton', 'icon', '', ''), />[^<]+<\/button>/)
+assert.match(
+  catalog.pieceHtml('boton', 'icon', 'lg', 'busy'),
+  /class="ds-button ds-button--icon ds-button--lg" aria-label="Cerrar" disabled aria-busy="true"/
+)
+assert.equal(
+  catalog.pieceHtml('boton', 'accent', '', ''),
+  '<button type="button" class="ds-button ds-button--accent">Destacar</button>'
+)
+assert.match(
+  catalog.pieceHtml('boton', 'accent', 'lg', 'hover'),
+  /class="ds-button ds-button--accent ds-button--lg is-hover"/
+)
 assert.match(catalog.pieceHtml('eleccion', 'check', '', 'partial'), /data-indeterminate/)
 assert.match(catalog.pieceHtml('eleccion', 'check', '', 'partial'), /class="ds-checkbox"/)
 assert.match(html, /<progress class="ds-progress" max="100">/)

@@ -30,8 +30,12 @@ const VisualManualCatalog = (() => {
     outline: 'Cancelar',
     ghost: 'Fantasma',
     link: 'Enlace',
-    destructive: 'Eliminar'
+    destructive: 'Eliminar',
+    accent: 'Destacar'
   }
+
+  const closeIcon =
+    '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg>'
 
   const toneLabels = {
     neutral: 'Neutro',
@@ -204,6 +208,7 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
     boton(variant, size, state, options) {
       const { focus, availability } = interaction(state, options)
       const busy = availability === 'busy'
+      const icon = variant === 'icon'
       const classes = classList(
         'ds-button',
         variant && variant !== 'primary' && 'ds-button--' + variant,
@@ -215,19 +220,22 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
       const spinner = busy
         ? '<svg class="ds-spinner" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="30 20"></circle></svg> '
         : ''
-      return `<button type="button" class="${classes}"${focusInset(focus)}${attr('disabled', availability !== 'enabled')}${busy ? ' aria-busy="true"' : ''}>${spinner}${label}</button>`
+      const content = icon ? (busy ? spinner : closeIcon) : spinner + label
+      const name = icon ? ' aria-label="Cerrar"' : ''
+      return `<button type="button" class="${classes}"${name}${focusInset(focus)}${attr('disabled', availability !== 'enabled')}${busy ? ' aria-busy="true"' : ''}>${content}</button>`
     },
-    campo(variant, _size, state, options) {
+    campo(variant, size, state, options) {
       const { focus, availability } = interaction(state, options)
       const style = focusClass(focus)
       const inset = focusInset(focus)
+      const sized = kind => (size ? ' ds-' + kind + '--' + size : '')
       if (variant === 'textarea') {
-        return `<label class="ds-field"><span>Nota</span><textarea class="ds-textarea${style}"${inset}${attr('disabled', availability === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}>Una línea de contexto.</textarea></label>`
+        return `<label class="ds-field"><span>Nota</span><textarea class="ds-textarea${sized('textarea')}${style}"${inset}${attr('disabled', availability === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}>Una línea de contexto.</textarea></label>`
       }
       if (variant === 'select') {
-        return `<label class="ds-field"><span>Origen</span><select class="ds-select${style}"${inset}${attr('disabled', availability === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}><option>Archivo local</option></select></label>`
+        return `<label class="ds-field"><span>Origen</span><select class="ds-select${sized('select')}${style}"${inset}${attr('disabled', availability === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}><option>Archivo local</option></select></label>`
       }
-      return `<label class="ds-field"><span>Origen</span><input class="ds-input${style}"${inset} type="text"${attr('disabled', availability === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}></label>`
+      return `<label class="ds-field"><span>Origen</span><input class="ds-input${sized('input')}${style}"${inset} type="text"${attr('disabled', availability === 'disabled')}${state === 'error' ? ' aria-invalid="true"' : ''}></label>`
     },
     eleccion(variant, _size, state, options) {
       const { focus: focusMode, availability } = interaction(state, options)

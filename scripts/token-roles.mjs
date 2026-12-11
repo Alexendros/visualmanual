@@ -39,6 +39,7 @@ export const roles = {
   '--ds-leading-mono': row('Tipografía', 'Interlineado mono'),
   '--ds-weight-medium': row('Tipografía', 'Peso 500'),
   '--ds-weight-semibold': row('Tipografía', 'Peso 600'),
+  '--ds-tracking-label': guia('Tipografía', 'Tracking de las etiquetas de navegación'),
   '--ds-measure': row('Tipografía', 'Medida del párrafo'),
   '--ds-space-1': row('Espacio', '0,25 rem'),
   '--ds-space-2': row('Espacio', '0,5 rem'),
