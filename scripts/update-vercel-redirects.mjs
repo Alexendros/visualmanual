@@ -23,6 +23,13 @@ const immutable = {
 const current = JSON.parse(read('vercel.json'))
 const next = structuredClone(current)
 next.redirects = redirects
+// Una sola fuente por cabecera y ruta: el grupo global no fija Cache-Control y las
+// rutas que redirigen no llevan cabecera propia. Vercel sirve revalidación en ambas.
+assert.equal(next.headers[0].source, '/(.*)', 'El grupo global debe abrir las cabeceras')
+next.headers[0].headers = next.headers[0].headers.filter(header => header.key !== 'Cache-Control')
+next.headers = next.headers.filter(
+  group => !['/tokens.css', '/components.css'].includes(group.source)
+)
 const existing = next.headers.findIndex(group => group.source === immutable.source)
 if (existing >= 0) next.headers[existing] = immutable
 else next.headers.push(immutable)

@@ -67,6 +67,26 @@ export async function checkIsolatedControls(ctx) {
     )
     if (selector === '.ds-pagination a') await press('Tab')
   }
+  for (const selector of [
+    '.ds-tabs [role="tab"].is-focus',
+    '.ds-details summary.is-focus',
+    '.ds-breadcrumbs a.is-focus',
+    '.ds-pagination a.is-focus',
+    '.ds-card a.is-focus',
+    '.ds-alert a.is-focus'
+  ]) {
+    assert(
+      await page.locator(selector).evaluate(el => {
+        const style = getComputedStyle(el)
+        return (
+          style.outlineStyle === 'solid' &&
+          parseFloat(style.outlineWidth) === 2 &&
+          parseFloat(style.outlineOffset) === 2
+        )
+      }),
+      'Falta el anillo .is-focus en ' + selector
+    )
+  }
   assert(
     await page
       .locator('[aria-selected="true"]')
@@ -375,7 +395,7 @@ export async function checkVersionedStarter(ctx) {
   const consumer = await serve(directory.path, { config: { headers: [] } })
   try {
     for (const javaScriptEnabled of [true, false]) {
-      const context = await browser.newContext({ javaScriptEnabled })
+      const context = await browser.newContext({ javaScriptEnabled, reducedMotion: 'reduce' })
       try {
         const page = await context.newPage()
         const failures = []

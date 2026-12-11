@@ -1,5 +1,18 @@
 # Cambios
 
+## 2.0.2 · 11 dic 2026
+
+Versión parche.
+
+- Diálogo, popover, aviso neutro, desplegable y vacío usan el token de borde; el filete queda para los separadores de región y el bloque de código.
+- El esqueleto de carga se pinta con el token de borde y deja de confundirse con el lienzo en claro.
+- El anillo de foco de 2 px cubre tabs, desplegables y enlaces de migas y paginación, también con `.is-focus`, y los enlaces dentro de tarjeta, aviso, desplegable y toast; en contraste forzado el anillo usa `Highlight`. La selección de texto entra en la biblioteca.
+- El cambio de tema cruza en 250 ms toda superficie con fondo, tinta o borde; el pulsado del botón y el pomo del interruptor se mueven en 150 ms. El pomo queda centrado a 2 px por lado.
+- El deslizador deja de recortar el anillo de foco.
+- El cuerpo de la plantilla usa cifras tabulares. `--ds-text-xs` queda registrado como reservado, sin uso en componentes.
+- La casilla parcial y el progreso indeterminado tienen muestra viva; migas usa un único marcado en vista previa, código y contrato; `.ds-table__time`, `.ds-dot--info` y el estado puntero del botón quedan documentados.
+- `vercel.json` fija `Cache-Control` una sola vez por ruta y la verificación de producción comprueba versión inmutable, redirección y raíz con revalidación.
+
 ## 2.0.1 · 7 dic 2026
 
 - Madurez técnica, política de compatibilidad y adopciones registradas por contrato.

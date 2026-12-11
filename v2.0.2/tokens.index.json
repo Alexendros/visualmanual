@@ -1,0 +1,1465 @@
+{
+  "version": "2.0.2",
+  "byCssVar": {
+    "--ds-font-sans": {
+      "cssVar": "--ds-font-sans",
+      "semanticPath": "type.family.sans",
+      "type": "fontFamily",
+      "purpose": "typography",
+      "property": "font-family",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "progreso": "direct",
+        "vacio": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "migas": "inherited",
+        "paginacion": "inherited",
+        "confirmar": "direct",
+        "glosario-pieza": "direct",
+        "utilidades": "direct"
+      }
+    },
+    "--ds-font-mono": {
+      "cssVar": "--ds-font-mono",
+      "semanticPath": "type.family.mono",
+      "type": "fontFamily",
+      "purpose": "typography",
+      "property": "font-family",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "ficha": "direct",
+        "codigo-tecla": "direct"
+      }
+    },
+    "--ds-text-xs": {
+      "cssVar": "--ds-text-xs",
+      "semanticPath": "type.size.xs",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "reserved",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "reservado",
+      "components": {}
+    },
+    "--ds-text-sm": {
+      "cssVar": "--ds-text-sm",
+      "semanticPath": "type.size.sm",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "ficha": "direct",
+        "codigo-tecla": "direct"
+      }
+    },
+    "--ds-text-base": {
+      "cssVar": "--ds-text-base",
+      "semanticPath": "type.size.base",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "progreso": "direct",
+        "vacio": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct",
+        "utilidades": "direct"
+      }
+    },
+    "--ds-text-md": {
+      "cssVar": "--ds-text-md",
+      "semanticPath": "type.size.md",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "ficha": "direct"
+      }
+    },
+    "--ds-text-lg": {
+      "cssVar": "--ds-text-lg",
+      "semanticPath": "type.size.lg",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-text-xl": {
+      "cssVar": "--ds-text-xl",
+      "semanticPath": "type.size.xl",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-text-2xl": {
+      "cssVar": "--ds-text-2xl",
+      "semanticPath": "type.size.2xl",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-text-3xl": {
+      "cssVar": "--ds-text-3xl",
+      "semanticPath": "type.size.3xl",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-leading-heading": {
+      "cssVar": "--ds-leading-heading",
+      "semanticPath": "type.leading.heading",
+      "type": "number",
+      "purpose": "typography",
+      "property": "line-height",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-weight-regular": {
+      "cssVar": "--ds-weight-regular",
+      "semanticPath": "type.weight.regular",
+      "type": "fontWeight",
+      "purpose": "typography",
+      "property": "font-weight",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-leading-body": {
+      "cssVar": "--ds-leading-body",
+      "semanticPath": "type.leading.body",
+      "type": "number",
+      "purpose": "typography",
+      "property": "line-height",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "progreso": "direct",
+        "vacio": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "migas": "inherited",
+        "paginacion": "inherited",
+        "confirmar": "direct",
+        "glosario-pieza": "direct",
+        "utilidades": "direct"
+      }
+    },
+    "--ds-leading-mono": {
+      "cssVar": "--ds-leading-mono",
+      "semanticPath": "type.leading.mono",
+      "type": "number",
+      "purpose": "typography",
+      "property": "line-height",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "codigo-tecla": "direct"
+      }
+    },
+    "--ds-weight-medium": {
+      "cssVar": "--ds-weight-medium",
+      "semanticPath": "type.weight.medium",
+      "type": "fontWeight",
+      "purpose": "typography",
+      "property": "font-weight",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "ficha": "direct",
+        "revelar": "direct"
+      }
+    },
+    "--ds-weight-semibold": {
+      "cssVar": "--ds-weight-semibold",
+      "semanticPath": "type.weight.semibold",
+      "type": "fontWeight",
+      "purpose": "typography",
+      "property": "font-weight",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "ficha": "direct",
+        "paginacion": "direct"
+      }
+    },
+    "--ds-measure": {
+      "cssVar": "--ds-measure",
+      "semanticPath": "size.text.measure",
+      "type": "web",
+      "purpose": "measure",
+      "property": "max-inline-size",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "insignia": "direct",
+        "revelar": "direct"
+      }
+    },
+    "--ds-space-1": {
+      "cssVar": "--ds-space-1",
+      "semanticPath": "space.scale.1",
+      "type": "dimension",
+      "purpose": "spacing",
+      "property": "padding/margin/gap",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "ficha": "direct",
+        "codigo-tecla": "direct"
+      }
+    },
+    "--ds-space-2": {
+      "cssVar": "--ds-space-2",
+      "semanticPath": "space.scale.2",
+      "type": "dimension",
+      "purpose": "spacing",
+      "property": "padding/margin/gap",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "insignia": "direct",
+        "vacio": "direct",
+        "codigo-tecla": "direct",
+        "migas": "direct",
+        "paginacion": "direct"
+      }
+    },
+    "--ds-space-3": {
+      "cssVar": "--ds-space-3",
+      "semanticPath": "space.scale.3",
+      "type": "dimension",
+      "purpose": "spacing",
+      "property": "padding/margin/gap",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "aviso-corto": "direct",
+        "progreso": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "paginacion": "direct"
+      }
+    },
+    "--ds-space-4": {
+      "cssVar": "--ds-space-4",
+      "semanticPath": "space.scale.4",
+      "type": "dimension",
+      "purpose": "spacing",
+      "property": "padding/margin/gap",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "glosario-pieza": "direct"
+      }
+    },
+    "--ds-space-5": {
+      "cssVar": "--ds-space-5",
+      "semanticPath": "space.scale.5",
+      "type": "dimension",
+      "purpose": "spacing",
+      "property": "padding/margin/gap",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "vacio": "direct",
+        "ficha": "direct",
+        "confirmar": "direct"
+      }
+    },
+    "--ds-space-6": {
+      "cssVar": "--ds-space-6",
+      "semanticPath": "space.scale.6",
+      "type": "dimension",
+      "purpose": "spacing",
+      "property": "padding/margin/gap",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-space-8": {
+      "cssVar": "--ds-space-8",
+      "semanticPath": "space.scale.8",
+      "type": "dimension",
+      "purpose": "spacing",
+      "property": "padding/margin/gap",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-space-10": {
+      "cssVar": "--ds-space-10",
+      "semanticPath": "space.scale.10",
+      "type": "dimension",
+      "purpose": "spacing",
+      "property": "padding/margin/gap",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-radius": {
+      "cssVar": "--ds-radius",
+      "semanticPath": "size.radius.default",
+      "type": "dimension",
+      "purpose": "shape",
+      "property": "border-radius",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "vacio": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "paginacion": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
+      }
+    },
+    "--ds-radius-sm": {
+      "cssVar": "--ds-radius-sm",
+      "semanticPath": "size.radius.sm",
+      "type": "dimension",
+      "purpose": "shape",
+      "property": "border-radius",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "codigo-tecla": "direct"
+      }
+    },
+    "--ds-radius-pill": {
+      "cssVar": "--ds-radius-pill",
+      "semanticPath": "size.radius.pill",
+      "type": "dimension",
+      "purpose": "shape",
+      "property": "border-radius",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "eleccion": "direct",
+        "insignia": "direct",
+        "progreso": "direct",
+        "vacio": "direct"
+      }
+    },
+    "--ds-control-height": {
+      "cssVar": "--ds-control-height",
+      "semanticPath": "size.control.height.default",
+      "type": "dimension",
+      "purpose": "control",
+      "property": "min-height",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "ficha": "direct",
+        "paginacion": "direct"
+      }
+    },
+    "--ds-control-height-sm": {
+      "cssVar": "--ds-control-height-sm",
+      "semanticPath": "size.control.height.small",
+      "type": "dimension",
+      "purpose": "control",
+      "property": "min-height",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "ficha": "direct"
+      }
+    },
+    "--ds-control-height-lg": {
+      "cssVar": "--ds-control-height-lg",
+      "semanticPath": "size.control.height.large",
+      "type": "dimension",
+      "purpose": "control",
+      "property": "min-height",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct"
+      }
+    },
+    "--ds-target-min": {
+      "cssVar": "--ds-target-min",
+      "semanticPath": "size.target.min",
+      "type": "dimension",
+      "purpose": "control",
+      "property": "min-width/min-height",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "revelar": "direct"
+      }
+    },
+    "--ds-focus-width": {
+      "cssVar": "--ds-focus-width",
+      "semanticPath": "size.focus.width",
+      "type": "dimension",
+      "purpose": "focus",
+      "property": "outline-width",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "migas": "direct",
+        "paginacion": "direct",
+        "glosario-pieza": "direct",
+        "utilidades": "direct"
+      }
+    },
+    "--ds-focus-offset": {
+      "cssVar": "--ds-focus-offset",
+      "semanticPath": "size.focus.offset",
+      "type": "dimension",
+      "purpose": "focus",
+      "property": "outline-offset",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "migas": "direct",
+        "paginacion": "direct",
+        "glosario-pieza": "direct",
+        "utilidades": "direct"
+      }
+    },
+    "--ds-shadow": {
+      "cssVar": "--ds-shadow",
+      "semanticPath": "elevation.shadow",
+      "type": "shadow",
+      "purpose": "shadow",
+      "property": "box-shadow",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "aviso-corto": "direct",
+        "ficha": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
+      }
+    },
+    "--ds-duration-fast": {
+      "cssVar": "--ds-duration-fast",
+      "semanticPath": "motion.duration.fast",
+      "type": "duration",
+      "purpose": "duration",
+      "property": "transition-duration",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "eleccion": "direct"
+      }
+    },
+    "--ds-duration-base": {
+      "cssVar": "--ds-duration-base",
+      "semanticPath": "motion.duration.base",
+      "type": "duration",
+      "purpose": "duration",
+      "property": "transition-duration",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "progreso": "direct",
+        "vacio": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "migas": "direct",
+        "paginacion": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
+      }
+    },
+    "--ds-ease-out": {
+      "cssVar": "--ds-ease-out",
+      "semanticPath": "motion.easing.out",
+      "type": "cubicBezier",
+      "purpose": "easing",
+      "property": "transition-timing-function",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "progreso": "direct",
+        "vacio": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "migas": "direct",
+        "paginacion": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
+      }
+    },
+    "--ds-background": {
+      "cssVar": "--ds-background",
+      "semanticPath": "color.surface.canvas",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "campo": "direct",
+        "aviso-corto": "direct",
+        "paginacion": "direct"
+      }
+    },
+    "--ds-card": {
+      "cssVar": "--ds-card",
+      "semanticPath": "color.surface.card",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "insignia": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct"
+      }
+    },
+    "--ds-popover": {
+      "cssVar": "--ds-popover",
+      "semanticPath": "color.surface.popover",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
+      }
+    },
+    "--ds-secondary": {
+      "cssVar": "--ds-secondary",
+      "semanticPath": "color.action.secondary.background.default",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "eleccion": "composed",
+        "insignia": "direct",
+        "progreso": "direct"
+      }
+    },
+    "--ds-wash": {
+      "cssVar": "--ds-wash",
+      "semanticPath": "color.surface.hover",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct"
+      }
+    },
+    "--ds-success-soft": {
+      "cssVar": "--ds-success-soft",
+      "semanticPath": "color.status.success.background",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "insignia": "direct"
+      }
+    },
+    "--ds-warning-soft": {
+      "cssVar": "--ds-warning-soft",
+      "semanticPath": "color.status.warning.background",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "insignia": "direct"
+      }
+    },
+    "--ds-danger-soft": {
+      "cssVar": "--ds-danger-soft",
+      "semanticPath": "color.status.danger.background",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "insignia": "direct"
+      }
+    },
+    "--ds-info-soft": {
+      "cssVar": "--ds-info-soft",
+      "semanticPath": "color.status.info.background",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "insignia": "direct"
+      }
+    },
+    "--ds-scrim": {
+      "cssVar": "--ds-scrim",
+      "semanticPath": "color.surface.scrim",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "confirmar": "direct"
+      }
+    },
+    "--ds-foreground": {
+      "cssVar": "--ds-foreground",
+      "semanticPath": "color.text.canvas",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "composed",
+        "aviso-corto": "direct",
+        "progreso": "inherited",
+        "vacio": "inherited",
+        "ficha": "direct",
+        "revelar": "composed",
+        "codigo-tecla": "inherited",
+        "migas": "direct",
+        "paginacion": "direct",
+        "glosario-pieza": "composed",
+        "utilidades": "composed"
+      }
+    },
+    "--ds-muted-foreground": {
+      "cssVar": "--ds-muted-foreground",
+      "semanticPath": "color.text.muted",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "campo": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "migas": "direct"
+      }
+    },
+    "--ds-card-foreground": {
+      "cssVar": "--ds-card-foreground",
+      "semanticPath": "color.text.onCard",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "ficha": "direct",
+        "revelar": "direct"
+      }
+    },
+    "--ds-popover-foreground": {
+      "cssVar": "--ds-popover-foreground",
+      "semanticPath": "color.text.onPopover",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
+      }
+    },
+    "--ds-primary-foreground": {
+      "cssVar": "--ds-primary-foreground",
+      "semanticPath": "color.action.primary.text",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "eleccion": "direct",
+        "paginacion": "direct"
+      }
+    },
+    "--ds-secondary-foreground": {
+      "cssVar": "--ds-secondary-foreground",
+      "semanticPath": "color.action.secondary.text",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "insignia": "direct"
+      }
+    },
+    "--ds-destructive-foreground": {
+      "cssVar": "--ds-destructive-foreground",
+      "semanticPath": "color.action.destructive.text",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct"
+      }
+    },
+    "--ds-primary": {
+      "cssVar": "--ds-primary",
+      "semanticPath": "color.action.primary.background.default",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "eleccion": "direct",
+        "progreso": "direct",
+        "paginacion": "direct"
+      }
+    },
+    "--ds-primary-hover": {
+      "cssVar": "--ds-primary-hover",
+      "semanticPath": "color.action.primary.background.hover",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct"
+      }
+    },
+    "--ds-destructive": {
+      "cssVar": "--ds-destructive",
+      "semanticPath": "color.action.destructive.background.default",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct"
+      }
+    },
+    "--ds-destructive-hover": {
+      "cssVar": "--ds-destructive-hover",
+      "semanticPath": "color.action.destructive.background.hover",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct"
+      }
+    },
+    "--ds-accent": {
+      "cssVar": "--ds-accent",
+      "semanticPath": "color.accent.background",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "accent",
+      "optional": true,
+      "modes": [
+        "light/violet",
+        "dark/violet"
+      ],
+      "status": "opcional",
+      "components": {}
+    },
+    "--ds-accent-foreground": {
+      "cssVar": "--ds-accent-foreground",
+      "semanticPath": "color.accent.text",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "accent",
+      "optional": true,
+      "modes": [
+        "light/violet",
+        "dark/violet"
+      ],
+      "status": "opcional",
+      "components": {}
+    },
+    "--ds-accent-soft": {
+      "cssVar": "--ds-accent-soft",
+      "semanticPath": "color.accent.soft",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "accent",
+      "optional": true,
+      "modes": [
+        "light/violet",
+        "dark/violet"
+      ],
+      "status": "opcional",
+      "components": {}
+    },
+    "--ds-success": {
+      "cssVar": "--ds-success",
+      "semanticPath": "color.status.success.text",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "insignia": "direct"
+      }
+    },
+    "--ds-warning": {
+      "cssVar": "--ds-warning",
+      "semanticPath": "color.status.warning.text",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "insignia": "direct"
+      }
+    },
+    "--ds-danger": {
+      "cssVar": "--ds-danger",
+      "semanticPath": "color.status.danger.text",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "campo": "direct",
+        "insignia": "direct"
+      }
+    },
+    "--ds-info": {
+      "cssVar": "--ds-info",
+      "semanticPath": "color.status.info.text",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "insignia": "direct"
+      }
+    },
+    "--ds-border": {
+      "cssVar": "--ds-border",
+      "semanticPath": "color.border.control",
+      "type": "color",
+      "purpose": "border",
+      "property": "border-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "composed",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "progreso": "direct",
+        "vacio": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "codigo-tecla": "direct",
+        "paginacion": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
+      }
+    },
+    "--ds-input": {
+      "cssVar": "--ds-input",
+      "semanticPath": "color.border.input",
+      "type": "color",
+      "purpose": "border",
+      "property": "border-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "campo": "direct"
+      }
+    },
+    "--ds-separator": {
+      "cssVar": "--ds-separator",
+      "semanticPath": "color.border.separator",
+      "type": "color",
+      "purpose": "border",
+      "property": "border-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "ficha": "direct",
+        "codigo-tecla": "direct"
+      }
+    },
+    "--ds-muted": {
+      "cssVar": "--ds-muted",
+      "semanticPath": "color.surface.muted",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "eleccion": "direct"
+      }
+    },
+    "--ds-ring": {
+      "cssVar": "--ds-ring",
+      "semanticPath": "color.focus.ring",
+      "type": "color",
+      "purpose": "focus",
+      "property": "outline-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "eleccion": "direct",
+        "insignia": "direct",
+        "aviso-corto": "direct",
+        "ficha": "direct",
+        "revelar": "direct",
+        "migas": "direct",
+        "paginacion": "direct",
+        "glosario-pieza": "direct",
+        "utilidades": "direct"
+      }
+    }
+  },
+  "bySemanticPath": {
+    "type.family.sans": "--ds-font-sans",
+    "type.family.mono": "--ds-font-mono",
+    "type.size.xs": "--ds-text-xs",
+    "type.size.sm": "--ds-text-sm",
+    "type.size.base": "--ds-text-base",
+    "type.size.md": "--ds-text-md",
+    "type.size.lg": "--ds-text-lg",
+    "type.size.xl": "--ds-text-xl",
+    "type.size.2xl": "--ds-text-2xl",
+    "type.size.3xl": "--ds-text-3xl",
+    "type.leading.heading": "--ds-leading-heading",
+    "type.weight.regular": "--ds-weight-regular",
+    "type.leading.body": "--ds-leading-body",
+    "type.leading.mono": "--ds-leading-mono",
+    "type.weight.medium": "--ds-weight-medium",
+    "type.weight.semibold": "--ds-weight-semibold",
+    "size.text.measure": "--ds-measure",
+    "space.scale.1": "--ds-space-1",
+    "space.scale.2": "--ds-space-2",
+    "space.scale.3": "--ds-space-3",
+    "space.scale.4": "--ds-space-4",
+    "space.scale.5": "--ds-space-5",
+    "space.scale.6": "--ds-space-6",
+    "space.scale.8": "--ds-space-8",
+    "space.scale.10": "--ds-space-10",
+    "size.radius.default": "--ds-radius",
+    "size.radius.sm": "--ds-radius-sm",
+    "size.radius.pill": "--ds-radius-pill",
+    "size.control.height.default": "--ds-control-height",
+    "size.control.height.small": "--ds-control-height-sm",
+    "size.control.height.large": "--ds-control-height-lg",
+    "size.target.min": "--ds-target-min",
+    "size.focus.width": "--ds-focus-width",
+    "size.focus.offset": "--ds-focus-offset",
+    "elevation.shadow": "--ds-shadow",
+    "motion.duration.fast": "--ds-duration-fast",
+    "motion.duration.base": "--ds-duration-base",
+    "motion.easing.out": "--ds-ease-out",
+    "color.surface.canvas": "--ds-background",
+    "color.surface.card": "--ds-card",
+    "color.surface.popover": "--ds-popover",
+    "color.action.secondary.background.default": "--ds-secondary",
+    "color.surface.hover": "--ds-wash",
+    "color.status.success.background": "--ds-success-soft",
+    "color.status.warning.background": "--ds-warning-soft",
+    "color.status.danger.background": "--ds-danger-soft",
+    "color.status.info.background": "--ds-info-soft",
+    "color.surface.scrim": "--ds-scrim",
+    "color.text.canvas": "--ds-foreground",
+    "color.text.muted": "--ds-muted-foreground",
+    "color.text.onCard": "--ds-card-foreground",
+    "color.text.onPopover": "--ds-popover-foreground",
+    "color.action.primary.text": "--ds-primary-foreground",
+    "color.action.secondary.text": "--ds-secondary-foreground",
+    "color.action.destructive.text": "--ds-destructive-foreground",
+    "color.action.primary.background.default": "--ds-primary",
+    "color.action.primary.background.hover": "--ds-primary-hover",
+    "color.action.destructive.background.default": "--ds-destructive",
+    "color.action.destructive.background.hover": "--ds-destructive-hover",
+    "color.accent.background": "--ds-accent",
+    "color.accent.text": "--ds-accent-foreground",
+    "color.accent.soft": "--ds-accent-soft",
+    "color.status.success.text": "--ds-success",
+    "color.status.warning.text": "--ds-warning",
+    "color.status.danger.text": "--ds-danger",
+    "color.status.info.text": "--ds-info",
+    "color.border.control": "--ds-border",
+    "color.border.input": "--ds-input",
+    "color.border.separator": "--ds-separator",
+    "color.surface.muted": "--ds-muted",
+    "color.focus.ring": "--ds-ring"
+  }
+}

@@ -376,7 +376,7 @@ The scale is modular 1.25: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052 rem. B
 - **Label** (500, 0.8rem, 1.5): field labels, badges, secondary copy, and captions. A table header at this size is semibold (600).
 - **Mono** (400, 0.92em, 1.45): data, code, and keys, in Geist Mono.
 - **Ramp step still shown, not a role:** 2.441rem (`--ds-text-2xl`) stays on the type specimen.
-- **Reserved:** 0.64rem (`--ds-text-xs`) has no role until the review on 2027-05-30. It is not used in the UI.
+- **Reserved:** 0.64rem (`--ds-text-xs`) is registered as reserved and appears only in the type specimen; it has no role until the review on 2027-05-30.
 
 ### Named Rules
 
@@ -424,7 +424,7 @@ Controls draw a 1px solid edge in the border token. Region dividers and table ro
 
 ## Components
 
-Native controls first. What is drawn on top does not change the role. The interface language is Spanish. Hover moves in 150ms with cubic-bezier(0.16, 1, 0.3, 1). A theme change crossfades ground, ink, and borders in 250ms with the same curve. `prefers-reduced-motion` collapses the durations to 0.01ms and stops the spinner. Keyboard focus is a 2px ring, offset 2px, in the current ink. Pointer focus does not keep a second outline.
+Native controls first. What is drawn on top does not change the role. The interface language is Spanish. A press and the switch thumb move in 150ms. Ground, ink, borders and shadows crossfade in 250ms with cubic-bezier(0.16, 1, 0.3, 1), including hover and a theme change, so no surface changes abruptly. `prefers-reduced-motion` collapses the durations to 0.01ms and stops the spinner. Keyboard focus is a 2px ring, offset 2px, in the current ink. Pointer focus does not keep a second outline.
 
 ### Buttons
 
@@ -461,11 +461,11 @@ Tabs are text buttons. The current tab is foreground ink with a 2px bottom edge 
 
 ### Alerts, status, and feedback
 
-An alert is an 8px panel with a 1px edge. The neutral alert uses the card. Éxito, aviso, peligro, and info use the soft wash, the status color as the edge, and that same color for the words. A status line pairs an 8px dot with a word. The dot is never alone.
+An alert is an 8px panel with a 1px edge in the border token. The neutral alert uses the card. Éxito, aviso, peligro, and info use the soft wash, the status color as the edge, and that same color for the words. A status line pairs an 8px dot with a word. The dot is never alone.
 
 The toast sits bottom-right, inverted (foreground ground, canvas ink), 8px radius, the short shadow. Its dismiss control is at least 24px tall and underlined. Its focus ring uses canvas ink. Closing a focused toast returns focus to its opener.
 
-A dialog is the popover surface, 8px radius, the border token, the short shadow, and the scrim. The drawer sheet drops the radius on its outer edge and spans the viewport height. Empty states are bordered, 8px, padding 1.5rem, and flat. Skeleton bars are block boxes, 0.75rem tall, pill caps, painted with the border token. They are not text and not a flex row of anonymous spans.
+A dialog is the popover surface, 8px radius, the border token, the short shadow, and the scrim. The drawer sheet drops the radius on its outer edge and spans the viewport height. Empty states and disclosures are bordered in the border token, 8px, padding 1.5rem, and flat. Skeleton bars are block boxes, 0.75rem tall, pill caps, painted with the border token. They are not text and not a flex row of anonymous spans.
 
 A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. A code block is mono at line-height 1.45, card ground, 8px radius, and the separator as its edge.
 
@@ -475,7 +475,7 @@ A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. 
 
 **Height, density, and emphasis.** Control height follows the control's size. A standard form uses 36px. A compact collection uses a 32px base row height via `.ds-table--compact`, including beside a standard form. Rows can grow when the content wraps. The 44px action is an emphasis option for the primary action of a task or region. Use the same height on controls that share a row and play equivalent roles.
 
-**The Focus Rule.** The keyboard focus ring is 2px, offset 2px, in the current ink. Hover changes color in 150ms. A theme change crossfades ground, ink, and borders in 250ms with cubic-bezier(0.16, 1, 0.3, 1). prefers-reduced-motion collapses those durations to 0.01ms and stops the spinner.
+**The Focus Rule.** The keyboard focus ring is 2px, offset 2px, in the current ink, on every focusable element of the library, including the links inside a card, alert, disclosure or toast. A press and the switch thumb move in 150ms. Ground, ink, borders and shadows crossfade in 250ms with cubic-bezier(0.16, 1, 0.3, 1), including a theme change. Selection swaps ink and canvas. prefers-reduced-motion collapses those durations to 0.01ms and stops the spinner.
 
 ## Do's and Don'ts
 

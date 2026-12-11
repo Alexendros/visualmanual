@@ -166,6 +166,8 @@ function isScoped(selector) {
 const textPairs = new Set(
   pairs.filter(([, , min]) => min >= THRESHOLDS.CONTRAST_TEXT).map(([fg, bg]) => fg + '/' + bg)
 )
+// Reglas globales deliberadas: la selección de texto es del documento, no de una pieza.
+const globalSelectors = new Set(['::selection'])
 for (const file of ['components.css', 'docs.css']) {
   const sheet = postcss.parse(read(file))
   sheet.walkRules(rule => {
@@ -174,7 +176,10 @@ for (const file of ['components.css', 'docs.css']) {
       const selectors = parseSelectors().astSync(rule.selector)
       selectors.walkIds(id => assert.fail('ID en la biblioteca: ' + id))
       selectors.each(selector =>
-        assert(isScoped(selector), 'Selector público sin ámbito: ' + selector)
+        assert(
+          globalSelectors.has(selector.toString().trim()) || isScoped(selector),
+          'Selector público sin ámbito: ' + selector
+        )
       )
     }
     const props = {}
@@ -208,6 +213,46 @@ assert(
   cardBorder && cardBorder.includes('var(--ds-border)'),
   '.ds-card debe usar var(--ds-border) como borde'
 )
+
+// El filete sutil solo separa regiones dentro de una superficie. Cualquier otro
+// borde de biblioteca es el borde de control, con ≥3:1 contra su fondo.
+const separatorEdge =
+  /^(?:pre\.ds-code|\.ds-table|\.ds-table th|\.ds-table td|\.ds-tabs \[role="tablist"\])$/
+postcss.parse(read('components.css')).walkRules(rule => {
+  rule.walkDecls(
+    /^border(?:-(?:top|right|bottom|left|block|inline))?(?:-(?:start|end))?(?:-color)?$/,
+    decl => {
+      if (!decl.value.includes('var(--ds-separator)')) return
+      assert(
+        rule.selectors.every(selector => separatorEdge.test(selector.replace(/\s+/g, ' ').trim())),
+        'El separador no puede ser el único borde de ' + rule.selector
+      )
+    }
+  )
+})
+
+// La clase pública que no aparece en la guía es una clase sin ficha ni muestra.
+const publicClasses = new Set()
+postcss.parse(read('components.css')).walkRules(rule => {
+  if (rule.parent.name === 'keyframes') return
+  parseSelectors()
+    .astSync(rule.selector)
+    .walkClasses(({ value }) => {
+      if (value.startsWith('ds-')) publicClasses.add(value)
+    })
+})
+for (const name of publicClasses)
+  assert(html.includes(name), 'Clase pública sin ficha ni muestra: ' + name)
+
+// La reserva de --ds-text-xs no puede colarse en una pieza ni en la biblioteca.
+for (const [name, rol] of Object.entries(roles)) {
+  if (rol.estado !== 'reservado') continue
+  assert.equal(piezasDeToken(name).length, 0, 'Token reservado usado por una pieza: ' + name)
+  assert(
+    !read('components.css').includes('var(' + name + ')'),
+    'Token reservado usado por la biblioteca: ' + name
+  )
+}
 
 assert(!html.includes('Consecuencia:'), 'Queda una frase «Consecuencia:»')
 assert(!html.includes('en esta máquina'), 'Queda «en esta máquina»')
@@ -268,6 +313,58 @@ assert(
   'Patrones sigue sin dibujar las piezas'
 )
 assert(read('patrones.html').includes('id="patron-borrar"'), 'Falta el patrón de confirmar borrado')
+
+// Estados del botón: el contrato y su rejilla comparten el mismo conjunto.
+const pieceHtml = read('componentes.html')
+const buttonBody =
+  pieceHtml.match(/<article class="piece" id="boton">([\s\S]*?)<\/article>/)?.[1] ?? ''
+const buttonGrid = buttonBody.match(/<div class="state-grid">([\s\S]*?)<\/div>/)?.[1] ?? ''
+const stateAlias = {
+  Reposo: 'reposo',
+  Puntero: 'puntero',
+  Foco: 'foco',
+  Desactivado: 'desactivado',
+  Guardando: 'ocupado'
+}
+const gridStates = [...buttonGrid.matchAll(/<figcaption>([^<]+)<\/figcaption>/g)].map(
+  ([, label]) => stateAlias[label.trim()] ?? label.trim()
+)
+const buttonUnit = contracts.find(unit => unit.cssClass === 'ds-button')
+assert.deepEqual(
+  gridStates.sort(),
+  [...buttonUnit.states].sort(),
+  'Los estados del botón no coinciden entre registro y rejilla'
+)
+
+// Migas: vista previa, pestaña de código y contrato muestran el mismo marcado.
+const migasBody =
+  pieceHtml.match(/<article class="piece" id="migas">([\s\S]*?)<\/article>/)?.[1] ?? ''
+const migasPreview =
+  migasBody.match(
+    /<div class="preview-frame" data-theme="light">[\s\S]*?(<nav class="ds-breadcrumbs"[\s\S]*?<\/nav>)/
+  )?.[1] ?? ''
+const migasCode =
+  migasBody.match(/id="migas-panel-html"[\s\S]*?<code>([\s\S]*?)<\/code>/)?.[1] ?? ''
+const decodeEntities = text =>
+  text
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&amp;', '&')
+const normalizeMarkup = text => text.replace(/\s+/g, ' ').trim()
+assert(migasPreview && migasCode, 'Faltan las migas en la vista previa o en el código')
+assert.equal(
+  normalizeMarkup(decodeEntities(migasCode)),
+  normalizeMarkup(migasPreview),
+  'La pestaña de código de migas difiere de la vista previa'
+)
+const migasUnit = contracts.find(unit => unit.cssClass === 'ds-breadcrumbs')
+assert.equal(
+  normalizeMarkup(migasUnit.example),
+  normalizeMarkup(migasPreview),
+  'El contrato de migas difiere de la vista previa'
+)
 
 const pres = [...html.matchAll(/<pre class="ds-code" tabindex="0">[\s\S]*?<\/pre>/g)]
 assert(pres.length >= 12, 'Faltan bloques de código')

@@ -4,7 +4,7 @@
 
 <!-- edicion:start -->
 
-Edición [v2.0.1](https://github.com/Alexendros/visualmanual/releases/tag/v2.0.1). 5 páginas, 15 fichas y 7 familias. [Cambios de esta edición](uso.html#v2-0-1).
+Edición [v2.0.2](https://github.com/Alexendros/visualmanual/releases/tag/v2.0.2). 5 páginas, 15 fichas y 7 familias. [Cambios de esta edición](uso.html#v2-0-2).
 <!-- edicion:end -->
 
 ## Platform

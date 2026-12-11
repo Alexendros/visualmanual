@@ -50,6 +50,50 @@ export async function verifyProductionRelease(directory, version, origin) {
   return files.length
 }
 
+// Una sola fuente por cabecera: la versión es inmutable y el resto revalida,
+// incluidas las rutas de raíz que redirigen a la versión vigente.
+export async function verifyCachePolicy(origin, version) {
+  const versionPath = '/' + version + '/tokens.css'
+  const versioned = await fetch(new URL(versionPath, origin), {
+    redirect: 'error',
+    signal: AbortSignal.timeout(10000)
+  })
+  assert.equal(versioned.status, 200, versionPath)
+  assert.match(versioned.headers.get('cache-control') ?? '', /\bimmutable\b/, versionPath)
+
+  const redirect = await fetch(new URL('/tokens.css', origin), {
+    redirect: 'manual',
+    signal: AbortSignal.timeout(10000)
+  })
+  assert([301, 302, 307, 308].includes(redirect.status), '/tokens.css no redirige')
+  assert.match(
+    redirect.headers.get('cache-control') ?? '',
+    /max-age=0|no-cache/,
+    '/tokens.css debe revalidar'
+  )
+
+  const roots = ['/', '/componentes.html', '/tailwind.snippet.js']
+  const checks = await Promise.allSettled(
+    roots.map(async path => {
+      const response = await fetch(new URL(path, origin), {
+        redirect: 'error',
+        signal: AbortSignal.timeout(10000)
+      })
+      assert.equal(response.status, 200, path)
+      assert.doesNotMatch(
+        response.headers.get('cache-control') ?? '',
+        /\bimmutable\b/,
+        path + ' no debe servirse inmutable'
+      )
+    })
+  )
+  const failures = checks.flatMap((check, index) =>
+    check.status === 'rejected' ? [roots[index] + ': ' + check.reason.message] : []
+  )
+  assert.equal(failures.length, 0, failures.join('\n'))
+  return roots.length
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const version = process.argv[2]
   assert(version, 'Indica la etiqueta vX.Y.Z')
@@ -57,8 +101,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
       const count = await verifyProductionRelease(version, version, production)
+      const roots = await verifyCachePolicy(production, version)
       console.log(
-        `Producción sirve los ${count} archivos de ${version} con paridad byte a byte, caché inmutable y CORS.`
+        `Producción sirve los ${count} archivos de ${version} con paridad byte a byte, caché inmutable y CORS; ${roots} rutas de raíz revalidan.`
       )
       break
     } catch (error) {

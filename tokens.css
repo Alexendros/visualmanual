@@ -19,6 +19,7 @@
 :root {
   --ds-font-sans: "Geist", system-ui, sans-serif;
   --ds-font-mono: "Geist Mono", ui-monospace, monospace;
+  --ds-text-xs: 0.64rem;
   --ds-text-sm: 0.8rem;
   --ds-text-base: 1rem;
   --ds-text-md: 1.25rem;

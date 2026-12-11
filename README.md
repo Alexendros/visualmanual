@@ -9,21 +9,21 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 ```html
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.0.1/tokens.css"
-  integrity="sha384-+3Z31O6TBfYAesUuHcztS+N2ooWGOWIput3tV3NXTs8SI8HNrQ+SbcQFTZQ1i7Ly"
+  href="https://visualmanual.alexendros.dev/v2.0.2/tokens.css"
+  integrity="sha384-CNHUmWDY66ZeAlXMaQAm1Mk3uVW+VvXa4r1aadk/4z+j/hEEWDflqM/s8T6nbWEj"
   crossorigin="anonymous"
 />
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.0.1/components.css"
-  integrity="sha384-SkxM9T9sKiH/xiC/0gIuZ9hJ/d9kvIPDo0mldOh8IwYpbgCveNNXBIeTq5vsuUV6"
+  href="https://visualmanual.alexendros.dev/v2.0.2/components.css"
+  integrity="sha384-Rn4uglfEFUXIwmCYveqF9OTx46VeeJR1A7ObJQrQKM2K3hO8kDxEbnrnDgKmObsm"
   crossorigin="anonymous"
 />
 ```
 
 Descarga el ZIP de [GitHub Releases](https://github.com/Alexendros/visualmanual/releases) o copia la carpeta `vX.Y.Z/` completa. Sirve `starter.html` por HTTP desde esa carpeta. Incluye las hojas, fuentes y licencias, el sprite `symbols.svg`, el JSON de tokens y el adaptador Tailwind. Los recursos en raíz son accesos de conveniencia.
 
-Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.0.1`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
+Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.0.2`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
 
 La plantilla usa la preferencia del sistema mediante CSS y permite cambiar el tema de la página con `starter-theme.js`. El propio manual guarda su preferencia con la clave `visualmanual-theme`.
 
@@ -53,6 +53,8 @@ La exportación 2.0.0 incluye `tokens.json` (DTCG), `tokens.resolver.json` (tema
 **`starter.html` en la verificación:** la `starter.html` fuente en raíz se valida siempre como bloqueante. Las versiones 1.0.0–1.0.3 se cotejan con sus bytes publicados. Los nuevos paquetes se contrastan con sus fuentes y su SRI. Toda divergencia es bloqueante.
 
 **Redirecciones:** `/tokens.css` → `/vX.Y.Z/tokens.css`, `/components.css` → `/vX.Y.Z/components.css`. Redirección temporal 302/307. Vercel no aplica cabeceras personalizadas a las redirecciones: sirve `Cache-Control: public, max-age=0, must-revalidate`, que obliga a revalidar en cada uso (equivalente a `no-cache`). Los ficheros en `/vX.Y.Z/` son inmutables y se enlazan en producción siempre con SRI. Nunca enlazar la raíz en producción. `/starter.html` en raíz es fuente, no artefacto de consumo: no redirige.
+
+`vercel.json` fija `Cache-Control` una sola vez por ruta: el grupo global no lo declara, cada versión lo fija como inmutable y las rutas de raíz revalidan por el comportamiento de la plataforma. Las antiguas reglas `no-cache` de `/tokens.css` y `/components.css` eran inalcanzables tras la redirección y ya no se emiten. `scripts/verify-production-release.mjs` comprueba la política en producción: versión inmutable, redirección y raíz con revalidación.
 
 El destino de las redirecciones sale de `VERSION`: `make check` falla si `vercel.json` no coincide y `make release-assets` lo regenera con `scripts/update-vercel-redirects.mjs`. No edites las redirecciones a mano.
 

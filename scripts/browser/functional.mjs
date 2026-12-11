@@ -261,6 +261,29 @@ test.describe('VisualManual funcional', () => {
       if (selector === '.ds-pagination a') await press('Tab')
     }
 
+    for (const selector of [
+      '.ds-tabs [role="tab"].is-focus',
+      '.ds-details summary.is-focus',
+      '.ds-breadcrumbs a.is-focus',
+      '.ds-pagination a.is-focus',
+      '.ds-card a.is-focus',
+      '.ds-alert a.is-focus'
+    ]) {
+      const ring = await page.locator(selector).evaluate(el => {
+        const style = getComputedStyle(el)
+        return {
+          style: style.outlineStyle,
+          width: parseFloat(style.outlineWidth),
+          offset: parseFloat(style.outlineOffset)
+        }
+      })
+      expect(ring, selector + ' sin anillo .is-focus').toEqual({
+        style: 'solid',
+        width: 2,
+        offset: 2
+      })
+    }
+
     const disabledControls = page.locator('input:disabled, textarea:disabled, select:disabled')
     const disabledStyles = await disabledControls.evaluateAll(nodes =>
       nodes.map(el => {
@@ -335,6 +358,88 @@ test.describe('VisualManual funcional', () => {
     await page.locator('#cerrar-aviso').focus()
     await press('Enter')
     await expect(page.locator('#aviso')).toBeHidden()
+  })
+
+  test('tema: crossfade de 250 ms en las superficies de la biblioteca', async () => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(site.url + '/componentes.html')
+    await page.waitForFunction(() => !document.documentElement.classList.contains('is-theming'))
+    for (const selector of [
+      '.ds-card',
+      '.ds-input',
+      '.ds-badge',
+      '.ds-dialog',
+      '.ds-popover',
+      '.ds-toast',
+      '.ds-table',
+      '.ds-empty',
+      '.ds-skeleton',
+      'pre.ds-code',
+      '.ds-tabs [role="tab"]',
+      '.ds-breadcrumbs a',
+      '.ds-details',
+      '.ds-progress'
+    ]) {
+      const durations = await page
+        .locator(selector)
+        .first()
+        .evaluate(el => getComputedStyle(el).transitionDuration)
+      expect(
+        durations.split(',').every(value => value.trim() === '0.25s'),
+        selector + ' no cruza en 250 ms'
+      ).toBe(true)
+    }
+    const button = await page
+      .locator('.ds-button')
+      .first()
+      .evaluate(el => {
+        const css = getComputedStyle(el)
+        return { property: css.transitionProperty, duration: css.transitionDuration }
+      })
+    expect(button.property).toContain('transform')
+    expect(button.duration).toContain('0.15s')
+    await page.goto(site.url + '/starter.html')
+    expect(
+      await page
+        .locator('body')
+        .evaluate(el => getComputedStyle(el).transitionDuration.split(',')[0].trim())
+    ).toBe('0.25s')
+  })
+
+  test('deslizador: el anillo de foco no se recorta', async () => {
+    await page.goto(site.url + '/componentes.html')
+    const slider = page.locator('#brillo-rango')
+    await slider.scrollIntoViewIfNeeded()
+    const style = await slider.evaluate(el => {
+      el.classList.add('is-focus')
+      const css = getComputedStyle(el)
+      const wrap = getComputedStyle(el.closest('.ds-slider'))
+      return {
+        width: parseFloat(css.outlineWidth),
+        offset: parseFloat(css.outlineOffset),
+        overflow: wrap.overflow
+      }
+    })
+    expect(style).toEqual({ width: 2, offset: 2, overflow: 'visible' })
+  })
+
+  test('estados: casilla parcial y progreso indeterminado', async () => {
+    await page.goto(site.url + '/componentes.html')
+    expect(
+      await page
+        .locator('#eleccion .state-grid input[data-indeterminate]')
+        .evaluate(el => el.indeterminate)
+    ).toBe(true)
+    const indeterminate = page.locator('#progreso .state-grid progress').nth(2)
+    expect(await indeterminate.evaluate(el => el.matches(':indeterminate'))).toBe(true)
+    await page
+      .locator('[data-piece-id="eleccion"][data-piece-control="state"]')
+      .selectOption('partial')
+    const live = page.locator(
+      '[data-piece-preview="eleccion"] [data-piece-live] input[data-indeterminate]'
+    )
+    await expect(live).toHaveCount(2)
+    expect(await live.first().evaluate(el => el.indeterminate)).toBe(true)
   })
 
   test('piezas con preview claro|oscuro y controles de estado', async () => {

@@ -101,7 +101,13 @@ export const tokenRegistry = Object.fromEntries(
     const values = { light: themes.light[cssVar], dark: themes.dark[cssVar] }
     assert(Object.values(values).every(Boolean), 'Falta valor CSS para ' + cssVar)
     const optional = role.estado === 'opcional'
-    const scope = optional ? 'accent' : role.alcance === 'guía' ? 'guidance' : 'component'
+    const scope = optional
+      ? 'accent'
+      : role.estado === 'reservado'
+        ? 'reserved'
+        : role.alcance === 'guía'
+          ? 'guidance'
+          : 'component'
     const modes = optional ? ['light/violet', 'dark/violet'] : ['light', 'dark']
     return [
       cssVar,
