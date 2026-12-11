@@ -89,11 +89,21 @@
 
   <!-- /icons-sprite -->
   <a class="skip" href="#contenido">Saltar al contenido</a>
+  <!-- cabecera:start -->
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v2-0-2">v2.0.2</a>
+    <details class="header-menu">
+      <summary>Menú</summary>
+      <nav class="header-pages" aria-label="Páginas del manual">
+        <a href="index.html" aria-current="page">Empieza</a>
+        <a href="fundamentos.html">Fundamentos</a>
+        <a href="componentes.html">Componentes</a>
+        <a href="patrones.html">Patrones</a>
+        <a href="uso.html">Uso</a>
+      </nav>
+    </details>
     <div class="header-tools">
-      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
+      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K"><svg class="ds-icon header-search-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-search"></use></svg><span class="header-search-label">Buscar</span></button>
       <label class="ds-field lens-field">
         <span class="ds-sr-only">Acento</span>
         <select id="acento" class="ds-select">
@@ -120,7 +130,9 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
+    <a class="ds-badge" href="uso.html#v2-0-2">v2.0.2</a>
   </header>
+  <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
   <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
   <div class="shell">

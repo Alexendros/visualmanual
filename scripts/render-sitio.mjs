@@ -21,6 +21,55 @@ assert(
   'Sprite SVG inesperado'
 )
 
+// Cabecera: marca, navegación primaria y acciones en una banda. El menú es un
+// disclosure nativo que en escritorio se despliega como fila central.
+function cabecera(actual) {
+  const enlaces = sitio.paginas
+    .map(pagina => {
+      const aqui = pagina.href === actual
+      return `        <a href="${pagina.href}"${aqui ? ' aria-current="page"' : ''}>${pagina.nombre}</a>`
+    })
+    .join('\n')
+  return `<header class="docs-header">
+    <a class="mark" href="index.html">VisualManual</a>
+    <details class="header-menu">
+      <summary>Menú</summary>
+      <nav class="header-pages" aria-label="Páginas del manual">
+${enlaces}
+      </nav>
+    </details>
+    <div class="header-tools">
+      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K"><svg class="ds-icon header-search-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-search"></use></svg><span class="header-search-label">Buscar</span></button>
+      <label class="ds-field lens-field">
+        <span class="ds-sr-only">Acento</span>
+        <select id="acento" class="ds-select">
+          <option value="">Ninguno</option>
+          <option value="violet">Violeta</option>
+        </select>
+      </label>
+      <label class="ds-field lens-field">
+        <span class="ds-sr-only">Lente</span>
+        <select id="lente" class="ds-select ds-select--sm">
+          <option value="normal">Normal</option>
+          <option value="protanopia">Protanopia</option>
+          <option value="deuteranopia">Deuteranopia</option>
+          <option value="tritanopia">Tritanopia</option>
+          <option value="grayscale">Escala de grises</option>
+          <option value="forced">Contraste forzado</option>
+          <option value="text">Texto ×1,5</option>
+          <option value="motion">Sin movimiento</option>
+        </select>
+      </label>
+      <div class="segment" role="group" aria-label="Tema">
+        <button type="button" data-choice="light" aria-pressed="false">Claro</button>
+        <button type="button" data-choice="dark" aria-pressed="false">Oscuro</button>
+        <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
+      </div>
+    </div>
+    <a class="ds-badge" href="uso.html#v${version.replaceAll('.', '-')}">v${version}</a>
+  </header>`
+}
+
 function rail(actual) {
   const enlaces = sitio.paginas.flatMap(pagina => {
     const aqui = pagina.href === actual
@@ -71,6 +120,13 @@ const cambios = {}
 for (const pagina of sitio.paginas) {
   let html = read(pagina.href)
   html = sustituir(html, '<!-- icons-sprite -->', '<!-- /icons-sprite -->', sprite + '\n', '  ')
+  html = sustituir(
+    html,
+    '<!-- cabecera:start -->',
+    '<!-- cabecera:end -->',
+    cabecera(pagina.href),
+    '  '
+  )
   html = sustituir(html, '<!-- rail:start -->', '<!-- rail:end -->', rail(pagina.href))
   if (pagina.href === 'componentes.html') {
     // Enlaces tras cada ficha: se quitan y se regeneran desde la cadena.

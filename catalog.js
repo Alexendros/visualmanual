@@ -850,13 +850,16 @@
   })
 
   const railMenu = document.querySelector('.rail-menu')
+  const headerMenu = document.querySelector('.header-menu')
   const railMq = matchMedia('(min-width: 960px)')
-  function syncRailMenu() {
-    if (!railMenu) return
-    railMenu.open = railMq.matches
+  const headerMq = matchMedia('(min-width: 1024px)')
+  function syncDisclosures() {
+    if (railMenu) railMenu.open = railMq.matches
+    if (headerMenu) headerMenu.open = headerMq.matches
   }
-  railMq.addEventListener('change', syncRailMenu)
-  syncRailMenu()
+  railMq.addEventListener('change', syncDisclosures)
+  headerMq.addEventListener('change', syncDisclosures)
+  syncDisclosures()
 
   function addPermalink(heading, id) {
     if (!heading || heading.querySelector('.anchor')) return
