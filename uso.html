@@ -130,7 +130,7 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
-    <a class="ds-badge" href="uso.html#v2-0-2">v2.0.2</a>
+    <a class="ds-badge" href="uso.html#v2-1-0">v2.1.0</a>
   </header>
   <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
@@ -201,12 +201,12 @@
           <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
           <p>Estos dos archivos son el sistema. Enlázalos en este orden.</p>
           <div class="cluster">
-            <a class="ds-button" href="v2.0.2/tokens.css" download>Descargar tokens.css</a>
-            <a class="ds-button ds-button--outline" href="v2.0.2/components.css" download>Descargar components.css</a>
+            <a class="ds-button" href="v2.1.0/tokens.css" download>Descargar tokens.css</a>
+            <a class="ds-button ds-button--outline" href="v2.1.0/components.css" download>Descargar components.css</a>
           </div>
           <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.2/tokens.css" integrity="sha384-CNHUmWDY66ZeAlXMaQAm1Mk3uVW+VvXa4r1aadk/4z+j/hEEWDflqM/s8T6nbWEj" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.2/components.css" integrity="sha384-Rn4uglfEFUXIwmCYveqF9OTx46VeeJR1A7ObJQrQKM2K3hO8kDxEbnrnDgKmObsm" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.1.0/tokens.css" integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.1.0/components.css" integrity="sha384-WZC9rFtqB0qk+AdYRX1D+Z/oJh1RKW2I4Oml7N+Wa2WoUBjpdUKkIa/sj8Dcp14v" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p><a class="ds-button ds-button--outline" href="https://github.com/Alexendros/visualmanual/releases">Descargar paquete versionado</a></p>
           <p>Sirve <code>starter.html</code> por HTTP desde la carpeta extraída. Incluye un campo, un icono y una tarjeta. Para usar los iconos de las recetas, referencia <code>symbols.svg#ds-icon-info</code> desde <code>&lt;use&gt;</code> con el identificador de cada símbolo.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;!DOCTYPE html&gt;
@@ -285,6 +285,18 @@ export default {
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
           <!-- cambios:start -->
+          <h3 id="v2-1-0">2.1.0 · 11 dic 2026<a class="anchor" href="#v2-1-0" aria-label="Enlace a 2.1.0 · 11 dic 2026">#</a></h3>
+          <p>Versión menor.</p>
+          <ul>
+            <li>La cabecera del manual pasa a una sola banda en escritorio: marca, navegación primaria de las cinco páginas y acciones a la derecha; en móvil colapsa en un único menú dentro de la cabecera, sin mover el contenido. Las etiquetas de navegación usan versales con tracking.</li>
+            <li>Escala de tamaños simétrica en el campo: <code>--sm</code> y <code>--lg</code> en input, textarea y select, con el mismo radio, borde y tinta. El botón icono es cuadrado en 32, 36 y 44 px.</li>
+            <li><code>.ds-button--accent</code> es el único consumidor firma del acento, con la regla «un acento por vista, nunca dos» y pares de contraste verificados.</li>
+            <li><code>--ds-tracking-label</code> registra el tracking de las etiquetas de navegación y la voz de datos (mono y cifras tabulares) queda documentada.</li>
+            <li>El adaptador de Tailwind expone espaciado, tamaño e interlineado de texto, pesos, alturas de control, sombra, duraciones, curva y tracking.</li>
+            <li><code>tokens.index.json</code> añade <code>sourcePath</code> a los tokens opcionales para resolver el acento desde la base, el resolver y el índice.</li>
+            <li><code>DESIGN.md</code> gana el Manifiesto y las reglas firmadas del borde visible, el foco y el lenguaje de movimiento; la guía las refleja con ejemplos y contraejemplos.</li>
+            <li>Cada ficha con conducta declara que la receta es del consumidor y enlaza la implementación de referencia. La biblioteca y el paquete siguen siendo CSS, sin JS de conducta.</li>
+          </ul>
           <h3 id="v2-0-2">2.0.2 · 11 dic 2026<a class="anchor" href="#v2-0-2" aria-label="Enlace a 2.0.2 · 11 dic 2026">#</a></h3>
           <p>Versión parche.</p>
           <ul>
@@ -434,7 +446,7 @@ export default {
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-2">v2.0.2</a> · 2026-12-11</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-1-0">v2.1.0</a> · 2026-12-11</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

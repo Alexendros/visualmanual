@@ -4,7 +4,7 @@
 
 <!-- edicion:start -->
 
-Edición [v2.0.2](https://github.com/Alexendros/visualmanual/releases/tag/v2.0.2). 5 páginas, 15 fichas y 7 familias. [Cambios de esta edición](uso.html#v2-0-2).
+Edición [v2.1.0](https://github.com/Alexendros/visualmanual/releases/tag/v2.1.0). 5 páginas, 15 fichas y 7 familias. [Cambios de esta edición](uso.html#v2-1-0).
 <!-- edicion:end -->
 
 - La navegación parte de `sitio.json` y del [registro de componentes](componentes.registry.json).

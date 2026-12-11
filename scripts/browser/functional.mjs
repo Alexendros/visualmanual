@@ -157,8 +157,12 @@ test.describe('VisualManual funcional', () => {
   test('paginación y enlaces Anterior/Siguiente', async () => {
     await page.goto(site.url + '/')
     const heroNext = page.locator('section#empieza p.next a[rel="next"]')
-    expect(await heroNext.getAttribute('href')).toBe('#principios')
-    expect(await heroNext.textContent()).toMatch(/Siguiente en esta página: Principios/)
+    expect(await heroNext.getAttribute('href')).toBe('#manifiesto')
+    expect(await heroNext.textContent()).toMatch(/Siguiente en esta página: Manifiesto/)
+
+    const manifiestoNext = page.locator('section#manifiesto p.next a[rel="next"]')
+    expect(await manifiestoNext.getAttribute('href')).toBe('#principios')
+    expect(await manifiestoNext.textContent()).toMatch(/Siguiente en esta página: Principios/)
 
     const pageNext = page.locator('section#principios p.next a[rel="next"]')
     expect(await pageNext.getAttribute('href')).toBe('fundamentos.html')

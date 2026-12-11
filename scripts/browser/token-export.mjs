@@ -93,7 +93,7 @@ export async function checkTokenExport({ browser, site, version }) {
       return response.json()
     })
     const [base, resolver, index] = await Promise.all(assets)
-    assert.equal(Object.keys(index.byCssVar).length, 71)
+    assert.equal(Object.keys(index.byCssVar).length, 72)
     for (const theme of ['light', 'dark']) {
       for (const accent of ['none', 'violet']) {
         await page.goto(site.url + '/' + version + '/starter.html')
