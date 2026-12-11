@@ -128,4 +128,4 @@ Edita los valores de origen al principio de `tokens.css` y ejecuta `make tokens`
 
 `node scripts/font-check.mjs` mide el desplazamiento de diseño y las transferencias de fuentes al abrir y recargar la guía en un servidor local. Admite como argumento otra copia del sitio para comparar revisiones.
 
-La adopción de las hojas por las apps de la flota es el siguiente hito (véase `ROADMAP.md`). Las decisiones de diseño y producto se mantienen en `DESIGN.md` y `PRODUCT.md`.
+Zedazo Web ya adopta las hojas versionadas en `/ejecuciones` (v2.1.0). iLutex, loghub y machineroom siguen pendientes (véase `ROADMAP.md` y `ADOPTIONS.md`). Las decisiones de diseño y producto se mantienen en `DESIGN.md` y `PRODUCT.md`.
