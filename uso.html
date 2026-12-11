@@ -89,11 +89,21 @@
 
   <!-- /icons-sprite -->
   <a class="skip" href="#contenido">Saltar al contenido</a>
+  <!-- cabecera:start -->
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v2-0-2">v2.0.2</a>
+    <details class="header-menu">
+      <summary>Menú</summary>
+      <nav class="header-pages" aria-label="Páginas del manual">
+        <a href="index.html">Empieza</a>
+        <a href="fundamentos.html">Fundamentos</a>
+        <a href="componentes.html">Componentes</a>
+        <a href="patrones.html">Patrones</a>
+        <a href="uso.html" aria-current="page">Uso</a>
+      </nav>
+    </details>
     <div class="header-tools">
-      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
+      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K"><svg class="ds-icon header-search-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-search"></use></svg><span class="header-search-label">Buscar</span></button>
       <label class="ds-field lens-field">
         <span class="ds-sr-only">Acento</span>
         <select id="acento" class="ds-select">
@@ -120,7 +130,9 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
+    <a class="ds-badge" href="uso.html#v2-1-0">v2.1.0</a>
   </header>
+  <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
   <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
   <div class="shell">
@@ -130,6 +142,7 @@
         <summary>Secciones</summary>
         <div class="rail-links">
         <a href="index.html">Empieza</a>
+        <a class="rail-sub" href="index.html#manifiesto">Manifiesto</a>
         <a class="rail-sub" href="index.html#principios">Principios</a>
         <a href="fundamentos.html">Fundamentos</a>
         <a class="rail-sub" href="fundamentos.html#tokens">Tokens</a>
@@ -188,12 +201,12 @@
           <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
           <p>Estos dos archivos son el sistema. Enlázalos en este orden.</p>
           <div class="cluster">
-            <a class="ds-button" href="v2.0.2/tokens.css" download>Descargar tokens.css</a>
-            <a class="ds-button ds-button--outline" href="v2.0.2/components.css" download>Descargar components.css</a>
+            <a class="ds-button" href="v2.1.0/tokens.css" download>Descargar tokens.css</a>
+            <a class="ds-button ds-button--outline" href="v2.1.0/components.css" download>Descargar components.css</a>
           </div>
           <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.2/tokens.css" integrity="sha384-CNHUmWDY66ZeAlXMaQAm1Mk3uVW+VvXa4r1aadk/4z+j/hEEWDflqM/s8T6nbWEj" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.0.2/components.css" integrity="sha384-Rn4uglfEFUXIwmCYveqF9OTx46VeeJR1A7ObJQrQKM2K3hO8kDxEbnrnDgKmObsm" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.1.0/tokens.css" integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.1.0/components.css" integrity="sha384-WZC9rFtqB0qk+AdYRX1D+Z/oJh1RKW2I4Oml7N+Wa2WoUBjpdUKkIa/sj8Dcp14v" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p><a class="ds-button ds-button--outline" href="https://github.com/Alexendros/visualmanual/releases">Descargar paquete versionado</a></p>
           <p>Sirve <code>starter.html</code> por HTTP desde la carpeta extraída. Incluye un campo, un icono y una tarjeta. Para usar los iconos de las recetas, referencia <code>symbols.svg#ds-icon-info</code> desde <code>&lt;use&gt;</code> con el identificador de cada símbolo.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;!DOCTYPE html&gt;
@@ -226,7 +239,37 @@
   border-radius: var(--ds-radius);
 }</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p>Ese borde es <code>--ds-border</code>. El filete entre regiones es <code>--ds-separator</code>.</p>
+          <p>La biblioteca es CSS: el paquete no distribuye JavaScript de conducta. El aviso breve, las pestañas, el diálogo, el cajón y el interruptor son recetas del consumidor; cada ficha declara la suya y <code>catalog-logic.js</code> de esta guía es la implementación de referencia.</p>
           <p>También se generan <a href="tokens.json" download>tokens.json</a> y un <a href="tailwind.snippet.js" download>snippet de Tailwind</a>. Los dos salen de <code>tokens.css</code>.</p>
+          <h3>Adaptador de Tailwind</h3>
+          <p><code>tailwind.snippet.js</code> exporta un objeto <code>theme</code> para <code>tailwind.config.js</code>. No es una hoja de clases: cada valor es <code>var(--ds-*)</code>, así que el tema claro u oscuro y el acento siguen cambiando en tiempo de ejecución. Cubre:</p>
+          <ul>
+            <li><strong>colors</strong>: todos los colores de la paleta, incluido el acento opcional, con clases <code>bg-*</code>, <code>text-*</code>, <code>border-*</code> y <code>outline-*</code>.</li>
+            <li><strong>fontFamily</strong>: <code>font-sans</code> y <code>font-mono</code>.</li>
+            <li><strong>borderRadius</strong>: <code>rounded-ds</code>, <code>rounded-sm</code> y <code>rounded-pill</code>.</li>
+            <li><strong>spacing</strong>: las ocho paradas de <code>--ds-space-*</code> como <code>space-1</code>, <code>space-2</code>, <code>space-3</code>, <code>space-4</code>, <code>space-5</code>, <code>space-6</code>, <code>space-8</code> y <code>space-10</code>. Se usan en <code>p-space-4</code>, <code>m-space-2</code> o <code>gap-space-3</code>.</li>
+            <li><strong>fontSize</strong>: <code>text-xs</code> a <code>text-3xl</code>, con <code>lineHeight</code> y <code>fontWeight</code> del sistema. Los escalones bajos (<code>xs</code>, <code>sm</code>, <code>base</code>) usan <code>--ds-leading-body</code> y <code>--ds-weight-regular</code>; <code>xs</code> sigue reservado. Los títulos (<code>md</code> a <code>3xl</code>) usan <code>--ds-leading-heading</code> y <code>--ds-weight-semibold</code>.</li>
+            <li><strong>fontWeight</strong>: <code>font-regular</code>, <code>font-medium</code> y <code>font-semibold</code>.</li>
+            <li><strong>height</strong>: <code>h-control</code>, <code>h-control-sm</code>, <code>h-control-lg</code> y <code>h-target-min</code>.</li>
+            <li><strong>boxShadow</strong>: <code>shadow-ds</code>.</li>
+            <li><strong>transitionDuration</strong> y <strong>transitionTimingFunction</strong>: <code>duration-fast</code>, <code>duration-base</code> y <code>ease-out</code>.</li>
+            <li><strong>letterSpacing</strong>: cualquier token cuya propiedad sea <code>letter-spacing</code>. La clave pierde el prefijo <code>tracking-</code>: si el paquete incorpora <code>--ds-tracking-label</code>, aparece como <code>tracking-label</code>.</li>
+          </ul>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>import { theme } from "./tailwind.snippet.js";
+
+export default {
+  content: ["./**/*.html"],
+  theme: { extend: theme }
+};</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <p>Un ejemplo con espaciado, tipografía y control del sistema:</p>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;article class="bg-card p-space-6 shadow-ds"&gt;
+  &lt;h2 class="text-xl"&gt;Tokens del sistema&lt;/h2&gt;
+  &lt;p class="text-base text-muted-foreground"&gt;Cuerpo con el interlineado del sistema.&lt;/p&gt;
+  &lt;button type="button" class="h-control px-space-3 font-medium"&gt;Guardar&lt;/button&gt;
+&lt;/article&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <h3>Acento en las exportaciones</h3>
+          <p>El acento es opcional y tiene dos rutas que no se contradicen. En <code>tokens.json</code> la fuente base del modificador vive en <code>internal.accent.accent</code>, <code>internal.accent.accent-foreground</code> e <code>internal.accent.accent-soft</code>; las rutas públicas <code>color.accent.*</code> no aparecen en el tema base. El conjunto <code>violet</code> de <code>tokens.resolver.json</code> publica el modificador <code>accent=violet</code> y enlaza cada ruta pública con su fuente interna.</p>
+          <p><code>tokens.index.json</code> conserva la ruta pública en <code>byCssVar["--ds-accent"].semanticPath</code> y añade <code>sourcePath</code> con la fuente base, por ejemplo <code>internal.accent.accent</code>. Un consumidor que resuelva con el índice usa <code>semanticPath</code> para saber qué nombre activa el modificador y <code>sourcePath</code> para leer su fuente en <code>tokens.json</code>; quien use el resolver aplica <code>theme=light|dark</code> y <code>accent=none|violet</code> y obtiene la misma pareja. Con <code>accent=none</code> no hay valor público de acento que inventar. Los nombres CSS y las rutas públicas existentes no cambian.</p>
           <h3>Soporte de popover</h3>
           <table class="docs-table">
             <caption>Popover nativo</caption>
@@ -242,6 +285,18 @@
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
           <!-- cambios:start -->
+          <h3 id="v2-1-0">2.1.0 · 11 dic 2026<a class="anchor" href="#v2-1-0" aria-label="Enlace a 2.1.0 · 11 dic 2026">#</a></h3>
+          <p>Versión menor.</p>
+          <ul>
+            <li>La cabecera del manual pasa a una sola banda en escritorio: marca, navegación primaria de las cinco páginas y acciones a la derecha; en móvil colapsa en un único menú dentro de la cabecera, sin mover el contenido. Las etiquetas de navegación usan versales con tracking.</li>
+            <li>Escala de tamaños simétrica en el campo: <code>--sm</code> y <code>--lg</code> en input, textarea y select, con el mismo radio, borde y tinta. El botón icono es cuadrado en 32, 36 y 44 px.</li>
+            <li><code>.ds-button--accent</code> es el único consumidor firma del acento, con la regla «un acento por vista, nunca dos» y pares de contraste verificados.</li>
+            <li><code>--ds-tracking-label</code> registra el tracking de las etiquetas de navegación y la voz de datos (mono y cifras tabulares) queda documentada.</li>
+            <li>El adaptador de Tailwind expone espaciado, tamaño e interlineado de texto, pesos, alturas de control, sombra, duraciones, curva y tracking.</li>
+            <li><code>tokens.index.json</code> añade <code>sourcePath</code> a los tokens opcionales para resolver el acento desde la base, el resolver y el índice.</li>
+            <li><code>DESIGN.md</code> gana el Manifiesto y las reglas firmadas del borde visible, el foco y el lenguaje de movimiento; la guía las refleja con ejemplos y contraejemplos.</li>
+            <li>Cada ficha con conducta declara que la receta es del consumidor y enlaza la implementación de referencia. La biblioteca y el paquete siguen siendo CSS, sin JS de conducta.</li>
+          </ul>
           <h3 id="v2-0-2">2.0.2 · 11 dic 2026<a class="anchor" href="#v2-0-2" aria-label="Enlace a 2.0.2 · 11 dic 2026">#</a></h3>
           <p>Versión parche.</p>
           <ul>
@@ -391,7 +446,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-2">v2.0.2</a> · 2026-12-11</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-1-0">v2.1.0</a> · 2026-12-11</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

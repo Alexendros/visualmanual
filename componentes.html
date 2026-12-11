@@ -89,11 +89,21 @@
 
   <!-- /icons-sprite -->
   <a class="skip" href="#contenido">Saltar al contenido</a>
+  <!-- cabecera:start -->
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v2-0-2">v2.0.2</a>
+    <details class="header-menu">
+      <summary>Menú</summary>
+      <nav class="header-pages" aria-label="Páginas del manual">
+        <a href="index.html">Empieza</a>
+        <a href="fundamentos.html">Fundamentos</a>
+        <a href="componentes.html" aria-current="page">Componentes</a>
+        <a href="patrones.html">Patrones</a>
+        <a href="uso.html">Uso</a>
+      </nav>
+    </details>
     <div class="header-tools">
-      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
+      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K"><svg class="ds-icon header-search-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-search"></use></svg><span class="header-search-label">Buscar</span></button>
       <label class="ds-field lens-field">
         <span class="ds-sr-only">Acento</span>
         <select id="acento" class="ds-select">
@@ -120,7 +130,9 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
+    <a class="ds-badge" href="uso.html#v2-1-0">v2.1.0</a>
   </header>
+  <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
   <p id="aviso-breve" class="ds-toast" role="status" hidden></p>
   <div class="shell">
@@ -130,6 +142,7 @@
         <summary>Secciones</summary>
         <div class="rail-links">
         <a href="index.html">Empieza</a>
+        <a class="rail-sub" href="index.html#manifiesto">Manifiesto</a>
         <a class="rail-sub" href="index.html#principios">Principios</a>
         <a href="fundamentos.html">Fundamentos</a>
         <a class="rail-sub" href="fundamentos.html#tokens">Tokens</a>
@@ -199,7 +212,7 @@
               <td><code>.ds-button</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>30 / 0 / 0</td>
+              <td>32 / 0 / 0</td>
             </tr>
             </tbody>
           </table>
@@ -215,7 +228,7 @@
               <td><code>.ds-field</code> <code>.ds-input</code> <code>.ds-textarea</code> <code>.ds-select</code> <code>.ds-error</code></td>
               <td><span class="ds-badge">estable</span></td>
               <td>0.1.0</td>
-              <td>21 / 1 / 0</td>
+              <td>23 / 1 / 0</td>
             </tr>
             <tr>
               <th scope="row"><a href="#eleccion">Elección</a></th>
@@ -363,7 +376,7 @@
             <thead><tr><th scope="col">Pieza</th><th scope="col">Tipografía</th><th scope="col">Espacio</th><th scope="col">Forma</th><th scope="col">Control</th><th scope="col">Movimiento</th><th scope="col">Elevación</th><th scope="col">Superficies</th><th scope="col">Tinta</th><th scope="col">Acciones</th><th scope="col">Estados</th><th scope="col">Bordes y foco</th></tr></thead>
             <tbody>
             <tr data-usage-piece="boton"><th scope="row"><a href="#boton">Botón</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
-            <tr data-usage-piece="campo"><th scope="row"><a href="#campo">Campo</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">4 / 1 / 0</td></tr>
+            <tr data-usage-piece="campo"><th scope="row"><a href="#campo">Campo</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">4 / 1 / 0</td></tr>
             <tr data-usage-piece="eleccion"><th scope="row"><a href="#eleccion">Elección</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 1 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
             <tr data-usage-piece="insignia"><th scope="row"><a href="#insignia">Insignia y aviso</a></th><td class="heat-3">6 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 1 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-3">8 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
             <tr data-usage-piece="aviso-corto"><th scope="row"><a href="#aviso-corto">Aviso breve</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td></tr>
@@ -419,6 +432,8 @@
                     <option value="ghost">Fantasma</option>
                     <option value="link">Enlace</option>
                     <option value="destructive">Eliminar</option>
+                    <option value="accent">Acento</option>
+                    <option value="icon">Icono</option>
                   </select>
                 </label>
                 <label class="ds-field"><span>Tamaño</span>
@@ -441,7 +456,12 @@
 
               <div class="preview-pair" data-piece-preview="boton">
                 <div class="preview-frame" data-theme="light">
-                  <div class="cluster"><button type="button" class="ds-button">Principal</button><button type="button" class="ds-button ds-button--secondary">Secundario</button><button type="button" class="ds-button ds-button--outline">Contorno</button><button type="button" class="ds-button ds-button--ghost">Fantasma</button><button type="button" class="ds-button ds-button--link">Enlace</button><button type="button" class="ds-button ds-button--destructive">Eliminar</button></div><div class="cluster"><button type="button" class="ds-button ds-button--sm">Pequeño</button><button type="button" class="ds-button">Normal</button><button type="button" class="ds-button ds-button--lg">Grande</button><button type="button" class="ds-button ds-button--icon" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg></button></div>
+                  <div class="cluster"><button type="button" class="ds-button">Principal</button><button type="button" class="ds-button ds-button--secondary">Secundario</button><button type="button" class="ds-button ds-button--outline">Contorno</button><button type="button" class="ds-button ds-button--ghost">Fantasma</button><button type="button" class="ds-button ds-button--link">Enlace</button><button type="button" class="ds-button ds-button--destructive">Eliminar</button></div><div class="cluster"><button type="button" class="ds-button ds-button--sm">Pequeño</button><button type="button" class="ds-button">Normal</button><button type="button" class="ds-button ds-button--lg">Grande</button><button type="button" class="ds-button ds-button--icon ds-button--sm" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg></button><button type="button" class="ds-button ds-button--icon" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg></button><button type="button" class="ds-button ds-button--icon ds-button--lg" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"></path></svg></button></div>
+                </div>
+              </div>
+              <div class="preview-pair" data-piece-preview="boton-accent">
+                <div class="preview-frame" data-theme="light" data-accent="violet">
+                  <div class="cluster"><button type="button" class="ds-button ds-button--accent">Destacar</button></div>
                 </div>
               </div>
               <h3>Estados</h3><div class="state-grid"><figure><button type="button" class="ds-button" tabindex="-1">Reposo</button><figcaption>Reposo</figcaption></figure><figure><button type="button" class="ds-button is-hover" tabindex="-1">Puntero</button><figcaption>Puntero</figcaption></figure><figure><button type="button" class="ds-button is-focus" tabindex="-1">Foco</button><figcaption>Foco</figcaption></figure><figure><button type="button" class="ds-button" disabled>Desactivado</button><figcaption>Desactivado</figcaption></figure><figure><button type="button" class="ds-button" id="guardando" aria-disabled="true" aria-busy="true"><svg class="ds-spinner" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" opacity="0.35"></circle><path d="M12 4a8 8 0 0 1 8 8"></path></svg> Guardando…</button><figcaption>Guardando</figcaption></figure></div>
@@ -449,22 +469,23 @@
             <div role="tabpanel" id="boton-panel-html" aria-labelledby="boton-html" hidden>
               <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
 &lt;button type="button" class="ds-button ds-button--outline"&gt;Cancelar&lt;/button&gt;
-&lt;button type="button" class="ds-button ds-button--destructive"&gt;Eliminar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+&lt;button type="button" class="ds-button ds-button--destructive"&gt;Eliminar&lt;/button&gt;
+&lt;button type="button" class="ds-button ds-button--accent"&gt;Destacar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
             </div>
             <div role="tabpanel" id="boton-panel-notas" aria-labelledby="boton-notas" hidden>
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Etiqueta</li><li>Relleno de tinta invertida</li><li>Anillo de foco, solo con teclado</li></ol>
               <h3>Tokens</h3>
-              <p><strong>Directos (30).</strong> <code>--ds-border</code>, <code>--ds-control-height</code>, <code>--ds-control-height-lg</code>, <code>--ds-control-height-sm</code>, <code>--ds-destructive</code>, <code>--ds-destructive-foreground</code>, <code>--ds-destructive-hover</code>, <code>--ds-duration-base</code>, <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-leading-body</code>, <code>--ds-primary</code>, <code>--ds-primary-foreground</code>, <code>--ds-primary-hover</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-secondary</code>, <code>--ds-secondary-foreground</code>, <code>--ds-space-2</code>, <code>--ds-space-3</code>, <code>--ds-space-4</code>, <code>--ds-target-min</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>, <code>--ds-wash</code>, <code>--ds-weight-medium</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (0).</strong> ninguno.</p>
+              <p><strong>Directos (32).</strong> <code>--ds-accent</code>, <code>--ds-accent-foreground</code>, <code>--ds-border</code>, <code>--ds-control-height</code>, <code>--ds-control-height-lg</code>, <code>--ds-control-height-sm</code>, <code>--ds-destructive</code>, <code>--ds-destructive-foreground</code>, <code>--ds-destructive-hover</code>, <code>--ds-duration-base</code>, <code>--ds-duration-fast</code>, <code>--ds-ease-out</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-leading-body</code>, <code>--ds-primary</code>, <code>--ds-primary-foreground</code>, <code>--ds-primary-hover</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-secondary</code>, <code>--ds-secondary-foreground</code>, <code>--ds-space-2</code>, <code>--ds-space-3</code>, <code>--ds-space-4</code>, <code>--ds-target-min</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>, <code>--ds-wash</code>, <code>--ds-weight-medium</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
-              <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-button</td><td class="prose">Principal</td></tr><tr><td>ds-button--secondary</td><td class="prose">Secundario</td></tr><tr><td>ds-button--outline</td><td class="prose">Contorno</td></tr><tr><td>ds-button--ghost</td><td class="prose">Fantasma</td></tr><tr><td>ds-button--link</td><td class="prose">Enlace</td></tr><tr><td>ds-button--destructive</td><td class="prose">Borrar</td></tr><tr><td>ds-button--sm</td><td class="prose">32 px</td></tr><tr><td>ds-button--lg</td><td class="prose">44 px</td></tr><tr><td>ds-button--icon</td><td class="prose">36 px, con nombre accesible</td></tr></tbody></table>
+              <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-button</td><td class="prose">Principal</td></tr><tr><td>ds-button--secondary</td><td class="prose">Secundario</td></tr><tr><td>ds-button--outline</td><td class="prose">Contorno</td></tr><tr><td>ds-button--ghost</td><td class="prose">Fantasma</td></tr><tr><td>ds-button--link</td><td class="prose">Enlace</td></tr><tr><td>ds-button--destructive</td><td class="prose">Borrar</td></tr><tr><td>ds-button--accent</td><td class="prose">Acento · único uso firma</td></tr><tr><td>ds-button--sm</td><td class="prose">32 px</td></tr><tr><td>ds-button--lg</td><td class="prose">44 px</td></tr><tr><td>ds-button--icon</td><td class="prose">Cuadrado en 36, 32 y 44 px, con nombre accesible</td></tr></tbody></table>
               <h3>Teclado</h3>
               <table class="docs-table"><caption>Teclado</caption><thead><tr><th scope="col">Tecla</th><th scope="col">Efecto</th></tr></thead><tbody><tr><td>Enter y Espacio</td><td class="prose">Activan el botón.</td></tr><tr><td>Tab</td><td class="prose">El desactivado sale del tabulador. Guardando… se queda.</td></tr></tbody></table>
               <h3>Accesibilidad</h3>
               <p>Un botón ocupado usa <code>disabled</code> y <code>aria-busy="true"</code>. Si la tarea requiere conservar el foco en el botón, usa <code>aria-disabled="true"</code> y bloquea cada nueva activación en el manejador hasta que termine la operación.</p>
               <p>Es un button. Guardando… lleva aria-disabled y aria-busy, y el clic no hace nada. El icono es aria-hidden y el botón tiene nombre. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
               <h3>Cambios</h3>
-              <p>El spinner de Guardando… se documenta en Progreso y espera; el botón conserva su comportamiento. Las muestras de estado usan <code>.is-hover</code>, <code>.ds-is-hover</code> e <code>.is-focus</code>.</p>
+              <p>En 2.1.0 el icono es cuadrado en los tres tamaños y el acento tiene un solo consumidor, <code>.ds-button--accent</code>: un acento por vista, nunca dos. El spinner de Guardando… se documenta en Progreso y espera; el botón conserva su comportamiento. Las muestras de estado usan <code>.is-hover</code>, <code>.ds-is-hover</code> e <code>.is-focus</code>.</p>
             </div>
           </div>
           <div class="piece-contracts">
@@ -522,6 +543,13 @@
                     <option value="select">Lista</option>
                   </select>
                 </label>
+                <label class="ds-field"><span>Tamaño</span>
+                  <select class="ds-select" data-piece-id="campo" data-piece-control="size">
+                    <option value="">Normal</option>
+                    <option value="sm">Pequeño</option>
+                    <option value="lg">Grande</option>
+                  </select>
+                </label>
                 <label class="ds-field"><span>Estado</span>
                   <select class="ds-select" data-piece-id="campo" data-piece-control="state">
                     <option value="">Reposo</option>
@@ -535,6 +563,7 @@
               <div class="preview-pair" data-piece-preview="campo">
                 <div class="preview-frame" data-theme="light">
                   <div class="stack"><label class="ds-field"><span>Origen</span><input class="ds-input" type="text" placeholder="Nombre del archivo"></label><label class="ds-field"><span>Nota</span><textarea class="ds-textarea">Una línea de contexto.</textarea></label><label class="ds-field"><span>Origen del ejemplo</span><select class="ds-select"><option>Archivo local</option><option>Red</option><option>Terminal</option></select></label></div>
+                  <div class="stack"><label class="ds-field"><span>Campo pequeño, 32 px</span><input class="ds-input ds-input--sm" type="text" placeholder="32 px"></label><label class="ds-field"><span>Campo grande, 44 px</span><input class="ds-input ds-input--lg" type="text" placeholder="44 px"></label><label class="ds-field"><span>Párrafo compacto</span><textarea class="ds-textarea ds-textarea--sm">Una línea de contexto.</textarea></label><label class="ds-field"><span>Párrafo amplio</span><textarea class="ds-textarea ds-textarea--lg">Una línea de contexto.</textarea></label><label class="ds-field"><span>Lista pequeña, 32 px</span><select class="ds-select ds-select--sm"><option>Archivo local</option></select></label><label class="ds-field"><span>Lista grande, 44 px</span><select class="ds-select ds-select--lg"><option>Archivo local</option></select></label></div>
                 </div>
               </div>
               <h3>Estados</h3><div class="state-grid"><figure><label class="ds-field"><span>Con foco</span><input class="ds-input is-focus" type="text" value="ingesta" tabindex="-1" autocomplete="off"></label><figcaption>Foco</figcaption></figure><figure><label class="ds-field"><span>Origen cerrado</span><input class="ds-input" type="text" value="teclado" disabled></label><figcaption>Desactivado</figcaption></figure><figure><form id="ejemplo-nombre" class="stack" novalidate><div class="ds-field"><label for="nombre-vacio">Nombre. Obligatorio.</label><input id="nombre-vacio" class="ds-input" type="text" value="" aria-invalid="true" aria-describedby="nombre-error" autocomplete="off"><p id="nombre-error" class="ds-error">El nombre no puede quedar vacío. Escribe uno y vuelve a guardar.</p></div><button type="submit" class="ds-button ds-button--sm">Guardar ejemplo</button></form><figcaption>Error</figcaption></figure></div>
@@ -549,15 +578,15 @@
               <h3>Anatomía</h3>
               <ol class="anatomy"><li>Etiqueta</li><li>Campo</li><li>Mensaje de error, unido con aria-describedby</li></ol>
               <h3>Tokens</h3>
-              <p><strong>Directos (21).</strong> <code>--ds-background</code>, <code>--ds-control-height</code>, <code>--ds-control-height-sm</code>, <code>--ds-danger</code>, <code>--ds-duration-base</code>, <code>--ds-ease-out</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-input</code>, <code>--ds-leading-body</code>, <code>--ds-muted-foreground</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-space-1</code>, <code>--ds-space-2</code>, <code>--ds-space-3</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>, <code>--ds-weight-medium</code>.<br><strong>Compuestos (1).</strong> <code>--ds-border</code>.<br><strong>Heredados (0).</strong> ninguno.</p>
+              <p><strong>Directos (23).</strong> <code>--ds-background</code>, <code>--ds-control-height</code>, <code>--ds-control-height-lg</code>, <code>--ds-control-height-sm</code>, <code>--ds-danger</code>, <code>--ds-duration-base</code>, <code>--ds-ease-out</code>, <code>--ds-focus-offset</code>, <code>--ds-focus-width</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-input</code>, <code>--ds-leading-body</code>, <code>--ds-muted-foreground</code>, <code>--ds-radius</code>, <code>--ds-ring</code>, <code>--ds-space-1</code>, <code>--ds-space-2</code>, <code>--ds-space-3</code>, <code>--ds-space-4</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>, <code>--ds-weight-medium</code>.<br><strong>Compuestos (1).</strong> <code>--ds-border</code>.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
-              <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-input</td><td class="prose">Una línea</td></tr><tr><td>ds-textarea</td><td class="prose">Párrafo</td></tr><tr><td>ds-select</td><td class="prose">Lista cerrada</td></tr></tbody></table>
+              <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-input</td><td class="prose">Una línea</td></tr><tr><td>ds-textarea</td><td class="prose">Párrafo</td></tr><tr><td>ds-select</td><td class="prose">Lista cerrada</td></tr><tr><td>ds-input--sm</td><td class="prose">32 px</td></tr><tr><td>ds-input--lg</td><td class="prose">44 px</td></tr><tr><td>ds-textarea--sm</td><td class="prose">Arranque de 4,5 rem</td></tr><tr><td>ds-textarea--lg</td><td class="prose">Arranque de 8 rem</td></tr><tr><td>ds-select--sm</td><td class="prose">32 px</td></tr><tr><td>ds-select--lg</td><td class="prose">44 px</td></tr></tbody></table>
               <h3>Teclado</h3>
               <table class="docs-table"><caption>Teclado</caption><thead><tr><th scope="col">Tecla</th><th scope="col">Efecto</th></tr></thead><tbody><tr><td>Teclado</td><td class="prose">Se escribe el dato.</td></tr><tr><td>Flechas</td><td class="prose">En la lista, eligen cuando está abierta.</td></tr></tbody></table>
               <h3>Accesibilidad</h3>
               <p>La etiqueta nombra el dato. Obligatorio se escribe en la etiqueta. El error usa texto, aria-invalid y aria-describedby. Si el envío falla, el foco va al primer inválido. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
               <h3>Cambios</h3>
-              <p>Sin cambios de comportamiento en esta ficha desde v0.2.0.</p>
+              <p>Sin cambios en 2.0.2. En 2.1.0 el campo varía de tamaño: 32, 36 y 44 px en la línea y en la lista cerrada, y el párrafo escala su altura de arranque.</p>
             </div>
           </div>
           <div class="piece-contracts">
@@ -724,6 +753,7 @@
                 <p>Estados. apagado, encendido, foco, desactivado.</p>
                 <p>Teclado. Espacio o Intro alterna el estado con el manejador.</p>
                 <p>Semántica. Actualiza aria-checked y conserva el nombre accesible.</p>
+                <p data-contract-behavior>Conducta. El paquete distribuye CSS, no JavaScript: esta conducta la implementa el consumidor. Receta del consumidor: la casilla nativa con role=switch lleva el estado; si dibujas el pomo, refleja aria-checked y el cambio con Espacio o Intro. La receta vive en <code>catalog-logic.js</code> (<code>setupRecipes</code> y las funciones <code>recipeTabs</code>, <code>recipeDialog</code> y <code>recipeToast</code>) y en esta ficha.</p>
                 <p data-contract-maturity="stable">Madurez técnica. estable.</p>
                 <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
                 <p data-contract-evidence>Pruebas <code>contrato-switch</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
@@ -946,6 +976,7 @@
                 <p>Estados. oculto, visible, pausado.</p>
                 <p>Teclado. Tab alcanza Cerrar cuando la receta lo ofrece.</p>
                 <p>Semántica. Usa una región de estado para los avisos no urgentes.</p>
+                <p data-contract-behavior>Conducta. El paquete distribuye CSS, no JavaScript: esta conducta la implementa el consumidor. Receta del consumidor: cierra solo a los 6 s, pausa la cuenta con el puntero o el foco y devuelve el foco al disparador al cerrar. La receta vive en <code>catalog-logic.js</code> (<code>setupRecipes</code> y las funciones <code>recipeTabs</code>, <code>recipeDialog</code> y <code>recipeToast</code>) y en esta ficha.</p>
                 <p data-contract-maturity="stable">Madurez técnica. estable.</p>
                 <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
                 <p data-contract-evidence>Pruebas <code>contrato-toast</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
@@ -1237,6 +1268,7 @@
                 <p>Estados. seleccionada, sin seleccionar, foco.</p>
                 <p>Teclado. Las flechas recorren las pestañas. Tab entra en el panel o sigue al control siguiente.</p>
                 <p>Semántica. Cada pestaña controla un panel etiquetado por ella y expone aria-selected.</p>
+                <p data-contract-behavior>Conducta. El paquete distribuye CSS, no JavaScript: esta conducta la implementa el consumidor. Receta del consumidor: roving tabindex con flechas, Inicio y Fin; aria-selected y el panel visible cambian juntos. La receta vive en <code>catalog-logic.js</code> (<code>setupRecipes</code> y las funciones <code>recipeTabs</code>, <code>recipeDialog</code> y <code>recipeToast</code>) y en esta ficha.</p>
                 <p data-contract-maturity="stable">Madurez técnica. estable.</p>
                 <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
                 <p data-contract-evidence>Pruebas <code>contrato-tabs</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
@@ -1669,6 +1701,7 @@
                 <p>Estados. cerrado, abierto, foco interno.</p>
                 <p>Teclado. Escape cierra y el foco vuelve al disparador al cerrar.</p>
                 <p>Semántica. Abre el diálogo nativo con showModal y proporciona un nombre.</p>
+                <p data-contract-behavior>Conducta. El paquete distribuye CSS, no JavaScript: esta conducta la implementa el consumidor. Receta del consumidor: abre con showModal, cierra con Escape y devuelve el foco al disparador. La receta vive en <code>catalog-logic.js</code> (<code>setupRecipes</code> y las funciones <code>recipeTabs</code>, <code>recipeDialog</code> y <code>recipeToast</code>) y en esta ficha.</p>
                 <p data-contract-maturity="stable">Madurez técnica. estable.</p>
                 <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
                 <p data-contract-evidence>Pruebas <code>contrato-dialog</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
@@ -1680,6 +1713,7 @@
                 <p>Estados. cerrado, abierto, foco interno.</p>
                 <p>Teclado. Escape cierra y devuelve el foco al disparador.</p>
                 <p>Semántica. Comparte el contrato del diálogo modal.</p>
+                <p data-contract-behavior>Conducta. El paquete distribuye CSS, no JavaScript: esta conducta la implementa el consumidor. Receta del consumidor: comparte el diálogo modal; cierra con Escape y devuelve el foco al disparador. La receta vive en <code>catalog-logic.js</code> (<code>setupRecipes</code> y las funciones <code>recipeTabs</code>, <code>recipeDialog</code> y <code>recipeToast</code>) y en esta ficha.</p>
                 <p data-contract-maturity="stable">Madurez técnica. estable.</p>
                 <p data-contract-compatibility="major">Compatibilidad. Cambios incompatibles solo en versiones mayores.</p>
                 <p data-contract-evidence>Pruebas <code>contrato-sheet</code>. Versión 2.0.0, <time datetime="2026-12-07">2026-12-07</time>. Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía.</p>
@@ -1880,7 +1914,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-2">v2.0.2</a> · 2026-12-11</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-1-0">v2.1.0</a> · 2026-12-11</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

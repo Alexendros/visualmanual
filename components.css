@@ -110,6 +110,15 @@ body.ds-starter {
   padding: 0;
 }
 
+/* El icono es cuadrado en los tres tamaños: el alto lo fija su tamaño y el ancho lo iguala. */
+.ds-button--icon.ds-button--sm {
+  width: var(--ds-control-height-sm);
+}
+
+.ds-button--icon.ds-button--lg {
+  width: var(--ds-control-height-lg);
+}
+
 .ds-button--destructive {
   background: var(--ds-destructive);
   color: var(--ds-destructive-foreground);
@@ -119,6 +128,21 @@ body.ds-starter {
 .ds-button--destructive.is-hover,
 .ds-button--destructive.ds-is-hover {
   background: var(--ds-destructive-hover);
+}
+
+/* Único consumidor firma del acento: un acento por vista, nunca dos.
+   El puntero oscurece el relleno con un filtro, sin tokens nuevos. */
+.ds-button--accent {
+  background: var(--ds-accent);
+  color: var(--ds-accent-foreground);
+  border-color: transparent;
+}
+
+.ds-button--accent:hover,
+.ds-button--accent.is-hover,
+.ds-button--accent.ds-is-hover {
+  background: var(--ds-accent);
+  filter: brightness(0.92);
 }
 
 .ds-spinner {
@@ -165,10 +189,18 @@ body.ds-starter {
   color: var(--ds-foreground);
 }
 
+/* El campo varía de tamaño: 32, 36 y 44 px. El párrafo escala su altura de arranque. */
+.ds-input--sm,
 .ds-select--sm {
   min-height: var(--ds-control-height-sm);
   padding: 0 var(--ds-space-2);
   font-size: var(--ds-text-sm);
+}
+
+.ds-input--lg,
+.ds-select--lg {
+  min-height: var(--ds-control-height-lg);
+  padding: 0 var(--ds-space-4);
 }
 
 .ds-textarea {
@@ -176,6 +208,17 @@ body.ds-starter {
   padding: var(--ds-space-2) var(--ds-space-3);
   line-height: var(--ds-leading-body);
   resize: vertical;
+}
+
+.ds-textarea--sm {
+  min-height: 4.5rem;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  font-size: var(--ds-text-sm);
+}
+
+.ds-textarea--lg {
+  min-height: 8rem;
+  padding: var(--ds-space-3) var(--ds-space-4);
 }
 
 .ds-input[aria-invalid="true"],
@@ -859,10 +902,10 @@ pre.ds-code {
   }
 
   .ds-button {
-    transition-property: background-color, color, border-color, box-shadow, transform;
+    transition-property: background-color, color, border-color, box-shadow, transform, filter;
     transition-duration:
       var(--ds-duration-base), var(--ds-duration-base), var(--ds-duration-base),
-      var(--ds-duration-base), var(--ds-duration-fast);
+      var(--ds-duration-base), var(--ds-duration-fast), var(--ds-duration-base);
     transition-timing-function: var(--ds-ease-out);
   }
 

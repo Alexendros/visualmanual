@@ -89,11 +89,21 @@
 
   <!-- /icons-sprite -->
   <a class="skip" href="#contenido">Saltar al contenido</a>
+  <!-- cabecera:start -->
   <header class="docs-header">
     <a class="mark" href="index.html">VisualManual</a>
-    <a class="ds-badge" href="uso.html#v2-0-2">v2.0.2</a>
+    <details class="header-menu">
+      <summary>Menú</summary>
+      <nav class="header-pages" aria-label="Páginas del manual">
+        <a href="index.html">Empieza</a>
+        <a href="fundamentos.html" aria-current="page">Fundamentos</a>
+        <a href="componentes.html">Componentes</a>
+        <a href="patrones.html">Patrones</a>
+        <a href="uso.html">Uso</a>
+      </nav>
+    </details>
     <div class="header-tools">
-      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K">Buscar</button>
+      <button type="button" class="ds-button ds-button--outline ds-button--sm" id="abrir-busqueda" data-open-dialog="busqueda" aria-keyshortcuts="Control+K"><svg class="ds-icon header-search-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-search"></use></svg><span class="header-search-label">Buscar</span></button>
       <label class="ds-field lens-field">
         <span class="ds-sr-only">Acento</span>
         <select id="acento" class="ds-select">
@@ -120,7 +130,9 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
+    <a class="ds-badge" href="uso.html#v2-1-0">v2.1.0</a>
   </header>
+  <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
   <p id="aviso-breve" class="ds-toast" role="status"></p>
   <div class="shell">
@@ -130,6 +142,7 @@
         <summary>Secciones</summary>
         <div class="rail-links">
         <a href="index.html">Empieza</a>
+        <a class="rail-sub" href="index.html#manifiesto">Manifiesto</a>
         <a class="rail-sub" href="index.html#principios">Principios</a>
         <a href="fundamentos.html" aria-current="page">Fundamentos</a>
         <a class="rail-sub" href="#tokens">Tokens</a>
@@ -298,7 +311,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-text-xs" data-token="--ds-text-xs" data-role="Escalón reservado, 0.64 rem. Revisión 2027-05-30." data-group="Tipografía" data-type="dimension">
+          <tr id="token--ds-text-xs" data-token="--ds-text-xs" data-role="Escalón reservado, 0.64 rem. Revisión 2027-05-30." data-group="Tipografía" data-type="dimension" data-tailwind="text-xs">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-text-xs</code> <span class="ds-badge ds-badge--warning">reservado</span></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-xs">Copiar</button></div></td>
             <td class="prose">Escalón reservado, 0.64 rem. Revisión 2027-05-30.<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
@@ -308,7 +321,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-text-sm" data-token="--ds-text-sm" data-role="Texto secundario" data-group="Tipografía" data-type="dimension">
+          <tr id="token--ds-text-sm" data-token="--ds-text-sm" data-role="Texto secundario" data-group="Tipografía" data-type="dimension" data-tailwind="text-sm">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-text-sm</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-sm">Copiar</button></div></td>
             <td class="prose">Texto secundario<br><span class="usedby">Usan 6 de 15 piezas.</span></td>
@@ -318,7 +331,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-text-base" data-token="--ds-text-base" data-role="Cuerpo" data-group="Tipografía" data-type="dimension">
+          <tr id="token--ds-text-base" data-token="--ds-text-base" data-role="Cuerpo" data-group="Tipografía" data-type="dimension" data-tailwind="text-base">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-text-base</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-base">Copiar</button></div></td>
             <td class="prose">Cuerpo<br><span class="usedby">Usan 13 de 15 piezas.</span></td>
@@ -328,7 +341,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-text-md" data-token="--ds-text-md" data-role="Título de bloque" data-group="Tipografía" data-type="dimension">
+          <tr id="token--ds-text-md" data-token="--ds-text-md" data-role="Título de bloque" data-group="Tipografía" data-type="dimension" data-tailwind="text-md">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-text-md</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-md">Copiar</button></div></td>
             <td class="prose">Título de bloque<br><span class="usedby">Usan: Ficha, tabla y pestañas.</span></td>
@@ -338,7 +351,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-text-lg" data-token="--ds-text-lg" data-role="Subtítulo" data-group="Tipografía" data-type="dimension">
+          <tr id="token--ds-text-lg" data-token="--ds-text-lg" data-role="Subtítulo" data-group="Tipografía" data-type="dimension" data-tailwind="text-lg">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-text-lg</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-lg">Copiar</button></div></td>
             <td class="prose">Subtítulo<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
@@ -348,7 +361,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-text-xl" data-token="--ds-text-xl" data-role="Título de sección" data-group="Tipografía" data-type="dimension">
+          <tr id="token--ds-text-xl" data-token="--ds-text-xl" data-role="Título de sección" data-group="Tipografía" data-type="dimension" data-tailwind="text-xl">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-text-xl</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-xl">Copiar</button></div></td>
             <td class="prose">Título de sección<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
@@ -358,7 +371,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-text-2xl" data-token="--ds-text-2xl" data-role="Escalón de la muestra tipográfica" data-group="Tipografía" data-type="dimension">
+          <tr id="token--ds-text-2xl" data-token="--ds-text-2xl" data-role="Escalón de la muestra tipográfica" data-group="Tipografía" data-type="dimension" data-tailwind="text-2xl">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-text-2xl</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-2xl">Copiar</button></div></td>
             <td class="prose">Escalón de la muestra tipográfica<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
@@ -368,7 +381,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-text-3xl" data-token="--ds-text-3xl" data-role="Título de página" data-group="Tipografía" data-type="dimension">
+          <tr id="token--ds-text-3xl" data-token="--ds-text-3xl" data-role="Título de página" data-group="Tipografía" data-type="dimension" data-tailwind="text-3xl">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-text-3xl</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-text-3xl">Copiar</button></div></td>
             <td class="prose">Título de página<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
@@ -408,7 +421,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-weight-regular" data-token="--ds-weight-regular" data-role="Peso 400" data-group="Tipografía" data-type="fontWeight">
+          <tr id="token--ds-weight-regular" data-token="--ds-weight-regular" data-role="Peso 400" data-group="Tipografía" data-type="fontWeight" data-tailwind="font-regular">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-weight-regular</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-weight-regular">Copiar</button></div></td>
             <td class="prose">Peso 400<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
@@ -418,7 +431,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-weight-medium" data-token="--ds-weight-medium" data-role="Peso 500" data-group="Tipografía" data-type="fontWeight">
+          <tr id="token--ds-weight-medium" data-token="--ds-weight-medium" data-role="Peso 500" data-group="Tipografía" data-type="fontWeight" data-tailwind="font-medium">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-weight-medium</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-weight-medium">Copiar</button></div></td>
             <td class="prose">Peso 500<br><span class="usedby">Usan 6 de 15 piezas.</span></td>
@@ -428,13 +441,23 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-weight-semibold" data-token="--ds-weight-semibold" data-role="Peso 600" data-group="Tipografía" data-type="fontWeight">
+          <tr id="token--ds-weight-semibold" data-token="--ds-weight-semibold" data-role="Peso 600" data-group="Tipografía" data-type="fontWeight" data-tailwind="font-semibold">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-weight-semibold</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-weight-semibold">Copiar</button></div></td>
             <td class="prose">Peso 600<br><span class="usedby">Usan: Ficha, tabla y pestañas, Paginación.</span></td>
             <td class="prose">—</td>
             <td><code>600</code></td>
             <td><code>600</code></td>
+            <td class="mono">—</td>
+            <td class="mono">—</td>
+          </tr>
+          <tr id="token--ds-tracking-label" data-token="--ds-tracking-label" data-role="Tracking de las etiquetas de navegación" data-group="Tipografía" data-type="dimension" data-tailwind="tracking-label">
+            <td>—</td>
+            <td><div class="token-name"><span><code>--ds-tracking-label</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-tracking-label">Copiar</button></div></td>
+            <td class="prose">Tracking de las etiquetas de navegación<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
+            <td class="prose">—</td>
+            <td><code>0.08em</code></td>
+            <td><code>0.08em</code></td>
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
@@ -449,7 +472,7 @@
             <td class="mono">—</td>
           </tr>
           <tr class="token-group"><th colspan="8" scope="col">Espacio</th></tr>
-          <tr id="token--ds-space-1" data-token="--ds-space-1" data-role="0,25 rem" data-group="Espacio" data-type="dimension">
+          <tr id="token--ds-space-1" data-token="--ds-space-1" data-role="0,25 rem" data-group="Espacio" data-type="dimension" data-tailwind="p-space-1">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-space-1</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-1">Copiar</button></div></td>
             <td class="prose">0,25 rem<br><span class="usedby">Usan: Campo, Elección, Insignia y aviso, Ficha, tabla y pestañas, Código, tecla e icono.</span></td>
@@ -459,7 +482,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-space-2" data-token="--ds-space-2" data-role="0,5 rem" data-group="Espacio" data-type="dimension">
+          <tr id="token--ds-space-2" data-token="--ds-space-2" data-role="0,5 rem" data-group="Espacio" data-type="dimension" data-tailwind="p-space-2">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-space-2</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-2">Copiar</button></div></td>
             <td class="prose">0,5 rem<br><span class="usedby">Usan 7 de 15 piezas.</span></td>
@@ -469,7 +492,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-space-3" data-token="--ds-space-3" data-role="0,75 rem" data-group="Espacio" data-type="dimension">
+          <tr id="token--ds-space-3" data-token="--ds-space-3" data-role="0,75 rem" data-group="Espacio" data-type="dimension" data-tailwind="p-space-3">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-space-3</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-3">Copiar</button></div></td>
             <td class="prose">0,75 rem<br><span class="usedby">Usan 8 de 15 piezas.</span></td>
@@ -479,17 +502,17 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-space-4" data-token="--ds-space-4" data-role="1 rem" data-group="Espacio" data-type="dimension">
+          <tr id="token--ds-space-4" data-token="--ds-space-4" data-role="1 rem" data-group="Espacio" data-type="dimension" data-tailwind="p-space-4">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-space-4</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-4">Copiar</button></div></td>
-            <td class="prose">1 rem<br><span class="usedby">Usan 7 de 15 piezas.</span></td>
+            <td class="prose">1 rem<br><span class="usedby">Usan 8 de 15 piezas.</span></td>
             <td class="prose">—</td>
             <td><code>1rem</code></td>
             <td><code>1rem</code></td>
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-space-5" data-token="--ds-space-5" data-role="1,5 rem" data-group="Espacio" data-type="dimension">
+          <tr id="token--ds-space-5" data-token="--ds-space-5" data-role="1,5 rem" data-group="Espacio" data-type="dimension" data-tailwind="p-space-5">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-space-5</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-5">Copiar</button></div></td>
             <td class="prose">1,5 rem<br><span class="usedby">Usan: Vacío y carga, Ficha, tabla y pestañas, Diálogo de confirmación.</span></td>
@@ -499,7 +522,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-space-6" data-token="--ds-space-6" data-role="2 rem" data-group="Espacio" data-type="dimension">
+          <tr id="token--ds-space-6" data-token="--ds-space-6" data-role="2 rem" data-group="Espacio" data-type="dimension" data-tailwind="p-space-6">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-space-6</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-6">Copiar</button></div></td>
             <td class="prose">2 rem<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
@@ -509,7 +532,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-space-8" data-token="--ds-space-8" data-role="3 rem" data-group="Espacio" data-type="dimension">
+          <tr id="token--ds-space-8" data-token="--ds-space-8" data-role="3 rem" data-group="Espacio" data-type="dimension" data-tailwind="p-space-8">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-space-8</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-8">Copiar</button></div></td>
             <td class="prose">3 rem<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
@@ -519,7 +542,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-space-10" data-token="--ds-space-10" data-role="4,5 rem" data-group="Espacio" data-type="dimension">
+          <tr id="token--ds-space-10" data-token="--ds-space-10" data-role="4,5 rem" data-group="Espacio" data-type="dimension" data-tailwind="p-space-10">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-space-10</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-space-10">Copiar</button></div></td>
             <td class="prose">4,5 rem<br><span class="usedby">Solo la guía. Sin pieza que lo use.</span></td>
@@ -561,7 +584,7 @@
             <td class="mono">—</td>
           </tr>
           <tr class="token-group"><th colspan="8" scope="col">Control</th></tr>
-          <tr id="token--ds-control-height" data-token="--ds-control-height" data-role="Control normal, 36 px" data-group="Control" data-type="dimension">
+          <tr id="token--ds-control-height" data-token="--ds-control-height" data-role="Control normal, 36 px" data-group="Control" data-type="dimension" data-tailwind="h-control">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-control-height</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-control-height">Copiar</button></div></td>
             <td class="prose">Control normal, 36 px<br><span class="usedby">Usan: Botón, Campo, Elección, Ficha, tabla y pestañas, Paginación.</span></td>
@@ -571,7 +594,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-control-height-sm" data-token="--ds-control-height-sm" data-role="Control pequeño, 32 px" data-group="Control" data-type="dimension">
+          <tr id="token--ds-control-height-sm" data-token="--ds-control-height-sm" data-role="Control pequeño, 32 px" data-group="Control" data-type="dimension" data-tailwind="h-control-sm">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-control-height-sm</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-control-height-sm">Copiar</button></div></td>
             <td class="prose">Control pequeño, 32 px<br><span class="usedby">Usan: Botón, Campo, Ficha, tabla y pestañas.</span></td>
@@ -581,17 +604,17 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-control-height-lg" data-token="--ds-control-height-lg" data-role="Control grande, 44 px" data-group="Control" data-type="dimension">
+          <tr id="token--ds-control-height-lg" data-token="--ds-control-height-lg" data-role="Control grande, 44 px" data-group="Control" data-type="dimension" data-tailwind="h-control-lg">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-control-height-lg</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-control-height-lg">Copiar</button></div></td>
-            <td class="prose">Control grande, 44 px<br><span class="usedby">Usan: Botón.</span></td>
+            <td class="prose">Control grande, 44 px<br><span class="usedby">Usan: Botón, Campo.</span></td>
             <td class="prose">—</td>
             <td><code>2.75rem</code></td>
             <td><code>2.75rem</code></td>
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-target-min" data-token="--ds-target-min" data-role="Diana mínima, 24 px" data-group="Control" data-type="dimension">
+          <tr id="token--ds-target-min" data-token="--ds-target-min" data-role="Diana mínima, 24 px" data-group="Control" data-type="dimension" data-tailwind="h-target-min">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-target-min</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-target-min">Copiar</button></div></td>
             <td class="prose">Diana mínima, 24 px<br><span class="usedby">Usan: Botón, Insignia y aviso, Aviso breve, Revelar.</span></td>
@@ -602,7 +625,7 @@
             <td class="mono">—</td>
           </tr>
           <tr class="token-group"><th colspan="8" scope="col">Movimiento</th></tr>
-          <tr id="token--ds-duration-fast" data-token="--ds-duration-fast" data-role="Puntero" data-group="Movimiento" data-type="duration">
+          <tr id="token--ds-duration-fast" data-token="--ds-duration-fast" data-role="Puntero" data-group="Movimiento" data-type="duration" data-tailwind="duration-fast">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-duration-fast</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-duration-fast">Copiar</button></div></td>
             <td class="prose">Puntero<br><span class="usedby">Usan: Botón, Elección.</span></td>
@@ -612,7 +635,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-duration-base" data-token="--ds-duration-base" data-role="Cambio de tema" data-group="Movimiento" data-type="duration">
+          <tr id="token--ds-duration-base" data-token="--ds-duration-base" data-role="Cambio de tema" data-group="Movimiento" data-type="duration" data-tailwind="duration-base">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-duration-base</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-duration-base">Copiar</button></div></td>
             <td class="prose">Cambio de tema<br><span class="usedby">Usan 14 de 15 piezas.</span></td>
@@ -622,7 +645,7 @@
             <td class="mono">—</td>
             <td class="mono">—</td>
           </tr>
-          <tr id="token--ds-ease-out" data-token="--ds-ease-out" data-role="Curva de salida" data-group="Movimiento" data-type="cubicBezier">
+          <tr id="token--ds-ease-out" data-token="--ds-ease-out" data-role="Curva de salida" data-group="Movimiento" data-type="cubicBezier" data-tailwind="ease-out">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-ease-out</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-ease-out">Copiar</button></div></td>
             <td class="prose">Curva de salida<br><span class="usedby">Usan 14 de 15 piezas.</span></td>
@@ -633,7 +656,7 @@
             <td class="mono">—</td>
           </tr>
           <tr class="token-group"><th colspan="8" scope="col">Elevación</th></tr>
-          <tr id="token--ds-shadow" data-token="--ds-shadow" data-role="Sombra corta" data-group="Elevación" data-type="shadow">
+          <tr id="token--ds-shadow" data-token="--ds-shadow" data-role="Sombra corta" data-group="Elevación" data-type="shadow" data-tailwind="shadow-ds">
             <td>—</td>
             <td><div class="token-name"><span><code>--ds-shadow</code></span><button type="button" class="ds-button ds-button--ghost ds-button--sm" data-copy-token="--ds-shadow">Copiar</button></div></td>
             <td class="prose">Sombra corta<br><span class="usedby">Usan: Aviso breve, Ficha, tabla y pestañas, Diálogo de confirmación, Popover.</span></td>
@@ -1195,9 +1218,36 @@
             </tbody>
           </table>
           <h3>Sombra y foco</h3>
-          <p>La ficha se separa con un borde de 1 px y <code>--ds-shadow</code>. El diálogo añade <code>--ds-scrim</code> y conserva esa sombra.</p>
-          <div class="lift">Ficha sobre el lienzo</div>
-          <p>El anillo mide <code>--ds-focus-width</code> y queda a <code>--ds-focus-offset</code>.</p>
+          <p>La profundidad es tonal: la ficha se separa con un borde de 1 px en <code>--ds-border</code>, que mide ≥3:1 contra el lienzo, y <code>--ds-shadow</code>. El diálogo añade <code>--ds-scrim</code> y conserva esa sombra. El borde es la firma: bordes que se ven, sin sombras blandas ni tarjetas fantasma.</p>
+          <div class="comparacion pair">
+            <article class="ejemplo ejemplo--si">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Borde firma</p>
+                  <span class="ds-badge ds-badge--success">Correcto</span>
+                </header>
+                <div class="ejemplo-muestra"><div class="lift">Ficha sobre el lienzo</div></div>
+                <figcaption>1 px de <code>--ds-border</code> contra el lienzo: 4,81:1 en claro y 7,78:1 en oscuro. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-border</code>: claro <code>oklch(0.552 0 0)</code> · oscuro <code>oklch(0.712 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>border: 1px solid var(--ds-border);</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              </figure>
+            </article>
+            <article class="ejemplo ejemplo--no">
+              <figure>
+                <header class="ejemplo-cabecera">
+                  <p class="pair-label ejemplo-titulo">Tarjeta fantasma</p>
+                  <span class="ds-badge ds-badge--danger">Incorrecto</span>
+                </header>
+                <div class="ejemplo-muestra"><div class="preview-frame"><p>Panel sin borde firme.</p></div></div>
+                <figcaption>El panel se apoya en el filete tenue <code>--ds-separator</code>, que no llega a 3:1: la tarjeta se pierde en el lienzo. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-separator</code>: claro <code>oklch(0.92 0 0)</code> · oscuro <code>oklch(0.32 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>border: 1px solid var(--ds-separator);</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+              </figure>
+            </article>
+          </div>
+          <p>El anillo de foco de 2 px con offset 2 px es la otra firma, y no admite excepciones: cubre también los enlaces dentro de tarjeta, aviso, desplegable y aviso breve. En contraste forzado conserva grosor y desplazamiento y toma el color <code>Highlight</code> del sistema. La selección de texto cambia tinta y lienzo como parte del mismo gesto.</p>
+          <div class="cluster" role="group" aria-label="Muestras de foco">
+            <button type="button" class="ds-button is-focus" tabindex="-1">Botón con foco</button>
+            <a class="ds-button ds-button--outline is-focus" href="#medida" tabindex="-1">Enlace con foco</a>
+            <label class="ds-field"><span>Campo con foco</span><input class="ds-input is-focus" type="text" value="teclado"></label>
+          </div>
+          <p class="note">La regla vive en <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#the-focus-rule">The Focus Rule</a>. Las muestras vivas están en <a href="componentes.html#boton">Botón</a> (estado Foco), <a href="componentes.html#campo">Campo</a> y <a href="componentes.html#ficha">Ficha</a>.</p>
           <p class="next"><a href="#tipo">Anterior: Tipo</a> · <a href="#iconos">Siguiente: Iconos</a></p>
         </section>
         <section id="iconos">
@@ -1273,6 +1323,8 @@
           <h2>Movimiento<a class="anchor" href="#movimiento" aria-label="Enlace a Movimiento">#</a></h2>
           <p>Se anima el color del puntero, el cambio de tema y el asentamiento de un valor. No se anima la maqueta ni la sombra al pasar el puntero.</p>
           <p><code>--ds-duration-fast</code> dura 150 ms. <code>--ds-duration-base</code> dura 250 ms. Las dos usan <code>--ds-ease-out</code>, <code>cubic-bezier(0.16, 1, 0.3, 1)</code>.</p>
+          <p>Es la regla de movimiento: una sola curva (<code>--ds-ease-out</code>) y dos duraciones. 150 ms para el pulsado y el pomo del interruptor; 250 ms para el crossfade de tema, que es el gesto firma. La única excepción documentada es el spinner de espera: 700 ms lineal. Ninguna animación nueva usa otra curva o duración sin una decisión registrada.</p>
+          <p>El crossfade ya está implementado: toda superficie con fondo, tinta o borde cruza en 250 ms, también al cambiar de tema. La <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#the-one-curve-rule">regla de una sola curva</a> no anima la maqueta ni la sombra al pasar el puntero.</p>
           <p>Si el sistema pide menos movimiento, esas duraciones bajan a 0,01 ms y el giro se para.</p>
           <figure class="ease-curve">
             <svg viewBox="0 0 120 80" width="240" height="160" role="img" aria-label="Curva cubic-bezier 0.16 1 0.3 1">
@@ -1301,7 +1353,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-0-2">v2.0.2</a> · 2026-12-11</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-1-0">v2.1.0</a> · 2026-12-11</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

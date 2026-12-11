@@ -6,6 +6,10 @@
       "nombre": "Empieza",
       "secciones": [
         {
+          "id": "manifiesto",
+          "nombre": "Manifiesto"
+        },
+        {
           "id": "principios",
           "nombre": "Principios"
         }

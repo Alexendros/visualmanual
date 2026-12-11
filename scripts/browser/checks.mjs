@@ -592,8 +592,11 @@ export async function checkReleaseContent(ctx) {
   )
 
   const heroNext = page.locator('section#empieza p.next a[rel="next"]')
-  assert.equal(await heroNext.getAttribute('href'), '#principios')
-  assert.match(await heroNext.textContent(), /Siguiente en esta página: Principios/)
+  assert.equal(await heroNext.getAttribute('href'), '#manifiesto')
+  assert.match(await heroNext.textContent(), /Siguiente en esta página: Manifiesto/)
+  const manifiestoNext = page.locator('section#manifiesto p.next a[rel="next"]')
+  assert.equal(await manifiestoNext.getAttribute('href'), '#principios')
+  assert.match(await manifiestoNext.textContent(), /Siguiente en esta página: Principios/)
   const pageNext = page.locator('section#principios p.next a[rel="next"]')
   assert.equal(await pageNext.getAttribute('href'), 'fundamentos.html')
   assert.match(await pageNext.textContent(), /Siguiente página: Fundamentos/)

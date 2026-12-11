@@ -18,9 +18,16 @@ const compatibilityLabel = {
   major: 'Cambios incompatibles solo en versiones mayores'
 }
 
+// La conducta no viaja en el paquete: el contrato nombra la receta del consumidor
+// y la implementación de referencia que la guía conserva.
+function renderContractBehavior(js) {
+  return `<p data-contract-behavior>Conducta. El paquete distribuye CSS, no JavaScript: esta conducta la implementa el consumidor. ${js.map(esc).join(' ')} La receta vive en <code>catalog-logic.js</code> (<code>setupRecipes</code> y las funciones <code>recipeTabs</code>, <code>recipeDialog</code> y <code>recipeToast</code>) y en esta ficha.</p>`
+}
+
 function renderContractMaturity(unit) {
-  const { technicalMaturity, compatPolicy, evidence, adoptions, tests } = unit
+  const { technicalMaturity, compatPolicy, evidence, adoptions, tests, js } = unit
   const result = [
+    ...(js ? [renderContractBehavior(js)] : []),
     `<p data-contract-maturity="${technicalMaturity}">Madurez técnica. ${maturityLabel[technicalMaturity]}.</p>`,
     `<p data-contract-compatibility="${compatPolicy}">Compatibilidad. ${compatibilityLabel[compatPolicy]}.</p>`
   ]

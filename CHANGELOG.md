@@ -1,5 +1,18 @@
 # Cambios
 
+## 2.1.0 · 11 dic 2026
+
+Versión menor.
+
+- La cabecera del manual pasa a una sola banda en escritorio: marca, navegación primaria de las cinco páginas y acciones a la derecha; en móvil colapsa en un único menú dentro de la cabecera, sin mover el contenido. Las etiquetas de navegación usan versales con tracking.
+- Escala de tamaños simétrica en el campo: `--sm` y `--lg` en input, textarea y select, con el mismo radio, borde y tinta. El botón icono es cuadrado en 32, 36 y 44 px.
+- `.ds-button--accent` es el único consumidor firma del acento, con la regla «un acento por vista, nunca dos» y pares de contraste verificados.
+- `--ds-tracking-label` registra el tracking de las etiquetas de navegación y la voz de datos (mono y cifras tabulares) queda documentada.
+- El adaptador de Tailwind expone espaciado, tamaño e interlineado de texto, pesos, alturas de control, sombra, duraciones, curva y tracking.
+- `tokens.index.json` añade `sourcePath` a los tokens opcionales para resolver el acento desde la base, el resolver y el índice.
+- `DESIGN.md` gana el Manifiesto y las reglas firmadas del borde visible, el foco y el lenguaje de movimiento; la guía las refleja con ejemplos y contraejemplos.
+- Cada ficha con conducta declara que la receta es del consumidor y enlaza la implementación de referencia. La biblioteca y el paquete siguen siendo CSS, sin JS de conducta.
+
 ## 2.0.2 · 11 dic 2026
 
 Versión parche.

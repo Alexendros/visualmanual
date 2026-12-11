@@ -47,3 +47,11 @@ export const pairs = [
   ['--ds-muted-foreground', '--ds-info-soft', 4.5, 'texto suave sobre info suave', true],
   ['--ds-border', '--ds-background', 3, 'borde de tarjeta contra lienzo', true]
 ]
+
+// El acento es opcional y viaja con el modificador violeta. Sus pares se prueban
+// aparte para no mezclarlos con el campo base.
+export const accentPairs = [
+  ['--ds-accent-foreground', '--ds-accent', 4.5, 'acento violeta', true],
+  ['--ds-accent', '--ds-background', 4.5, 'acento sobre lienzo', true],
+  ['--ds-accent', '--ds-accent-soft', 4.5, 'acento sobre suave', true]
+]

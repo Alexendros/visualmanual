@@ -402,6 +402,7 @@
     { title: "--ds-weight-regular", href: "fundamentos.html#token--ds-weight-regular", kind: "Peso 400" },
     { title: "--ds-weight-medium", href: "fundamentos.html#token--ds-weight-medium", kind: "Peso 500" },
     { title: "--ds-weight-semibold", href: "fundamentos.html#token--ds-weight-semibold", kind: "Peso 600" },
+    { title: "--ds-tracking-label", href: "fundamentos.html#token--ds-tracking-label", kind: "Tracking de las etiquetas de navegación" },
     { title: "--ds-space-1", href: "fundamentos.html#token--ds-space-1", kind: "0,25 rem" },
     { title: "--ds-space-2", href: "fundamentos.html#token--ds-space-2", kind: "0,5 rem" },
     { title: "--ds-space-3", href: "fundamentos.html#token--ds-space-3", kind: "0,75 rem" },
@@ -660,11 +661,11 @@
   const searchOpener = document.getElementById('abrir-busqueda')
   /* pieces-index:start */
   const pieceCatalog = [
-    {"title":"Botón","href":"componentes.html#contrato-button","section":"boton","terms":[".ds-button","accion","guardar","confirmar","--ds-border","--ds-control-height","--ds-control-height-lg","--ds-control-height-sm","--ds-destructive","--ds-destructive-foreground","--ds-destructive-hover","--ds-duration-base","--ds-duration-fast","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-primary","--ds-primary-foreground","--ds-primary-hover","--ds-radius","--ds-ring","--ds-secondary","--ds-secondary-foreground","--ds-space-2","--ds-space-3","--ds-space-4","--ds-target-min","--ds-text-base","--ds-text-sm","--ds-wash","--ds-weight-medium"]},
+    {"title":"Botón","href":"componentes.html#contrato-button","section":"boton","terms":[".ds-button","accion","guardar","confirmar","--ds-accent","--ds-accent-foreground","--ds-border","--ds-control-height","--ds-control-height-lg","--ds-control-height-sm","--ds-destructive","--ds-destructive-foreground","--ds-destructive-hover","--ds-duration-base","--ds-duration-fast","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-primary","--ds-primary-foreground","--ds-primary-hover","--ds-radius","--ds-ring","--ds-secondary","--ds-secondary-foreground","--ds-space-2","--ds-space-3","--ds-space-4","--ds-target-min","--ds-text-base","--ds-text-sm","--ds-wash","--ds-weight-medium"]},
     {"title":"Contenedor de campo","href":"componentes.html#contrato-field","section":"campo","terms":[".ds-field","formulario","etiqueta","--ds-font-sans","--ds-leading-body","--ds-space-1","--ds-text-base","--ds-text-sm","--ds-weight-medium"]},
-    {"title":"Entrada de texto","href":"componentes.html#contrato-input","section":"campo","terms":[".ds-input","campo","escribir","--ds-background","--ds-control-height","--ds-danger","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-input","--ds-leading-body","--ds-muted-foreground","--ds-radius","--ds-ring","--ds-space-3","--ds-text-base"]},
-    {"title":"Área de texto","href":"componentes.html#contrato-textarea","section":"campo","terms":[".ds-textarea","texto","escribir","--ds-background","--ds-control-height","--ds-danger","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-input","--ds-leading-body","--ds-muted-foreground","--ds-radius","--ds-ring","--ds-space-2","--ds-space-3","--ds-text-base"]},
-    {"title":"Selector","href":"componentes.html#contrato-select","section":"campo","terms":[".ds-select","elegir","desplegable","--ds-background","--ds-control-height","--ds-control-height-sm","--ds-danger","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-input","--ds-leading-body","--ds-radius","--ds-ring","--ds-space-2","--ds-space-3","--ds-text-base","--ds-text-sm"]},
+    {"title":"Entrada de texto","href":"componentes.html#contrato-input","section":"campo","terms":[".ds-input","campo","escribir","--ds-background","--ds-control-height","--ds-control-height-lg","--ds-control-height-sm","--ds-danger","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-input","--ds-leading-body","--ds-muted-foreground","--ds-radius","--ds-ring","--ds-space-2","--ds-space-3","--ds-space-4","--ds-text-base","--ds-text-sm"]},
+    {"title":"Área de texto","href":"componentes.html#contrato-textarea","section":"campo","terms":[".ds-textarea","texto","escribir","--ds-background","--ds-control-height","--ds-danger","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-input","--ds-leading-body","--ds-muted-foreground","--ds-radius","--ds-ring","--ds-space-1","--ds-space-2","--ds-space-3","--ds-space-4","--ds-text-base","--ds-text-sm"]},
+    {"title":"Selector","href":"componentes.html#contrato-select","section":"campo","terms":[".ds-select","elegir","desplegable","--ds-background","--ds-control-height","--ds-control-height-lg","--ds-control-height-sm","--ds-danger","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-input","--ds-leading-body","--ds-radius","--ds-ring","--ds-space-2","--ds-space-3","--ds-space-4","--ds-text-base","--ds-text-sm"]},
     {"title":"Mensaje de error","href":"componentes.html#contrato-error","section":"campo","terms":[".ds-error","error","validacion","--ds-danger","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-leading-body","--ds-text-base","--ds-text-sm"]},
     {"title":"Casilla","href":"componentes.html#contrato-checkbox","section":"eleccion","terms":[".ds-checkbox","checkbox","marcar","elegir","--ds-control-height","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-ring","--ds-space-3","--ds-text-base"]},
     {"title":"Opción de radio","href":"componentes.html#contrato-radio","section":"eleccion","terms":[".ds-radio","radio","opcion","elegir","--ds-control-height","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-ring","--ds-space-3","--ds-text-base"]},
@@ -849,13 +850,16 @@
   })
 
   const railMenu = document.querySelector('.rail-menu')
+  const headerMenu = document.querySelector('.header-menu')
   const railMq = matchMedia('(min-width: 960px)')
-  function syncRailMenu() {
-    if (!railMenu) return
-    railMenu.open = railMq.matches
+  const headerMq = matchMedia('(min-width: 1024px)')
+  function syncDisclosures() {
+    if (railMenu) railMenu.open = railMq.matches
+    if (headerMenu) headerMenu.open = headerMq.matches
   }
-  railMq.addEventListener('change', syncRailMenu)
-  syncRailMenu()
+  railMq.addEventListener('change', syncDisclosures)
+  headerMq.addEventListener('change', syncDisclosures)
+  syncDisclosures()
 
   function addPermalink(heading, id) {
     if (!heading || heading.querySelector('.anchor')) return
@@ -925,6 +929,13 @@
     const html = VisualManualCatalog.pieceHtml(id, values.variant, values.size, values.state, { announcement })
     if (custom && !html) return
     const pair = document.querySelector(`[data-piece-preview="${id}"]`)
+    // La muestra del acento enciende la capa opcional en sus dos temas; fuera de
+    // esa variante el marco vuelve a su tema sin acento.
+    if (id === 'boton')
+      pair?.querySelectorAll('.preview-frame').forEach(frame => {
+        if (values.variant === 'accent') frame.dataset.accent = 'violet'
+        else delete frame.dataset.accent
+      })
     pair?.querySelectorAll('.preview-frame').forEach((frame, index) => {
       const host = custom ? ensureLiveHost(frame) : frame.querySelector('[data-piece-live]')
       ;[...frame.children].forEach(child => {

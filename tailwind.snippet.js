@@ -1,4 +1,4 @@
-/** VisualManual 2.0.2. Generado desde tokens.css. No editar. */
+/** VisualManual 2.1.0. Generado desde tokens.css. No editar. */
 export const theme = {
   colors: {
     "background": "var(--ds-background)",
@@ -36,12 +36,56 @@ export const theme = {
     "ring": "var(--ds-ring)",
   },
   fontFamily: {
-    sans: "var(--ds-font-sans)",
-    mono: "var(--ds-font-mono)",
+    "sans": "var(--ds-font-sans)",
+    "mono": "var(--ds-font-mono)",
   },
   borderRadius: {
-    ds: "var(--ds-radius)",
-    sm: "var(--ds-radius-sm)",
-    pill: "var(--ds-radius-pill)",
+    "ds": "var(--ds-radius)",
+    "sm": "var(--ds-radius-sm)",
+    "pill": "var(--ds-radius-pill)",
+  },
+  spacing: {
+    "space-1": "var(--ds-space-1)",
+    "space-2": "var(--ds-space-2)",
+    "space-3": "var(--ds-space-3)",
+    "space-4": "var(--ds-space-4)",
+    "space-5": "var(--ds-space-5)",
+    "space-6": "var(--ds-space-6)",
+    "space-8": "var(--ds-space-8)",
+    "space-10": "var(--ds-space-10)",
+  },
+  fontSize: {
+    "xs": ["var(--ds-text-xs)", { lineHeight: "var(--ds-leading-body)", fontWeight: "var(--ds-weight-regular)" }],
+    "sm": ["var(--ds-text-sm)", { lineHeight: "var(--ds-leading-body)", fontWeight: "var(--ds-weight-regular)" }],
+    "base": ["var(--ds-text-base)", { lineHeight: "var(--ds-leading-body)", fontWeight: "var(--ds-weight-regular)" }],
+    "md": ["var(--ds-text-md)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
+    "lg": ["var(--ds-text-lg)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
+    "xl": ["var(--ds-text-xl)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
+    "2xl": ["var(--ds-text-2xl)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
+    "3xl": ["var(--ds-text-3xl)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
+  },
+  fontWeight: {
+    "regular": "var(--ds-weight-regular)",
+    "medium": "var(--ds-weight-medium)",
+    "semibold": "var(--ds-weight-semibold)",
+  },
+  height: {
+    "control": "var(--ds-control-height)",
+    "control-sm": "var(--ds-control-height-sm)",
+    "control-lg": "var(--ds-control-height-lg)",
+    "target-min": "var(--ds-target-min)",
+  },
+  boxShadow: {
+    "ds": "var(--ds-shadow)",
+  },
+  transitionDuration: {
+    "fast": "var(--ds-duration-fast)",
+    "base": "var(--ds-duration-base)",
+  },
+  transitionTimingFunction: {
+    "out": "var(--ds-ease-out)",
+  },
+  letterSpacing: {
+    "label": "var(--ds-tracking-label)",
   },
 };
