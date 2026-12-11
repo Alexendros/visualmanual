@@ -10,7 +10,9 @@ const VIEWPORTS = [
 const THEMES = ['light', 'dark']
 const PAGES = ['/', '/fundamentos.html', '/componentes.html', '/patrones.html', '/uso.html']
 const capture = { threshold: 0.12, timeout: 30000 }
-const pageBudget = { ...capture, fullPage: true, maxDiffPixelRatio: 0.003 }
+// La página completa acumula el antialiasing del texto: 0.4 % deja margen entre
+// hosts sin ocultar un cambio de layout; las muestras usan presupuestos en píxeles.
+const pageBudget = { ...capture, fullPage: true, maxDiffPixelRatio: 0.004 }
 const budgets = {
   button: { ...capture, maxDiffPixels: 120 },
   card: { ...capture, maxDiffPixels: 96 },
