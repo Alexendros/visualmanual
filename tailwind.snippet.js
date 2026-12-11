@@ -85,4 +85,7 @@ export const theme = {
   transitionTimingFunction: {
     "out": "var(--ds-ease-out)",
   },
+  letterSpacing: {
+    "label": "var(--ds-tracking-label)",
+  },
 };
