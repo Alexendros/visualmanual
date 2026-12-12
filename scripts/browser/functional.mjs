@@ -761,4 +761,41 @@ test.describe('VisualManual funcional', () => {
       expect(foco.desfase).toBe(2)
     }
   })
+
+  test('banco de pruebas: cotas medidas del CSS calculado en ambos temas', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    for (const theme of ['light', 'dark']) {
+      await page.goto(site.url + '/')
+      await page.locator(`.segment [data-choice='${theme}']`).click()
+      const cotas = await page.evaluate(() =>
+        [...document.querySelectorAll('.bench-row')].map(row => ({
+          alto: row.querySelector('[data-cota="alto"]')?.textContent || '',
+          real: Math.round(row.querySelector('[data-cota-target]').getBoundingClientRect().height),
+          ratio: row.querySelector('[data-ratio]')?.textContent || ''
+        }))
+      )
+      expect(cotas.length).toBe(4)
+      for (const cota of cotas.slice(0, 3)) {
+        expect(cota.alto).toBe(cota.real + ' px')
+        expect(cota.ratio).toMatch(/^\d+\.\d{2}:1$/)
+      }
+      expect(await page.locator('.bench-stage[inert]').count()).toBe(4)
+    }
+  })
+
+  test('ficha: el conmutador Cotas superpone medidas sin entrar en el árbol accesible', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(site.url + '/componentes.html#campo')
+    const conmutador = page.locator('#campo .piece-cotas')
+    expect(await conmutador.getAttribute('aria-pressed')).toBe('false')
+    await conmutador.click()
+    expect(await conmutador.getAttribute('aria-pressed')).toBe('true')
+    const capa = page.locator('#campo .preview-frame .cotas').first()
+    expect(await capa.getAttribute('aria-hidden')).toBe('true')
+    expect(await capa.locator('.cota-tag').count()).toBeGreaterThan(0)
+    expect(await capa.locator('.cota-tag').first().textContent()).toMatch(/^\d+ px/)
+    expect(await capa.evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none')
+    await conmutador.click()
+    expect(await page.locator('#campo .cotas').count()).toBe(0)
+  })
 })

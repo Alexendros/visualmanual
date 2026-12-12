@@ -939,7 +939,9 @@
     pair?.querySelectorAll('.preview-frame').forEach((frame, index) => {
       const host = custom ? ensureLiveHost(frame) : frame.querySelector('[data-piece-live]')
       ;[...frame.children].forEach(child => {
-        if (child.classList.contains('preview-theme') || child === host) return
+        if (child.classList.contains('preview-theme') || child.classList.contains('cotas'))
+          return
+        if (child === host) return
         child.hidden = custom
       })
       if (!host) return
@@ -1333,6 +1335,111 @@
     event.preventDefault()
     if (location.hash !== '#' + id) location.hash = id
     else land(id)
+  })
+
+  // Banco de pruebas: las cotas leen el tamaño y el radio calculados de cada
+  // pieza. El contraste lo mide measure() con data-ratio, como en la tabla.
+  const benchRows = [...document.querySelectorAll('.bench-row')]
+  function measureBench() {
+    const updates = []
+    for (const row of benchRows) {
+      const target = row.querySelector('[data-cota-target]')
+      if (!target) continue
+      const style = getComputedStyle(target)
+      const box = target.getBoundingClientRect()
+      for (const node of row.querySelectorAll('[data-cota]')) {
+        const value = VisualManualCatalog.cotaLabel(node.dataset.cota, {
+          height: box.height,
+          radius: parseFloat(style.borderTopLeftRadius),
+          outlineWidth: parseFloat(style.outlineWidth),
+          outlineOffset: parseFloat(style.outlineOffset)
+        })
+        if (value) updates.push([node, value])
+      }
+    }
+    for (const [node, text] of updates) if (node.textContent !== text) node.textContent = text
+  }
+  if (benchRows.length) {
+    measureBench()
+    if (typeof ResizeObserver !== 'undefined') {
+      const watch = new ResizeObserver(measureBench)
+      benchRows.forEach(row => watch.observe(row.querySelector('[data-cota-target]') || row))
+    }
+  }
+
+  // Cotas de la ficha: un conmutador por barra de la muestra superpone la caja,
+  // la altura y el radio calculados de cada pieza. Es una lectura visual; el
+  // contrato accesible ya está en las tablas de variantes y tokens.
+  const measurable =
+    '.ds-button, .ds-input, .ds-select, .ds-textarea, .ds-badge, .ds-switch, .ds-checkbox, .ds-radio, .ds-kbd'
+  function paintCotas(frame) {
+    frame.querySelector(':scope > .cotas')?.remove()
+    if (!frame.closest('.is-measuring')) return
+    const layer = document.createElement('div')
+    layer.className = 'cotas'
+    layer.setAttribute('aria-hidden', 'true')
+    const base = frame.getBoundingClientRect()
+    for (const el of frame.querySelectorAll(measurable)) {
+      if (el.closest('[hidden]')) continue
+      const box = el.getBoundingClientRect()
+      if (!box.width || !box.height) continue
+      const style = getComputedStyle(el)
+      const metrics = { height: box.height, radius: parseFloat(style.borderTopLeftRadius) }
+      const mark = document.createElement('span')
+      mark.className = 'cota-box'
+      const left = box.left - base.left - frame.clientLeft + frame.scrollLeft
+      const top = box.top - base.top - frame.clientTop + frame.scrollTop
+      mark.style.setProperty('left', `${left}px`)
+      mark.style.setProperty('top', `${top}px`)
+      mark.style.setProperty('width', `${box.width}px`)
+      mark.style.setProperty('height', `${box.height}px`)
+      const tag = document.createElement('span')
+      tag.className = 'cota-tag'
+      // En una pieza estrecha el rótulo va encima y solo con la altura, para
+      // no tapar la etiqueta ni a la vecina.
+      const narrow = box.width < 128
+      if (narrow) tag.classList.add('cota-tag--above')
+      tag.textContent = (narrow && box.width < 96 ? ['alto'] : ['alto', 'radio'])
+        .map(kind => VisualManualCatalog.cotaLabel(kind, metrics))
+        .filter(Boolean)
+        .join(' · ')
+      mark.append(tag)
+      layer.append(mark)
+    }
+    frame.append(layer)
+  }
+  function paintPieceCotas(stage) {
+    stage.querySelectorAll('.preview-frame').forEach(paintCotas)
+  }
+  const cotaFrames =
+    typeof ResizeObserver === 'undefined'
+      ? { observe() {}, unobserve() {} }
+      : new ResizeObserver(entries => {
+          const stages = new Set(entries.map(entry => entry.target.closest('.is-measuring')))
+          stages.forEach(stage => stage && paintPieceCotas(stage))
+        })
+  document.querySelectorAll('.piece-toolbar').forEach(toolbar => {
+    const stage = toolbar.closest('[role="tabpanel"]') || toolbar.parentElement
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'ds-button ds-button--outline ds-button--sm piece-cotas'
+    button.setAttribute('aria-pressed', 'false')
+    button.textContent = 'Cotas'
+    button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true'
+      button.setAttribute('aria-pressed', String(on))
+      stage.classList.toggle('is-measuring', on)
+      paintPieceCotas(stage)
+      stage.querySelectorAll('.preview-frame').forEach(frame => {
+        if (on) cotaFrames.observe(frame)
+        else cotaFrames.unobserve(frame)
+      })
+    })
+    toolbar.append(button)
+  })
+  document.addEventListener('change', event => {
+    const stage = event.target.closest?.('.is-measuring')
+    if (stage) requestAnimationFrame(() => paintPieceCotas(stage))
   })
 
   landFromHash(true)

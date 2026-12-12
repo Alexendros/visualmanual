@@ -571,9 +571,24 @@ ${sheet ? '' : '<button class="ds-button ds-button--destructive" value="delete">
     return lines.join('\n')
   }
 
+  // Cota del banco de pruebas: convierte una medida calculada en su rótulo.
+  // Una medida que no se puede leer no inventa cifra: devuelve ''.
+  function cotaLabel(kind, m) {
+    const px = value => (Number.isFinite(value) ? Math.round(value) + ' px' : '')
+    if (kind === 'alto') return px(m.height)
+    if (kind === 'anillo') return px(m.outlineWidth)
+    if (kind === 'desfase') return px(m.outlineOffset)
+    if (kind === 'radio') {
+      if (!Number.isFinite(m.radius)) return ''
+      return m.radius >= m.height / 2 - 0.5 ? 'píldora' : 'r ' + Math.round(m.radius)
+    }
+    return ''
+  }
+
   return {
     resolvedTheme,
     passLabel,
+    cotaLabel,
     classList,
     attr,
     pieceHtml,

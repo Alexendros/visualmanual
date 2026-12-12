@@ -1703,10 +1703,9 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
   flex-direction: column;
   justify-content: center;
   gap: var(--ds-space-4);
-  min-height: calc(100svh - var(--docs-sticky-top) - var(--ds-space-10));
   max-width: min(36rem, 100%);
-  margin: 0 0 var(--ds-space-10);
-  padding-block: var(--ds-space-8);
+  margin: 0 0 var(--ds-space-8);
+  padding-block: var(--ds-space-8) var(--ds-space-6);
 }
 
 .hero-kicker {
@@ -2714,5 +2713,180 @@ html.has-stuck-watch :is(.chapter-title, .column > section > h2:first-of-type).i
   .heat tbody th,
   .heat thead th:first-child {
     position: static;
+  }
+}
+
+/* Banco de pruebas de la portada: piezas reales del sistema con su cota. La
+   llave de cota mide la altura de la pieza por construcción (se estira con la
+   fila) y las cifras las escribe catalog.js leyendo el CSS calculado. */
+.bench {
+  margin: var(--ds-space-4) 0 0;
+  padding: var(--ds-space-5);
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--ds-border) 0 1px,
+        transparent 1px var(--ds-space-2)
+      )
+      top left / 100% var(--ds-space-1) no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--ds-border) 0 1px,
+        transparent 1px var(--ds-space-8)
+      )
+      top left / 100% var(--ds-space-2) no-repeat,
+    var(--ds-card);
+  color: var(--ds-card-foreground);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+  display: grid;
+  grid-template-columns: max-content var(--ds-space-2) minmax(0, 1fr);
+  gap: var(--ds-space-4) var(--ds-space-2);
+  max-width: 28rem;
+}
+
+.bench-caption {
+  grid-column: 1 / -1;
+}
+
+.bench-caption {
+  margin: var(--ds-space-2) 0 0;
+  color: var(--ds-muted-foreground);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-sm);
+}
+
+.bench-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: stretch;
+}
+
+.bench-stage {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.bench-stage > .ds-input {
+  inline-size: 9rem;
+}
+
+.cota {
+  border: 1px solid var(--ds-border);
+  border-inline-start: 0;
+}
+
+.cota-texto {
+  margin: 0;
+  align-self: center;
+  color: var(--ds-muted-foreground);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-mono);
+}
+
+.cota-texto [data-cota],
+.cota-texto [data-ratio] {
+  color: var(--ds-card-foreground);
+}
+
+@media (min-width: 1100px) {
+  .hero--lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    column-gap: var(--ds-space-8);
+    align-content: center;
+    max-width: none;
+  }
+
+  .hero--lead > :not(.bench) {
+    grid-column: 1;
+  }
+
+  .hero--lead > .bench {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .bench {
+    background: Canvas;
+  }
+
+  .cota {
+    border-color: CanvasText;
+  }
+}
+
+/* Cotas de la ficha. La capa no recibe puntero y no entra en el árbol de
+   accesibilidad; la caja usa el borde de 3:1 y el rótulo la voz de datos. */
+.piece-toolbar .piece-cotas {
+  align-self: flex-end;
+}
+
+.piece-cotas[aria-pressed="true"] {
+  background: var(--ds-primary);
+  color: var(--ds-primary-foreground);
+  border-color: var(--ds-primary);
+}
+
+.preview-frame {
+  position: relative;
+}
+
+.cotas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cota-box {
+  position: absolute;
+  outline: 1px dashed var(--ds-border);
+  outline-offset: 0;
+}
+
+.cota-tag {
+  position: absolute;
+  top: 0;
+  right: var(--ds-space-2);
+  transform: translateY(-50%);
+  padding: 0 var(--ds-space-1);
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-sm);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cota-tag--above {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + var(--ds-space-1));
+  left: 0;
+  transform: none;
+}
+
+.is-measuring .preview-frame .cluster,
+.is-measuring .preview-frame .stack {
+  row-gap: var(--ds-space-6);
+}
+
+.is-measuring .preview-theme {
+  margin-bottom: var(--ds-space-6);
+}
+
+@media (forced-colors: active) {
+  .cota-box {
+    outline-color: CanvasText;
   }
 }
