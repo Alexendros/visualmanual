@@ -181,6 +181,17 @@
             "El paquete v2.0.0 anterior se conserva como artefacto vendido inmutable."
           ],
           "evidence": "ADOPTIONS.md#zedazo--ejecuciones"
+        },
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.0.1",
+          "date": "2026-12-11",
+          "exceptions": [
+            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
+            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
       ]
     },
@@ -224,7 +235,19 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.0.1",
+          "date": "2026-12-11",
+          "exceptions": [
+            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
+            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ]
     },
     {
       "id": "textarea",
@@ -245,7 +268,19 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.0.1",
+          "date": "2026-12-11",
+          "exceptions": [
+            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
+            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ]
     },
     {
       "id": "select",
@@ -399,7 +434,19 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.0.1",
+          "date": "2026-12-11",
+          "exceptions": [
+            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
+            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ]
     },
     {
       "id": "alert",
@@ -636,7 +683,19 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.0.1",
+          "date": "2026-12-11",
+          "exceptions": [
+            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
+            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ]
     },
     {
       "id": "table",
