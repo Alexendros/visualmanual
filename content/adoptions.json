@@ -19,8 +19,8 @@
     "version": "2.0.1",
     "date": "2026-12-11",
     "exceptions": [
-      "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
-      "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+      "Copia vendida inmutable de v2.0.1, verificada byte a byte con SHA-256 y SRI en cada build.",
+      "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
     ],
     "evidence": "ADOPTIONS.md#alexendrosdev--portal",
     "contracts": ["button", "card", "badge", "input", "textarea"]

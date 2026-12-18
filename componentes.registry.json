@@ -127,6 +127,21 @@
       "desde": "0.2.0"
     },
     {
+      "id": "carrusel",
+      "nombre": "Carrusel",
+      "familia": "navigation",
+      "estado": "beta",
+      "desde": "2.2.0"
+    },
+    {
+      "id": "indice",
+      "nombre": "Índice de la página",
+      "familia": "navigation",
+      "estado": "beta",
+      "desde": "2.2.0",
+      "corto": "Índice"
+    },
+    {
       "id": "confirmar",
       "nombre": "Diálogo de confirmación",
       "familia": "overlays",
@@ -188,8 +203,8 @@
           "version": "2.0.1",
           "date": "2026-12-11",
           "exceptions": [
-            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
-            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+            "Copia vendida inmutable de v2.0.1, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -242,8 +257,8 @@
           "version": "2.0.1",
           "date": "2026-12-11",
           "exceptions": [
-            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
-            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+            "Copia vendida inmutable de v2.0.1, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -275,8 +290,8 @@
           "version": "2.0.1",
           "date": "2026-12-11",
           "exceptions": [
-            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
-            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+            "Copia vendida inmutable de v2.0.1, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -441,8 +456,8 @@
           "version": "2.0.1",
           "date": "2026-12-11",
           "exceptions": [
-            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
-            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+            "Copia vendida inmutable de v2.0.1, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -690,8 +705,8 @@
           "version": "2.0.1",
           "date": "2026-12-11",
           "exceptions": [
-            "Copia vendida inmutable de v2.0.1 en src/styles/vendor/visualmanual, verificada byte a byte con SHA-256 y SRI (scripts/check-visualmanual.mjs).",
-            "Capa propia src/styles/alexendros.css: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
+            "Copia vendida inmutable de v2.0.1, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor)."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -745,6 +760,23 @@
       "adoptions": []
     },
     {
+      "technicalMaturity": "experimental",
+      "compatPolicy": "minor",
+      "adoptions": [],
+      "id": "stats",
+      "name": "Cifras",
+      "type": "component",
+      "cssClass": "ds-stats",
+      "group": "ficha",
+      "example": "<dl class=\"ds-stats\"><div><dt>8</dt><dd>temas</dd></div><div><dt>127</dt><dd>términos</dd></div></dl>",
+      "states": ["reposo"],
+      "keyboard": "Sin interacción propia.",
+      "aria": "Lista de descripción: la cifra en dt y su etiqueta en dd.",
+      "aliases": ["cifras", "métricas", "resumen numérico"],
+      "taskTerms": ["resumir cifras"],
+      "tests": ["contrato-stats"]
+    },
+    {
       "id": "details",
       "name": "Revelar contenido",
       "type": "component",
@@ -785,6 +817,40 @@
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
       "adoptions": []
+    },
+    {
+      "technicalMaturity": "experimental",
+      "compatPolicy": "minor",
+      "adoptions": [],
+      "id": "code-block",
+      "name": "Bloque de código",
+      "type": "component",
+      "cssClass": "ds-code-block",
+      "group": "codigo-tecla",
+      "example": "<figure class=\"ds-code-block\"><figcaption><span>Plantilla</span><button class=\"ds-button ds-button--outline ds-button--sm\" type=\"button\">Copiar</button></figcaption><pre class=\"ds-code ds-code--scroll\" tabindex=\"0\"><code>set -euo pipefail</code></pre></figure>",
+      "states": ["reposo", "desbordamiento", "foco"],
+      "keyboard": "Tab enfoca el bloque desplazable y las flechas lo desplazan. El botón copia con Intro o Espacio.",
+      "aria": "figcaption nombra el bloque. Un pre desplazable lleva tabindex=\"0\".",
+      "aliases": ["código", "script", "copiar"],
+      "taskTerms": ["copiar código"],
+      "tests": ["contrato-code-block"]
+    },
+    {
+      "technicalMaturity": "experimental",
+      "compatPolicy": "minor",
+      "adoptions": [],
+      "id": "annotated",
+      "name": "Código anotado",
+      "type": "component",
+      "cssClass": "ds-annotated",
+      "group": "codigo-tecla",
+      "example": "<ol class=\"ds-annotated\"><li><code>#!/usr/bin/env bash</code><p>Indica qué intérprete ejecuta el script.</p></li></ol>",
+      "states": ["una columna", "dos columnas"],
+      "keyboard": "Sin interacción propia.",
+      "aria": "Lista ordenada: el orden de las líneas es el del código.",
+      "aliases": ["anatomía", "explicación línea a línea"],
+      "taskTerms": ["explicar código"],
+      "tests": ["contrato-annotated"]
     },
     {
       "id": "kbd",
@@ -874,6 +940,40 @@
       "adoptions": []
     },
     {
+      "technicalMaturity": "experimental",
+      "compatPolicy": "minor",
+      "adoptions": [],
+      "id": "carousel",
+      "name": "Carrusel",
+      "type": "component",
+      "cssClass": "ds-carousel",
+      "group": "carrusel",
+      "example": "<ol class=\"ds-carousel\" tabindex=\"0\" aria-label=\"Temas, desplazables\"><li class=\"ds-card\"><h3>Tema 1</h3></li><li class=\"ds-card\"><h3>Tema 2</h3></li></ol>",
+      "states": ["reposo", "foco", "desbordamiento"],
+      "keyboard": "Tab enfoca el carril y las flechas lo desplazan. Las flechas y puntos opcionales son botones.",
+      "aria": "El carril lleva nombre accesible. Sin autoplay: avanza quien lee.",
+      "aliases": ["carril", "diapositivas", "slider de tarjetas"],
+      "taskTerms": ["recorrer opciones"],
+      "tests": ["contrato-carousel"]
+    },
+    {
+      "technicalMaturity": "experimental",
+      "compatPolicy": "minor",
+      "adoptions": [],
+      "id": "section-nav",
+      "name": "Índice de la página",
+      "type": "component",
+      "cssClass": "ds-section-nav",
+      "group": "indice",
+      "example": "<nav class=\"ds-section-nav\" aria-label=\"Secciones\"><ol><li><a href=\"#que\" aria-current=\"location\">Qué es</a></li><li><a href=\"#tipos\">Tipos</a></li></ol></nav>",
+      "states": ["reposo", "puntero", "foco", "actual"],
+      "keyboard": "Tab recorre los enlaces; Intro salta a la sección.",
+      "aria": "nav con nombre; el enlace de la sección visible lleva aria-current=\"location\".",
+      "aliases": ["subnavegación", "tabla de contenidos", "índice alfabético"],
+      "taskTerms": ["saltar a una sección"],
+      "tests": ["contrato-section-nav"]
+    },
+    {
       "id": "dialog",
       "name": "Diálogo",
       "type": "component",
@@ -931,6 +1031,23 @@
       },
       "adoptions": [],
       "taskTerms": ["información contextual", "ayuda contextual"]
+    },
+    {
+      "technicalMaturity": "experimental",
+      "compatPolicy": "minor",
+      "adoptions": [],
+      "id": "term",
+      "name": "Término definido",
+      "type": "component",
+      "cssClass": "ds-term",
+      "group": "glosario-pieza",
+      "example": "<a class=\"ds-term\" href=\"glosario.html#daemon\" aria-describedby=\"def-daemon\">daemon</a><p id=\"def-daemon\" hidden>Programa que funciona en segundo plano.</p>",
+      "states": ["reposo", "puntero", "foco"],
+      "keyboard": "Tab enfoca el término; Intro abre su entrada del glosario.",
+      "aria": "Enlace a la entrada del glosario, descrito con aria-describedby por una definición presente en la página.",
+      "aliases": ["glosario", "definición", "tooltip"],
+      "taskTerms": ["definir un término"],
+      "tests": ["contrato-term"]
     },
     {
       "id": "sr-only",

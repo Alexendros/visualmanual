@@ -171,6 +171,8 @@
         <span class="rail-group">Navegación</span>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
+        <a class="rail-sub" href="componentes.html#carrusel">Carrusel</a>
+        <a class="rail-sub" href="componentes.html#indice">Índice</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
         <a class="rail-sub" href="componentes.html#glosario-pieza">Popover</a>
@@ -180,6 +182,7 @@
         <a class="rail-sub" href="#patrones">Vista general</a>
         <a class="rail-sub" href="#formulario">Formulario</a>
         <a class="rail-sub" href="#paginas">Páginas</a>
+        <a class="rail-sub" href="#aprendizaje">Contenido formativo</a>
         <a class="rail-sub" href="#conjunto">Ejemplo ensamblado</a>
         <a class="rail-sub" href="#escribir">Directrices de contenido</a>
         <a href="uso.html">Uso</a>
@@ -198,7 +201,7 @@
           <p class="lede">Recetas para tareas concretas, con contratos, resultados y pasos de recuperación.</p>
         </header>
         <section id="patrones" class="chapter">
-          <h2 class="chapter-title">Vista general<a class="anchor" href="#patrones" aria-label="Enlace a esta sección">#</a></h2>
+          <h2 class="chapter-title">Patrones<a class="anchor" href="#patrones" aria-label="Enlace a esta sección">#</a></h2>
           <!-- patrones-indice:start -->
           <ul>
             <li><a href="#formulario-corto">Formulario corto</a></li>
@@ -207,6 +210,11 @@
             <li><a href="#resultado">Resultado</a></li>
             <li><a href="#formulario">Formulario</a></li>
             <li><a href="#paginas">Página no disponible</a></li>
+            <li><a href="#comprobar-aprendido">Comprobar lo aprendido</a></li>
+            <li><a href="#recomendar-opcion">Recomendar una opción</a></li>
+            <li><a href="#filtrar-tabla">Filtrar una tabla</a></li>
+            <li><a href="#consultar-glosario">Consultar un glosario</a></li>
+            <li><a href="#leer-leccion">Leer una lección</a></li>
           </ul>
           <!-- patrones-indice:end -->
           <h3 id="formulario-corto">Formulario corto</h3>
@@ -321,7 +329,52 @@
           <h3>Error de carga</h3>
           <div class="ds-alert ds-alert--danger" role="alert"><strong>No se pudo cargar.</strong><p>El listado no llegó. Vuelve a intentarlo.</p></div>
           <div class="ds-empty"><svg class="ds-icon empty-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#ds-icon-error"></use></svg><h3>El listado no llegó</h3><p>La página sigue aquí. El siguiente paso es reintentar.</p><button type="button" class="ds-button">Reintentar</button></div>
-          <p class="next"><a href="#formulario" rel="prev" aria-label="Anterior: Formulario">Anterior: Formulario</a> <span aria-hidden="true">·</span> <a href="#conjunto" rel="next" aria-label="Siguiente: En conjunto">Siguiente: En conjunto</a></p>
+          <p class="next"><a href="#formulario" rel="prev" aria-label="Anterior: Formulario">Anterior: Formulario</a> <span aria-hidden="true">·</span> <a href="#aprendizaje" rel="next" aria-label="Siguiente: Contenido formativo">Siguiente: Contenido formativo</a></p>
+        </section>
+        <section id="aprendizaje">
+          <h2>Contenido formativo<a class="anchor" href="#aprendizaje" aria-label="Enlace a esta sección">#</a></h2>
+          <p>Patrones para guías y lecciones, tomados de la ruta formativa de alexendros.dev. La conducta es del consumidor; las piezas siguen siendo CSS.</p>
+          <h3 id="comprobar-aprendido">Comprobar lo aprendido</h3>
+          <!-- patron-comprobar-aprendido:start -->
+          <p><strong>Tarea.</strong> Responder un cuestionario breve. Tras una lección, unas pocas preguntas de opción única confirman lo entendido. <a href="componentes.html#contrato-radio">Opción de radio</a>, <a href="componentes.html#contrato-details">Revelar contenido</a>, <a href="componentes.html#contrato-card">Tarjeta</a>.</p>
+          <p><strong>Salida.</strong> Al elegir, la opción correcta y la elegida se marcan con texto, no solo con color, y se abre la explicación. El total de aciertos se anuncia al terminar. <strong>Recuperación.</strong> Sin JavaScript, cada pregunta muestra su respuesta en un desplegable. Una respuesta no se puede cambiar una vez corregida; el cuestionario se repite recargando.</p>
+          <!-- patron-comprobar-aprendido:end -->
+          <fieldset class="stack">
+            <legend>¿Qué arranca un servicio al encender el equipo?</legend>
+            <label class="ds-radio"><input type="radio" name="patron-quiz" value="0"> El navegador</label>
+            <label class="ds-radio"><input type="radio" name="patron-quiz" value="1"> systemd</label>
+            <details class="ds-details"><summary>Ver la respuesta</summary><p>systemd, el gestor de servicios del sistema.</p></details>
+          </fieldset>
+          <h3 id="recomendar-opcion">Recomendar una opción</h3>
+          <!-- patron-recomendar-opcion:start -->
+          <p><strong>Tarea.</strong> Decidir entre opciones con criterios. Unas pocas preguntas cerradas llevan a una recomendación razonada. <a href="componentes.html#contrato-radio">Opción de radio</a>, <a href="componentes.html#contrato-field">Contenedor de campo</a>, <a href="componentes.html#contrato-card">Tarjeta</a>, <a href="componentes.html#contrato-details">Revelar contenido</a>, <a href="componentes.html#contrato-table">Tabla</a>.</p>
+          <p><strong>Salida.</strong> La recomendación aparece cuando están todas las respuestas, con el motivo y un enlace para ampliar, y se anuncia en una región viva. <strong>Recuperación.</strong> «Empezar de nuevo» limpia las respuestas. Sin JavaScript, la tabla completa de reglas queda en un desplegable.</p>
+          <!-- patron-recomendar-opcion:end -->
+          <div class="ds-card ds-card--fluid">
+            <p><strong>Lenguaje o herramienta.</strong> Bash</p>
+            <p><strong>Tipo de solución.</strong> Script con temporizador</p>
+            <button type="button" class="ds-button ds-button--outline ds-button--sm">Empezar de nuevo</button>
+          </div>
+          <h3 id="filtrar-tabla">Filtrar una tabla</h3>
+          <!-- patron-filtrar-tabla:start -->
+          <p><strong>Tarea.</strong> Encontrar filas en una tabla. Una tabla de referencia con muchas filas se consulta buscando una palabra. <a href="componentes.html#contrato-field">Contenedor de campo</a>, <a href="componentes.html#contrato-input">Entrada de texto</a>, <a href="componentes.html#contrato-table">Tabla</a>, <a href="componentes.html#contrato-scroll">Región desplazable</a>, <a href="componentes.html#contrato-empty">Estado vacío</a>.</p>
+          <p><strong>Salida.</strong> Las filas que no coinciden se ocultan; si no queda ninguna, un vacío lo dice. <strong>Recuperación.</strong> Borrar el texto devuelve todas las filas. Sin JavaScript el campo no se muestra y la tabla sigue completa.</p>
+          <!-- patron-filtrar-tabla:end -->
+          <label class="ds-field"><span>Filtrar filas</span><input class="ds-input" type="search" autocomplete="off"></label>
+          <h3 id="consultar-glosario">Consultar un glosario</h3>
+          <!-- patron-consultar-glosario:start -->
+          <p><strong>Tarea.</strong> Entender un término. Un texto técnico usa términos que no todos los lectores conocen. <a href="componentes.html#contrato-term">Término definido</a>, <a href="componentes.html#contrato-popover">Popover</a>, <a href="componentes.html#contrato-section-nav">Índice de la página</a>, <a href="componentes.html#contrato-input">Entrada de texto</a>, <a href="componentes.html#contrato-card">Tarjeta</a>.</p>
+          <p><strong>Salida.</strong> Cada término enlaza a su entrada y se describe con su definición; el glosario se busca y se recorre por letras. La búsqueda anuncia cuántos resultados hay. <strong>Recuperación.</strong> Sin resultados, un mensaje lo dice y las letras vacías se ocultan. La búsqueda no registra el texto escrito.</p>
+          <!-- patron-consultar-glosario:end -->
+          <p>Un <a class="ds-term" href="#consultar-glosario" aria-describedby="patron-def-daemon">daemon</a> trabaja en segundo plano.</p>
+          <p id="patron-def-daemon" hidden>Programa que funciona en segundo plano.</p>
+          <h3 id="leer-leccion">Leer una lección</h3>
+          <!-- patron-leer-leccion:start -->
+          <p><strong>Tarea.</strong> Seguir una lección estructurada. Una página larga enseña un tema y no se lee necesariamente de corrido. <a href="componentes.html#contrato-section-nav">Índice de la página</a>, <a href="componentes.html#contrato-card">Tarjeta</a>, <a href="componentes.html#contrato-alert">Aviso</a>, <a href="componentes.html#contrato-annotated">Código anotado</a>, <a href="componentes.html#contrato-code-block">Bloque de código</a>, <a href="componentes.html#contrato-details">Revelar contenido</a>.</p>
+          <p><strong>Salida.</strong> Orden fijo: objetivos y pregunta guía, secciones numeradas con «Regla práctica», resumen, repaso, reto, y anterior y siguiente. Los tiempos de lectura y práctica se calculan desde el contenido. <strong>Recuperación.</strong> El índice permite volver a cualquier sección; cada bloque se entiende sin los anteriores porque los términos se definen allí donde aparecen.</p>
+          <!-- patron-leer-leccion:end -->
+          <nav class="ds-section-nav" aria-label="Secciones de la lección de ejemplo"><ol><li><a href="#leer-leccion" aria-current="location">01 Qué es</a></li><li><a href="#leer-leccion">02 Estructura</a></li><li><a href="#leer-leccion">Repaso</a></li></ol></nav>
+          <p class="next"><a href="#paginas" rel="prev" aria-label="Anterior: Páginas">Anterior: Páginas</a> <span aria-hidden="true">·</span> <a href="#conjunto" rel="next" aria-label="Siguiente: En conjunto">Siguiente: En conjunto</a></p>
         </section>
         <section id="conjunto">
           <h2>Ejemplo ensamblado<a class="anchor" href="#conjunto" aria-label="Enlace a esta sección">#</a></h2>
@@ -355,7 +408,7 @@
               <button type="button" class="ds-button ds-button--outline" data-close-dialog>Cancelar</button>
             </div>
           </dialog>
-          <p class="next"><a href="#paginas" rel="prev" aria-label="Anterior: Páginas">Anterior: Páginas</a> <span aria-hidden="true">·</span> <a href="#escribir" rel="next" aria-label="Siguiente: Escribir">Siguiente: Escribir</a></p>
+          <p class="next"><a href="#aprendizaje" rel="prev" aria-label="Anterior: Contenido formativo">Anterior: Contenido formativo</a> <span aria-hidden="true">·</span> <a href="#escribir" rel="next" aria-label="Siguiente: Escribir">Siguiente: Escribir</a></p>
         </section>
         <section id="escribir">
           <h2>Directrices de contenido<a class="anchor" href="#escribir" aria-label="Enlace a esta sección">#</a></h2>
@@ -369,7 +422,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-2-0">v2.2.0</a> · 2026-12-12</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-2-0">v2.2.0</a> · 2026-12-19</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

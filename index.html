@@ -171,6 +171,8 @@
         <span class="rail-group">Navegación</span>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
+        <a class="rail-sub" href="componentes.html#carrusel">Carrusel</a>
+        <a class="rail-sub" href="componentes.html#indice">Índice</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
         <a class="rail-sub" href="componentes.html#glosario-pieza">Popover</a>
@@ -180,6 +182,7 @@
         <a class="rail-sub" href="patrones.html#patrones">Vista general</a>
         <a class="rail-sub" href="patrones.html#formulario">Formulario</a>
         <a class="rail-sub" href="patrones.html#paginas">Páginas</a>
+        <a class="rail-sub" href="patrones.html#aprendizaje">Contenido formativo</a>
         <a class="rail-sub" href="patrones.html#conjunto">Ejemplo ensamblado</a>
         <a class="rail-sub" href="patrones.html#escribir">Directrices de contenido</a>
         <a href="uso.html">Uso</a>
@@ -205,29 +208,6 @@
               <a class="ds-button ds-button--outline" href="v2.2.0/components.css" download>Descargar components.css</a>
               <a class="ds-button ds-button--ghost" href="https://github.com/Alexendros/visualmanual">GitHub</a>
             </div>
-            <figure class="bench" aria-labelledby="bench-titulo">
-              <figcaption class="bench-caption" id="bench-titulo">Banco de pruebas · medido en vivo en este tema</figcaption>
-              <div class="bench-row">
-                <div class="bench-stage" inert><button type="button" class="ds-button" data-cota-target>Guardar</button></div>
-                <span class="cota" aria-hidden="true"></span>
-                <p class="cota-texto"><span class="ds-sr-only">Botón principal: alto </span><span data-cota="alto">36 px</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, radio </span><span data-cota="radio">r 8</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, contraste </span><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary">19.05:1</span></p>
-              </div>
-              <div class="bench-row">
-                <div class="bench-stage" inert><input class="ds-input" type="text" value="ingesta" aria-label="Origen de ejemplo" data-cota-target></div>
-                <span class="cota" aria-hidden="true"></span>
-                <p class="cota-texto"><span class="ds-sr-only">Campo: alto </span><span data-cota="alto">36 px</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, contraste del </span>borde <span data-ratio data-fg="--ds-input" data-bg="--ds-background">7.78:1</span></p>
-              </div>
-              <div class="bench-row">
-                <div class="bench-stage" inert><span class="ds-badge ds-badge--success" data-cota-target>éxito</span></div>
-                <span class="cota" aria-hidden="true"></span>
-                <p class="cota-texto"><span class="ds-sr-only">Insignia de éxito: alto </span><span data-cota="alto">24 px</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, radio </span><span data-cota="radio">píldora</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, contraste </span><span data-ratio data-fg="--ds-success" data-bg="--ds-success-soft">7.00:1</span></p>
-              </div>
-              <div class="bench-row">
-                <div class="bench-stage" inert><button type="button" class="ds-button ds-button--outline is-focus" data-cota-target>Foco</button></div>
-                <span class="cota" aria-hidden="true"></span>
-                <p class="cota-texto"><span class="ds-sr-only">Foco de teclado: </span>anillo <span data-cota="anillo">2 px</span><span aria-hidden="true"> · </span>desfase <span data-cota="desfase">2 px</span></p>
-              </div>
-            </figure>
           </div>
           <div class="below-fold">
             <h2>En cinco pasos</h2>
@@ -257,7 +237,7 @@
 &lt;/script&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-script">Copiar</button></div>
               <p class="code-label" id="snippet-links">Enlaces de hojas, después del script</p>
               <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.2.0/tokens.css" integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.2.0/components.css" integrity="sha384-Azr1jaCgFQInb6LWMZdABigAc2Jlmwwz3hmTU9g7toYXgdeMGQE6n86NvWSehxcj" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-links">Copiar</button></div>
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.2.0/components.css" integrity="sha384-VlCG3TyCPT+PbfO7X86kKxzgSbvQex1yRaunKVCk4gM6Y4XLWmjdTRfXMlQ7Lezu" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-links">Copiar</button></div>
               <p class="note">Si sirves tu copia, recalcula <code>integrity</code> para esos bytes exactos; no copies el hash de aquí. Si el SRI falla, el navegador bloquea la hoja. Ejemplo: <code>openssl dgst -sha384 -binary tokens.css | openssl base64 -A</code>.</p>
               <p class="note">La clave de consumidor es <code>visualmanual-theme</code> con los valores <code>light</code>, <code>dark</code> o <code>system</code>. Sin JavaScript, el CSS aplica el tema del sistema con <code>@media (prefers-color-scheme: dark)</code>; el script solo evita el destello y respeta la elección guardada. El snippet escribe <code>data-theme</code>; si añades un conmutador, guarda la misma clave y actualiza ese atributo. La guía usa además <code>data-theme-choice</code> para su control interno, pero el snippet de consumo no lo necesita.</p>
             </section>
@@ -273,7 +253,7 @@ npx playwright install --with-deps chromium
 make check-browser</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
             </section>
             <div class="hero-meta">
-              <p id="cifras" data-tokens="72" data-piezas="15" data-clases="33">Incluye 72 tokens, 15 piezas con 33 clases, 2 temas y comprobaciones de contraste.</p>
+              <p id="cifras" data-tokens="72" data-piezas="17" data-clases="39">Incluye 72 tokens, 17 piezas con 39 clases, 2 temas y comprobaciones de contraste.</p>
               <p>Para quien construye o retoca una interfaz y busca el token, la pieza y la regla.</p>
               <article class="ds-card specimen" aria-label="Ficha de ejemplo">
                 <header>
@@ -447,7 +427,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-2-0">v2.2.0</a> · 2026-12-12</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-2-0">v2.2.0</a> · 2026-12-19</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

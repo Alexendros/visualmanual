@@ -71,6 +71,10 @@
           "nombre": "Páginas"
         },
         {
+          "id": "aprendizaje",
+          "nombre": "Contenido formativo"
+        },
+        {
           "id": "conjunto",
           "nombre": "Ejemplo ensamblado"
         },

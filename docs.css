@@ -1998,7 +1998,7 @@ h3:focus-within .anchor,
   .state-grid { grid-template-columns: 1fr; }
 }
 
-.state-grid figure {
+.state-grid > figure {
   margin: 0;
   display: grid;
   justify-items: start;
