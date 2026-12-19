@@ -18,7 +18,7 @@ El umbral de color por píxel es 0,12. Los límites de las muestras acotadas per
 
 Las bases `*-chromium-linux.png` de `scripts/browser/visual.mjs-snapshots/` dependen de las fuentes y del renderizado del sistema. Una base generada en otro entorno (por ejemplo Arch con fuentes Liberation) difiere en torno al 3 % de píxeles en CI y hace fallar el trabajo "Visual Regression (Chromium)". Por eso las bases solo se regeneran en un entorno equivalente al de CI:
 
-1. Lanza el workflow `Visual Baselines` (`.github/workflows/visual-baselines.yml`) desde la rama del cambio, con "Run workflow" en la pestaña Actions o con `gh workflow run visual-baselines.yml --ref <rama>`. Se ejecuta en `ubuntu-24.04`, hace `make build` y `npx playwright test scripts/browser/visual.mjs --project=chromium --update-snapshots`.
+1. Lanza el workflow `Visual Baselines` (`.github/workflows/visual-baselines.yml`) desde la rama del cambio, con "Run workflow" en la pestaña Actions o con `gh workflow run visual-baselines.yml --ref <rama>`. Se ejecuta en `ubuntu-24.04`, hace `make build` y `npx playwright test scripts/browser/visual.mjs --project=chromium --update-snapshots=all` (regenera todas las bases, no solo las que fallan la comparación).
 2. Descarga el artefacto `visual-baselines-chromium` y copia su contenido sobre `scripts/browser/visual.mjs-snapshots/`.
 3. Revisa las imágenes cambiadas y confírmalas en la rama del cambio. El workflow no hace commit ni push, y tampoco modifica los umbrales.
 

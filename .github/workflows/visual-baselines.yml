@@ -41,7 +41,7 @@ jobs:
         run: make build
 
       - name: Update visual baselines
-        run: npx playwright test scripts/browser/visual.mjs --project=chromium --update-snapshots
+        run: npx playwright test scripts/browser/visual.mjs --project=chromium --update-snapshots=all
 
       - name: Upload updated baselines
         uses: actions/upload-artifact@v4
