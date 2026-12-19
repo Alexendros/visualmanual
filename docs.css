@@ -2979,3 +2979,43 @@ html.has-stuck-watch :is(.chapter-title, .column > section > h2:first-of-type).i
     background: CanvasText;
   }
 }
+
+/* Diseño original de la guía (Fundamentos de informática digital): fondo plano
+   sin cuadrícula, páginas del encabezado en píldora y sin versalitas. */
+body {
+  background: var(--ds-background);
+}
+
+body::before {
+  display: none;
+}
+
+.header-pages a {
+  color: var(--ds-foreground);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.header-pages a:hover {
+  background: color-mix(in oklab, var(--ds-foreground) 8%, transparent);
+}
+
+.header-pages a[aria-current="page"] {
+  background: var(--ds-primary);
+  color: var(--ds-primary-foreground);
+  text-decoration: none;
+}
+
+@media (min-width: 960px) {
+  .header-pages a {
+    padding-inline: var(--ds-space-3);
+  }
+}
+
+.page-lead > h1 {
+  font-weight: var(--ds-weight-semibold);
+}
+
+.docs-header {
+  border-bottom-color: var(--ds-separator);
+}
