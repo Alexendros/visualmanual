@@ -17,3 +17,14 @@ condition = "AND"
 paths = ['''^scripts/published-assets\.json$''']
 regexTarget = "line"
 regexes = ['''^\s*"tokens\.json"\s*:\s*"392b418f4b135297180f65f4ec50d9de274ec9f5fb098b71b88fc95dc5a8d5b0",?\s*$''']
+
+[[rules.allowlists]]
+description = "Huellas SHA-256 públicas de tokens.index.json, tokens.json y tokens.resolver.json publicados"
+condition = "AND"
+paths = ['''^scripts/published-assets\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"tokens\.index\.json"\s*:\s*"1ac2081f38f5515132569ad633e92878be519a50c0667a829257f65d09a34b99",?\s*$''',
+  '''^\s*"tokens\.json"\s*:\s*"a2014f8a7cb0526b1b8feb1c68d0936143926cae143d7dd671c563141f93c33c",?\s*$''',
+  '''^\s*"tokens\.resolver\.json"\s*:\s*"2b9dd3eb271ca56e258dd206d7a79467658f8c6d971a0790cc79e4778cb2f87e",?\s*$''',
+]
