@@ -123,6 +123,7 @@
     }
 
     const updates = []
+    const meterUpdates = []
     for (const node of hexNodes) {
       const raw = property(scopes.get(node), node.dataset.hex)
       if (raw) updates.push([node, VisualManualColor.hex(raw)])
@@ -136,6 +137,10 @@
       const value = VisualManualColor.contrast(fg, bg)
       const min = Number(node.dataset.min || 0)
       updates.push([node, value.toFixed(2) + ':1'])
+      if (node.hasAttribute('data-meter')) {
+        const meter = node.closest('li')?.querySelector('meter')
+        if (meter) meterUpdates.push([meter, Math.round(value * 100) / 100])
+      }
       const mark = themeName
         ? node.parentElement?.querySelector(`[data-pass][data-theme="${themeName}"]`)
         : node.parentElement?.querySelector('[data-pass]')
@@ -161,6 +166,11 @@
     })
     for (const [node, text] of updates) {
       if (node.textContent !== text) node.textContent = text
+    }
+    for (const [meter, value] of meterUpdates) {
+      if (meter.value !== value) meter.value = value
+      const text = value.toFixed(2) + ':1'
+      if (meter.textContent !== text) meter.textContent = text
     }
     for (const [node, fontSize] of typography) {
       if (node.style.fontSize !== fontSize) node.style.fontSize = fontSize
@@ -677,6 +687,7 @@
     {"title":"Estado en línea","href":"componentes.html#contrato-status","section":"insignia","terms":[".ds-status","estado","disponible","--ds-font-sans","--ds-leading-body","--ds-space-2","--ds-target-min","--ds-text-base"]},
     {"title":"Aviso breve","href":"componentes.html#contrato-toast","section":"aviso-corto","terms":[".ds-toast","toast","notificar","--ds-background","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-radius","--ds-ring","--ds-shadow","--ds-space-3","--ds-space-4","--ds-target-min","--ds-text-base"]},
     {"title":"Progreso","href":"componentes.html#contrato-progress","section":"progreso","terms":[".ds-progress","progreso","carga","--ds-border","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-leading-body","--ds-primary","--ds-radius-pill","--ds-secondary","--ds-space-3","--ds-text-base"]},
+    {"title":"Medidor","href":"componentes.html#contrato-meter","section":"progreso","terms":[".ds-meter","medidor","medida","contraste","--ds-border","--ds-danger","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-radius-pill","--ds-secondary","--ds-space-3","--ds-text-base","--ds-warning"]},
     {"title":"Indicador de espera","href":"componentes.html#contrato-spinner","section":"progreso","terms":[".ds-spinner","spinner","cargando","--ds-font-sans","--ds-leading-body","--ds-text-base"]},
     {"title":"Estado vacío","href":"componentes.html#contrato-empty","section":"vacio","terms":[".ds-empty","vacio","reintentar","--ds-border","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-leading-body","--ds-radius","--ds-space-5","--ds-text-base"]},
     {"title":"Esqueleto de carga","href":"componentes.html#contrato-skeleton","section":"vacio","terms":[".ds-skeleton","skeleton","carga","--ds-border","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-leading-body","--ds-radius-pill","--ds-space-2","--ds-text-base"]},

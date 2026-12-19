@@ -1,4 +1,4 @@
-:where(.ds-alert, .ds-badge, .ds-button, .ds-card, .ds-checkbox, .ds-code, .ds-details, .ds-dialog, .ds-dot, .ds-empty, .ds-error, .ds-field, .ds-icon, .ds-input, .ds-kbd, .ds-popover, .ds-progress, .ds-radio, .ds-scroll, .ds-select, .ds-skeleton, .ds-slider, .ds-spinner, .ds-status, .ds-switch, .ds-table, .ds-tabs, .ds-textarea, .ds-toast) {
+:where(.ds-alert, .ds-badge, .ds-button, .ds-card, .ds-checkbox, .ds-code, .ds-details, .ds-dialog, .ds-dot, .ds-empty, .ds-error, .ds-field, .ds-icon, .ds-input, .ds-kbd, .ds-meter, .ds-popover, .ds-progress, .ds-radio, .ds-scroll, .ds-select, .ds-skeleton, .ds-slider, .ds-spinner, .ds-status, .ds-switch, .ds-table, .ds-tabs, .ds-textarea, .ds-toast) {
   box-sizing: border-box;
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-base);
@@ -419,7 +419,7 @@ body.ds-starter {
   min-height: var(--ds-target-min);
 }
 
-/* PIEZA: progreso · Estado y avance · desde 0.2.0 · clases: progress */
+/* PIEZA: progreso · Estado y avance · desde 0.2.0 · clases: progress, meter */
 .ds-progress {
   display: block;
   width: 100%;
@@ -466,6 +466,52 @@ body.ds-starter {
 
 .ds-progress:indeterminate::-moz-progress-bar {
   background: transparent;
+}
+
+/* Medida dentro de un intervalo conocido (contraste, cuota, uso). Es el
+   elemento meter nativo: el relleno va en tinta y solo cambia a aviso o peligro
+   cuando low, high y optimum lo declaran. La cifra acompaña siempre al trazo. */
+.ds-meter {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: var(--ds-space-3);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-secondary);
+  overflow: hidden;
+  appearance: none;
+}
+
+.ds-meter::-webkit-meter-bar {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--ds-secondary);
+}
+
+.ds-meter::-webkit-meter-optimum-value {
+  background: var(--ds-foreground);
+}
+
+.ds-meter::-webkit-meter-suboptimum-value {
+  background: var(--ds-warning);
+}
+
+.ds-meter::-webkit-meter-even-less-good-value {
+  background: var(--ds-danger);
+}
+
+.ds-meter::-moz-meter-bar {
+  background: var(--ds-foreground);
+}
+
+.ds-meter:-moz-meter-sub-optimum::-moz-meter-bar {
+  background: var(--ds-warning);
+}
+
+.ds-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+  background: var(--ds-danger);
 }
 
 /* PIEZA: vacio · Estado y avance · desde 0.1.0 · clases: empty, skeleton, code, kbd, icon, vh */
@@ -841,6 +887,7 @@ pre.ds-code {
   .ds-skeleton,
   .ds-dot,
   .ds-progress,
+  .ds-meter,
   .ds-switch input::before {
     border: 1px solid CanvasText;
   }
@@ -885,6 +932,7 @@ pre.ds-code {
   .ds-pagination a,
   .ds-pagination [aria-current="page"],
   .ds-progress,
+  .ds-meter,
   .ds-table,
   .ds-table th,
   .ds-table td,

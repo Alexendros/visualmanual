@@ -534,6 +534,27 @@
       "adoptions": []
     },
     {
+      "id": "meter",
+      "name": "Medidor",
+      "type": "component",
+      "cssClass": "ds-meter",
+      "group": "progreso",
+      "example": "<label class=\"ds-field\"><span>Contraste del texto</span><meter class=\"ds-meter\" min=\"1\" max=\"21\" low=\"3\" high=\"4.5\" optimum=\"21\" value=\"7.7\">7,7:1</meter></label>",
+      "states": ["óptimo", "subóptimo", "insuficiente"],
+      "keyboard": "Sin acción de teclado propia.",
+      "aria": "Etiqueta el elemento meter y escribe la cifra al lado: el color repite el estado, no lo sustituye.",
+      "tests": ["contrato-meter"],
+      "aliases": ["medidor", "medida", "contraste"],
+      "technicalMaturity": "experimental",
+      "compatPolicy": "minor",
+      "evidence": {
+        "date": "2026-12-12",
+        "version": "2.2.0",
+        "scope": "Ficha, ejemplo, clase CSS y regla de contraste viva en Accesibilidad."
+      },
+      "adoptions": []
+    },
+    {
       "id": "spinner",
       "name": "Indicador de espera",
       "type": "part",

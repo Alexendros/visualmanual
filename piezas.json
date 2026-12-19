@@ -106,6 +106,7 @@
       "desde": "0.2.0",
       "clases": [
         "progress",
+        "meter",
         "spinner"
       ]
     },

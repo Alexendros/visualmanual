@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "byCssVar": {
     "--ds-font-sans": {
       "cssVar": "--ds-font-sans",
@@ -992,7 +992,7 @@
         "eleccion": "direct",
         "insignia": "composed",
         "aviso-corto": "direct",
-        "progreso": "inherited",
+        "progreso": "direct",
         "vacio": "inherited",
         "ficha": "direct",
         "revelar": "composed",
@@ -1267,7 +1267,8 @@
       ],
       "status": "estable",
       "components": {
-        "insignia": "direct"
+        "insignia": "direct",
+        "progreso": "direct"
       }
     },
     "--ds-danger": {
@@ -1285,7 +1286,8 @@
       "status": "estable",
       "components": {
         "campo": "direct",
-        "insignia": "direct"
+        "insignia": "direct",
+        "progreso": "direct"
       }
     },
     "--ds-info": {

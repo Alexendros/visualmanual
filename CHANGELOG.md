@@ -1,5 +1,17 @@
 # Cambios
 
+## 2.2.0 · 12 dic 2026
+
+Versión menor.
+
+- Nueva pieza experimental `.ds-meter` en Progreso y espera: el elemento `meter` nativo con la pista del progreso, relleno en tinta y aviso o peligro solo cuando `low`, `high` y `optimum` lo declaran.
+- El barrido del progreso indeterminado (1400 ms) queda registrado como segunda excepción de movimiento junto al spinner.
+- La guía adopta la firma «instrumento de medida»: banco de pruebas en la portada con cotas leídas del CSS calculado, conmutador «Cotas» en cada muestra y regla de contraste viva en Accesibilidad.
+- Al abrir una página con ancla el salto es inmediato; el desplazamiento suave queda para los saltos dentro de la página.
+- Los títulos fijos dejan ver la retícula en reposo y solo toman fondo y filete al quedar pegados; el riel marca la sección actual con una regla de 2 px que se desliza.
+- Matriz de uso con columna fija y tabla de tokens sin desborde; ámbito y conjunto con borde de 3:1; kicker y títulos dentro de la regla de tracking.
+- Patrones numera sus recetas y monta los formularios de ejemplo sobre panel. Los selectores de la cabecera dicen «Sin acento» y «Sin lente».
+
 ## 2.1.0 · 11 dic 2026
 
 Versión menor.

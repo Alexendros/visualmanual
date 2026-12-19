@@ -2890,3 +2890,88 @@ html.has-stuck-watch :is(.chapter-title, .column > section > h2:first-of-type).i
     outline-color: CanvasText;
   }
 }
+
+/* Regla de contraste: un par por fila, escala de 1 a 21 con las marcas de
+   3:1 (10 %) y 4,5:1 (17,5 %) dibujadas sobre la pista. */
+.column .contrast-rule {
+  display: grid;
+  gap: var(--ds-space-2);
+  max-width: 46rem;
+  margin: 0 0 var(--ds-space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.column .contrast-rule li + li {
+  margin-top: 0;
+}
+
+.contrast-rule li {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 7.5rem;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: var(--ds-control-height-sm);
+  border-bottom: 1px solid var(--ds-separator);
+}
+
+.contrast-min {
+  display: block;
+  color: var(--ds-muted-foreground);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-sm);
+}
+
+.contrast-track {
+  position: relative;
+  padding-block: var(--ds-space-2);
+}
+
+.contrast-track .ds-meter {
+  max-width: none;
+}
+
+.contrast-track::before,
+.contrast-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ds-foreground);
+  pointer-events: none;
+}
+
+.contrast-track::before {
+  left: 10%;
+}
+
+.contrast-track::after {
+  left: 17.5%;
+}
+
+.contrast-value {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-sm);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .contrast-rule li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: var(--ds-space-2);
+  }
+
+  .contrast-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (forced-colors: active) {
+  .contrast-track::before,
+  .contrast-track::after {
+    background: CanvasText;
+  }
+}

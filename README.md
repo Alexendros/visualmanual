@@ -9,14 +9,14 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 ```html
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.1.0/tokens.css"
+  href="https://visualmanual.alexendros.dev/v2.2.0/tokens.css"
   integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ"
   crossorigin="anonymous"
 />
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.1.0/components.css"
-  integrity="sha384-WZC9rFtqB0qk+AdYRX1D+Z/oJh1RKW2I4Oml7N+Wa2WoUBjpdUKkIa/sj8Dcp14v"
+  href="https://visualmanual.alexendros.dev/v2.2.0/components.css"
+  integrity="sha384-Azr1jaCgFQInb6LWMZdABigAc2Jlmwwz3hmTU9g7toYXgdeMGQE6n86NvWSehxcj"
   crossorigin="anonymous"
 />
 ```
@@ -25,7 +25,7 @@ Descarga el ZIP de [GitHub Releases](https://github.com/Alexendros/visualmanual/
 
 La biblioteca es CSS. El paquete no distribuye JavaScript de conducta: el aviso breve, las pestañas, el diálogo, el cajón y el interruptor son recetas del consumidor. Cada ficha declara la suya y `catalog-logic.js` de esta guía sirve de implementación de referencia.
 
-Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.1.0`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
+Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.2.0`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
 
 La plantilla usa la preferencia del sistema mediante CSS y permite cambiar el tema de la página con `starter-theme.js`. El propio manual guarda su preferencia con la clave `visualmanual-theme`.
 
@@ -130,4 +130,4 @@ WebKit, Firefox y los viewports móviles se ejecutan en la CI; el host local sol
 
 `node scripts/font-check.mjs` mide el desplazamiento de diseño y las transferencias de fuentes al abrir y recargar la guía en un servidor local. Admite como argumento otra copia del sitio para comparar revisiones.
 
-Zedazo Web ya adopta las hojas versionadas en `/ejecuciones` (v2.1.0). iLutex, loghub y machineroom siguen pendientes (véase `ROADMAP.md` y `ADOPTIONS.md`). Las decisiones de diseño y producto se mantienen en `DESIGN.md` y `PRODUCT.md`.
+Zedazo Web ya adopta las hojas versionadas de la edición 2.1.0 en `/ejecuciones`. iLutex, loghub y machineroom siguen pendientes (véase `ROADMAP.md` y `ADOPTIONS.md`). Las decisiones de diseño y producto se mantienen en `DESIGN.md` y `PRODUCT.md`.
