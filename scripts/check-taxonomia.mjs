@@ -93,7 +93,11 @@ for (const u of registry.unidades) {
   }
 }
 const beta = registry.grupos.filter(g => g.estado === 'beta').map(g => g.id)
-assert.deepEqual(beta.sort(), ['carrusel', 'indice'], 'Las fichas en beta cambiaron sin decidirlo')
+assert.deepEqual(
+  beta.sort(),
+  ['carrusel', 'indice', 'secuencia'],
+  'Las fichas en beta cambiaron sin decidirlo'
+)
 
 // Patrones: formativos con piezas reales, ancla en patrones.html y orden estable
 const patronesHtml = read('patrones.html')

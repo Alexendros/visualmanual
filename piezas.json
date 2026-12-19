@@ -206,6 +206,17 @@
       ]
     },
     {
+      "id": "secuencia",
+      "nombre": "Anterior y siguiente",
+      "familia": "navigation",
+      "estado": "beta",
+      "desde": "2.3.0",
+      "corto": "Secuencia",
+      "clases": [
+        "prevnext"
+      ]
+    },
+    {
       "id": "confirmar",
       "nombre": "Diálogo de confirmación",
       "familia": "overlays",

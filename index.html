@@ -130,7 +130,7 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
-    <a class="ds-badge" href="uso.html#v2-2-0">v2.2.0</a>
+    <a class="ds-badge" href="uso.html#v2-3-0">v2.3.0</a>
   </header>
   <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
@@ -173,6 +173,7 @@
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
         <a class="rail-sub" href="componentes.html#carrusel">Carrusel</a>
         <a class="rail-sub" href="componentes.html#indice">Índice</a>
+        <a class="rail-sub" href="componentes.html#secuencia">Secuencia</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
         <a class="rail-sub" href="componentes.html#glosario-pieza">Popover</a>
@@ -199,13 +200,13 @@
         <section id="empieza" class="chapter">
           <div class="hero hero--lead">
             <!-- edicion:start -->
-            <p class="hero-kicker">Manual de la flota · <a href="uso.html#v2-2-0">v2.2.0</a></p>
+            <p class="hero-kicker">Manual de la flota · <a href="uso.html#v2-3-0">v2.3.0</a></p>
             <!-- edicion:end -->
             <h1 class="hero-brand">VisualManual<a class="anchor" href="#empieza" aria-label="Enlace a esta sección">#</a></h1>
             <p class="lede">Tokens, piezas y reglas para que las interfaces se vean de la misma familia.</p>
             <div class="cluster hero-cta">
-              <a class="ds-button" href="v2.2.0/tokens.css" download>Descargar tokens.css</a>
-              <a class="ds-button ds-button--outline" href="v2.2.0/components.css" download>Descargar components.css</a>
+              <a class="ds-button" href="v2.3.0/tokens.css" download>Descargar tokens.css</a>
+              <a class="ds-button ds-button--outline" href="v2.3.0/components.css" download>Descargar components.css</a>
               <a class="ds-button ds-button--ghost" href="https://github.com/Alexendros/visualmanual">GitHub</a>
             </div>
             <figure class="bench" aria-labelledby="bench-titulo">
@@ -259,8 +260,8 @@
   })();
 &lt;/script&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-script">Copiar</button></div>
               <p class="code-label" id="snippet-links">Enlaces de hojas, después del script</p>
-              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.2.0/tokens.css" integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.2.0/components.css" integrity="sha384-Dv1zyVH4GTGfNISrMmhpH2sC2/zAIkV11nZT19yak6Xkjzu5pmYtgBdVOtChuV1e" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-links">Copiar</button></div>
+              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.3.0/tokens.css" integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.3.0/components.css" integrity="sha384-OiwluNOL76v9Hd1TDfkzlUnzigCqvK3v8du1YPUm3sCOGCmQtx70W6xFlbZUJQcm" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-links">Copiar</button></div>
               <p class="note">Si sirves tu copia, recalcula <code>integrity</code> para esos bytes exactos; no copies el hash de aquí. Si el SRI falla, el navegador bloquea la hoja. Ejemplo: <code>openssl dgst -sha384 -binary tokens.css | openssl base64 -A</code>.</p>
               <p class="note">La clave de consumidor es <code>visualmanual-theme</code> con los valores <code>light</code>, <code>dark</code> o <code>system</code>. Sin JavaScript, el CSS aplica el tema del sistema con <code>@media (prefers-color-scheme: dark)</code>; el script solo evita el destello y respeta la elección guardada. El snippet escribe <code>data-theme</code>; si añades un conmutador, guarda la misma clave y actualiza ese atributo. La guía usa además <code>data-theme-choice</code> para su control interno, pero el snippet de consumo no lo necesita.</p>
             </section>
@@ -276,7 +277,7 @@ npx playwright install --with-deps chromium
 make check-browser</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
             </section>
             <div class="hero-meta">
-              <p id="cifras" data-tokens="72" data-piezas="17" data-clases="39">Incluye 72 tokens, 17 piezas con 39 clases, 2 temas y comprobaciones de contraste.</p>
+              <p id="cifras" data-tokens="72" data-piezas="18" data-clases="40">Incluye 72 tokens, 18 piezas con 40 clases, 2 temas y comprobaciones de contraste.</p>
               <p>Para quien construye o retoca una interfaz y busca el token, la pieza y la regla.</p>
               <article class="ds-card specimen" aria-label="Ficha de ejemplo">
                 <header>
@@ -450,7 +451,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-2-0">v2.2.0</a> · 2026-12-19</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-3-0">v2.3.0</a> · 2026-12-19</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

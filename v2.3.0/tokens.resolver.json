@@ -1,0 +1,901 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "VisualManual",
+  "version": "2025.10",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "theme": {
+      "default": "light",
+      "contexts": {
+        "light": [],
+        "dark": [
+          {
+            "elevation": {
+              "shadow": {
+                "$type": "shadow",
+                "$value": {
+                  "color": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0.4
+                  },
+                  "offsetX": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "offsetY": {
+                    "value": 1,
+                    "unit": "px"
+                  },
+                  "blur": {
+                    "value": 2,
+                    "unit": "px"
+                  },
+                  "spread": {
+                    "value": 0,
+                    "unit": "px"
+                  }
+                },
+                "$description": "Sombra corta",
+                "$extensions": {
+                  "com.visualmanual": {
+                    "cssVar": "--ds-shadow",
+                    "semanticPath": "elevation.shadow",
+                    "type": "shadow",
+                    "purpose": "shadow",
+                    "property": "box-shadow",
+                    "scope": "component",
+                    "optional": false,
+                    "modes": [
+                      "light",
+                      "dark"
+                    ],
+                    "status": "estable"
+                  }
+                }
+              }
+            },
+            "color": {
+              "surface": {
+                "canvas": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.141,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Lienzo",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-background",
+                      "semanticPath": "color.surface.canvas",
+                      "type": "color",
+                      "purpose": "fill",
+                      "property": "background-color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                },
+                "card": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.21,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Tarjeta",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-card",
+                      "semanticPath": "color.surface.card",
+                      "type": "color",
+                      "purpose": "fill",
+                      "property": "background-color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                },
+                "popover": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.21,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Superficie del diálogo",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-popover",
+                      "semanticPath": "color.surface.popover",
+                      "type": "color",
+                      "purpose": "fill",
+                      "property": "background-color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                },
+                "hover": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.32,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Lavado del puntero",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-wash",
+                      "semanticPath": "color.surface.hover",
+                      "type": "color",
+                      "purpose": "fill",
+                      "property": "background-color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                }
+              },
+              "action": {
+                "secondary": {
+                  "background": {
+                    "default": {
+                      "$type": "color",
+                      "$value": {
+                        "colorSpace": "oklch",
+                        "components": [
+                          0.274,
+                          0,
+                          0
+                        ],
+                        "alpha": 1
+                      },
+                      "$description": "Relleno secundario",
+                      "$extensions": {
+                        "com.visualmanual": {
+                          "cssVar": "--ds-secondary",
+                          "semanticPath": "color.action.secondary.background.default",
+                          "type": "color",
+                          "purpose": "fill",
+                          "property": "background-color",
+                          "scope": "component",
+                          "optional": false,
+                          "modes": [
+                            "light",
+                            "dark"
+                          ],
+                          "status": "estable"
+                        }
+                      }
+                    }
+                  },
+                  "text": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.985,
+                        0,
+                        0
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Tinta secundaria",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-secondary-foreground",
+                        "semanticPath": "color.action.secondary.text",
+                        "type": "color",
+                        "purpose": "text",
+                        "property": "color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  }
+                },
+                "primary": {
+                  "text": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.141,
+                        0,
+                        0
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Tinta del principal",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-primary-foreground",
+                        "semanticPath": "color.action.primary.text",
+                        "type": "color",
+                        "purpose": "text",
+                        "property": "color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  },
+                  "background": {
+                    "default": {
+                      "$type": "color",
+                      "$value": {
+                        "colorSpace": "oklch",
+                        "components": [
+                          0.985,
+                          0,
+                          0
+                        ],
+                        "alpha": 1
+                      },
+                      "$description": "Relleno del principal",
+                      "$extensions": {
+                        "com.visualmanual": {
+                          "cssVar": "--ds-primary",
+                          "semanticPath": "color.action.primary.background.default",
+                          "type": "color",
+                          "purpose": "fill",
+                          "property": "background-color",
+                          "scope": "component",
+                          "optional": false,
+                          "modes": [
+                            "light",
+                            "dark"
+                          ],
+                          "status": "estable"
+                        }
+                      }
+                    },
+                    "hover": {
+                      "$type": "color",
+                      "$value": {
+                        "colorSpace": "oklch",
+                        "components": [
+                          0.85,
+                          0,
+                          0
+                        ],
+                        "alpha": 1
+                      },
+                      "$description": "Puntero del principal",
+                      "$extensions": {
+                        "com.visualmanual": {
+                          "cssVar": "--ds-primary-hover",
+                          "semanticPath": "color.action.primary.background.hover",
+                          "type": "color",
+                          "purpose": "fill",
+                          "property": "background-color",
+                          "scope": "component",
+                          "optional": false,
+                          "modes": [
+                            "light",
+                            "dark"
+                          ],
+                          "status": "estable"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "status": {
+                "success": {
+                  "background": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.28,
+                        0.04,
+                        158
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Fondo suave de éxito",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-success-soft",
+                        "semanticPath": "color.status.success.background",
+                        "type": "color",
+                        "purpose": "fill",
+                        "property": "background-color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  },
+                  "text": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.787,
+                        0.104,
+                        158
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Tinta de éxito",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-success",
+                        "semanticPath": "color.status.success.text",
+                        "type": "color",
+                        "purpose": "text",
+                        "property": "color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  }
+                },
+                "warning": {
+                  "background": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.3,
+                        0.05,
+                        72
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Fondo suave de aviso",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-warning-soft",
+                        "semanticPath": "color.status.warning.background",
+                        "type": "color",
+                        "purpose": "fill",
+                        "property": "background-color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  },
+                  "text": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.781,
+                        0.156,
+                        72
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Tinta de aviso",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-warning",
+                        "semanticPath": "color.status.warning.text",
+                        "type": "color",
+                        "purpose": "text",
+                        "property": "color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  }
+                },
+                "danger": {
+                  "background": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.3,
+                        0.05,
+                        31
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Fondo suave de peligro",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-danger-soft",
+                        "semanticPath": "color.status.danger.background",
+                        "type": "color",
+                        "purpose": "fill",
+                        "property": "background-color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  },
+                  "text": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.757,
+                        0.146,
+                        31
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Tinta de peligro",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-danger",
+                        "semanticPath": "color.status.danger.text",
+                        "type": "color",
+                        "purpose": "text",
+                        "property": "color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  }
+                },
+                "info": {
+                  "background": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.28,
+                        0.04,
+                        252
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Fondo suave de info",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-info-soft",
+                        "semanticPath": "color.status.info.background",
+                        "type": "color",
+                        "purpose": "fill",
+                        "property": "background-color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  },
+                  "text": {
+                    "$type": "color",
+                    "$value": {
+                      "colorSpace": "oklch",
+                      "components": [
+                        0.809,
+                        0.096,
+                        252
+                      ],
+                      "alpha": 1
+                    },
+                    "$description": "Tinta de info",
+                    "$extensions": {
+                      "com.visualmanual": {
+                        "cssVar": "--ds-info",
+                        "semanticPath": "color.status.info.text",
+                        "type": "color",
+                        "purpose": "text",
+                        "property": "color",
+                        "scope": "component",
+                        "optional": false,
+                        "modes": [
+                          "light",
+                          "dark"
+                        ],
+                        "status": "estable"
+                      }
+                    }
+                  }
+                }
+              },
+              "text": {
+                "canvas": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.985,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Tinta",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-foreground",
+                      "semanticPath": "color.text.canvas",
+                      "type": "color",
+                      "purpose": "text",
+                      "property": "color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                },
+                "muted": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.712,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Tinta suave",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-muted-foreground",
+                      "semanticPath": "color.text.muted",
+                      "type": "color",
+                      "purpose": "text",
+                      "property": "color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                },
+                "onCard": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.985,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Tinta de la tarjeta",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-card-foreground",
+                      "semanticPath": "color.text.onCard",
+                      "type": "color",
+                      "purpose": "text",
+                      "property": "color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                },
+                "onPopover": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.985,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Tinta del diálogo",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-popover-foreground",
+                      "semanticPath": "color.text.onPopover",
+                      "type": "color",
+                      "purpose": "text",
+                      "property": "color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                }
+              },
+              "border": {
+                "control": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.712,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Borde de control",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-border",
+                      "semanticPath": "color.border.control",
+                      "type": "color",
+                      "purpose": "border",
+                      "property": "border-color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                },
+                "separator": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.32,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Filete entre regiones. Puede quedar bajo 3:1.",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-separator",
+                      "semanticPath": "color.border.separator",
+                      "type": "color",
+                      "purpose": "border",
+                      "property": "border-color",
+                      "scope": "component",
+                      "optional": false,
+                      "modes": [
+                        "light",
+                        "dark"
+                      ],
+                      "status": "estable"
+                    }
+                  }
+                }
+              }
+            },
+            "internal": {
+              "accent": {
+                "accent": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.82,
+                      0.12,
+                      300
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Fuente interna del modificador violeta: Relleno del acento opcional. Solo con data-accent."
+                },
+                "accent-foreground": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.141,
+                      0,
+                      0
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Fuente interna del modificador violeta: Tinta del acento opcional"
+                },
+                "accent-soft": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "oklch",
+                    "components": [
+                      0.28,
+                      0.06,
+                      300
+                    ],
+                    "alpha": 1
+                  },
+                  "$description": "Fuente interna del modificador violeta: Fondo suave del acento opcional"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "accent": {
+      "default": "none",
+      "contexts": {
+        "none": [],
+        "violet": [
+          {
+            "color": {
+              "accent": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{internal.accent.accent}",
+                  "$description": "Relleno del acento opcional. Solo con data-accent.",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-accent",
+                      "semanticPath": "color.accent.background",
+                      "type": "color",
+                      "purpose": "fill",
+                      "property": "background-color",
+                      "scope": "accent",
+                      "optional": true,
+                      "modes": [
+                        "light/violet",
+                        "dark/violet"
+                      ],
+                      "status": "opcional"
+                    }
+                  }
+                },
+                "text": {
+                  "$type": "color",
+                  "$value": "{internal.accent.accent-foreground}",
+                  "$description": "Tinta del acento opcional",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-accent-foreground",
+                      "semanticPath": "color.accent.text",
+                      "type": "color",
+                      "purpose": "text",
+                      "property": "color",
+                      "scope": "accent",
+                      "optional": true,
+                      "modes": [
+                        "light/violet",
+                        "dark/violet"
+                      ],
+                      "status": "opcional"
+                    }
+                  }
+                },
+                "soft": {
+                  "$type": "color",
+                  "$value": "{internal.accent.accent-soft}",
+                  "$description": "Fondo suave del acento opcional",
+                  "$extensions": {
+                    "com.visualmanual": {
+                      "cssVar": "--ds-accent-soft",
+                      "semanticPath": "color.accent.soft",
+                      "type": "color",
+                      "purpose": "fill",
+                      "property": "background-color",
+                      "scope": "accent",
+                      "optional": true,
+                      "modes": [
+                        "light/violet",
+                        "dark/violet"
+                      ],
+                      "status": "opcional"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/modifiers/accent"
+    }
+  ]
+}

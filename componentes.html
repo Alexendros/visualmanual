@@ -130,7 +130,7 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
-    <a class="ds-badge" href="uso.html#v2-2-0">v2.2.0</a>
+    <a class="ds-badge" href="uso.html#v2-3-0">v2.3.0</a>
   </header>
   <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
@@ -173,6 +173,7 @@
         <a class="rail-sub" href="#paginacion">Paginación</a>
         <a class="rail-sub" href="#carrusel">Carrusel</a>
         <a class="rail-sub" href="#indice">Índice</a>
+        <a class="rail-sub" href="#secuencia">Secuencia</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="#confirmar">Diálogo</a>
         <a class="rail-sub" href="#glosario-pieza">Popover</a>
@@ -203,7 +204,7 @@
         <!-- piezas:start -->
         <section class="piece-map" id="mapa" aria-labelledby="mapa-titulo">
           <h2 id="mapa-titulo">Mapa de piezas<a class="anchor" href="#mapa" aria-label="Enlace a Mapa de piezas">#</a></h2>
-          <p>17 fichas, 39 clases raíz <code>.ds-*</code> y 7 familias. Cada clase pertenece a una sola ficha. Las cifras indican directos / compuestos / heredados. Las referencias directas viven en la regla CSS, las compuestas llegan por alias o por otra pieza y las heredadas dependen del contexto descrito en la matriz.</p>
+          <p>18 fichas, 40 clases raíz <code>.ds-*</code> y 7 familias. Cada clase pertenece a una sola ficha. Las cifras indican directos / compuestos / heredados. Las referencias directas viven en la regla CSS, las compuestas llegan por alias o por otra pieza y las heredadas dependen del contexto descrito en la matriz.</p>
           <h3>Acciones</h3>
           <p>Disparan comandos o navegación de acción (button).</p>
           <div class="ds-scroll" tabindex="0" aria-label="Piezas de Acciones, se desplaza de lado">
@@ -344,6 +345,13 @@
               <td>2.2.0</td>
               <td>18 / 0 / 0</td>
             </tr>
+            <tr>
+              <th scope="row"><a href="#secuencia">Anterior y siguiente</a></th>
+              <td><code>.ds-prevnext</code></td>
+              <td><span class="ds-badge">beta</span></td>
+              <td>2.3.0</td>
+              <td>15 / 0 / 0</td>
+            </tr>
             </tbody>
           </table>
           </div>
@@ -406,6 +414,7 @@
             <tr data-usage-piece="paginacion"><th scope="row"><a href="#paginacion">Paginación</a></th><td class="heat-2">1 / 0 / 2</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
             <tr data-usage-piece="carrusel"><th scope="row"><a href="#carrusel">Carrusel</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">0 / 1 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td></tr>
             <tr data-usage-piece="indice"><th scope="row"><a href="#indice">Índice</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
+            <tr data-usage-piece="secuencia"><th scope="row"><a href="#secuencia">Secuencia</a></th><td class="heat-2">5 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
             <tr data-usage-piece="confirmar"><th scope="row"><a href="#confirmar">Diálogo</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td></tr>
             <tr data-usage-piece="glosario-pieza"><th scope="row"><a href="#glosario-pieza">Popover</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">2 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-1">1 / 0 / 0</td><td class="heat-2">2 / 1 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">4 / 0 / 0</td></tr>
             <tr data-usage-piece="utilidades"><th scope="row"><a href="#utilidades">Utilidades</a></th><td class="heat-2">3 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-1">0 / 1 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-0">0 / 0 / 0</td><td class="heat-2">3 / 0 / 0</td></tr>
@@ -1839,7 +1848,85 @@
               <!-- contratos:end -->
             </div>
           </article>
-        <p class="next"><a href="#carrusel" rel="prev" aria-label="Anterior: Carrusel">Anterior: Carrusel</a> <span aria-hidden="true">·</span> <a href="#confirmar" rel="next" aria-label="Siguiente: Diálogo">Siguiente: Diálogo</a></p>
+        <p class="next"><a href="#carrusel" rel="prev" aria-label="Anterior: Carrusel">Anterior: Carrusel</a> <span aria-hidden="true">·</span> <a href="#secuencia" rel="next" aria-label="Siguiente: Secuencia">Siguiente: Secuencia</a></p>
+        <article class="piece" id="secuencia">
+          <div class="piece-copy">
+            <h2>Anterior y siguiente<a class="anchor" href="#secuencia" aria-label="Enlace a esta sección">#</a></h2>
+            <p><span class="ds-badge">beta</span> <span class="piece-meta">Ficha · Navegación · desde 2.3.0</span></p>
+            <p>Dos enlaces con título para recorrer una serie ordenada.</p>
+            <p><strong>Por qué.</strong> Quien termina una lección necesita saber qué viene y poder volver. El título evita elegir a ciegas y el enlace es una diana grande. <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p1">DESIGN.md#p1</a>, <a href="https://github.com/Alexendros/visualmanual/blob/main/PRODUCT.md">PRODUCT.md</a>.</p>
+          </div>
+          <div class="decide">
+            <div>
+              <p><span aria-hidden="true">✓</span> <strong>Cuándo</strong></p>
+              <p>Las páginas forman una serie con orden fijo (lecciones, pasos, capítulos) y se leen de una en una.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">✕</span> <strong>Cuándo no</strong></p>
+              <p>Para resultados de una búsqueda o listas largas: eso es la <a href="#paginacion">paginación</a>.</p>
+            </div>
+            <div>
+              <p><span aria-hidden="true">↔</span> <strong>Alternativa</strong></p>
+              <p>Las <a href="#migas">migas</a>, si lo importante es dónde se está y no qué viene después.</p>
+            </div>
+          </div>
+          <div class="ds-tabs">
+            <div role="tablist" aria-label="Anterior y siguiente">
+              <button type="button" role="tab" id="secuencia-vista" aria-controls="secuencia-panel-vista" aria-selected="true">Vista previa</button>
+              <button type="button" role="tab" id="secuencia-html" aria-controls="secuencia-panel-html" aria-selected="false" tabindex="-1">HTML</button>
+              <button type="button" role="tab" id="secuencia-notas" aria-controls="secuencia-panel-notas" aria-selected="false" tabindex="-1">Notas</button>
+            </div>
+            <div role="tabpanel" id="secuencia-panel-vista" aria-labelledby="secuencia-vista">
+              <div class="preview-pair" data-piece-preview="secuencia">
+                <div class="preview-frame" data-theme="light">
+                  <nav class="ds-prevnext" aria-label="Lecciones anterior y siguiente"><a href="#" rel="prev"><span>Anterior</span><strong>Qué es un programa</strong></a><a href="#" rel="next"><span>Siguiente</span><strong>Servicios en segundo plano</strong></a></nav>
+                </div>
+              </div>
+              <h3>Estados</h3><div class="state-grid"><figure><nav class="ds-prevnext" aria-label="Primera lección"><a href="#" rel="next"><span>Siguiente</span><strong>Qué es un programa</strong></a></nav><figcaption>Sin anterior</figcaption></figure></div>
+            </div>
+            <div role="tabpanel" id="secuencia-panel-html" aria-labelledby="secuencia-html" hidden>
+              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;nav class="ds-prevnext" aria-label="Lecciones anterior y siguiente"&gt;
+  &lt;a href="1-programa/" rel="prev"&gt;
+    &lt;span&gt;Anterior&lt;/span&gt;
+    &lt;strong&gt;Qué es un programa&lt;/strong&gt;
+  &lt;/a&gt;
+  &lt;a href="3-servicio/" rel="next"&gt;
+    &lt;span&gt;Siguiente&lt;/span&gt;
+    &lt;strong&gt;Servicios en segundo plano&lt;/strong&gt;
+  &lt;/a&gt;
+&lt;/nav&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+            </div>
+            <div role="tabpanel" id="secuencia-panel-notas" aria-labelledby="secuencia-notas" hidden>
+              <h3>Anatomía</h3>
+              <ol class="anatomy"><li>Contenedor nav con nombre</li><li>Enlace anterior (rel="prev")</li><li>Enlace siguiente (rel="next"), alineado a la derecha</li></ol>
+              <h3>Tokens</h3>
+              <p><strong>Directos (15).</strong> <code>--ds-border</code>, <code>--ds-card</code>, <code>--ds-card-foreground</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-leading-body</code>, <code>--ds-muted-foreground</code>, <code>--ds-radius</code>, <code>--ds-space-1</code>, <code>--ds-space-3</code>, <code>--ds-space-4</code>, <code>--ds-target-min</code>, <code>--ds-text-base</code>, <code>--ds-text-sm</code>, <code>--ds-weight-semibold</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (0).</strong> ninguno.</p>
+              <h3>Variantes</h3>
+              <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-prevnext</td><td class="prose">Los dos enlaces; con uno solo ocupa su columna</td></tr></tbody></table>
+              <h3>Teclado</h3>
+              <table class="docs-table"><caption>Teclado</caption><thead><tr><th scope="col">Tecla</th><th scope="col">Efecto</th></tr></thead><tbody><tr><td>Tab</td><td class="prose">Recorre los enlaces.</td></tr><tr><td>Enter</td><td class="prose">Abre la página elegida.</td></tr></tbody></table>
+              <h3>Accesibilidad</h3>
+              <p>El nav lleva nombre accesible. Cada enlace dice la dirección y el título, así que no depende de flechas ni de color. Los atributos rel="prev" y rel="next" marcan el sentido para los agentes de usuario. La diana mide al menos 44 px de alto.</p>
+              <h3>Cambios</h3>
+              <p>Nueva en v2.3.0, en beta: entró desde la ruta formativa de alexendros.dev (<a href="https://github.com/Alexendros/visualmanual/blob/main/ADOPTIONS.md">Adopciones</a>).</p>
+            </div>
+          </div>
+          <div class="piece-contracts">
+              <!-- contratos:start -->
+              <details id="contrato-prevnext" class="ds-details">
+                <summary>Anterior y siguiente <code>.ds-prevnext</code></summary>
+                <p>Estados. reposo, puntero, foco.</p>
+                <p>Teclado. Tab recorre los dos enlaces; Intro abre la página elegida.</p>
+                <p>Semántica. nav con nombre. Cada enlace dice la dirección y el título; rel="prev" y rel="next" marcan el sentido.</p>
+                <p data-contract-maturity="experimental">Madurez técnica. experimental.</p>
+                <p data-contract-compatibility="minor">Compatibilidad. Ampliaciones compatibles en versiones menores.</p>
+                <p data-contract-adoptions>Sin adopciones registradas.</p>
+                <pre><code>&lt;nav class="ds-prevnext" aria-label="Lecciones anterior y siguiente"&gt;&lt;a href="1.html" rel="prev"&gt;&lt;span&gt;Anterior&lt;/span&gt;&lt;strong&gt;Qué es un programa&lt;/strong&gt;&lt;/a&gt;&lt;a href="3.html" rel="next"&gt;&lt;span&gt;Siguiente&lt;/span&gt;&lt;strong&gt;Servicios&lt;/strong&gt;&lt;/a&gt;&lt;/nav&gt;</code></pre>
+              </details>
+              <!-- contratos:end -->
+            </div>
+          </article>
+        <p class="next"><a href="#indice" rel="prev" aria-label="Anterior: Índice">Anterior: Índice</a> <span aria-hidden="true">·</span> <a href="#confirmar" rel="next" aria-label="Siguiente: Diálogo">Siguiente: Diálogo</a></p>
         <article class="piece" id="confirmar">
           <div class="piece-copy">
             <h2>Diálogo de confirmación<a class="anchor" href="#confirmar" aria-label="Enlace a esta sección">#</a></h2>
@@ -1938,7 +2025,7 @@
               <!-- contratos:end -->
             </div>
           </article>
-        <p class="next"><a href="#indice" rel="prev" aria-label="Anterior: Índice">Anterior: Índice</a> <span aria-hidden="true">·</span> <a href="#glosario-pieza" rel="next" aria-label="Siguiente: Popover">Siguiente: Popover</a></p>
+        <p class="next"><a href="#secuencia" rel="prev" aria-label="Anterior: Secuencia">Anterior: Secuencia</a> <span aria-hidden="true">·</span> <a href="#glosario-pieza" rel="next" aria-label="Siguiente: Popover">Siguiente: Popover</a></p>
 
 
         <article class="piece" id="glosario-pieza">
@@ -2141,7 +2228,7 @@
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-2-0">v2.2.0</a> · 2026-12-19</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-3-0">v2.3.0</a> · 2026-12-19</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

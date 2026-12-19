@@ -149,7 +149,8 @@
       "alert",
       "annotated",
       "code-block",
-      "details"
+      "details",
+      "prevnext"
     ],
     "outcomes": "Orden fijo: objetivos y pregunta guía, secciones numeradas con «Regla práctica», resumen, repaso, reto, y anterior y siguiente. Los tiempos de lectura y práctica se calculan desde el contenido.",
     "recovery": "El índice permite volver a cualquier sección; cada bloque se entiende sin los anteriores porque los términos se definen allí donde aparecen."

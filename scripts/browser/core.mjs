@@ -778,7 +778,7 @@ export async function runCoreChecks(ctx) {
   assert(await toastOpener.evaluate(el => el === document.activeElement))
 
   const tablists = await page.locator("article.piece > .ds-tabs > [role='tablist']").count()
-  assert.equal(tablists, 17)
+  assert.equal(tablists, 18)
   for (const id of [
     'boton',
     'campo',
@@ -794,6 +794,7 @@ export async function runCoreChecks(ctx) {
     'paginacion',
     'carrusel',
     'indice',
+    'secuencia',
     'confirmar',
     'glosario-pieza',
     'utilidades'
