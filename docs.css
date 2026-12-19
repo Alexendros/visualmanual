@@ -1274,10 +1274,14 @@ a {
   .ds-scroll .docs-table {
     table-layout: auto;
     width: 100%;
-    min-width: 100%;
+    min-width: 36rem;
   }
 
-  .ds-scroll .docs-table th,
+  .ds-scroll .docs-table th {
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
+
   .ds-scroll .docs-table td {
     overflow-wrap: anywhere;
   }
