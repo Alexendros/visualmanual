@@ -835,6 +835,11 @@ pre.ds-code--scroll {
   .ds-details:not([open]) > :not(summary) {
     display: block;
   }
+
+  .ds-details:not([open])::details-content {
+    content-visibility: visible;
+    display: block;
+  }
 }
 
 /* PIEZA: migas · Navegación · desde 0.2.0 · clases: breadcrumbs */
