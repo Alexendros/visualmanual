@@ -1,5 +1,22 @@
 # Cambios
 
+## 2.2.0 · 19 dic 2026
+
+Versión menor. Piezas y patrones que vienen de la ruta formativa de alexendros.dev (`/aprende`) y la firma «instrumento de medida» de la guía.
+
+- Fichas nuevas en beta: Carrusel (`.ds-carousel`, carril de tarjetas con ajuste, sin autoplay; cada elemento es contenedor posicionado) e Índice de la página (`.ds-section-nav` y `--index`, fijo bajo la cabecera, con `aria-current="location"`).
+- Contratos nuevos en fichas existentes, en madurez experimental: `.ds-term` (término definido) en Popover; `.ds-code-block`, `pre.ds-code--scroll` y `.ds-annotated` (código anotado) en Código y tecla; `.ds-stats` (cifras) y `.ds-card--fluid` en Ficha.
+- Patrones nuevos en «Contenido formativo»: comprobar lo aprendido, recomendar una opción, filtrar una tabla, consultar un glosario y leer una lección.
+- `.ds-details` imprime el contenido plegado. La ficha de Utilidades explica por qué un `.ds-sr-only` dentro de un contenedor desplazable necesita un antecesor posicionado, y la de Ficha da la receta de tablas en móvil.
+- Adopciones: se registra el portal de alexendros.dev (v2.0.1) en `button`, `card`, `badge`, `input` y `textarea`.
+- Nueva pieza experimental `.ds-meter` en Progreso y espera: el elemento `meter` nativo con la pista del progreso, relleno en tinta y aviso o peligro solo cuando `low`, `high` y `optimum` lo declaran.
+- El barrido del progreso indeterminado (1400 ms) queda registrado como segunda excepción de movimiento junto al spinner.
+- La guía adopta la firma «instrumento de medida»: banco de pruebas en la portada con cotas leídas del CSS calculado, conmutador «Cotas» en cada muestra y regla de contraste viva en Accesibilidad.
+- Al abrir una página con ancla el salto es inmediato; el desplazamiento suave queda para los saltos dentro de la página.
+- Los títulos fijos dejan ver la retícula en reposo y solo toman fondo y filete al quedar pegados; el riel marca la sección actual con una regla de 2 px que se desliza.
+- Matriz de uso con columna fija y tabla de tokens sin desborde; ámbito y conjunto con borde de 3:1; kicker y títulos dentro de la regla de tracking.
+- Patrones numera sus recetas y monta los formularios de ejemplo sobre panel. Los selectores de la cabecera dicen «Sin acento» y «Sin lente».
+
 ## 2.1.0 · 11 dic 2026
 
 Versión menor.

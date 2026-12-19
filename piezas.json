@@ -106,6 +106,7 @@
       "desde": "0.2.0",
       "clases": [
         "progress",
+        "meter",
         "spinner"
       ]
     },
@@ -134,7 +135,8 @@
       "clases": [
         "card",
         "table",
-        "tabs"
+        "tabs",
+        "stats"
       ]
     },
     {
@@ -156,6 +158,8 @@
       "corto": "Código y tecla",
       "clases": [
         "code",
+        "code-block",
+        "annotated",
         "kbd",
         "icon"
       ]
@@ -181,6 +185,27 @@
       ]
     },
     {
+      "id": "carrusel",
+      "nombre": "Carrusel",
+      "familia": "navigation",
+      "estado": "beta",
+      "desde": "2.2.0",
+      "clases": [
+        "carousel"
+      ]
+    },
+    {
+      "id": "indice",
+      "nombre": "Índice de la página",
+      "familia": "navigation",
+      "estado": "beta",
+      "desde": "2.2.0",
+      "corto": "Índice",
+      "clases": [
+        "section-nav"
+      ]
+    },
+    {
       "id": "confirmar",
       "nombre": "Diálogo de confirmación",
       "familia": "overlays",
@@ -198,7 +223,8 @@
       "estado": "estable",
       "desde": "0.2.0",
       "clases": [
-        "popover"
+        "popover",
+        "term"
       ]
     },
     {

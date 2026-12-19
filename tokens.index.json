@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "byCssVar": {
     "--ds-font-sans": {
       "cssVar": "--ds-font-sans",
@@ -27,6 +27,8 @@
         "codigo-tecla": "direct",
         "migas": "inherited",
         "paginacion": "inherited",
+        "carrusel": "direct",
+        "indice": "direct",
         "confirmar": "direct",
         "glosario-pieza": "direct",
         "utilidades": "direct"
@@ -84,7 +86,8 @@
         "eleccion": "direct",
         "insignia": "direct",
         "ficha": "direct",
-        "codigo-tecla": "direct"
+        "codigo-tecla": "direct",
+        "indice": "direct"
       }
     },
     "--ds-text-base": {
@@ -111,6 +114,8 @@
         "ficha": "direct",
         "revelar": "direct",
         "codigo-tecla": "direct",
+        "carrusel": "direct",
+        "indice": "direct",
         "confirmar": "direct",
         "glosario-pieza": "direct",
         "utilidades": "direct"
@@ -191,7 +196,9 @@
         "dark"
       ],
       "status": "estable",
-      "components": {}
+      "components": {
+        "ficha": "direct"
+      }
     },
     "--ds-leading-heading": {
       "cssVar": "--ds-leading-heading",
@@ -206,7 +213,9 @@
         "dark"
       ],
       "status": "estable",
-      "components": {}
+      "components": {
+        "ficha": "direct"
+      }
     },
     "--ds-weight-regular": {
       "cssVar": "--ds-weight-regular",
@@ -249,6 +258,8 @@
         "codigo-tecla": "direct",
         "migas": "inherited",
         "paginacion": "inherited",
+        "carrusel": "direct",
+        "indice": "direct",
         "confirmar": "direct",
         "glosario-pieza": "direct",
         "utilidades": "direct"
@@ -308,7 +319,8 @@
       "status": "estable",
       "components": {
         "ficha": "direct",
-        "paginacion": "direct"
+        "paginacion": "direct",
+        "indice": "direct"
       }
     },
     "--ds-tracking-label": {
@@ -362,7 +374,8 @@
         "eleccion": "direct",
         "insignia": "direct",
         "ficha": "direct",
-        "codigo-tecla": "direct"
+        "codigo-tecla": "direct",
+        "indice": "direct"
       }
     },
     "--ds-space-2": {
@@ -385,7 +398,8 @@
         "vacio": "direct",
         "codigo-tecla": "direct",
         "migas": "direct",
-        "paginacion": "direct"
+        "paginacion": "direct",
+        "indice": "direct"
       }
     },
     "--ds-space-3": {
@@ -409,7 +423,10 @@
         "progreso": "direct",
         "ficha": "direct",
         "revelar": "direct",
-        "paginacion": "direct"
+        "codigo-tecla": "direct",
+        "paginacion": "direct",
+        "carrusel": "direct",
+        "indice": "direct"
       }
     },
     "--ds-space-4": {
@@ -433,6 +450,7 @@
         "ficha": "direct",
         "revelar": "direct",
         "codigo-tecla": "direct",
+        "carrusel": "direct",
         "glosario-pieza": "direct"
       }
     },
@@ -452,6 +470,7 @@
       "components": {
         "vacio": "direct",
         "ficha": "direct",
+        "codigo-tecla": "direct",
         "confirmar": "direct"
       }
     },
@@ -523,6 +542,7 @@
         "revelar": "direct",
         "codigo-tecla": "direct",
         "paginacion": "direct",
+        "indice": "direct",
         "confirmar": "direct",
         "glosario-pieza": "direct"
       }
@@ -639,7 +659,8 @@
         "boton": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
-        "revelar": "direct"
+        "revelar": "direct",
+        "indice": "direct"
       }
     },
     "--ds-focus-width": {
@@ -663,8 +684,11 @@
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "codigo-tecla": "direct",
         "migas": "direct",
         "paginacion": "direct",
+        "carrusel": "direct",
+        "indice": "direct",
         "glosario-pieza": "direct",
         "utilidades": "direct"
       }
@@ -690,8 +714,11 @@
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "codigo-tecla": "direct",
         "migas": "direct",
         "paginacion": "direct",
+        "carrusel": "direct",
+        "indice": "direct",
         "glosario-pieza": "direct",
         "utilidades": "direct"
       }
@@ -810,7 +837,8 @@
       "components": {
         "campo": "direct",
         "aviso-corto": "direct",
-        "paginacion": "direct"
+        "paginacion": "direct",
+        "indice": "direct"
       }
     },
     "--ds-card": {
@@ -885,7 +913,8 @@
       ],
       "status": "estable",
       "components": {
-        "boton": "direct"
+        "boton": "direct",
+        "indice": "direct"
       }
     },
     "--ds-success-soft": {
@@ -992,13 +1021,15 @@
         "eleccion": "direct",
         "insignia": "composed",
         "aviso-corto": "direct",
-        "progreso": "inherited",
+        "progreso": "direct",
         "vacio": "inherited",
         "ficha": "direct",
         "revelar": "composed",
-        "codigo-tecla": "inherited",
+        "codigo-tecla": "composed",
         "migas": "direct",
         "paginacion": "direct",
+        "carrusel": "composed",
+        "indice": "direct",
         "glosario-pieza": "composed",
         "utilidades": "composed"
       }
@@ -1020,7 +1051,10 @@
         "campo": "direct",
         "ficha": "direct",
         "revelar": "direct",
-        "migas": "direct"
+        "codigo-tecla": "direct",
+        "migas": "direct",
+        "indice": "direct",
+        "glosario-pieza": "direct"
       }
     },
     "--ds-card-foreground": {
@@ -1038,7 +1072,8 @@
       "status": "estable",
       "components": {
         "ficha": "direct",
-        "revelar": "direct"
+        "revelar": "direct",
+        "codigo-tecla": "direct"
       }
     },
     "--ds-popover-foreground": {
@@ -1267,7 +1302,8 @@
       ],
       "status": "estable",
       "components": {
-        "insignia": "direct"
+        "insignia": "direct",
+        "progreso": "direct"
       }
     },
     "--ds-danger": {
@@ -1285,7 +1321,8 @@
       "status": "estable",
       "components": {
         "campo": "direct",
-        "insignia": "direct"
+        "insignia": "direct",
+        "progreso": "direct"
       }
     },
     "--ds-info": {
@@ -1329,6 +1366,7 @@
         "revelar": "direct",
         "codigo-tecla": "direct",
         "paginacion": "direct",
+        "indice": "direct",
         "confirmar": "direct",
         "glosario-pieza": "direct"
       }
@@ -1406,8 +1444,11 @@
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "codigo-tecla": "direct",
         "migas": "direct",
         "paginacion": "direct",
+        "carrusel": "direct",
+        "indice": "direct",
         "glosario-pieza": "direct",
         "utilidades": "direct"
       }

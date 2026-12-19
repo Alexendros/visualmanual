@@ -4,7 +4,7 @@
 
 <!-- edicion:start -->
 
-Edición [v2.1.0](https://github.com/Alexendros/visualmanual/releases/tag/v2.1.0). 5 páginas, 15 fichas y 7 familias. [Cambios de esta edición](uso.html#v2-1-0).
+Edición [v2.2.0](https://github.com/Alexendros/visualmanual/releases/tag/v2.2.0). 5 páginas, 17 fichas y 7 familias. [Cambios de esta edición](uso.html#v2-2-0).
 <!-- edicion:end -->
 
 - La navegación parte de `sitio.json` y del [registro de componentes](componentes.registry.json).
@@ -14,6 +14,13 @@ Edición [v2.1.0](https://github.com/Alexendros/visualmanual/releases/tag/v2.1.0
 ## Decisiones de v0.2.0 · 1 de diciembre de 2026
 
 El catálogo salió con cuatro páginas y 12 fichas. La navegación compartida, las hojas versionadas y el acento opcional pasaron al sitio multipágina. El historial completo se conserva en [Cambios](CHANGELOG.md).
+
+## Backlog posterior a 2.2.0
+
+- Promover Carrusel e Índice de la página de beta a estable tras una segunda adopción además de `/aprende`.
+- Promover a estable los contratos experimentales `.ds-term`, `.ds-code-block`, `.ds-annotated`, `.ds-stats`, `.ds-card--fluid` y `.ds-meter` con evidencia de uso en dos productos.
+- Publicar el rastreo de adopción de alexendros.dev (2.2.0) cuando se fusione la PR de `/aprende`.
+- Vigilar `::details-content` en `.ds-details` al imprimir: la regla depende de un pseudoelemento reciente.
 
 ## Siguiente hito
 

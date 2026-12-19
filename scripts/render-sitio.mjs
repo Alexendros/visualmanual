@@ -43,14 +43,14 @@ ${enlaces}
       <label class="ds-field lens-field">
         <span class="ds-sr-only">Acento</span>
         <select id="acento" class="ds-select">
-          <option value="">Ninguno</option>
-          <option value="violet">Violeta</option>
+          <option value="">Sin acento</option>
+          <option value="violet">Acento violeta</option>
         </select>
       </label>
       <label class="ds-field lens-field">
         <span class="ds-sr-only">Lente</span>
         <select id="lente" class="ds-select ds-select--sm">
-          <option value="normal">Normal</option>
+          <option value="normal">Sin lente</option>
           <option value="protanopia">Protanopia</option>
           <option value="deuteranopia">Deuteranopia</option>
           <option value="tritanopia">Tritanopia</option>

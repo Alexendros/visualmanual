@@ -1,4 +1,4 @@
-:where(.ds-alert, .ds-badge, .ds-button, .ds-card, .ds-checkbox, .ds-code, .ds-details, .ds-dialog, .ds-dot, .ds-empty, .ds-error, .ds-field, .ds-icon, .ds-input, .ds-kbd, .ds-popover, .ds-progress, .ds-radio, .ds-scroll, .ds-select, .ds-skeleton, .ds-slider, .ds-spinner, .ds-status, .ds-switch, .ds-table, .ds-tabs, .ds-textarea, .ds-toast) {
+:where(.ds-alert, .ds-annotated, .ds-badge, .ds-button, .ds-card, .ds-carousel, .ds-checkbox, .ds-code, .ds-code-block, .ds-details, .ds-dialog, .ds-dot, .ds-empty, .ds-error, .ds-field, .ds-icon, .ds-input, .ds-kbd, .ds-meter, .ds-popover, .ds-progress, .ds-radio, .ds-scroll, .ds-section-nav, .ds-select, .ds-skeleton, .ds-slider, .ds-spinner, .ds-stats, .ds-status, .ds-switch, .ds-table, .ds-tabs, .ds-textarea, .ds-toast) {
   box-sizing: border-box;
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-base);
@@ -419,7 +419,7 @@ body.ds-starter {
   min-height: var(--ds-target-min);
 }
 
-/* PIEZA: progreso · Estado y avance · desde 0.2.0 · clases: progress */
+/* PIEZA: progreso · Estado y avance · desde 0.2.0 · clases: progress, meter */
 .ds-progress {
   display: block;
   width: 100%;
@@ -468,6 +468,52 @@ body.ds-starter {
   background: transparent;
 }
 
+/* Medida dentro de un intervalo conocido (contraste, cuota, uso). Es el
+   elemento meter nativo: el relleno va en tinta y solo cambia a aviso o peligro
+   cuando low, high y optimum lo declaran. La cifra acompaña siempre al trazo. */
+.ds-meter {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: var(--ds-space-3);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-secondary);
+  overflow: hidden;
+  appearance: none;
+}
+
+.ds-meter::-webkit-meter-bar {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--ds-secondary);
+}
+
+.ds-meter::-webkit-meter-optimum-value {
+  background: var(--ds-foreground);
+}
+
+.ds-meter::-webkit-meter-suboptimum-value {
+  background: var(--ds-warning);
+}
+
+.ds-meter::-webkit-meter-even-less-good-value {
+  background: var(--ds-danger);
+}
+
+.ds-meter::-moz-meter-bar {
+  background: var(--ds-foreground);
+}
+
+.ds-meter:-moz-meter-sub-optimum::-moz-meter-bar {
+  background: var(--ds-warning);
+}
+
+.ds-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+  background: var(--ds-danger);
+}
+
 /* PIEZA: vacio · Estado y avance · desde 0.1.0 · clases: empty, skeleton, code, kbd, icon, vh */
 .ds-empty {
   max-width: 28rem;
@@ -512,6 +558,89 @@ pre.ds-code {
   border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
   line-height: var(--ds-leading-mono);
+}
+
+/* Bloque de código con pie: nota a la izquierda, acción «Copiar» a la derecha. */
+.ds-code-block {
+  /* Dentro de una rejilla o un flex, sin min-width: 0 el bloque crece hasta el
+     ancho del código y desborda la página en lugar de desplazarse. */
+  width: 100%;
+  min-width: 0;
+  max-width: 48rem;
+  margin: 0 0 var(--ds-space-4);
+}
+
+.ds-code-block figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  margin: 0 0 var(--ds-space-2);
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+}
+
+.ds-code-block pre.ds-code {
+  max-width: none;
+  margin: 0;
+}
+
+/* Scripts donde el salto de línea cambia el significado: no se ajusta, se
+   desplaza. El pre lleva tabindex="0" para poder desplazarse con teclado. */
+pre.ds-code--scroll {
+  min-width: 0;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+/* Código anotado: una fila por línea, con su explicación al lado. El código se
+   ajusta para no crear una región desplazable por línea. */
+.ds-annotated {
+  /* container-type anula el ancho por contenido: el bloque ocupa su columna. */
+  container-type: inline-size;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 0 var(--ds-space-4);
+  padding: 0;
+  list-style: none;
+  background: var(--ds-card);
+  color: var(--ds-card-foreground);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+}
+
+.ds-annotated > li {
+  display: grid;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-3) var(--ds-space-4);
+}
+
+.ds-annotated > li:not(:first-child) {
+  border-top: 1px solid var(--ds-border);
+}
+
+.ds-annotated code {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ds-annotated p {
+  margin: 0;
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+}
+
+/* Dos columnas según el ancho del propio bloque, no de la ventana. */
+@container (min-width: 40rem) {
+  .ds-annotated > li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ds-space-5);
+  }
 }
 
 .ds-kbd {
@@ -562,6 +691,11 @@ pre.ds-code {
 
 .ds-card h3 {
   margin-top: 0;
+}
+
+/* Ficha a todo el ancho de su contenedor: rejillas y tarjetas de lectura. */
+.ds-card--fluid {
+  max-width: none;
 }
 
 .ds-scroll {
@@ -647,6 +781,33 @@ pre.ds-code {
   padding: var(--ds-space-4) 0;
 }
 
+/* Cifras: el número en dt, la etiqueta en dd. Se calculan desde los datos. */
+.ds-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-4);
+  margin: 0;
+}
+
+.ds-stats dt {
+  font-size: var(--ds-text-3xl);
+  font-weight: var(--ds-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ds-leading-heading);
+}
+
+.ds-stats dd {
+  margin: var(--ds-space-1) 0 0;
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+}
+
+@media (min-width: 48rem) {
+  .ds-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* PIEZA: revelar · Contenido · desde 0.2.0 · clases: details */
 .ds-details {
   max-width: var(--ds-measure);
@@ -667,6 +828,18 @@ pre.ds-code {
 .ds-details p {
   margin: 0 0 var(--ds-space-4);
   color: var(--ds-muted-foreground);
+}
+
+/* Al imprimir, el contenido plegado también sale en papel. */
+@media print {
+  .ds-details:not([open]) > :not(summary) {
+    display: block;
+  }
+
+  .ds-details:not([open])::details-content {
+    content-visibility: visible;
+    display: block;
+  }
 }
 
 /* PIEZA: migas · Navegación · desde 0.2.0 · clases: breadcrumbs */
@@ -716,6 +889,85 @@ pre.ds-code {
   background: var(--ds-primary);
   color: var(--ds-primary-foreground);
   border-color: transparent;
+}
+
+/* PIEZA: carrusel · Navegación · desde 2.2.0 · clases: carousel */
+/* Carril de tarjetas desplazable. Sin autoplay ni bucle: avanza quien lee.
+   Cada elemento es contenedor posicionado: un .ds-sr-only absoluto dentro de él
+   no desborda el documento. */
+.ds-carousel {
+  min-width: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(85%, 22rem);
+  gap: var(--ds-space-4);
+  margin: 0;
+  padding: 0 0 var(--ds-space-3);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.ds-carousel > * {
+  position: relative;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* PIEZA: indice · Navegación · desde 2.2.0 · clases: section-nav */
+/* Índice de la página: queda fijo bajo la cabecera del producto (el consumidor
+   ajusta top) y marca la sección activa con aria-current. */
+.ds-section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ds-background);
+  border-block: 1px solid var(--ds-border);
+}
+
+.ds-section-nav :is(ol, ul) {
+  display: flex;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding: var(--ds-space-1) 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.ds-section-nav li {
+  margin: 0;
+  padding: 0;
+}
+
+.ds-section-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: var(--ds-target-min);
+  padding: 0 var(--ds-space-3);
+  border-radius: var(--ds-radius);
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ds-section-nav a:hover,
+.ds-section-nav a[aria-current] {
+  background: var(--ds-wash);
+  color: var(--ds-foreground);
+}
+
+.ds-section-nav a[aria-current] {
+  font-weight: var(--ds-weight-semibold);
+}
+
+.ds-section-nav--index a {
+  justify-content: center;
+  min-width: var(--ds-target-min);
+  padding: 0;
+  font-weight: var(--ds-weight-semibold);
 }
 
 /* PIEZA: confirmar · Superposiciones · desde 0.1.0 · clases: dialog, sheet, toast */
@@ -790,6 +1042,21 @@ pre.ds-code {
   box-shadow: var(--ds-shadow);
 }
 
+/* Término definido: enlace a su entrada del glosario, descrito por una
+   definición presente en la página (aria-describedby). */
+.ds-term {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--ds-muted-foreground);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.ds-term:hover {
+  text-decoration-style: solid;
+}
+
 /* Reglas globales de foco, selección, contraste forzado y movimiento.
    El anillo es la firma del sistema: 2 px + offset 2 px en todos los elementos
    enfocables, también con la clase .is-focus de las muestras. */
@@ -798,7 +1065,8 @@ pre.ds-code {
   .ds-checkbox input, .ds-radio input, .ds-switch input, .ds-slider input,
   .ds-toast button, .ds-tabs [tabindex], .ds-tabs [role="tab"],
   .ds-details summary, .ds-breadcrumbs a, .ds-pagination a,
-  .ds-card a, .ds-alert a, .ds-details a, .ds-toast a, .ds-popover a
+  .ds-card a, .ds-alert a, .ds-details a, .ds-toast a, .ds-popover a,
+  .ds-term, .ds-carousel, .ds-section-nav a, pre.ds-code--scroll
 ):is(:focus-visible, .is-focus) {
   outline: var(--ds-focus-width) solid var(--ds-ring);
   outline-offset: var(--ds-focus-offset);
@@ -830,7 +1098,8 @@ pre.ds-code {
     .ds-checkbox input, .ds-radio input, .ds-switch input, .ds-slider input,
     .ds-toast button, .ds-tabs [tabindex], .ds-tabs [role="tab"],
     .ds-details summary, .ds-breadcrumbs a, .ds-pagination a,
-    .ds-card a, .ds-alert a, .ds-details a, .ds-toast a, .ds-popover a
+    .ds-card a, .ds-alert a, .ds-details a, .ds-toast a, .ds-popover a,
+    .ds-term, .ds-carousel, .ds-section-nav a, pre.ds-code--scroll
   ):is(:focus-visible, .is-focus) {
     outline-color: Highlight;
   }
@@ -841,6 +1110,7 @@ pre.ds-code {
   .ds-skeleton,
   .ds-dot,
   .ds-progress,
+  .ds-meter,
   .ds-switch input::before {
     border: 1px solid CanvasText;
   }
@@ -885,6 +1155,7 @@ pre.ds-code {
   .ds-pagination a,
   .ds-pagination [aria-current="page"],
   .ds-progress,
+  .ds-meter,
   .ds-table,
   .ds-table th,
   .ds-table td,

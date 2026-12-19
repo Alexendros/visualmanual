@@ -123,6 +123,7 @@
     }
 
     const updates = []
+    const meterUpdates = []
     for (const node of hexNodes) {
       const raw = property(scopes.get(node), node.dataset.hex)
       if (raw) updates.push([node, VisualManualColor.hex(raw)])
@@ -136,6 +137,10 @@
       const value = VisualManualColor.contrast(fg, bg)
       const min = Number(node.dataset.min || 0)
       updates.push([node, value.toFixed(2) + ':1'])
+      if (node.hasAttribute('data-meter')) {
+        const meter = node.closest('li')?.querySelector('meter')
+        if (meter) meterUpdates.push([meter, Math.round(value * 100) / 100])
+      }
       const mark = themeName
         ? node.parentElement?.querySelector(`[data-pass][data-theme="${themeName}"]`)
         : node.parentElement?.querySelector('[data-pass]')
@@ -161,6 +166,11 @@
     })
     for (const [node, text] of updates) {
       if (node.textContent !== text) node.textContent = text
+    }
+    for (const [meter, value] of meterUpdates) {
+      if (meter.value !== value) meter.value = value
+      const text = value.toFixed(2) + ':1'
+      if (meter.textContent !== text) meter.textContent = text
     }
     for (const [node, fontSize] of typography) {
       if (node.style.fontSize !== fontSize) node.style.fontSize = fontSize
@@ -677,20 +687,27 @@
     {"title":"Estado en línea","href":"componentes.html#contrato-status","section":"insignia","terms":[".ds-status","estado","disponible","--ds-font-sans","--ds-leading-body","--ds-space-2","--ds-target-min","--ds-text-base"]},
     {"title":"Aviso breve","href":"componentes.html#contrato-toast","section":"aviso-corto","terms":[".ds-toast","toast","notificar","--ds-background","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-radius","--ds-ring","--ds-shadow","--ds-space-3","--ds-space-4","--ds-target-min","--ds-text-base"]},
     {"title":"Progreso","href":"componentes.html#contrato-progress","section":"progreso","terms":[".ds-progress","progreso","carga","--ds-border","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-leading-body","--ds-primary","--ds-radius-pill","--ds-secondary","--ds-space-3","--ds-text-base"]},
+    {"title":"Medidor","href":"componentes.html#contrato-meter","section":"progreso","terms":[".ds-meter","medidor","medida","contraste","--ds-border","--ds-danger","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-radius-pill","--ds-secondary","--ds-space-3","--ds-text-base","--ds-warning"]},
     {"title":"Indicador de espera","href":"componentes.html#contrato-spinner","section":"progreso","terms":[".ds-spinner","spinner","cargando","--ds-font-sans","--ds-leading-body","--ds-text-base"]},
     {"title":"Estado vacío","href":"componentes.html#contrato-empty","section":"vacio","terms":[".ds-empty","vacio","reintentar","--ds-border","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-leading-body","--ds-radius","--ds-space-5","--ds-text-base"]},
     {"title":"Esqueleto de carga","href":"componentes.html#contrato-skeleton","section":"vacio","terms":[".ds-skeleton","skeleton","carga","--ds-border","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-leading-body","--ds-radius-pill","--ds-space-2","--ds-text-base"]},
     {"title":"Tarjeta","href":"componentes.html#contrato-card","section":"ficha","terms":[".ds-card","card","agrupar","--ds-border","--ds-card","--ds-card-foreground","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-leading-body","--ds-radius","--ds-ring","--ds-shadow","--ds-space-5","--ds-text-base"]},
     {"title":"Tabla","href":"componentes.html#contrato-table","section":"ficha","terms":[".ds-table","table","datos","comparar","--ds-control-height-sm","--ds-duration-base","--ds-ease-out","--ds-font-mono","--ds-font-sans","--ds-leading-body","--ds-muted-foreground","--ds-radius","--ds-separator","--ds-space-1","--ds-space-3","--ds-text-base","--ds-text-md","--ds-text-sm","--ds-weight-medium","--ds-weight-semibold"]},
     {"title":"Pestañas","href":"componentes.html#contrato-tabs","section":"ficha","terms":[".ds-tabs","tabs","panel","navegar","cambiar panel","--ds-control-height","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-muted-foreground","--ds-ring","--ds-separator","--ds-space-1","--ds-space-3","--ds-space-4","--ds-text-base"]},
+    {"title":"Cifras","href":"componentes.html#contrato-stats","section":"ficha","terms":[".ds-stats","cifras","métricas","resumen numérico","resumir cifras","--ds-font-sans","--ds-leading-body","--ds-leading-heading","--ds-muted-foreground","--ds-space-1","--ds-space-4","--ds-text-3xl","--ds-text-base","--ds-text-sm","--ds-weight-semibold"]},
     {"title":"Revelar contenido","href":"componentes.html#contrato-details","section":"revelar","terms":[".ds-details","revelar","desplegar","--ds-border","--ds-card","--ds-card-foreground","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-leading-body","--ds-measure","--ds-muted-foreground","--ds-radius","--ds-ring","--ds-space-3","--ds-space-4","--ds-target-min","--ds-text-base","--ds-weight-medium"]},
-    {"title":"Código","href":"componentes.html#contrato-code","section":"codigo-tecla","terms":[".ds-code","codigo","--ds-card","--ds-duration-base","--ds-ease-out","--ds-font-mono","--ds-font-sans","--ds-leading-body","--ds-leading-mono","--ds-radius","--ds-separator","--ds-space-4","--ds-text-base"]},
+    {"title":"Código","href":"componentes.html#contrato-code","section":"codigo-tecla","terms":[".ds-code","codigo","--ds-card","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-mono","--ds-font-sans","--ds-leading-body","--ds-leading-mono","--ds-radius","--ds-ring","--ds-separator","--ds-space-4","--ds-text-base"]},
+    {"title":"Bloque de código","href":"componentes.html#contrato-code-block","section":"codigo-tecla","terms":[".ds-code-block","código","script","copiar","copiar código","--ds-font-sans","--ds-leading-body","--ds-muted-foreground","--ds-space-2","--ds-space-4","--ds-text-base","--ds-text-sm"]},
+    {"title":"Código anotado","href":"componentes.html#contrato-annotated","section":"codigo-tecla","terms":[".ds-annotated","anatomía","explicación línea a línea","explicar código","--ds-border","--ds-card","--ds-card-foreground","--ds-font-mono","--ds-font-sans","--ds-leading-body","--ds-leading-mono","--ds-muted-foreground","--ds-radius","--ds-space-1","--ds-space-3","--ds-space-4","--ds-space-5","--ds-text-base","--ds-text-sm"]},
     {"title":"Tecla","href":"componentes.html#contrato-kbd","section":"codigo-tecla","terms":[".ds-kbd","tecla","atajo","--ds-border","--ds-card","--ds-duration-base","--ds-ease-out","--ds-font-mono","--ds-font-sans","--ds-leading-body","--ds-radius-sm","--ds-space-1","--ds-space-2","--ds-text-base","--ds-text-sm"]},
     {"title":"Icono","href":"componentes.html#contrato-icon","section":"codigo-tecla","terms":[".ds-icon","icono","simbolo","--ds-font-sans","--ds-leading-body","--ds-text-base"]},
     {"title":"Migas de pan","href":"componentes.html#contrato-breadcrumbs","section":"migas","terms":[".ds-breadcrumbs","migas","ruta","navegar","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-foreground","--ds-muted-foreground","--ds-ring","--ds-space-2"]},
     {"title":"Paginación","href":"componentes.html#contrato-pagination","section":"paginacion","terms":[".ds-pagination","paginacion","navegar","--ds-background","--ds-border","--ds-control-height","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-foreground","--ds-primary","--ds-primary-foreground","--ds-radius","--ds-ring","--ds-space-2","--ds-space-3","--ds-weight-semibold"]},
+    {"title":"Carrusel","href":"componentes.html#contrato-carousel","section":"carrusel","terms":[".ds-carousel","carril","diapositivas","slider de tarjetas","recorrer opciones","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-leading-body","--ds-ring","--ds-space-3","--ds-space-4","--ds-text-base"]},
+    {"title":"Índice de la página","href":"componentes.html#contrato-section-nav","section":"indice","terms":[".ds-section-nav","subnavegación","tabla de contenidos","índice alfabético","saltar a una sección","--ds-background","--ds-border","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-muted-foreground","--ds-radius","--ds-ring","--ds-space-1","--ds-space-2","--ds-space-3","--ds-target-min","--ds-text-base","--ds-text-sm","--ds-wash","--ds-weight-semibold"]},
     {"title":"Diálogo","href":"componentes.html#contrato-dialog","section":"confirmar","terms":[".ds-dialog","dialogo","confirmar","borrar","--ds-border","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-leading-body","--ds-popover","--ds-popover-foreground","--ds-radius","--ds-scrim","--ds-shadow","--ds-space-5","--ds-text-base"]},
     {"title":"Popover","href":"componentes.html#contrato-popover","section":"glosario-pieza","terms":[".ds-popover","popover","glosario","información contextual","ayuda contextual","--ds-border","--ds-duration-base","--ds-ease-out","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-leading-body","--ds-popover","--ds-popover-foreground","--ds-radius","--ds-ring","--ds-shadow","--ds-space-4","--ds-text-base"]},
+    {"title":"Término definido","href":"componentes.html#contrato-term","section":"glosario-pieza","terms":[".ds-term","glosario","definición","tooltip","definir un término","--ds-focus-offset","--ds-focus-width","--ds-muted-foreground","--ds-ring"]},
     {"title":"Texto solo para lector","href":"componentes.html#contrato-sr-only","section":"utilidades","terms":[".ds-sr-only","lector","ocultar"]},
     {"title":"Región desplazable","href":"componentes.html#contrato-scroll","section":"utilidades","terms":[".ds-scroll","scroll","desplazar","--ds-focus-offset","--ds-focus-width","--ds-font-sans","--ds-leading-body","--ds-ring","--ds-text-base"]},
     {"title":"Base de página","href":"componentes.html#contrato-starter","section":"utilidades","terms":[".ds-starter","plantilla","inicio","--ds-background","--ds-duration-base","--ds-ease-out","--ds-font-sans","--ds-foreground","--ds-leading-body","--ds-space-5"]},
@@ -705,6 +722,11 @@
     {"title":"Resultado","href":"patrones.html#resultado","terms":["Comprobar el resultado de una acción"]},
     {"title":"Formulario","href":"patrones.html#formulario","terms":["Enviar varios datos"]},
     {"title":"Página no disponible","href":"patrones.html#paginas","terms":["Recuperarse de una vista inaccesible"]},
+    {"title":"Comprobar lo aprendido","href":"patrones.html#comprobar-aprendido","terms":["Responder un cuestionario breve"]},
+    {"title":"Recomendar una opción","href":"patrones.html#recomendar-opcion","terms":["Decidir entre opciones con criterios"]},
+    {"title":"Filtrar una tabla","href":"patrones.html#filtrar-tabla","terms":["Encontrar filas en una tabla"]},
+    {"title":"Consultar un glosario","href":"patrones.html#consultar-glosario","terms":["Entender un término"]},
+    {"title":"Leer una lección","href":"patrones.html#leer-leccion","terms":["Seguir una lección estructurada"]},
   ]
   /* patterns-index:end */
   const groupedSections = new Set(pieceCatalog.map(item => item.section))
@@ -939,7 +961,9 @@
     pair?.querySelectorAll('.preview-frame').forEach((frame, index) => {
       const host = custom ? ensureLiveHost(frame) : frame.querySelector('[data-piece-live]')
       ;[...frame.children].forEach(child => {
-        if (child.classList.contains('preview-theme') || child === host) return
+        if (child.classList.contains('preview-theme') || child.classList.contains('cotas'))
+          return
+        if (child === host) return
         child.hidden = custom
       })
       if (!host) return
@@ -1162,6 +1186,49 @@
       }
     })
     if (currentLink) keepLinkVisible(currentLink)
+    placeRailRule(currentLink)
+    markStuckTitles()
+  }
+  // Regla de lectura: una sola marca de 2 px que se desliza al enlace actual del
+  // riel. Sin JavaScript queda la marca fija de cada enlace.
+  const railLinks = document.querySelector('.rail-links')
+  let railRule = null
+  if (railLinks) {
+    railRule = document.createElement('span')
+    railRule.className = 'rail-rule'
+    railRule.setAttribute('aria-hidden', 'true')
+    railLinks.prepend(railRule)
+    railLinks.classList.add('has-rail-rule')
+  }
+  function placeRailRule(link) {
+    if (!railRule) return
+    const target =
+      link && link.offsetParent ? link : railLinks.querySelector('a[aria-current="page"]')
+    if (!target || !target.offsetParent) {
+      railRule.classList.remove('is-placed')
+      return
+    }
+    const height = Math.round(target.offsetHeight * 0.5)
+    const top = target.offsetTop + Math.round((target.offsetHeight - height) / 2)
+    railRule.style.height = `${height}px`
+    railRule.style.transform = `translateY(${top}px)`
+    railRule.classList.add('is-placed')
+  }
+  // Títulos fijos: solo cuando están pegados bajo la cabecera toman fondo y
+  // filete; en reposo dejan ver la retícula del lienzo.
+  const stickyTitles = [
+    ...document.querySelectorAll('.chapter-title, .column > section > h2:first-of-type')
+  ]
+  if (stickyTitles.length) root.classList.add('has-stuck-watch')
+  function markStuckTitles() {
+    if (!stickyTitles.length) return
+    const line = readingLine() - parseFloat(getComputedStyle(root).fontSize || '16')
+    for (const title of stickyTitles) {
+      const box = title.getBoundingClientRect()
+      const section = title.parentElement.getBoundingClientRect()
+      const stuck = box.top <= line + 1 && section.bottom > box.bottom + 1 && section.top < line
+      title.classList.toggle('is-stuck', stuck)
+    }
   }
   let markFrame = 0
   function scheduleMark(resetLine) {
@@ -1212,7 +1279,8 @@
   window.addEventListener('resize', () => scheduleMark(true))
   window.addEventListener('load', () => {
     scheduleMark(true)
-    landFromHash()
+    landFromHash(true)
+    markReady()
   })
   markSection()
 
@@ -1241,7 +1309,7 @@
     )
   }
 
-  function land(id) {
+  function land(id, instant = false) {
     const target = landingTarget(id)
     if (!target) return
     if (railMenu && VisualManualCatalog.collapseRail(railMq.matches)) {
@@ -1257,19 +1325,26 @@
       target.dataset.landBound = 'true'
       target.addEventListener('blur', () => target.classList.remove('is-landed'))
     }
+    // Al cargar con ancla el salto es inmediato: el desplazamiento suave solo
+    // acompaña a los saltos dentro de la página, cuando ya hay contexto.
+    const behavior = instant ? 'instant' : 'auto'
     const anchor = document.getElementById(id) || target
-    anchor.scrollIntoView({ block: 'start' })
+    anchor.scrollIntoView({ block: 'start', behavior })
     const box = target.getBoundingClientRect()
     const edge = readingLine()
     if (box.top < edge - 1 || box.bottom > window.innerHeight - 1) {
-      target.scrollIntoView({ block: 'start' })
+      target.scrollIntoView({ block: 'start', behavior })
     }
     target.focus({ preventScroll: true })
   }
 
-  function landFromHash() {
+  function landFromHash(instant = false) {
     const id = hashId()
-    if (id && document.getElementById(id)) land(id)
+    if (id && document.getElementById(id)) land(id, instant)
+  }
+
+  function markReady() {
+    requestAnimationFrame(() => document.documentElement.classList.add('is-ready'))
   }
 
   document.addEventListener('click', event => {
@@ -1284,5 +1359,111 @@
     else land(id)
   })
 
-  landFromHash()
+  // Banco de pruebas: las cotas leen el tamaño y el radio calculados de cada
+  // pieza. El contraste lo mide measure() con data-ratio, como en la tabla.
+  const benchRows = [...document.querySelectorAll('.bench-row')]
+  function measureBench() {
+    const updates = []
+    for (const row of benchRows) {
+      const target = row.querySelector('[data-cota-target]')
+      if (!target) continue
+      const style = getComputedStyle(target)
+      const box = target.getBoundingClientRect()
+      for (const node of row.querySelectorAll('[data-cota]')) {
+        const value = VisualManualCatalog.cotaLabel(node.dataset.cota, {
+          height: box.height,
+          radius: parseFloat(style.borderTopLeftRadius),
+          outlineWidth: parseFloat(style.outlineWidth),
+          outlineOffset: parseFloat(style.outlineOffset)
+        })
+        if (value) updates.push([node, value])
+      }
+    }
+    for (const [node, text] of updates) if (node.textContent !== text) node.textContent = text
+  }
+  if (benchRows.length) {
+    measureBench()
+    if (typeof ResizeObserver !== 'undefined') {
+      const watch = new ResizeObserver(measureBench)
+      benchRows.forEach(row => watch.observe(row.querySelector('[data-cota-target]') || row))
+    }
+  }
+
+  // Cotas de la ficha: un conmutador por barra de la muestra superpone la caja,
+  // la altura y el radio calculados de cada pieza. Es una lectura visual; el
+  // contrato accesible ya está en las tablas de variantes y tokens.
+  const measurable =
+    '.ds-button, .ds-input, .ds-select, .ds-textarea, .ds-badge, .ds-switch, .ds-checkbox, .ds-radio, .ds-kbd'
+  function paintCotas(frame) {
+    frame.querySelector(':scope > .cotas')?.remove()
+    if (!frame.closest('.is-measuring')) return
+    const layer = document.createElement('div')
+    layer.className = 'cotas'
+    layer.setAttribute('aria-hidden', 'true')
+    const base = frame.getBoundingClientRect()
+    for (const el of frame.querySelectorAll(measurable)) {
+      if (el.closest('[hidden]')) continue
+      const box = el.getBoundingClientRect()
+      if (!box.width || !box.height) continue
+      const style = getComputedStyle(el)
+      const metrics = { height: box.height, radius: parseFloat(style.borderTopLeftRadius) }
+      const mark = document.createElement('span')
+      mark.className = 'cota-box'
+      const left = box.left - base.left - frame.clientLeft + frame.scrollLeft
+      const top = box.top - base.top - frame.clientTop + frame.scrollTop
+      mark.style.setProperty('left', `${left}px`)
+      mark.style.setProperty('top', `${top}px`)
+      mark.style.setProperty('width', `${box.width}px`)
+      mark.style.setProperty('height', `${box.height}px`)
+      const tag = document.createElement('span')
+      tag.className = 'cota-tag'
+      // En una pieza estrecha el rótulo va encima y solo con la altura, para
+      // no tapar la etiqueta ni a la vecina.
+      const narrow = box.width < 128
+      if (narrow) tag.classList.add('cota-tag--above')
+      tag.textContent = (narrow && box.width < 96 ? ['alto'] : ['alto', 'radio'])
+        .map(kind => VisualManualCatalog.cotaLabel(kind, metrics))
+        .filter(Boolean)
+        .join(' · ')
+      mark.append(tag)
+      layer.append(mark)
+    }
+    frame.append(layer)
+  }
+  function paintPieceCotas(stage) {
+    stage.querySelectorAll('.preview-frame').forEach(paintCotas)
+  }
+  const cotaFrames =
+    typeof ResizeObserver === 'undefined'
+      ? { observe() {}, unobserve() {} }
+      : new ResizeObserver(entries => {
+          const stages = new Set(entries.map(entry => entry.target.closest('.is-measuring')))
+          stages.forEach(stage => stage && paintPieceCotas(stage))
+        })
+  document.querySelectorAll('.piece-toolbar').forEach(toolbar => {
+    const stage = toolbar.closest('[role="tabpanel"]') || toolbar.parentElement
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'ds-button ds-button--outline ds-button--sm piece-cotas'
+    button.setAttribute('aria-pressed', 'false')
+    button.textContent = 'Cotas'
+    button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true'
+      button.setAttribute('aria-pressed', String(on))
+      stage.classList.toggle('is-measuring', on)
+      paintPieceCotas(stage)
+      stage.querySelectorAll('.preview-frame').forEach(frame => {
+        if (on) cotaFrames.observe(frame)
+        else cotaFrames.unobserve(frame)
+      })
+    })
+    toolbar.append(button)
+  })
+  document.addEventListener('change', event => {
+    const stage = event.target.closest?.('.is-measuring')
+    if (stage) requestAnimationFrame(() => paintPieceCotas(stage))
+  })
+
+  landFromHash(true)
+  if (document.readyState === 'complete') markReady()
 })()

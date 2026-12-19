@@ -155,7 +155,7 @@ export async function checkComponentContracts({ browser, site }) {
     const response = await page.request.get(site.url + '/content/manifest.json')
     assert.equal(response.status(), 200)
     const { piezas, contratos } = await response.json()
-    assert.equal(piezas.flatMap(piece => piece.clases).length, 32)
+    assert.equal(piezas.flatMap(piece => piece.clases).length, 39)
     assert(contratos.some(unit => unit.cssClass === 'ds-starter'))
     assert.equal(new Set(contratos.map(unit => unit.cssClass)).size, contratos.length)
     await page.goto(site.url + '/componentes.html')

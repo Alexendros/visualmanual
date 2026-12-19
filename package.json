@@ -11,6 +11,7 @@
     "check:generated": "make verify-generated",
     "check:contrast": "make contrast",
     "check:catalog": "node scripts/check-catalog.mjs",
+    "check:taxonomia": "node scripts/check-taxonomia.mjs",
     "check:behavior": "node scripts/check-behavior.mjs",
     "check:glosario": "node scripts/check-glosario.mjs",
     "check:html": "npx html-validate index.html fundamentos.html componentes.html patrones.html uso.html starter.html 404.html",

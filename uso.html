@@ -107,14 +107,14 @@
       <label class="ds-field lens-field">
         <span class="ds-sr-only">Acento</span>
         <select id="acento" class="ds-select">
-          <option value="">Ninguno</option>
-          <option value="violet">Violeta</option>
+          <option value="">Sin acento</option>
+          <option value="violet">Acento violeta</option>
         </select>
       </label>
       <label class="ds-field lens-field">
         <span class="ds-sr-only">Lente</span>
         <select id="lente" class="ds-select ds-select--sm">
-          <option value="normal">Normal</option>
+          <option value="normal">Sin lente</option>
           <option value="protanopia">Protanopia</option>
           <option value="deuteranopia">Deuteranopia</option>
           <option value="tritanopia">Tritanopia</option>
@@ -130,7 +130,7 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
-    <a class="ds-badge" href="uso.html#v2-1-0">v2.1.0</a>
+    <a class="ds-badge" href="uso.html#v2-2-0">v2.2.0</a>
   </header>
   <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
@@ -171,6 +171,8 @@
         <span class="rail-group">Navegación</span>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
+        <a class="rail-sub" href="componentes.html#carrusel">Carrusel</a>
+        <a class="rail-sub" href="componentes.html#indice">Índice</a>
         <span class="rail-group">Superposiciones</span>
         <a class="rail-sub" href="componentes.html#confirmar">Diálogo</a>
         <a class="rail-sub" href="componentes.html#glosario-pieza">Popover</a>
@@ -180,6 +182,7 @@
         <a class="rail-sub" href="patrones.html#patrones">Vista general</a>
         <a class="rail-sub" href="patrones.html#formulario">Formulario</a>
         <a class="rail-sub" href="patrones.html#paginas">Páginas</a>
+        <a class="rail-sub" href="patrones.html#aprendizaje">Contenido formativo</a>
         <a class="rail-sub" href="patrones.html#conjunto">Ejemplo ensamblado</a>
         <a class="rail-sub" href="patrones.html#escribir">Directrices de contenido</a>
         <a href="uso.html" aria-current="page">Uso</a>
@@ -201,12 +204,12 @@
           <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
           <p>Estos dos archivos son el sistema. Enlázalos en este orden.</p>
           <div class="cluster">
-            <a class="ds-button" href="v2.1.0/tokens.css" download>Descargar tokens.css</a>
-            <a class="ds-button ds-button--outline" href="v2.1.0/components.css" download>Descargar components.css</a>
+            <a class="ds-button" href="v2.2.0/tokens.css" download>Descargar tokens.css</a>
+            <a class="ds-button ds-button--outline" href="v2.2.0/components.css" download>Descargar components.css</a>
           </div>
           <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.1.0/tokens.css" integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.1.0/components.css" integrity="sha384-WZC9rFtqB0qk+AdYRX1D+Z/oJh1RKW2I4Oml7N+Wa2WoUBjpdUKkIa/sj8Dcp14v" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.2.0/tokens.css" integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.2.0/components.css" integrity="sha384-Dv1zyVH4GTGfNISrMmhpH2sC2/zAIkV11nZT19yak6Xkjzu5pmYtgBdVOtChuV1e" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p><a class="ds-button ds-button--outline" href="https://github.com/Alexendros/visualmanual/releases">Descargar paquete versionado</a></p>
           <p>Sirve <code>starter.html</code> por HTTP desde la carpeta extraída. Incluye un campo, un icono y una tarjeta. Para usar los iconos de las recetas, referencia <code>symbols.svg#ds-icon-info</code> desde <code>&lt;use&gt;</code> con el identificador de cada símbolo.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;!DOCTYPE html&gt;
@@ -285,6 +288,22 @@ export default {
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
           <!-- cambios:start -->
+          <h3 id="v2-2-0">2.2.0 · 19 dic 2026<a class="anchor" href="#v2-2-0" aria-label="Enlace a 2.2.0 · 19 dic 2026">#</a></h3>
+          <p>Versión menor. Piezas y patrones que vienen de la ruta formativa de alexendros.dev (<code>/aprende</code>) y la firma «instrumento de medida» de la guía.</p>
+          <ul>
+            <li>Fichas nuevas en beta: Carrusel (<code>.ds-carousel</code>, carril de tarjetas con ajuste, sin autoplay; cada elemento es contenedor posicionado) e Índice de la página (<code>.ds-section-nav</code> y <code>--index</code>, fijo bajo la cabecera, con <code>aria-current="location"</code>).</li>
+            <li>Contratos nuevos en fichas existentes, en madurez experimental: <code>.ds-term</code> (término definido) en Popover; <code>.ds-code-block</code>, <code>pre.ds-code--scroll</code> y <code>.ds-annotated</code> (código anotado) en Código y tecla; <code>.ds-stats</code> (cifras) y <code>.ds-card--fluid</code> en Ficha.</li>
+            <li>Patrones nuevos en «Contenido formativo»: comprobar lo aprendido, recomendar una opción, filtrar una tabla, consultar un glosario y leer una lección.</li>
+            <li><code>.ds-details</code> imprime el contenido plegado. La ficha de Utilidades explica por qué un <code>.ds-sr-only</code> dentro de un contenedor desplazable necesita un antecesor posicionado, y la de Ficha da la receta de tablas en móvil.</li>
+            <li>Adopciones: se registra el portal de alexendros.dev (v2.0.1) en <code>button</code>, <code>card</code>, <code>badge</code>, <code>input</code> y <code>textarea</code>.</li>
+            <li>Nueva pieza experimental <code>.ds-meter</code> en Progreso y espera: el elemento <code>meter</code> nativo con la pista del progreso, relleno en tinta y aviso o peligro solo cuando <code>low</code>, <code>high</code> y <code>optimum</code> lo declaran.</li>
+            <li>El barrido del progreso indeterminado (1400 ms) queda registrado como segunda excepción de movimiento junto al spinner.</li>
+            <li>La guía adopta la firma «instrumento de medida»: banco de pruebas en la portada con cotas leídas del CSS calculado, conmutador «Cotas» en cada muestra y regla de contraste viva en Accesibilidad.</li>
+            <li>Al abrir una página con ancla el salto es inmediato; el desplazamiento suave queda para los saltos dentro de la página.</li>
+            <li>Los títulos fijos dejan ver la retícula en reposo y solo toman fondo y filete al quedar pegados; el riel marca la sección actual con una regla de 2 px que se desliza.</li>
+            <li>Matriz de uso con columna fija y tabla de tokens sin desborde; ámbito y conjunto con borde de 3:1; kicker y títulos dentro de la regla de tracking.</li>
+            <li>Patrones numera sus recetas y monta los formularios de ejemplo sobre panel. Los selectores de la cabecera dicen «Sin acento» y «Sin lente».</li>
+          </ul>
           <h3 id="v2-1-0">2.1.0 · 11 dic 2026<a class="anchor" href="#v2-1-0" aria-label="Enlace a 2.1.0 · 11 dic 2026">#</a></h3>
           <p>Versión menor.</p>
           <ul>
@@ -446,7 +465,7 @@ export default {
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-1-0">v2.1.0</a> · 2026-12-11</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v2-2-0">v2.2.0</a> · 2026-12-19</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">

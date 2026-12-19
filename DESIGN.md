@@ -458,7 +458,9 @@ Controls draw a 1px solid edge in the border token. Region dividers and table ro
 
 ## Motion
 
-Motion is one gesture, not a repertoire. The curve is `--ds-ease-out`, `cubic-bezier(0.16, 1, 0.3, 1)`. There are two durations: 150ms for the press and the switch thumb, and 250ms for the theme crossfade, which is the signature gesture. The only documented exception is the waiting spinner: 700ms, linear, and it stops under reduced motion. A new animation cannot use another curve or duration without a registered decision in this sheet.
+Motion is one gesture, not a repertoire. The curve is `--ds-ease-out`, `cubic-bezier(0.16, 1, 0.3, 1)`. There are two durations: 150ms for the press and the switch thumb, and 250ms for the theme crossfade, which is the signature gesture. Two exceptions are documented: the waiting spinner, 700ms linear, and the sweep of the indeterminate progress bar, 1400ms with the system curve. Both stop under reduced motion. A new animation cannot use another curve or duration without a registered decision in this sheet.
+
+Registered decision (2.2.0): the guide's reading rule, a single 2px mark in the rail, slides to the current section with `transform` in 250ms on `--ds-ease-out`. It is guide chrome, not a library piece, and it jumps without transition under reduced motion or the «Sin movimiento» lens. On load an anchor lands at once; smooth scrolling only accompanies jumps inside the page.
 
 `prefers-reduced-motion` collapses both durations to 0.01ms and stops the spinner. The crossfade covers every surface with a ground, ink, or border, including hover and a theme change; the layout and the shadow do not animate on hover.
 
@@ -466,7 +468,7 @@ Motion is one gesture, not a repertoire. The curve is `--ds-ease-out`, `cubic-be
 
 <a name="the-one-curve-rule"></a>
 
-**The One Curve Rule.** One curve, `--ds-ease-out` (cubic-bezier(0.16, 1, 0.3, 1)), and two durations: 150ms for the press and the switch thumb, 250ms for the theme crossfade. The spinner is the documented exception at 700ms linear. No new animation adds a curve or a duration without a registered decision.
+**The One Curve Rule.** One curve, `--ds-ease-out` (cubic-bezier(0.16, 1, 0.3, 1)), and two durations: 150ms for the press and the switch thumb, 250ms for the theme crossfade. The spinner (700ms linear) and the indeterminate progress sweep (1400ms, system curve) are the documented exceptions. No new animation adds a curve or a duration without a registered decision.
 
 ## Components
 
@@ -515,6 +517,8 @@ An alert is an 8px panel with a 1px edge in the border token. The neutral alert 
 The toast sits bottom-right, inverted (foreground ground, canvas ink), 8px radius, the short shadow. Its dismiss control is at least 24px tall and underlined. Its focus ring uses canvas ink. Closing a focused toast returns focus to its opener.
 
 A dialog is the popover surface, 8px radius, the border token, the short shadow, and the scrim. The drawer sheet drops the radius on its outer edge and spans the viewport height. Empty states and disclosures are bordered in the border token, 8px, padding 1.5rem, and flat. Skeleton bars are block boxes, 0.75rem tall, pill caps, painted with the border token. They are not text and not a flex row of anonymous spans.
+
+The meter (`.ds-meter`, experimental since 2.2.0) is a native `meter` for a measure inside a known range, such as contrast. It shares the progress track: 0.75rem tall, pill caps, the border token as its edge and the fill token as its ground. The value is painted in foreground ink; `low`, `high` and `optimum` move it to aviso or peligro. The figure is always written beside the bar: the color repeats it.
 
 A key is mono at 0.8rem, the border token, the 6px radius, and the card ground. A code block is mono at line-height 1.45, card ground, 8px radius, and the separator as its edge.
 
@@ -618,6 +622,8 @@ Each fact has one home. Empieza states what the system is, who it is for, the co
 Color and the token list are one generated table. Fixed decisions do not change with theme: type, spacing, radius, shadow, focus, and time. Color is one semantic name with two values. The component class consumes that name. There is no third per-component token and no hue ramp. Medida shows the fixed spacing, radius, shadow, and timing tokens. It adds none. The contrast bar lives under Accesibilidad.
 
 Below 960px the section list is a native disclosure. From 960px it is a sticky rail. The same links appear on every page.
+
+The guide's signature is the measuring instrument: it measures instead of decorating. The opening bench shows real pieces with a dimension bracket and mono figures read from the computed CSS (height, radius, focus ring and live contrast). Each piece sample has a «Cotas» toggle that overlays box, height and radius without entering the accessibility tree. The contrast rule under Accesibilidad draws each registered pair on a 1–21 scale with the 3:1 and 4.5:1 marks. Everything stays at chroma 0 except the state a figure fails.
 
 Each component piece identifies its purpose, usage, alternative, live sample, code, and contract. When a piece needs behavior that CSS cannot carry, the piece also states the consumer conduct and points to the reference recipe; the package itself ships no behavior JavaScript. The [content guidelines](CONTENIDO.md) cover labels, errors, and status wording. Accesibilidad documents the shared focus and target checks.
 

@@ -761,4 +761,183 @@ test.describe('VisualManual funcional', () => {
       expect(foco.desfase).toBe(2)
     }
   })
+
+  test('banco de pruebas: cotas medidas del CSS calculado en ambos temas', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    for (const theme of ['light', 'dark']) {
+      await page.goto(site.url + '/')
+      await page.locator(`.segment [data-choice='${theme}']`).click()
+      const cotas = await page.evaluate(() =>
+        [...document.querySelectorAll('.bench-row')].map(row => ({
+          alto: row.querySelector('[data-cota="alto"]')?.textContent || '',
+          real: Math.round(row.querySelector('[data-cota-target]').getBoundingClientRect().height),
+          ratio: row.querySelector('[data-ratio]')?.textContent || ''
+        }))
+      )
+      expect(cotas.length).toBe(4)
+      for (const cota of cotas.slice(0, 3)) {
+        expect(cota.alto).toBe(cota.real + ' px')
+        expect(cota.ratio).toMatch(/^\d+\.\d{2}:1$/)
+      }
+      expect(await page.locator('.bench-stage[inert]').count()).toBe(4)
+    }
+  })
+
+  // Contratos de las piezas de 2.2.0, montados con el CSS publicado en una página real.
+  const montar = async html => {
+    await page.setViewportSize({ width: 1024, height: 800 })
+    await page.goto(site.url + '/index.html')
+    await page.evaluate(h => {
+      const host = document.createElement('div')
+      host.id = 'contrato'
+      host.innerHTML = h
+      document.body.prepend(host)
+    }, html)
+    return page.locator('#contrato')
+  }
+
+  test('carrusel: carril enfocable con ajuste, sin autoplay y desplazable con teclado', async () => {
+    const host = await montar(
+      '<ol class="ds-carousel" tabindex="0" aria-label="Temas, desplazables">' +
+        Array.from({ length: 8 }, (_, i) => `<li class="ds-card"><h3>Tema ${i + 1}</h3></li>`).join(
+          ''
+        ) +
+        '</ol>'
+    )
+    const carrusel = host.locator('.ds-carousel')
+    const css = await carrusel.evaluate(el => {
+      const c = getComputedStyle(el)
+      return { overflowX: c.overflowX, snap: c.scrollSnapType, animation: c.animationName }
+    })
+    expect(css.overflowX).toBe('auto')
+    expect(css.snap).toMatch(/x/)
+    expect(css.animation).toBe('none')
+    expect(await carrusel.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true)
+    await carrusel.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect.poll(() => carrusel.evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
+    const tarjeta = host.locator('.ds-carousel > li').first()
+    expect(await tarjeta.evaluate(el => getComputedStyle(el).position)).not.toBe('static')
+  })
+
+  test('índice de la página: marca la sección actual y se lee como lista de enlaces', async () => {
+    const host = await montar(
+      '<nav class="ds-section-nav ds-section-nav--index" aria-label="Secciones"><ol>' +
+        '<li><a href="#que" aria-current="location">Qué es</a></li><li><a href="#tipos">Tipos</a></li></ol></nav>'
+    )
+    const actual = host.locator('a[aria-current="location"]')
+    await expect(actual).toHaveCount(1)
+    const pesos = await host
+      .locator('a')
+      .evaluateAll(links =>
+        links.map(a => getComputedStyle(a).fontWeight + '|' + getComputedStyle(a).color)
+      )
+    expect(new Set(pesos).size).toBe(2)
+    await host.locator('a').nth(1).focus()
+    const foco = await host
+      .locator('a')
+      .nth(1)
+      .evaluate(el => getComputedStyle(el).outlineStyle)
+    expect(foco).not.toBe('none')
+  })
+
+  test('término definido: enlace con definición oculta enlazada por aria-describedby', async () => {
+    const host = await montar(
+      '<p>El <a class="ds-term" href="glosario.html#daemon" aria-describedby="def-daemon">daemon</a> arranca.</p>' +
+        '<p id="def-daemon" hidden>Programa que funciona en segundo plano.</p>'
+    )
+    const termino = host.locator('.ds-term')
+    expect(await termino.evaluate(el => getComputedStyle(el).textDecorationLine)).toMatch(
+      /underline/
+    )
+    const descrito = await termino.getAttribute('aria-describedby')
+    expect(await host.locator('#' + descrito).evaluate(el => el.hidden)).toBe(true)
+    await termino.focus()
+    expect(await termino.evaluate(el => getComputedStyle(el).outlineStyle)).not.toBe('none')
+  })
+
+  test('bloque de código: pre desplazable enfocable y anotaciones legibles', async () => {
+    const host = await montar(
+      '<figure class="ds-code-block"><figcaption><span>Plantilla</span><button class="ds-button ds-button--outline ds-button--sm" type="button">Copiar</button></figcaption>' +
+        `<pre class="ds-code ds-code--scroll" tabindex="0"><code>${'x'.repeat(400)}</code></pre></figure>` +
+        '<ol class="ds-annotated"><li><code>#!/usr/bin/env bash</code><p>Indica qué intérprete ejecuta el script.</p></li></ol>'
+    )
+    const pre = host.locator('pre.ds-code--scroll')
+    expect(await pre.evaluate(el => getComputedStyle(el).overflowX)).toBe('auto')
+    expect(await pre.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true)
+    expect(await pre.getAttribute('tabindex')).toBe('0')
+    const anotado = host.locator('.ds-annotated > li')
+    expect(
+      await anotado.locator('p').evaluate(el => el.getBoundingClientRect().width)
+    ).toBeGreaterThan(80)
+    expect(await host.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+  })
+
+  test('cifras y ficha fluida: la lista de definición se reparte sin desbordar', async () => {
+    const host = await montar(
+      '<dl class="ds-stats"><div><dt>8</dt><dd>temas</dd></div><div><dt>127</dt><dd>términos</dd></div></dl>' +
+        '<div class="ds-card ds-card--fluid"><h3>Ficha</h3><p>Contenido.</p></div>'
+    )
+    const stats = host.locator('.ds-stats > div')
+    await expect(stats).toHaveCount(2)
+    const cajas = await stats.evaluateAll(els => els.map(e => e.getBoundingClientRect().top))
+    expect(Math.abs(cajas[0] - cajas[1])).toBeLessThan(2)
+    const fluida = host.locator('.ds-card--fluid')
+    const ancho = await fluida.evaluate(el => [
+      el.getBoundingClientRect().width,
+      el.parentElement.clientWidth
+    ])
+    expect(ancho[0]).toBeGreaterThan(ancho[1] * 0.9)
+  })
+
+  test('medidor: tinta en rango, aviso y peligro según low, high y optimum', async ({
+    browserName
+  }) => {
+    test.skip(browserName === 'firefox', 'Firefox pinta el medidor con :-moz-meter-*')
+    const host = await montar(
+      ['9', '5', '1']
+        .map(
+          v =>
+            `<meter class="ds-meter" min="0" max="10" low="3" high="7" optimum="10" value="${v}">${v}</meter>`
+        )
+        .join('')
+    )
+    // Los pseudoelementos del medidor no se leen con getComputedStyle: se compara lo pintado.
+    const tomas = []
+    for (const medidor of await host.locator('.ds-meter').all())
+      tomas.push((await medidor.screenshot({ animations: 'disabled' })).toString('base64'))
+    expect(new Set(tomas).size).toBe(3)
+    expect(
+      await host
+        .locator('.ds-meter')
+        .first()
+        .evaluate(el => el.getBoundingClientRect().height)
+    ).toBeGreaterThan(4)
+  })
+
+  test('detalles: el contenido plegado se imprime', async () => {
+    const host = await montar(
+      '<details class="ds-details"><summary>Más</summary><p id="plegado">Contenido plegado</p></details>'
+    )
+    await expect(host.locator('#plegado')).toBeHidden()
+    await page.emulateMedia({ media: 'print' })
+    await expect(host.locator('#plegado')).toBeVisible()
+    await page.emulateMedia({ media: 'screen' })
+  })
+
+  test('ficha: el conmutador Cotas superpone medidas sin entrar en el árbol accesible', async () => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(site.url + '/componentes.html#campo')
+    const conmutador = page.locator('#campo .piece-cotas')
+    expect(await conmutador.getAttribute('aria-pressed')).toBe('false')
+    await conmutador.click()
+    expect(await conmutador.getAttribute('aria-pressed')).toBe('true')
+    const capa = page.locator('#campo .preview-frame .cotas').first()
+    expect(await capa.getAttribute('aria-hidden')).toBe('true')
+    expect(await capa.locator('.cota-tag').count()).toBeGreaterThan(0)
+    expect(await capa.locator('.cota-tag').first().textContent()).toMatch(/^\d+ px/)
+    expect(await capa.evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none')
+    await conmutador.click()
+    expect(await page.locator('#campo .cotas').count()).toBe(0)
+  })
 })

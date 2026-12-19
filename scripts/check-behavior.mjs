@@ -354,6 +354,12 @@ assert.equal(
   'Muestra: Eliminar, Pequeño, Foco.'
 )
 assert.equal(catalog.pieceSummary(['Principal', 'Normal', 'Reposo'], false), '')
+assert.equal(catalog.cotaLabel('alto', { height: 35.6 }), '36 px')
+assert.equal(catalog.cotaLabel('radio', { height: 36, radius: 8 }), 'r 8')
+assert.equal(catalog.cotaLabel('radio', { height: 24, radius: 999 }), 'píldora')
+assert.equal(catalog.cotaLabel('anillo', { outlineWidth: 2 }), '2 px')
+assert.equal(catalog.cotaLabel('radio', { height: 36, radius: NaN }), '')
+assert.equal(catalog.cotaLabel('otra', { height: 36 }), '')
 assert.equal(catalog.pieceSummary(['', 'Pequeño'], true), 'Muestra: Pequeño.')
 assert.equal(
   catalog.pieceIsCustom({ variant: 'destructive', size: 'sm', state: 'focus' }, botonDefaults),

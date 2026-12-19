@@ -44,6 +44,7 @@ contrast:
 
 check: verify-generated contrast check-dtcg
 	node scripts/check-catalog.mjs
+	node scripts/check-taxonomia.mjs
 	node scripts/check-behavior.mjs
 	node scripts/check-glosario.mjs
 	$(MAKE) check-release
