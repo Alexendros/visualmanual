@@ -66,7 +66,7 @@ export async function writeFixtures(fixture) {
   )
   await writeFile(
     join(fixture, 'reserva.html'),
-    fundamentos.replace('href="tokens.css"', 'href="reserva.css"')
+    fundamentos.replace(/href="v\d+\.\d+\.\d+\/tokens\.css"/, 'href="reserva.css"')
   )
   for (const name of ['tokens', 'reserva']) {
     await writeFile(join(fixture, `acento-${name}.html`), violet(name))

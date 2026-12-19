@@ -21,6 +21,16 @@ assert(
   'Sprite SVG inesperado'
 )
 
+// Recursos del <head>: hojas y fuentes apuntan a la copia inmutable vigente, así la
+// página no pasa por la redirección de la raíz y precarga las mismas URL que pide
+// tokens.css (su url("fonts/...") resuelve junto a la hoja). docs.css no se publica
+// versionada y se sirve desde la raíz.
+const fuentes = `<link rel="preload" href="v${version}/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="v${version}/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">`
+const hojas = `<link rel="stylesheet" href="v${version}/tokens.css">
+  <link rel="stylesheet" href="v${version}/components.css">
+  <link rel="stylesheet" href="docs.css">`
+
 // Cabecera: marca, navegación primaria y acciones en una banda. El menú es un
 // disclosure nativo que en escritorio se despliega como fila central.
 function cabecera(actual) {
@@ -127,6 +137,8 @@ for (const pagina of sitio.paginas) {
     cabecera(pagina.href),
     '  '
   )
+  html = sustituir(html, '<!-- fuentes:start -->', '<!-- fuentes:end -->', fuentes, '  ')
+  html = sustituir(html, '<!-- hojas:start -->', '<!-- hojas:end -->', hojas, '  ')
   html = sustituir(html, '<!-- rail:start -->', '<!-- rail:end -->', rail(pagina.href))
   if (pagina.href === 'componentes.html') {
     // Enlaces tras cada ficha: se quitan y se regeneran desde la cadena.
