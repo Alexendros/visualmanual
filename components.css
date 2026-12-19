@@ -1,4 +1,4 @@
-:where(.ds-alert, .ds-annotated, .ds-badge, .ds-button, .ds-card, .ds-carousel, .ds-checkbox, .ds-code, .ds-code-block, .ds-details, .ds-dialog, .ds-dot, .ds-empty, .ds-error, .ds-field, .ds-icon, .ds-input, .ds-kbd, .ds-meter, .ds-popover, .ds-progress, .ds-radio, .ds-scroll, .ds-section-nav, .ds-select, .ds-skeleton, .ds-slider, .ds-spinner, .ds-stats, .ds-status, .ds-switch, .ds-table, .ds-tabs, .ds-textarea, .ds-toast) {
+:where(.ds-alert, .ds-annotated, .ds-badge, .ds-button, .ds-card, .ds-carousel, .ds-checkbox, .ds-code, .ds-code-block, .ds-details, .ds-dialog, .ds-dot, .ds-empty, .ds-error, .ds-field, .ds-icon, .ds-input, .ds-kbd, .ds-meter, .ds-popover, .ds-prevnext, .ds-progress, .ds-radio, .ds-scroll, .ds-section-nav, .ds-select, .ds-skeleton, .ds-slider, .ds-spinner, .ds-stats, .ds-status, .ds-switch, .ds-table, .ds-tabs, .ds-textarea, .ds-toast) {
   box-sizing: border-box;
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-base);
@@ -968,6 +968,52 @@ pre.ds-code--scroll {
   min-width: var(--ds-target-min);
   padding: 0;
   font-weight: var(--ds-weight-semibold);
+}
+
+/* PIEZA: secuencia · Navegación · desde 2.3.0 · clases: prevnext */
+/* Anterior y siguiente: dos enlaces con título para recorrer una serie
+   ordenada (lecciones, pasos, capítulos). El enlace «siguiente» va a la derecha. */
+.ds-prevnext {
+  display: grid;
+  gap: var(--ds-space-3);
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .ds-prevnext {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ds-prevnext a {
+  display: grid;
+  gap: var(--ds-space-1);
+  align-content: center;
+  min-height: var(--ds-target-min);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  background: var(--ds-card);
+  color: var(--ds-card-foreground);
+  font-family: var(--ds-font-sans);
+  text-decoration: none;
+}
+
+.ds-prevnext a:hover {
+  border-color: var(--ds-foreground);
+}
+
+.ds-prevnext a > span {
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+}
+
+.ds-prevnext a > strong {
+  font-weight: var(--ds-weight-semibold);
+}
+
+.ds-prevnext a[rel~="next"] {
+  text-align: end;
 }
 
 /* PIEZA: confirmar · Superposiciones · desde 0.1.0 · clases: dialog, sheet, toast */

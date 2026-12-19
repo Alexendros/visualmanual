@@ -9,14 +9,14 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 ```html
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.2.0/tokens.css"
+  href="https://visualmanual.alexendros.dev/v2.3.0/tokens.css"
   integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ"
   crossorigin="anonymous"
 />
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.2.0/components.css"
-  integrity="sha384-Dv1zyVH4GTGfNISrMmhpH2sC2/zAIkV11nZT19yak6Xkjzu5pmYtgBdVOtChuV1e"
+  href="https://visualmanual.alexendros.dev/v2.3.0/components.css"
+  integrity="sha384-OiwluNOL76v9Hd1TDfkzlUnzigCqvK3v8du1YPUm3sCOGCmQtx70W6xFlbZUJQcm"
   crossorigin="anonymous"
 />
 ```
@@ -25,7 +25,7 @@ Descarga el ZIP de [GitHub Releases](https://github.com/Alexendros/visualmanual/
 
 La biblioteca es CSS. El paquete no distribuye JavaScript de conducta: el aviso breve, las pestañas, el diálogo, el cajón y el interruptor son recetas del consumidor. Cada ficha declara la suya y `catalog-logic.js` de esta guía sirve de implementación de referencia.
 
-Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.2.0`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
+Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.3.0`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
 
 La plantilla usa la preferencia del sistema mediante CSS y permite cambiar el tema de la página con `starter-theme.js`. El propio manual guarda su preferencia con la clave `visualmanual-theme`.
 

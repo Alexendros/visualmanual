@@ -1,5 +1,12 @@
 # Cambios
 
+## 2.3.0 · 19 dic 2026
+
+Versión menor. Nace de la ruta formativa de alexendros.dev (`/aprende`).
+
+- Ficha nueva en beta: Anterior y siguiente (`.ds-prevnext`), dos enlaces con título para recorrer una serie ordenada (lecciones, pasos, capítulos). El enlace siguiente va a la derecha, la diana mide al menos 44 px y `rel="prev"`/`rel="next"` marcan el sentido.
+- Guía: las tablas desplazables de móvil conservan un ancho mínimo y sus cabeceras ya no se parten letra a letra.
+
 ## 2.2.0 · 19 dic 2026
 
 Versión menor. Piezas y patrones que vienen de la ruta formativa de alexendros.dev (`/aprende`) y la firma «instrumento de medida» de la guía.

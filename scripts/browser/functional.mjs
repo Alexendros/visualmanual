@@ -449,7 +449,7 @@ test.describe('VisualManual funcional', () => {
   test('piezas con preview claro|oscuro y controles de estado', async () => {
     await page.goto(site.url + '/componentes.html')
     const tablists = await page.locator("article.piece > .ds-tabs > [role='tablist']").count()
-    expect(tablists).toBe(17)
+    expect(tablists).toBe(18)
     for (const id of [
       'boton',
       'campo',
@@ -465,6 +465,7 @@ test.describe('VisualManual funcional', () => {
       'paginacion',
       'carrusel',
       'indice',
+      'secuencia',
       'confirmar',
       'glosario-pieza',
       'utilidades'
@@ -925,6 +926,29 @@ test.describe('VisualManual funcional', () => {
     await page.emulateMedia({ media: 'print' })
     await expect(host.locator('#plegado')).toBeVisible()
     await page.emulateMedia({ media: 'screen' })
+  })
+
+  test('anterior y siguiente: dos enlaces con título, siguiente a la derecha y diana de 44 px', async () => {
+    const host = await montar(
+      '<nav class="ds-prevnext" aria-label="Lecciones"><a href="#a" rel="prev"><span>Anterior</span><strong>Uno</strong></a><a href="#b" rel="next"><span>Siguiente</span><strong>Tres</strong></a></nav>'
+    )
+    const anterior = host.locator('a[rel="prev"]')
+    const siguiente = host.locator('a[rel="next"]')
+    expect(await siguiente.evaluate(el => getComputedStyle(el).textAlign)).toBe('end')
+    expect(await anterior.evaluate(el => getComputedStyle(el).textAlign)).not.toBe('end')
+    for (const enlace of [anterior, siguiente]) {
+      expect(await enlace.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(
+        44
+      )
+      expect(await enlace.evaluate(el => getComputedStyle(el).textDecorationLine)).toBe('none')
+    }
+    const [a, b] = await Promise.all([anterior.boundingBox(), siguiente.boundingBox()])
+    expect(b.x).toBeGreaterThan(a.x + a.width - 1)
+    await page.setViewportSize({ width: 390, height: 800 })
+    const [am, bm] = await Promise.all([anterior.boundingBox(), siguiente.boundingBox()])
+    expect(bm.y).toBeGreaterThan(am.y + am.height - 1)
+    await siguiente.focus()
+    expect(await siguiente.evaluate(el => getComputedStyle(el).outlineStyle)).not.toBe('none')
   })
 
   test('tablas de la guía: a 390 px las cabeceras no se parten y el contenedor desplaza', async () => {

@@ -142,6 +142,14 @@
       "corto": "Índice"
     },
     {
+      "id": "secuencia",
+      "nombre": "Anterior y siguiente",
+      "familia": "navigation",
+      "estado": "beta",
+      "desde": "2.3.0",
+      "corto": "Secuencia"
+    },
+    {
       "id": "confirmar",
       "nombre": "Diálogo de confirmación",
       "familia": "overlays",
@@ -972,6 +980,23 @@
       "aliases": ["subnavegación", "tabla de contenidos", "índice alfabético"],
       "taskTerms": ["saltar a una sección"],
       "tests": ["contrato-section-nav"]
+    },
+    {
+      "technicalMaturity": "experimental",
+      "compatPolicy": "minor",
+      "adoptions": [],
+      "id": "prevnext",
+      "name": "Anterior y siguiente",
+      "type": "component",
+      "cssClass": "ds-prevnext",
+      "group": "secuencia",
+      "example": "<nav class=\"ds-prevnext\" aria-label=\"Lecciones anterior y siguiente\"><a href=\"1.html\" rel=\"prev\"><span>Anterior</span><strong>Qué es un programa</strong></a><a href=\"3.html\" rel=\"next\"><span>Siguiente</span><strong>Servicios</strong></a></nav>",
+      "states": ["reposo", "puntero", "foco"],
+      "keyboard": "Tab recorre los dos enlaces; Intro abre la página elegida.",
+      "aria": "nav con nombre. Cada enlace dice la dirección y el título; rel=\"prev\" y rel=\"next\" marcan el sentido.",
+      "aliases": ["lección anterior y siguiente", "paso anterior y siguiente", "prev next"],
+      "taskTerms": ["recorrer una serie"],
+      "tests": ["contrato-prevnext"]
     },
     {
       "id": "dialog",
