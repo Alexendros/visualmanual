@@ -2986,8 +2986,12 @@ body {
   background: var(--ds-background);
 }
 
+/* La capa fija se conserva sin cuadrícula: así el texto se rasteriza igual que
+   antes en cualquier equipo. */
 body::before {
-  display: none;
+  background-image: none;
+  background-color: var(--ds-foreground);
+  opacity: 0.004;
 }
 
 .header-pages a {
