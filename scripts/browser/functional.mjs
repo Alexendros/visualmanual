@@ -925,6 +925,22 @@ test.describe('VisualManual funcional', () => {
     await page.emulateMedia({ media: 'screen' })
   })
 
+  test('tablas de la guía: a 390 px las cabeceras no se parten y el contenedor desplaza', async () => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(site.url + '/componentes.html')
+    const tabla = page.locator('#mapa .ds-scroll .docs-table').first()
+    const medidas = await tabla.evaluate(el => {
+      const caja = el.parentElement
+      const alturas = [...el.querySelectorAll('thead th')].map(th => {
+        const linea = parseFloat(getComputedStyle(th).lineHeight)
+        return th.getBoundingClientRect().height / linea
+      })
+      return { desplaza: el.scrollWidth > caja.clientWidth, alturas }
+    })
+    expect(medidas.desplaza).toBe(true)
+    for (const lineas of medidas.alturas) expect(lineas).toBeLessThan(3)
+  })
+
   test('ficha: el conmutador Cotas superpone medidas sin entrar en el árbol accesible', async () => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(site.url + '/componentes.html#campo')
