@@ -449,7 +449,7 @@ test.describe('VisualManual funcional', () => {
   test('piezas con preview claro|oscuro y controles de estado', async () => {
     await page.goto(site.url + '/componentes.html')
     const tablists = await page.locator("article.piece > .ds-tabs > [role='tablist']").count()
-    expect(tablists).toBe(15)
+    expect(tablists).toBe(17)
     for (const id of [
       'boton',
       'campo',
@@ -463,6 +463,8 @@ test.describe('VisualManual funcional', () => {
       'codigo-tecla',
       'migas',
       'paginacion',
+      'carrusel',
+      'indice',
       'confirmar',
       'glosario-pieza',
       'utilidades'

@@ -1039,14 +1039,16 @@
               <div class="preview-pair" data-piece-preview="progreso">
                 <div class="preview-frame" data-theme="light">
                   <label class="ds-field"><span>Ingesta</span><progress class="ds-progress" max="100" value="40">40%</progress></label>
+                  <label class="ds-field"><span>Contraste del texto · 7,7:1</span><meter class="ds-meter" min="1" max="21" low="3" high="4.5" optimum="21" value="7.7">7,7:1</meter></label>
                   <p class="cluster"><svg class="ds-spinner" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" opacity="0.35"></circle><path d="M12 4a8 8 0 0 1 8 8"></path></svg><span role="status">Comprobando el origen…</span></p>
                 </div>
               </div>
-              <h3>Estados</h3><div class="state-grid"><figure><progress class="ds-progress" max="100" value="0">0%</progress><figcaption>Inicio</figcaption></figure><figure><progress class="ds-progress" max="100" value="100">100%</progress><figcaption>Hecho</figcaption></figure><figure><progress class="ds-progress" max="100">En curso</progress><figcaption>Indeterminado</figcaption></figure><figure><svg class="ds-spinner" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" opacity="0.35"></circle><path d="M12 4a8 8 0 0 1 8 8"></path></svg><figcaption>Espera</figcaption></figure></div>
+              <h3>Estados</h3><div class="state-grid"><figure><progress class="ds-progress" max="100" value="0">0%</progress><figcaption>Inicio</figcaption></figure><figure><progress class="ds-progress" max="100" value="100">100%</progress><figcaption>Hecho</figcaption></figure><figure><progress class="ds-progress" max="100">En curso</progress><figcaption>Indeterminado</figcaption></figure><figure><svg class="ds-spinner" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8" opacity="0.35"></circle><path d="M12 4a8 8 0 0 1 8 8"></path></svg><figcaption>Espera</figcaption></figure><figure><meter class="ds-meter" min="1" max="21" low="3" high="4.5" optimum="21" value="12" aria-label="Medidor óptimo, 12:1">12:1</meter><figcaption>Óptimo</figcaption></figure><figure><meter class="ds-meter" min="1" max="21" low="3" high="4.5" optimum="21" value="3.6" aria-label="Medidor subóptimo, 3,6:1">3,6:1</meter><figcaption>Subóptimo</figcaption></figure><figure><meter class="ds-meter" min="1" max="21" low="3" high="4.5" optimum="21" value="2.1" aria-label="Medidor insuficiente, 2,1:1">2,1:1</meter><figcaption>Insuficiente</figcaption></figure></div>
             </div>
             <div role="tabpanel" id="progreso-panel-html" aria-labelledby="progreso-html" hidden>
               <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;progress class="ds-progress" max="100" value="40"&gt;40%&lt;/progress&gt;
 &lt;progress class="ds-progress" max="100"&gt;En curso&lt;/progress&gt;
+&lt;meter class="ds-meter" min="1" max="21" low="3" high="4.5" optimum="21" value="7.7"&gt;7,7:1&lt;/meter&gt;
 &lt;svg class="ds-spinner" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"&gt;…&lt;/svg&gt;
 &lt;span role="status"&gt;Comprobando el origen…&lt;/span&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
             </div>
@@ -1056,13 +1058,13 @@
               <h3>Tokens</h3>
               <p><strong>Directos (13).</strong> <code>--ds-border</code>, <code>--ds-danger</code>, <code>--ds-duration-base</code>, <code>--ds-ease-out</code>, <code>--ds-font-sans</code>, <code>--ds-foreground</code>, <code>--ds-leading-body</code>, <code>--ds-primary</code>, <code>--ds-radius-pill</code>, <code>--ds-secondary</code>, <code>--ds-space-3</code>, <code>--ds-text-base</code>, <code>--ds-warning</code>.<br><strong>Compuestos (0).</strong> ninguno.<br><strong>Heredados (0).</strong> ninguno.</p>
               <h3>Variantes</h3>
-              <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-progress</td><td class="prose">Avance determinado</td></tr><tr><td>ds-spinner</td><td class="prose">Espera sin porcentaje</td></tr></tbody></table>
+              <table class="docs-table"><caption>Variantes</caption><thead><tr><th scope="col">Clase</th><th scope="col">Uso</th></tr></thead><tbody><tr><td>ds-progress</td><td class="prose">Avance determinado</td></tr><tr><td>ds-meter</td><td class="prose">Medida en un intervalo conocido</td></tr><tr><td>ds-spinner</td><td class="prose">Espera sin porcentaje</td></tr></tbody></table>
               <h3>Teclado</h3>
               <table class="docs-table"><caption>Teclado</caption><thead><tr><th scope="col">Tecla</th><th scope="col">Efecto</th></tr></thead><tbody><tr><td>Tab</td><td class="prose">El progress no toma el foco salvo que se force.</td></tr></tbody></table>
               <h3>Accesibilidad</h3>
-              <p>Elemento progress. El texto de respaldo nombra el valor. Sin <code>value</code> el estado es indeterminado y se dibuja con un segmento propio: estático con movimiento reducido y en barrido cuando se permite animación. El spinner va con aria-hidden y un mensaje role=status que dice qué se espera. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
+              <p>Elemento progress. El texto de respaldo nombra el valor. Sin <code>value</code> el estado es indeterminado y se dibuja con un segmento propio: estático con movimiento reducido y en barrido cuando se permite animación. El spinner va con aria-hidden y un mensaje role=status que dice qué se espera. El medidor es un meter nativo con etiqueta y la cifra escrita al lado: low, high y optimum deciden si el relleno va en tinta, en aviso o en peligro, y el color solo repite lo que dice la cifra. Rol ARIA del control nativo; el lector anuncia nombre, rol y estado; el foco sigue el orden del DOM. Checklist: <a href="lista-comprobacion.md">lista-comprobacion.md</a>.</p>
               <h3>Cambios</h3>
-              <p>Recibe el spinner de Botón en esta revisión: la espera deja de ser una variante del botón.</p>
+              <p>Recibe el spinner de Botón en esta revisión: la espera deja de ser una variante del botón. En 2.2.0 entra el medidor, experimental, para medidas dentro de un intervalo como el contraste.</p>
             </div>
           </div>
           <div class="piece-contracts">
