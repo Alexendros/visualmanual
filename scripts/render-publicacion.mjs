@@ -184,8 +184,8 @@ archivos['404.html'] = `<!DOCTYPE html>
   ${themeColor}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   ${script}
-  <link rel="stylesheet" href="/tokens.css">
-  <link rel="stylesheet" href="/components.css">
+  <link rel="stylesheet" href="/v${version}/tokens.css">
+  <link rel="stylesheet" href="/v${version}/components.css">
   <link rel="stylesheet" href="/docs.css">
 </head>
 <body>
