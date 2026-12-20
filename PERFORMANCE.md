@@ -14,3 +14,13 @@ La suite mide páginas servidas en un entorno local de Playwright. Cada proyecto
 Los artefactos `browser-evidence-*` incluyen informes `performance-*.json` con valor, límite y resultado. Una API no disponible o una ventana sin muestras se registra como `unavailable` con su motivo. Todos los motores deben medir TTFB. Chromium también debe medir FCP, LCP, CLS y TBT. Una métrica disponible que excede su umbral hace fallar la prueba.
 
 La página de control inserta el contenido principal a los 2,7 segundos y desplaza el contenido visible. Su prueba exige que LCP y CLS superen sus presupuestos.
+
+## Falso positivo conocido: robots.txt en Lighthouse
+
+Lighthouse (12.6.1) puntúa SEO 92 en la portada con el aviso «Lighthouse was unable to download a robots.txt file». `/robots.txt` responde 200 y es válido. El recolector `seo/robots-txt` lo descarga con `Network.loadNetworkResource` en el contexto del frame de la página. La CSP del sitio declara `connect-src 'none'`. Lo más probable es que esa directiva bloquee la descarga. A los rastreadores no les afecta, porque piden el archivo directamente y no desde la página.
+
+No se relaja `connect-src`: el sitio no hace peticiones desde el navegador y la directiva sirve para comprobarlo. Si el aviso cambia de motivo o el archivo deja de responder 200, deja de ser un falso positivo:
+
+```sh
+curl -sI https://visualmanual.alexendros.dev/robots.txt
+```
