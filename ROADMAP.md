@@ -19,7 +19,6 @@ El catálogo salió con cuatro páginas y 12 fichas. La navegación compartida, 
 
 - Promover Carrusel e Índice de la página de beta a estable tras una segunda adopción además de `/aprende`.
 - Promover a estable los contratos experimentales `.ds-term`, `.ds-code-block`, `.ds-annotated`, `.ds-stats`, `.ds-card--fluid` y `.ds-meter` con evidencia de uso en dos productos.
-- Registrar en [Adopciones](ADOPTIONS.md) que alexendros.dev consume 2.3.0 (`ds-prevnext` incluido).
 - Candidatos a pieza extraídos de `/aprende`: puntos y flechas del carrusel (indicador de posición con objetivo táctil de 44 px), estados de repaso con texto además de color, y bloque de objetivos y resumen de una lección. Cada uno entra como ficha beta cuando un segundo producto lo pida.
 - Promover `ds-prevnext` (beta, desde 2.3.0) a estable tras una segunda adopción.
 - Vigilar `::details-content` en `.ds-details` al imprimir: la regla depende de un pseudoelemento reciente.

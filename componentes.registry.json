@@ -209,10 +209,11 @@
           "product": "alexendros.dev",
           "screen": "portal",
           "version": "2.3.0",
-          "date": "2026-12-19",
+          "date": "2026-12-21",
           "exceptions": [
             "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor). /aprende usa la paleta neutra y Geist de la guía."
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -237,7 +238,20 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.3.0",
+          "date": "2026-12-21",
+          "exceptions": [
+            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ]
     },
     {
       "id": "input",
@@ -263,10 +277,11 @@
           "product": "alexendros.dev",
           "screen": "portal",
           "version": "2.3.0",
-          "date": "2026-12-19",
+          "date": "2026-12-21",
           "exceptions": [
             "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor). /aprende usa la paleta neutra y Geist de la guía."
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -296,10 +311,11 @@
           "product": "alexendros.dev",
           "screen": "portal",
           "version": "2.3.0",
-          "date": "2026-12-19",
+          "date": "2026-12-21",
           "exceptions": [
             "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor). /aprende usa la paleta neutra y Geist de la guía."
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -345,7 +361,20 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.3.0",
+          "date": "2026-12-21",
+          "exceptions": [
+            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ]
     },
     {
       "id": "checkbox",
@@ -367,7 +396,20 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.3.0",
+          "date": "2026-12-21",
+          "exceptions": [
+            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ]
     },
     {
       "id": "radio",
@@ -462,10 +504,11 @@
           "product": "alexendros.dev",
           "screen": "portal",
           "version": "2.3.0",
-          "date": "2026-12-19",
+          "date": "2026-12-21",
           "exceptions": [
             "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor). /aprende usa la paleta neutra y Geist de la guía."
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -501,6 +544,18 @@
             "El paquete v2.0.0 anterior se conserva como artefacto vendido inmutable."
           ],
           "evidence": "ADOPTIONS.md#zedazo--ejecuciones"
+        },
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.3.0",
+          "date": "2026-12-21",
+          "exceptions": [
+            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
       ]
     },
@@ -643,7 +698,20 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.3.0",
+          "date": "2026-12-21",
+          "exceptions": [
+            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ]
     },
     {
       "id": "empty",
@@ -711,10 +779,11 @@
           "product": "alexendros.dev",
           "screen": "portal",
           "version": "2.3.0",
-          "date": "2026-12-19",
+          "date": "2026-12-21",
           "exceptions": [
             "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Capa propia del portal: paleta iris y melocotón, tipografías Plus Jakarta Sans y Space Grotesk en lugar de Geist, y ds-card sin relleno (lo aporta el consumidor). /aprende usa la paleta neutra y Geist de la guía."
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
         }
@@ -803,7 +872,20 @@
         "version": "2.0.0",
         "scope": "Ficha, ejemplo, clase CSS, apertura mediante teclado y ajuste a 320 px en la guía."
       },
-      "adoptions": []
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "2.3.0",
+          "date": "2026-12-21",
+          "exceptions": [
+            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ]
     },
     {
       "id": "code",
