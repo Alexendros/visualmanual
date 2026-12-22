@@ -25,7 +25,7 @@ assert(
 // página no pasa por la redirección de la raíz y precarga las mismas URL que pide
 // tokens.css (su url("fonts/...") resuelve junto a la hoja). docs.css no se publica
 // versionada y se sirve desde la raíz.
-const fuentes = `<link rel="preload" href="v${version}/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+const fuentes = `<link rel="preload" href="v${version}/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <link rel="preload" href="v${version}/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">`
 const hojas = `<link rel="stylesheet" href="v${version}/tokens.css">
   <link rel="stylesheet" href="v${version}/components.css">

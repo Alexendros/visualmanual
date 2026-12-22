@@ -45,7 +45,16 @@ export const pairs = [
   ['--ds-muted-foreground', '--ds-warning-soft', 4.5, 'texto suave sobre aviso suave', true],
   ['--ds-muted-foreground', '--ds-danger-soft', 4.5, 'texto suave sobre peligro suave', true],
   ['--ds-muted-foreground', '--ds-info-soft', 4.5, 'texto suave sobre info suave', true],
-  ['--ds-border', '--ds-background', 3, 'borde de tarjeta contra lienzo', true]
+  ['--ds-border', '--ds-background', 3, 'borde de tarjeta contra lienzo', true],
+  ['--ds-border', '--ds-secondary', 3, 'borde sobre secundario', true],
+  ['--ds-muted-foreground', '--ds-secondary', 4.5, 'texto suave sobre secundario', true],
+  ['--ds-muted-foreground', '--ds-popover', 4.5, 'texto suave sobre diálogo', true],
+  ['--ds-brand-foreground', '--ds-brand', 4.5, 'texto sobre marca', true],
+  ['--ds-brand-foreground', '--ds-brand-raised', 4.5, 'texto sobre marca elevada', true],
+  ['--ds-brand-muted', '--ds-brand', 4.5, 'texto suave sobre marca', true],
+  ['--ds-brand-muted', '--ds-brand-raised', 4.5, 'texto suave sobre marca elevada', true],
+  ['--ds-brand', '--ds-brand-foreground', 4.5, 'botón principal sobre marca', true],
+  ['--ds-brand', '--ds-brand-muted', 4.5, 'botón principal sobre marca, puntero', true]
 ]
 
 // El acento es opcional y viaja con el modificador violeta. Sus pares se prueban

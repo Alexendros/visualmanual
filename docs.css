@@ -412,6 +412,14 @@ h3[id] {
   padding-left: var(--ds-space-4);
 }
 
+.column :is(ul, ol):is(.ds-checklist, .ds-steps, .ds-nav > *) {
+  padding-left: 0;
+}
+
+.column :is(.ds-checklist, .ds-steps, .ds-nav) li + li {
+  margin-top: 0;
+}
+
 .column strong {
   font-weight: var(--ds-weight-semibold);
 }
@@ -423,8 +431,8 @@ h3[id] {
 h1,
 h2,
 h3 {
-  font-weight: var(--ds-weight-semibold);
-  letter-spacing: -0.02em;
+  font-weight: var(--ds-weight-bold);
+  letter-spacing: var(--ds-tracking-heading);
   line-height: var(--ds-leading-heading);
 }
 
@@ -481,7 +489,6 @@ a {
   background: var(--ds-card);
   border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius);
-  box-shadow: var(--ds-shadow);
 }
 
 .specimen header {
@@ -545,6 +552,16 @@ a {
 .swatch-on-secondary {
   background: var(--ds-secondary);
   color: var(--ds-secondary-foreground);
+}
+
+.swatch-on-brand {
+  background: var(--ds-brand);
+  color: var(--ds-brand-foreground);
+}
+
+.swatch-on-brand-raised {
+  background: var(--ds-brand-raised);
+  color: var(--ds-brand-muted);
 }
 
 .swatch-success-soft {
@@ -842,6 +859,8 @@ a {
 .specimen-400 { font-weight: var(--ds-weight-regular); }
 .specimen-500 { font-weight: var(--ds-weight-medium); }
 .specimen-600 { font-weight: var(--ds-weight-semibold); }
+.specimen-700 { font-weight: var(--ds-weight-bold); }
+.specimen-800 { font-weight: var(--ds-weight-heavy); font-stretch: var(--ds-stretch-narrow); }
 
 .empty-mark {
   display: block;
@@ -970,7 +989,6 @@ a {
   color: var(--ds-card-foreground);
   border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
-  box-shadow: var(--ds-shadow);
 }
 
 .piece > .ds-tabs [role="tabpanel"] {
@@ -1121,7 +1139,6 @@ a {
   color: var(--ds-card-foreground);
   border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius);
-  box-shadow: var(--ds-shadow);
 }
 
 .glossary {
@@ -1223,7 +1240,6 @@ a {
   color: var(--ds-foreground);
   border: 1px solid var(--ds-separator);
   border-radius: var(--ds-radius);
-  box-shadow: var(--ds-shadow);
   text-decoration: none;
 }
 
@@ -1696,6 +1712,37 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
 
 .muestra-text-3xl { font-size: var(--ds-text-3xl); margin: 0; }
 
+/* Muestras de las fichas de la versión 3: contenedores de ejemplo, no piezas. */
+.band-sample {
+  padding-inline: var(--ds-space-5);
+}
+
+.band-sample > :last-child {
+  margin-bottom: 0;
+}
+
+.option-set {
+  display: grid;
+  gap: var(--ds-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.option-set legend {
+  margin-bottom: var(--ds-space-2);
+  font-weight: var(--ds-weight-semibold);
+}
+
+.frame-sample {
+  position: static;
+  padding-inline: var(--ds-space-4);
+}
+
+.frame-sample.ds-footer {
+  margin-top: var(--ds-space-5);
+}
+
 .hero {
   display: grid;
   gap: var(--ds-space-6);
@@ -1724,10 +1771,32 @@ code, .mono { font-family: var(--ds-font-mono); font-size: 0.92em; line-height: 
 .hero-brand {
   margin: 0;
   max-width: 100%;
-  font-size: clamp(1.75rem, 9vw, calc(var(--ds-text-3xl) * 1.18));
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 15.5cqi, var(--ds-text-5xl));
+  font-stretch: var(--ds-stretch-narrow);
+  font-weight: var(--ds-weight-heavy);
+  line-height: var(--ds-leading-display);
+  letter-spacing: var(--ds-tracking-heading);
   overflow-wrap: anywhere;
+}
+
+/* La portada enseña la banda de marca con el nombre del manual; el banco de pruebas
+   queda fuera porque mide los tokens del tema, no los de la banda. */
+.hero-sign {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+  min-width: 0;
+  padding-inline: var(--ds-space-5);
+  container-type: inline-size;
+}
+
+.hero-sign .hero-kicker,
+.hero-sign .anchor {
+  color: var(--ds-muted-foreground);
+}
+
+.hero-sign .hero-brand .anchor {
+  position: absolute;
 }
 
 .hero--lead .lede {
@@ -2190,6 +2259,11 @@ h3:focus-within .anchor,
 .chip-muted { background: var(--ds-muted); }
 .chip-muted-foreground { background: var(--ds-muted-foreground); }
 .chip-wash { background: var(--ds-wash); }
+.chip-brand { background: var(--ds-brand); }
+.chip-brand-raised { background: var(--ds-brand-raised); }
+.chip-brand-foreground { background: var(--ds-brand-foreground); }
+.chip-brand-muted { background: var(--ds-brand-muted); }
+.chip-brand-line { background: var(--ds-brand-line); }
 .chip-destructive { background: var(--ds-destructive); }
 .chip-destructive-hover { background: var(--ds-destructive-hover); }
 .chip-destructive-foreground { background: var(--ds-destructive-foreground); }
@@ -2663,7 +2737,6 @@ html.has-stuck-watch :is(.chapter-title, .column > section > h2:first-of-type).i
   color: var(--ds-card-foreground);
   border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius);
-  box-shadow: var(--ds-shadow);
 }
 
 /* Tablas de medida: las cifras no se parten y la primera columna queda fija
@@ -2743,7 +2816,6 @@ html.has-stuck-watch :is(.chapter-title, .column > section > h2:first-of-type).i
   color: var(--ds-card-foreground);
   border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius);
-  box-shadow: var(--ds-shadow);
   display: grid;
   grid-template-columns: max-content var(--ds-space-2) minmax(0, 1fr);
   gap: var(--ds-space-4) var(--ds-space-2);
@@ -2806,13 +2878,13 @@ html.has-stuck-watch :is(.chapter-title, .column > section > h2:first-of-type).i
     max-width: none;
   }
 
-  .hero--lead > :not(.bench) {
+  .hero--lead > .hero-sign {
     grid-column: 1;
   }
 
   .hero--lead > .bench {
     grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-row: 1;
     align-self: center;
     margin: 0;
   }
@@ -2832,12 +2904,6 @@ html.has-stuck-watch :is(.chapter-title, .column > section > h2:first-of-type).i
    accesibilidad; la caja usa el borde de 3:1 y el rótulo la voz de datos. */
 .piece-toolbar .piece-cotas {
   align-self: flex-end;
-}
-
-.piece-cotas[aria-pressed="true"] {
-  background: var(--ds-primary);
-  color: var(--ds-primary-foreground);
-  border-color: var(--ds-primary);
 }
 
 .preview-frame {

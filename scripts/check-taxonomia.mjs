@@ -95,7 +95,7 @@ for (const u of registry.unidades) {
 const beta = registry.grupos.filter(g => g.estado === 'beta').map(g => g.id)
 assert.deepEqual(
   beta.sort(),
-  ['carrusel', 'indice', 'secuencia'],
+  ['banda', 'carrusel', 'enlace', 'indice', 'marco', 'oferta', 'opcion', 'pasos', 'secuencia'],
   'Las fichas en beta cambiaron sin decidirlo'
 )
 

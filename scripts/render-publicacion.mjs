@@ -119,7 +119,7 @@ const pie = (prefijo = '') => `<footer class="site-foot">
         <ul>
           <li><a href="${repo}/security/policy">Seguridad</a></li>
           <li><a href="${repo}/blob/main/LICENSE">Licencia MIT</a></li>
-          <li><a href="${prefijo}fonts/OFL.txt">Geist, SIL OFL</a></li>
+          <li><a href="${prefijo}fonts/OFL.txt">Archivo y Geist Mono, SIL OFL</a></li>
         </ul>
       </nav>
     </div>

@@ -1,4 +1,4 @@
-:where(.ds-alert, .ds-annotated, .ds-badge, .ds-button, .ds-card, .ds-carousel, .ds-checkbox, .ds-code, .ds-code-block, .ds-details, .ds-dialog, .ds-dot, .ds-empty, .ds-error, .ds-field, .ds-icon, .ds-input, .ds-kbd, .ds-meter, .ds-popover, .ds-prevnext, .ds-progress, .ds-radio, .ds-scroll, .ds-section-nav, .ds-select, .ds-skeleton, .ds-slider, .ds-spinner, .ds-stats, .ds-status, .ds-switch, .ds-table, .ds-tabs, .ds-textarea, .ds-toast) {
+:where(.ds-alert, .ds-annotated, .ds-badge, .ds-button, .ds-card, .ds-band, .ds-carousel, .ds-checkbox, .ds-checklist, .ds-code, .ds-code-block, .ds-details, .ds-dialog, .ds-dot, .ds-empty, .ds-error, .ds-field, .ds-footer, .ds-header, .ds-icon, .ds-input, .ds-kbd, .ds-meter, .ds-nav, .ds-offer, .ds-option, .ds-popover, .ds-prevnext, .ds-price, .ds-progress, .ds-radio, .ds-scroll, .ds-section-nav, .ds-select, .ds-skeleton, .ds-slider, .ds-spinner, .ds-stats, .ds-status, .ds-steps, .ds-switch, .ds-table, .ds-tabs, .ds-textarea, .ds-toast) {
   box-sizing: border-box;
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-base);
@@ -27,7 +27,7 @@ body.ds-starter {
   border: 1px solid transparent;
   background: var(--ds-primary);
   color: var(--ds-primary-foreground);
-  font-weight: var(--ds-weight-medium);
+  font-weight: var(--ds-weight-semibold);
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -102,7 +102,14 @@ body.ds-starter {
 
 .ds-button--lg {
   min-height: var(--ds-control-height-lg);
-  padding: 0 var(--ds-space-4);
+  padding: 0 var(--ds-space-5);
+}
+
+/* Botón de alternar: pulsado se rellena de ámbar. aria-pressed da el estado. */
+.ds-button[aria-pressed="true"] {
+  background: var(--ds-brand);
+  color: var(--ds-brand-foreground);
+  border-color: var(--ds-brand-foreground);
 }
 
 .ds-button--icon {
@@ -143,6 +150,19 @@ body.ds-starter {
 .ds-button--accent.ds-is-hover {
   background: var(--ds-accent);
   filter: brightness(0.92);
+}
+
+/* Firma del principal: una regla ámbar sube al borde inferior con el puntero.
+   Las demás variantes no la llevan, para que el principal siga siendo uno. */
+.ds-button:not(.ds-button--secondary, .ds-button--outline, .ds-button--ghost, .ds-button--link, .ds-button--destructive, .ds-button--accent, [aria-pressed="true"]) {
+  background-image: linear-gradient(var(--ds-brand), var(--ds-brand));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0;
+}
+
+.ds-button:not(.ds-button--secondary, .ds-button--outline, .ds-button--ghost, .ds-button--link, .ds-button--destructive, .ds-button--accent, [aria-pressed="true"], :disabled):is(:hover, .is-hover, .ds-is-hover) {
+  background-size: 100% var(--ds-rule-width);
 }
 
 .ds-spinner {
@@ -189,6 +209,12 @@ body.ds-starter {
   color: var(--ds-foreground);
 }
 
+.ds-input:hover:not(:disabled, [aria-invalid="true"]),
+.ds-textarea:hover:not(:disabled, [aria-invalid="true"]),
+.ds-select:hover:not(:disabled, [aria-invalid="true"]) {
+  border-color: var(--ds-foreground);
+}
+
 /* El campo varía de tamaño: 32, 36 y 44 px. El párrafo escala su altura de arranque. */
 .ds-input--sm,
 .ds-select--sm {
@@ -201,6 +227,20 @@ body.ds-starter {
 .ds-select--lg {
   min-height: var(--ds-control-height-lg);
   padding: 0 var(--ds-space-4);
+}
+
+/* El campo activo se subraya en ámbar, además del anillo de foco. */
+.ds-input,
+.ds-textarea {
+  background-image: linear-gradient(var(--ds-brand), var(--ds-brand));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 var(--ds-rule-width);
+}
+
+.ds-input:focus,
+.ds-textarea:focus {
+  background-size: 100% var(--ds-rule-width);
 }
 
 .ds-textarea {
@@ -258,6 +298,10 @@ body.ds-starter {
 /* El nativo dibuja el guion del estado parcial con accent-color. */
 .ds-checkbox input:indeterminate {
   accent-color: var(--ds-foreground);
+}
+
+.ds-switch input:hover:not(:disabled) {
+  border-color: var(--ds-foreground);
 }
 
 .ds-switch input {
@@ -329,12 +373,18 @@ body.ds-starter {
   gap: var(--ds-space-1);
   min-height: 1.5rem;
   padding: 0 var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
+  border-radius: var(--ds-radius);
   background: var(--ds-secondary);
   color: var(--ds-secondary-foreground);
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-medium);
   line-height: 1;
+}
+
+/* Marca de selección editorial («Más pedido», «Nuevo»), no de estado. */
+.ds-badge--brand {
+  background: var(--ds-brand);
+  color: var(--ds-brand-foreground);
 }
 
 .ds-badge--success {
@@ -426,7 +476,7 @@ body.ds-starter {
   max-width: 20rem;
   height: var(--ds-space-3);
   border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-pill);
+  border-radius: var(--ds-radius);
   background: var(--ds-secondary);
   overflow: hidden;
 }
@@ -477,7 +527,7 @@ body.ds-starter {
   max-width: 20rem;
   height: var(--ds-space-3);
   border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-pill);
+  border-radius: var(--ds-radius);
   background: var(--ds-secondary);
   overflow: hidden;
   appearance: none;
@@ -525,7 +575,7 @@ body.ds-starter {
 .ds-skeleton {
   display: block;
   height: 0.75rem;
-  border-radius: var(--ds-radius-pill);
+  border-radius: var(--ds-radius);
   background: var(--ds-border);
 }
 
@@ -685,12 +735,73 @@ pre.ds-code--scroll {
   background: var(--ds-card);
   border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius);
-  box-shadow: var(--ds-shadow);
   padding: var(--ds-space-5);
 }
 
 .ds-card h3 {
   margin-top: 0;
+}
+
+/* Ficha abierta: sin caja, una regla de tinta la encabeza. Para rejillas de
+   contenido que se leen seguidas; la caja queda para lo que se separa del resto. */
+.ds-card--open {
+  max-width: none;
+  padding: var(--ds-space-5) 0 0;
+  border: 0;
+  border-top: var(--ds-rule-width) solid var(--ds-foreground);
+  background: transparent;
+}
+
+/* Ficha enlazada: el enlace del título cubre toda la superficie y dentro no hay
+   otro control. Con el puntero, la regla se vuelve ámbar y el título se marca. */
+.ds-card--link {
+  position: relative;
+}
+
+.ds-card--link::before,
+.ds-prevnext a::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -1px -1px auto;
+  height: var(--ds-rule-width);
+  background: var(--ds-brand);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.ds-card--open.ds-card--link::before {
+  inset: calc(-1 * var(--ds-rule-width)) 0 auto;
+}
+
+.ds-card--link:is(:hover, :focus-within, .is-hover)::before,
+.ds-prevnext a:is(:hover, :focus-visible)::before {
+  transform: none;
+}
+
+.ds-card--link:not(.ds-card--open):is(:hover, .is-hover) {
+  border-color: var(--ds-foreground);
+}
+
+.ds-card--link :is(h2, h3) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-card--link :is(h2, h3) a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ds-card--link :is(h2, h3) a:focus-visible {
+  outline: 0;
+}
+
+.ds-card--link:has(:is(h2, h3) a:focus-visible) {
+  outline: var(--ds-focus-width) solid var(--ds-ring);
+  outline-offset: var(--ds-focus-offset);
 }
 
 /* Ficha a todo el ancho de su contenedor: rejillas y tarjetas de lectura. */
@@ -719,6 +830,10 @@ pre.ds-code--scroll {
   padding: var(--ds-space-3);
   border-bottom: 1px solid var(--ds-separator);
   vertical-align: baseline;
+}
+
+.ds-table tbody tr:hover {
+  background: var(--ds-secondary);
 }
 
 .ds-table tr:last-child td {
@@ -766,15 +881,21 @@ pre.ds-code--scroll {
   min-height: var(--ds-control-height);
   padding: 0 var(--ds-space-3);
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: var(--ds-rule-width) solid transparent;
   background: transparent;
   color: var(--ds-muted-foreground);
   cursor: pointer;
 }
 
+.ds-tabs [role="tab"]:hover {
+  color: var(--ds-foreground);
+  border-bottom-color: var(--ds-brand);
+}
+
 .ds-tabs [role="tab"][aria-selected="true"] {
   color: var(--ds-foreground);
   border-bottom-color: var(--ds-foreground);
+  font-weight: var(--ds-weight-semibold);
 }
 
 .ds-tabs [role="tabpanel"] {
@@ -791,7 +912,8 @@ pre.ds-code--scroll {
 
 .ds-stats dt {
   font-size: var(--ds-text-3xl);
-  font-weight: var(--ds-weight-semibold);
+  font-stretch: var(--ds-stretch-narrow);
+  font-weight: var(--ds-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: var(--ds-leading-heading);
 }
@@ -819,13 +941,50 @@ pre.ds-code--scroll {
 }
 
 .ds-details summary {
+  position: relative;
   cursor: pointer;
   min-height: var(--ds-target-min);
-  padding: var(--ds-space-3) 0;
-  font-weight: var(--ds-weight-medium);
+  padding: var(--ds-space-3) var(--ds-space-6) var(--ds-space-3) 0;
+  font-weight: var(--ds-weight-semibold);
+  list-style: none;
+}
+
+.ds-details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* La punta de flecha gira al abrir. Es un trazo, no un carácter: no se lee en voz alta. */
+.ds-details summary::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.4rem);
+  right: var(--ds-space-1);
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.ds-details[open] > summary::after {
+  transform: translateY(0.3rem) rotate(225deg);
+}
+
+/* Lista de preguntas: sin caja, separadas por un filete. */
+.ds-details--flat {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ds-separator);
+  background: transparent;
+}
+
+.ds-details--flat summary {
+  padding-block: var(--ds-space-4);
 }
 
 .ds-details p {
+  max-width: var(--ds-measure);
   margin: 0 0 var(--ds-space-4);
   color: var(--ds-muted-foreground);
 }
@@ -879,6 +1038,11 @@ pre.ds-code--scroll {
   border-color: var(--ds-border);
   background: var(--ds-background);
   text-decoration: none;
+}
+
+.ds-pagination a:hover {
+  background: var(--ds-wash);
+  border-color: var(--ds-foreground);
 }
 
 .ds-pagination [aria-current="page"] {
@@ -953,13 +1117,14 @@ pre.ds-code--scroll {
   white-space: nowrap;
 }
 
-.ds-section-nav a:hover,
-.ds-section-nav a[aria-current] {
+.ds-section-nav a:hover {
   background: var(--ds-wash);
   color: var(--ds-foreground);
 }
 
 .ds-section-nav a[aria-current] {
+  background: var(--ds-brand);
+  color: var(--ds-brand-foreground);
   font-weight: var(--ds-weight-semibold);
 }
 
@@ -986,6 +1151,7 @@ pre.ds-code--scroll {
 }
 
 .ds-prevnext a {
+  position: relative;
   display: grid;
   gap: var(--ds-space-1);
   align-content: center;
@@ -1014,6 +1180,397 @@ pre.ds-code--scroll {
 
 .ds-prevnext a[rel~="next"] {
   text-align: end;
+}
+
+/* PIEZA: enlace · Navegación · desde 3.0.0 · clases: link, mark */
+/* El marcador es el resalte del sistema: el ámbar recorre el texto por detrás y la
+   tinta pasa a la que contrasta con él. El subrayado sigue ahí: el color no avisa solo. */
+.ds-link {
+  color: var(--ds-foreground);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ds-link,
+.ds-card--link :is(h2, h3) a {
+  background-image: linear-gradient(var(--ds-brand), var(--ds-brand));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 100%;
+}
+
+.ds-link--arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: var(--ds-target-min);
+  font-weight: var(--ds-weight-semibold);
+  text-decoration-thickness: 2px;
+}
+
+.ds-link.is-hover,
+.ds-card--link.is-hover :is(h2, h3) a {
+  background-size: 100% 100%;
+  color: var(--ds-brand-foreground);
+}
+
+@media (hover: hover) {
+  .ds-link:hover,
+  .ds-card--link:hover :is(h2, h3) a {
+    background-size: 100% 100%;
+    color: var(--ds-brand-foreground);
+  }
+}
+
+/* Texto señalado dentro de una frase: elemento mark. */
+.ds-mark {
+  padding: 0 var(--ds-space-1);
+  background: var(--ds-brand);
+  color: var(--ds-brand-foreground);
+  box-decoration-break: clone;
+}
+
+/* La flecha avanza un paso cuando su enlace o su botón reciben el puntero. */
+:is(.ds-link, .ds-button, .ds-card, .ds-offer):is(:hover, .is-hover) .ds-icon--arrow {
+  transform: translateX(var(--ds-space-1));
+}
+
+/* PIEZA: marco · Navegación · desde 3.0.0 · clases: header, nav, footer */
+.ds-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+  border-bottom: 1px solid var(--ds-separator);
+}
+
+.ds-nav :is(ul, ol) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-control-height-lg);
+  color: var(--ds-foreground);
+  font-weight: var(--ds-weight-medium);
+  text-decoration: none;
+}
+
+/* Con el puntero la regla es ámbar; en la página actual es de tinta y no se retira. */
+.ds-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 var(--ds-space-1);
+  height: var(--ds-rule-width);
+  background: var(--ds-brand);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.ds-nav a:is(:hover, .is-hover, [aria-current])::after {
+  transform: none;
+}
+
+.ds-nav a[aria-current] {
+  font-weight: var(--ds-weight-semibold);
+}
+
+.ds-nav a[aria-current]::after {
+  background: var(--ds-foreground);
+}
+
+.ds-nav--column :is(ul, ol) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.ds-footer {
+  padding-block: var(--ds-space-8);
+  border-top: var(--ds-rule-width) solid var(--ds-foreground);
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+}
+
+/* PIEZA: banda · Contenido · desde 3.0.0 · clases: band */
+/* Región a sangre. La de marca reasigna los tokens: cualquier pieza funciona dentro
+   sin variantes propias. Una por pantalla y dos por página como mucho. */
+.ds-band {
+  padding-block: var(--ds-space-8);
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+}
+
+@media (min-width: 48rem) {
+  .ds-band {
+    padding-block: var(--ds-space-10);
+  }
+}
+
+.ds-band--muted {
+  background: var(--ds-secondary);
+  color: var(--ds-foreground);
+}
+
+.ds-band--brand {
+  --ds-background: var(--ds-brand);
+  --ds-foreground: var(--ds-brand-foreground);
+  --ds-card: var(--ds-brand-raised);
+  --ds-card-foreground: var(--ds-brand-foreground);
+  --ds-primary: var(--ds-brand-foreground);
+  --ds-primary-hover: var(--ds-brand-muted);
+  --ds-primary-foreground: var(--ds-brand);
+  --ds-secondary: var(--ds-brand-raised);
+  --ds-secondary-foreground: var(--ds-brand-foreground);
+  --ds-muted: var(--ds-brand-raised);
+  --ds-muted-foreground: var(--ds-brand-muted);
+  --ds-wash: var(--ds-brand-raised);
+  --ds-border: var(--ds-brand-muted);
+  --ds-input: var(--ds-brand-muted);
+  --ds-separator: var(--ds-brand-line);
+  --ds-ring: var(--ds-brand-foreground);
+
+  background: var(--ds-brand);
+  color: var(--ds-brand-foreground);
+  color-scheme: light;
+}
+
+/* Sobre ámbar el resalte se invierte: tinta de fondo y texto ámbar. */
+.ds-band--brand :is(.ds-link, .ds-card--link :is(h2, h3) a) {
+  background-image: linear-gradient(var(--ds-brand-foreground), var(--ds-brand-foreground));
+}
+
+.ds-band--brand .ds-link.is-hover {
+  color: var(--ds-brand);
+}
+
+@media (hover: hover) {
+  .ds-band--brand :is(.ds-link:hover, .ds-card--link:hover :is(h2, h3) a) {
+    color: var(--ds-brand);
+  }
+}
+
+.ds-band--brand :is(.ds-mark, .ds-badge--brand, .ds-button[aria-pressed="true"]) {
+  background: var(--ds-brand-foreground);
+  color: var(--ds-brand);
+}
+
+.ds-band--brand .ds-nav a::after,
+.ds-band--brand .ds-card--link::before {
+  background: var(--ds-brand-foreground);
+}
+
+.ds-band--brand ::selection {
+  background: var(--ds-brand-foreground);
+  color: var(--ds-brand);
+}
+
+/* PIEZA: oferta · Contenido · desde 3.0.0 · clases: offer, price, checklist */
+/* Un encargo con su precio: nombre, cifra, plazo, acción y lo que incluye. La cifra
+   manda; «desde» y los impuestos van siempre junto a ella. */
+.ds-offer {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-4);
+  padding-top: var(--ds-space-5);
+  border-top: var(--ds-rule-width) solid var(--ds-foreground);
+}
+
+.ds-offer :is(h2, h3, p) {
+  margin: 0;
+}
+
+.ds-price {
+  display: grid;
+  gap: var(--ds-space-1);
+  margin: 0;
+  color: var(--ds-muted-foreground);
+}
+
+.ds-price strong {
+  color: var(--ds-foreground);
+  font-size: var(--ds-text-4xl);
+  font-stretch: var(--ds-stretch-narrow);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--ds-weight-heavy);
+  letter-spacing: var(--ds-tracking-heading);
+  line-height: var(--ds-leading-display);
+  white-space: nowrap;
+}
+
+/* La cifra gigante es el cartel de la página: una sola, en la banda de marca. */
+.ds-price--display strong {
+  font-size: clamp(6.5rem, 3rem + 11vw, var(--ds-text-display));
+  font-stretch: var(--ds-stretch-condensed);
+  letter-spacing: var(--ds-tracking-display);
+  line-height: 0.86;
+}
+
+.ds-checklist {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-checklist > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 var(--ds-space-5);
+}
+
+.ds-checklist > li::before {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: 0.1rem;
+  width: 0.8rem;
+  height: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+/* PIEZA: pasos · Contenido · desde 3.0.0 · clases: steps */
+/* Proceso con orden: lista ol numerada por CSS. Una línea une los números. */
+.ds-steps {
+  display: grid;
+  gap: var(--ds-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ds-step;
+}
+
+.ds-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ds-space-8) minmax(0, 1fr);
+  gap: var(--ds-space-4);
+  margin: 0;
+  counter-increment: ds-step;
+}
+
+.ds-steps > li::before {
+  content: counter(ds-step);
+  display: grid;
+  place-items: center;
+  width: var(--ds-space-8);
+  height: var(--ds-space-8);
+  background: var(--ds-brand);
+  color: var(--ds-brand-foreground);
+  font-size: var(--ds-text-md);
+  font-weight: var(--ds-weight-bold);
+  line-height: 1;
+}
+
+.ds-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: var(--ds-space-8);
+  bottom: calc(-1 * var(--ds-space-6));
+  left: calc(var(--ds-space-5) - 1px);
+  width: 2px;
+  background: var(--ds-separator);
+}
+
+.ds-steps :is(h2, h3, h4) {
+  margin: 0;
+}
+
+.ds-steps p {
+  margin: var(--ds-space-2) 0 0;
+}
+
+@media (min-width: 60rem) {
+  .ds-steps--row {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--ds-space-5);
+  }
+
+  .ds-steps--row > li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .ds-steps--row > li:not(:last-child)::after {
+    top: calc(var(--ds-space-5) - 1px);
+    right: calc(-1 * var(--ds-space-5));
+    bottom: auto;
+    left: var(--ds-space-8);
+    width: auto;
+    height: 2px;
+  }
+}
+
+/* PIEZA: opcion · Entradas · desde 3.0.0 · clases: option */
+/* Casilla o radio con superficie: toda la etiqueta es la diana. La casilla nativa
+   se queda a la vista; al elegir, la superficie se rellena de ámbar. */
+.ds-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ds-space-1) var(--ds-space-3);
+  min-height: var(--ds-control-height-lg);
+  padding: var(--ds-space-4);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  background: var(--ds-card);
+  color: var(--ds-card-foreground);
+  cursor: pointer;
+}
+
+.ds-option:hover {
+  border-color: var(--ds-foreground);
+}
+
+.ds-option input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--ds-foreground);
+}
+
+.ds-option small {
+  display: block;
+  margin-top: var(--ds-space-1);
+  color: var(--ds-muted-foreground);
+  font-size: var(--ds-text-sm);
+}
+
+.ds-option:has(input:checked) {
+  --ds-foreground: var(--ds-brand-foreground);
+  --ds-muted-foreground: var(--ds-brand-muted);
+
+  border-color: var(--ds-brand-foreground);
+  background: var(--ds-brand);
+  color: var(--ds-brand-foreground);
+}
+
+.ds-option:has(input:focus-visible) {
+  outline: var(--ds-focus-width) solid var(--ds-ring);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-option input:focus-visible {
+  outline: 0;
+}
+
+.ds-option:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* PIEZA: confirmar · Superposiciones · desde 0.1.0 · clases: dialog, sheet, toast */
@@ -1112,15 +1669,16 @@ pre.ds-code--scroll {
   .ds-toast button, .ds-tabs [tabindex], .ds-tabs [role="tab"],
   .ds-details summary, .ds-breadcrumbs a, .ds-pagination a,
   .ds-card a, .ds-alert a, .ds-details a, .ds-toast a, .ds-popover a,
-  .ds-term, .ds-carousel, .ds-section-nav a, pre.ds-code--scroll
+  .ds-term, .ds-carousel, .ds-section-nav a, pre.ds-code--scroll,
+  .ds-prevnext a, .ds-link, .ds-nav a, .ds-offer a
 ):is(:focus-visible, .is-focus) {
   outline: var(--ds-focus-width) solid var(--ds-ring);
   outline-offset: var(--ds-focus-offset);
 }
 
 ::selection {
-  background: var(--ds-foreground);
-  color: var(--ds-background);
+  background: var(--ds-brand);
+  color: var(--ds-brand-foreground);
 }
 
 .ds-toast button:focus-visible {
@@ -1145,7 +1703,8 @@ pre.ds-code--scroll {
     .ds-toast button, .ds-tabs [tabindex], .ds-tabs [role="tab"],
     .ds-details summary, .ds-breadcrumbs a, .ds-pagination a,
     .ds-card a, .ds-alert a, .ds-details a, .ds-toast a, .ds-popover a,
-    .ds-term, .ds-carousel, .ds-section-nav a, pre.ds-code--scroll
+    .ds-term, .ds-carousel, .ds-section-nav a, pre.ds-code--scroll,
+    .ds-prevnext a, .ds-link, .ds-nav a, .ds-offer a, .ds-option, .ds-card--link
   ):is(:focus-visible, .is-focus) {
     outline-color: Highlight;
   }
@@ -1160,6 +1719,27 @@ pre.ds-code--scroll {
   .ds-switch input::before {
     border: 1px solid CanvasText;
   }
+  .ds-link,
+  .ds-button,
+  .ds-input,
+  .ds-textarea,
+  .ds-card--link :is(h2, h3) a {
+    background-image: none;
+  }
+
+  .ds-nav a::after,
+  .ds-steps > li::before,
+  .ds-card--link::before,
+  .ds-prevnext a::before {
+    border: 1px solid CanvasText;
+  }
+
+  .ds-option:has(input:checked),
+  .ds-button[aria-pressed="true"],
+  .ds-section-nav a[aria-current] {
+    border: 2px solid Highlight;
+  }
+
   .ds-switch input:disabled {
     border-color: GrayText;
     opacity: 1;
@@ -1210,7 +1790,18 @@ pre.ds-code--scroll {
   .ds-code,
   .ds-kbd,
   .ds-dot,
-  .ds-error {
+  .ds-error,
+  .ds-band,
+  .ds-header,
+  .ds-footer,
+  .ds-nav a,
+  .ds-offer,
+  .ds-price,
+  .ds-price strong,
+  .ds-option,
+  .ds-section-nav a,
+  .ds-prevnext a,
+  .ds-mark {
     transition:
       background-color var(--ds-duration-base) var(--ds-ease-out),
       color var(--ds-duration-base) var(--ds-ease-out),
@@ -1219,10 +1810,10 @@ pre.ds-code--scroll {
   }
 
   .ds-button {
-    transition-property: background-color, color, border-color, box-shadow, transform, filter;
+    transition-property: background-color, color, border-color, transform, filter, background-size;
     transition-duration:
       var(--ds-duration-base), var(--ds-duration-base), var(--ds-duration-base),
-      var(--ds-duration-base), var(--ds-duration-fast), var(--ds-duration-base);
+      var(--ds-duration-fast), var(--ds-duration-base), var(--ds-duration-fast);
     transition-timing-function: var(--ds-ease-out);
   }
 
@@ -1230,6 +1821,63 @@ pre.ds-code--scroll {
     transition:
       background-color var(--ds-duration-fast) var(--ds-ease-out),
       border-color var(--ds-duration-fast) var(--ds-ease-out);
+  }
+
+  /* El campo suma al cruce de color el subrayado ámbar del foco. */
+  .ds-input,
+  .ds-textarea {
+    transition:
+      background-color var(--ds-duration-base) var(--ds-ease-out),
+      color var(--ds-duration-base) var(--ds-ease-out),
+      border-color var(--ds-duration-base) var(--ds-ease-out),
+      background-size var(--ds-duration-base) var(--ds-ease-out);
+  }
+
+  /* El marcador: el ámbar recorre el texto en 250 ms y la tinta cambia en 150 ms. */
+  .ds-link,
+  .ds-card--link :is(h2, h3) a {
+    transition:
+      background-size var(--ds-duration-base) var(--ds-ease-out),
+      color var(--ds-duration-fast) var(--ds-ease-out);
+  }
+
+  /* La regla crece de izquierda a derecha; la flecha y la punta se mueven con ella. */
+  .ds-card--link::before,
+  .ds-prevnext a::before,
+  .ds-nav a::after,
+  .ds-icon--arrow,
+  .ds-details summary::after {
+    transition: transform var(--ds-duration-base) var(--ds-ease-out);
+  }
+
+  /* Las capas entran con un paso corto. */
+  .ds-dialog,
+  .ds-popover[popover],
+  .ds-toast {
+    transition:
+      opacity var(--ds-duration-base) var(--ds-ease-out),
+      transform var(--ds-duration-base) var(--ds-ease-out),
+      background-color var(--ds-duration-base) var(--ds-ease-out),
+      color var(--ds-duration-base) var(--ds-ease-out),
+      border-color var(--ds-duration-base) var(--ds-ease-out);
+  }
+
+  /* Solo la entrada: al cerrar, la capa sale al instante y no retiene ni foco ni lector. */
+  @starting-style {
+    .ds-dialog[open],
+    .ds-popover[popover]:popover-open,
+    .ds-toast:not([hidden]) {
+      opacity: 0;
+      transform: translateY(var(--ds-space-2));
+    }
+
+    .ds-dialog--sheet[open] {
+      transform: translateX(var(--ds-space-6));
+    }
+
+    .ds-dialog[open]::backdrop {
+      opacity: 0;
+    }
   }
 
   .ds-progress:indeterminate {
@@ -1242,5 +1890,28 @@ pre.ds-code--scroll {
   .ds-slider output.is-settling,
   .ds-slider output.ds-is-settling {
     animation: none;
+  }
+}
+
+/* El desplegable abre su altura donde el navegador sabe interpolarla; en los demás
+   abre de golpe. Solo en pantalla: al imprimir, el contenido plegado sale entero. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .ds-details {
+      interpolate-size: allow-keywords;
+    }
+
+    .ds-details::details-content {
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: var(--ds-space-1);
+      transition:
+        block-size var(--ds-duration-base) var(--ds-ease-out),
+        content-visibility var(--ds-duration-base) allow-discrete;
+    }
+
+    .ds-details[open]::details-content {
+      block-size: auto;
+    }
   }
 }

@@ -27,7 +27,7 @@ async function prepare(page, path, theme, viewport = { width: 1280, height: 800 
   const installed = await page.evaluate(async () => {
     await document.fonts.ready
     return Promise.all(
-      ['Geist', 'Geist Mono'].map(async name => {
+      ['Archivo', 'Geist Mono'].map(async name => {
         const faces = await document.fonts.load(`16px "${name}"`)
         return faces.some(face => face.status === 'loaded')
       })

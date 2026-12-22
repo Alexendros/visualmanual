@@ -449,18 +449,24 @@ test.describe('VisualManual funcional', () => {
   test('piezas con preview claro|oscuro y controles de estado', async () => {
     await page.goto(site.url + '/componentes.html')
     const tablists = await page.locator("article.piece > .ds-tabs > [role='tablist']").count()
-    expect(tablists).toBe(18)
+    expect(tablists).toBe(24)
     for (const id of [
       'boton',
       'campo',
       'eleccion',
+      'opcion',
       'insignia',
       'aviso-corto',
       'progreso',
       'vacio',
       'ficha',
       'revelar',
+      'banda',
+      'oferta',
+      'pasos',
       'codigo-tecla',
+      'marco',
+      'enlace',
       'migas',
       'paginacion',
       'carrusel',
@@ -475,6 +481,51 @@ test.describe('VisualManual funcional', () => {
       expect(await page.locator('#' + id + '-panel-vista').isHidden()).toBe(true)
       await page.locator('#' + id + '-vista').click()
       expect(await page.locator('#' + id + '-panel-vista').isVisible()).toBe(true)
+    }
+  })
+
+  test('opción, ficha enlazada, banda y enlace: superficie, tokens y movimiento', async () => {
+    await page.goto(site.url + '/componentes.html')
+    const opcion = page.locator('#opcion-panel-vista [data-theme="light"] .ds-option').nth(1)
+    const casilla = opcion.locator('input')
+    const antes = await opcion.evaluate(el => getComputedStyle(el).backgroundColor)
+    await opcion.locator('small').click()
+    expect(await casilla.isChecked()).toBe(true)
+    await expect
+      .poll(() => opcion.evaluate(el => getComputedStyle(el).backgroundColor))
+      .not.toBe(antes)
+    const medida = await opcion.boundingBox()
+    expect(medida.height).toBeGreaterThanOrEqual(44)
+
+    // El enlace del título cubre la ficha entera: el punto de una esquina también lo abre.
+    const ficha = page.locator('#ficha .ds-card--link').first()
+    await ficha.scrollIntoViewIfNeeded()
+    expect(
+      await ficha.evaluate(el => {
+        const caja = el.getBoundingClientRect()
+        const punto = document.elementFromPoint(caja.right - 4, caja.bottom - 4)
+        return punto === el.querySelector('a')
+      })
+    ).toBe(true)
+
+    // La banda reasigna los tokens: el botón principal no se confunde con el ámbar.
+    for (const theme of ['light', 'dark']) {
+      const banda = page.locator(`#banda-panel-vista [data-theme="${theme}"] .ds-band--brand`)
+      const [fondo, boton] = await banda.evaluate(el => [
+        getComputedStyle(el).backgroundColor,
+        getComputedStyle(el.querySelector('.ds-button')).backgroundColor
+      ])
+      expect(boton).not.toBe(fondo)
+    }
+
+    // Con movimiento reducido las duraciones se quedan en nada.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const duraciones = await page
+      .locator('#enlace-panel-vista .ds-link')
+      .first()
+      .evaluate(el => getComputedStyle(el).transitionDuration)
+    for (const duracion of duraciones.split(',')) {
+      expect(Number.parseFloat(duracion)).toBeLessThanOrEqual(0.001)
     }
   })
 

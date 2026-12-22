@@ -44,13 +44,13 @@ export async function runCoreChecks(ctx) {
     await page.evaluate(() => document.fonts.ready)
     assert.equal(
       await page.evaluate(
-        () => document.fonts.check('16px Geist') && document.fonts.check('16px Geist Mono')
+        () => document.fonts.check('16px Archivo') && document.fonts.check('16px Geist Mono')
       ),
       true
     )
     assert.match(
       await page.locator('h1').evaluate(el => getComputedStyle(el).fontFamily),
-      /Geist.*system-ui/
+      /Archivo.*system-ui/
     )
     assert.equal(await page.locator('html').getAttribute('data-theme'), theme)
     assert.equal(await page.evaluate(() => localStorage.length), 0)
@@ -778,18 +778,24 @@ export async function runCoreChecks(ctx) {
   assert(await toastOpener.evaluate(el => el === document.activeElement))
 
   const tablists = await page.locator("article.piece > .ds-tabs > [role='tablist']").count()
-  assert.equal(tablists, 18)
+  assert.equal(tablists, 24)
   for (const id of [
     'boton',
     'campo',
     'eleccion',
+    'opcion',
     'insignia',
     'aviso-corto',
     'progreso',
     'vacio',
     'ficha',
     'revelar',
+    'banda',
+    'oferta',
+    'pasos',
     'codigo-tecla',
+    'marco',
+    'enlace',
     'migas',
     'paginacion',
     'carrusel',

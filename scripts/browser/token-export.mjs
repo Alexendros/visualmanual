@@ -83,6 +83,13 @@ const properties = {
   web: 'maxWidth'
 }
 
+// Un tracking negativo o un ancho de letra no son valores válidos de max-width.
+const propertyFor = (name, type) => {
+  if (name.startsWith('--ds-tracking-')) return 'letterSpacing'
+  if (name.startsWith('--ds-stretch-')) return 'fontStretch'
+  return properties[type]
+}
+
 export async function checkTokenExport({ browser, site, version }) {
   const context = await browser.newContext({ reducedMotion: 'no-preference' })
   try {
@@ -93,7 +100,7 @@ export async function checkTokenExport({ browser, site, version }) {
       return response.json()
     })
     const [base, resolver, index] = await Promise.all(assets)
-    assert.equal(Object.keys(index.byCssVar).length, 72)
+    assert.equal(Object.keys(index.byCssVar).length, 88)
     for (const theme of ['light', 'dark']) {
       for (const accent of ['none', 'violet']) {
         await page.goto(site.url + '/' + version + '/starter.html')
@@ -106,11 +113,11 @@ export async function checkTokenExport({ browser, site, version }) {
           }
           if (meta.type === 'web') {
             const css = base.$extensions['com.visualmanual.web'][meta.semanticPath].value
-            return { name, css, property: properties.web }
+            return { name, css, property: propertyFor(name, 'web') }
           }
           const resolved = dereference(tokens, meta.semanticPath)
           assert.equal(resolved.$type, meta.type, name)
-          return { name, css: portableValue(resolved), property: properties[meta.type] }
+          return { name, css: portableValue(resolved), property: propertyFor(name, meta.type) }
         })
         const mismatches = await page.evaluate(
           ({ theme, accent, rows }) => {

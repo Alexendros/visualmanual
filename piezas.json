@@ -76,6 +76,17 @@
       ]
     },
     {
+      "id": "opcion",
+      "nombre": "Opción con superficie",
+      "familia": "inputs",
+      "estado": "beta",
+      "desde": "3.0.0",
+      "corto": "Opción",
+      "clases": [
+        "option"
+      ]
+    },
+    {
       "id": "insignia",
       "nombre": "Insignia y aviso",
       "familia": "feedback",
@@ -150,6 +161,39 @@
       ]
     },
     {
+      "id": "banda",
+      "nombre": "Banda",
+      "familia": "data-display",
+      "estado": "beta",
+      "desde": "3.0.0",
+      "clases": [
+        "band"
+      ]
+    },
+    {
+      "id": "oferta",
+      "nombre": "Oferta y precio",
+      "familia": "data-display",
+      "estado": "beta",
+      "desde": "3.0.0",
+      "corto": "Oferta",
+      "clases": [
+        "offer",
+        "price",
+        "checklist"
+      ]
+    },
+    {
+      "id": "pasos",
+      "nombre": "Pasos",
+      "familia": "data-display",
+      "estado": "beta",
+      "desde": "3.0.0",
+      "clases": [
+        "steps"
+      ]
+    },
+    {
       "id": "codigo-tecla",
       "nombre": "Código, tecla e icono",
       "familia": "data-display",
@@ -162,6 +206,31 @@
         "annotated",
         "kbd",
         "icon"
+      ]
+    },
+    {
+      "id": "marco",
+      "nombre": "Cabecera, navegación y pie",
+      "familia": "navigation",
+      "estado": "beta",
+      "desde": "3.0.0",
+      "corto": "Cabecera y pie",
+      "clases": [
+        "header",
+        "nav",
+        "footer"
+      ]
+    },
+    {
+      "id": "enlace",
+      "nombre": "Enlace y marcador",
+      "familia": "navigation",
+      "estado": "beta",
+      "desde": "3.0.0",
+      "corto": "Enlace",
+      "clases": [
+        "link",
+        "mark"
       ]
     },
     {

@@ -234,7 +234,7 @@ assert(
 // El filete sutil solo separa regiones dentro de una superficie. Cualquier otro
 // borde de biblioteca es el borde de control, con ≥3:1 contra su fondo.
 const separatorEdge =
-  /^(?:pre\.ds-code|\.ds-table|\.ds-table th|\.ds-table td|\.ds-tabs \[role="tablist"\])$/
+  /^(?:pre\.ds-code|\.ds-header|\.ds-details--flat|\.ds-table|\.ds-table th|\.ds-table td|\.ds-tabs \[role="tablist"\])$/
 postcss.parse(read('components.css')).walkRules(rule => {
   rule.walkDecls(
     /^border(?:-(?:top|right|bottom|left|block|inline))?(?:-(?:start|end))?(?:-color)?$/,
@@ -266,11 +266,7 @@ assert.match(
   /forced-colors mode[\s\S]*Highlight/,
   'La regla de foco no documenta el contraste forzado'
 )
-assert.match(
-  design,
-  /Selection swaps ink and canvas/,
-  'La regla de foco no incluye la selección tinta/lienzo'
-)
+assert.match(design, /Selection is amber/, 'La regla de foco no incluye la selección ámbar')
 assert.match(
   design,
   /\*\*The One Curve Rule\.\*\*/,
@@ -382,7 +378,8 @@ const stateAlias = {
   Puntero: 'puntero',
   Foco: 'foco',
   Desactivado: 'desactivado',
-  Guardando: 'ocupado'
+  Guardando: 'ocupado',
+  Pulsado: 'pulsado'
 }
 const gridStates = [...buttonGrid.matchAll(/<figcaption>([^<]+)<\/figcaption>/g)].map(
   ([, label]) => stateAlias[label.trim()] ?? label.trim()
