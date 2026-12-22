@@ -254,11 +254,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -288,11 +288,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -322,11 +322,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -356,11 +356,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -411,11 +411,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -446,11 +446,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -529,7 +529,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "option",
       "name": "Opción con superficie",
       "type": "component",
@@ -566,11 +579,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -611,11 +624,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -765,11 +778,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -841,11 +854,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -939,11 +952,11 @@
         {
           "product": "alexendros.dev",
           "screen": "portal",
-          "version": "2.3.0",
-          "date": "2026-12-21",
+          "version": "3.0.0",
+          "date": "2026-12-22",
           "exceptions": [
-            "Copia vendida inmutable de v2.3.0, verificada byte a byte con SHA-256 y SRI en cada build.",
-            "Extensión propia para lo que la biblioteca no tiene (cabecera, pie, pasos numerados), solo con variables --ds-*.",
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
             "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
           ],
           "evidence": "ADOPTIONS.md#alexendrosdev--portal"
@@ -953,7 +966,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "band",
       "name": "Banda",
       "type": "component",
@@ -970,7 +996,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "offer",
       "name": "Oferta",
       "type": "component",
@@ -987,7 +1026,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "price",
       "name": "Precio",
       "type": "component",
@@ -1004,7 +1056,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "checklist",
       "name": "Lista de lo incluido",
       "type": "component",
@@ -1021,7 +1086,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "steps",
       "name": "Pasos",
       "type": "component",
@@ -1136,7 +1214,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "header",
       "name": "Cabecera del sitio",
       "type": "component",
@@ -1153,7 +1244,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "nav",
       "name": "Navegación",
       "type": "component",
@@ -1170,7 +1274,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "footer",
       "name": "Pie del sitio",
       "type": "component",
@@ -1187,7 +1304,20 @@
     {
       "technicalMaturity": "experimental",
       "compatPolicy": "minor",
-      "adoptions": [],
+      "adoptions": [
+        {
+          "product": "alexendros.dev",
+          "screen": "portal",
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "exceptions": [
+            "Copia vendida inmutable de v3.0.0, verificada byte a byte con SHA-256 y SRI en cada build.",
+            "Extensión propia solo para la composición de página (contenedores, rejillas y prosa legal), con variables --ds-*.",
+            "--ds-control-height, --ds-control-height-sm y --ds-target-min suben a 44 px por accesibilidad."
+          ],
+          "evidence": "ADOPTIONS.md#alexendrosdev--portal"
+        }
+      ],
       "id": "link",
       "name": "Enlace de texto",
       "type": "component",
