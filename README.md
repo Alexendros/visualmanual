@@ -16,7 +16,7 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 <link
   rel="stylesheet"
   href="https://visualmanual.alexendros.dev/v3.0.0/components.css"
-  integrity="sha384-lVwS3jVMaBCGO/WKvzvATkhs0dMpSKMCqj+cow2ys15yFz/2+Nf+nS9TWQFk3vpm"
+  integrity="sha384-DxRgkCRCKfs56LHIEsF1MsrMeqtUVEghJ83g9WxccMXhZuqbX63EOK5KxARwPPMs"
   crossorigin="anonymous"
 />
 ```

@@ -1409,7 +1409,8 @@ pre.ds-code--scroll {
 
 /* La cifra gigante es el cartel de la página: una sola, en la banda de marca. */
 .ds-price--display strong {
-  font-size: clamp(6.5rem, 3rem + 11vw, var(--ds-text-display));
+  /* El tope en vw evita que desborde con el texto del navegador ampliado. */
+  font-size: min(27vw, clamp(6.5rem, 3rem + 11vw, var(--ds-text-display)));
   font-stretch: var(--ds-stretch-condensed);
   letter-spacing: var(--ds-tracking-display);
   line-height: 0.86;
@@ -1417,6 +1418,7 @@ pre.ds-code--scroll {
 
 .ds-checklist {
   display: grid;
+  align-content: start;
   gap: var(--ds-space-2);
   margin: 0;
   padding: 0;

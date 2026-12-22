@@ -28,3 +28,10 @@ regexes = [
   '''^\s*"tokens\.json"\s*:\s*"a2014f8a7cb0526b1b8feb1c68d0936143926cae143d7dd671c563141f93c33c",?\s*$''',
   '''^\s*"tokens\.resolver\.json"\s*:\s*"2b9dd3eb271ca56e258dd206d7a79467658f8c6d971a0790cc79e4778cb2f87e",?\s*$''',
 ]
+
+[[rules.allowlists]]
+description = "Huella de integridad (SRI) pública de tokens.css en v3.0.0"
+condition = "AND"
+paths = ['''^v3\.0\.0/sri\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"tokens\.css"\s*:\s*"sha384-ylJkoin2OpDulawoeMT3geti9JumKyrzZywWGs3YVdv4oIh44vsoBiga4st3xl1U",?\s*$''']
