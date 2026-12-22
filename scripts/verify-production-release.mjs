@@ -8,7 +8,7 @@ const production = 'https://visualmanual.alexendros.dev'
 const publicFiles = [
   'LICENSE',
   'components.css',
-  'fonts/Geist-Variable.woff2',
+  'fonts/Archivo-Variable.woff2',
   'fonts/GeistMono-Variable.woff2',
   'fonts/OFL.txt',
   'sri.json',

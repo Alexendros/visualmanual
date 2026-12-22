@@ -9,14 +9,14 @@ Enlaza las hojas inmunes de una versión (la URL de una versión no cambia; un r
 ```html
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.3.0/tokens.css"
-  integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ"
+  href="https://visualmanual.alexendros.dev/v3.0.0/tokens.css"
+  integrity="sha384-ylJkoin2OpDulawoeMT3geti9JumKyrzZywWGs3YVdv4oIh44vsoBiga4st3xl1U"
   crossorigin="anonymous"
 />
 <link
   rel="stylesheet"
-  href="https://visualmanual.alexendros.dev/v2.3.0/components.css"
-  integrity="sha384-OiwluNOL76v9Hd1TDfkzlUnzigCqvK3v8du1YPUm3sCOGCmQtx70W6xFlbZUJQcm"
+  href="https://visualmanual.alexendros.dev/v3.0.0/components.css"
+  integrity="sha384-DxRgkCRCKfs56LHIEsF1MsrMeqtUVEghJ83g9WxccMXhZuqbX63EOK5KxARwPPMs"
   crossorigin="anonymous"
 />
 ```
@@ -25,7 +25,7 @@ Descarga el ZIP de [GitHub Releases](https://github.com/Alexendros/visualmanual/
 
 La biblioteca es CSS. El paquete no distribuye JavaScript de conducta: el aviso breve, las pestañas, el diálogo, el cajón y el interruptor son recetas del consumidor. Cada ficha declara la suya y `catalog-logic.js` de esta guía sirve de implementación de referencia.
 
-Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `2.3.0`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
+Las versiones publicadas viven en `/vX.Y.Z/` (inmutable). La actual es `3.0.0`; las versiones previas siguen inmutables. La versión 1.0.0 no cumple el requisito de borde de tarjeta ≥3:1; usa 1.0.1 o superior.
 
 La plantilla usa la preferencia del sistema mediante CSS y permite cambiar el tema de la página con `starter-theme.js`. El propio manual guarda su preferencia con la clave `visualmanual-theme`.
 
@@ -50,7 +50,7 @@ La exportación 2.0.0 incluye `tokens.json` (DTCG), `tokens.resolver.json` (tema
 
 ## Estrategia de versión
 
-**Contraste de tarjeta contra lienzo:** requisito ≥3:1 en ambos temas, mediante el borde de `.ds-card` con `--ds-border`. No es solo informe. El fondo de la tarjeta puede seguir siendo sutil (1.04:1 en claro y 1.12:1 en oscuro). Cualquier variante de tarjeta sin borde debe cumplir fondo ≥3:1 o no existir. Las tarjetas anidadas conservan su borde propio.
+**Contraste de tarjeta contra lienzo:** requisito ≥3:1 en ambos temas, mediante el borde de `.ds-card` con `--ds-border`. No es solo informe. El fondo de la tarjeta puede seguir siendo sutil (1.00:1 en claro y 1.09:1 en oscuro). Cualquier variante de tarjeta sin borde debe cumplir fondo ≥3:1 o no existir. Las tarjetas anidadas conservan su borde propio.
 
 **`starter.html` en la verificación:** la `starter.html` fuente en raíz se valida siempre como bloqueante. Las versiones 1.0.0–1.0.3 se cotejan con sus bytes publicados. Los nuevos paquetes se contrastan con sus fuentes y su SRI. Toda divergencia es bloqueante.
 

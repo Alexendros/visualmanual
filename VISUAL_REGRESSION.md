@@ -1,6 +1,6 @@
 # Regresión visual
 
-GitHub Actions ejecuta Chromium fijado por el bloqueo de dependencias en Ubuntu 24.04. Las pruebas usan las fuentes Geist y Geist Mono incluidas en el manual, un píxel por píxel CSS, movimiento reducido y los esquemas claro y oscuro explícitos.
+GitHub Actions ejecuta Chromium fijado por el bloqueo de dependencias en Ubuntu 24.04. Las pruebas usan las fuentes Archivo y Geist Mono incluidas en el manual, un píxel por píxel CSS, movimiento reducido y los esquemas claro y oscuro explícitos.
 
 | Muestra                               | Diferencia permitida |
 | ------------------------------------- | -------------------: |

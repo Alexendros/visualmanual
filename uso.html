@@ -13,12 +13,12 @@
   <meta name="color-scheme" content="light dark">
   <!-- tema-color:start -->
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#110f0c" media="(prefers-color-scheme: dark)">
   <!-- tema-color:end -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- fuentes:start -->
-  <link rel="preload" href="v2.3.0/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  <link rel="preload" href="v2.3.0/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="v3.0.0/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="v3.0.0/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <!-- fuentes:end -->
   <script>
     (function () {
@@ -39,8 +39,8 @@
     })();
   </script>
   <!-- hojas:start -->
-  <link rel="stylesheet" href="v2.3.0/tokens.css">
-  <link rel="stylesheet" href="v2.3.0/components.css">
+  <link rel="stylesheet" href="v3.0.0/tokens.css">
+  <link rel="stylesheet" href="v3.0.0/components.css">
   <link rel="stylesheet" href="docs.css">
   <!-- hojas:end -->
 </head>
@@ -134,7 +134,7 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
-    <a class="ds-badge" href="uso.html#v2-3-0">v2.3.0</a>
+    <a class="ds-badge" href="uso.html#v3-0-0">v3.0.0</a>
   </header>
   <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
@@ -163,6 +163,7 @@
         <span class="rail-group">Entradas</span>
         <a class="rail-sub" href="componentes.html#campo">Campo</a>
         <a class="rail-sub" href="componentes.html#eleccion">Elección</a>
+        <a class="rail-sub" href="componentes.html#opcion">Opción</a>
         <span class="rail-group">Estado y retroalimentación</span>
         <a class="rail-sub" href="componentes.html#insignia">Insignia y aviso</a>
         <a class="rail-sub" href="componentes.html#aviso-corto">Aviso breve</a>
@@ -171,8 +172,13 @@
         <span class="rail-group">Datos y contenido</span>
         <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
         <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
+        <a class="rail-sub" href="componentes.html#banda">Banda</a>
+        <a class="rail-sub" href="componentes.html#oferta">Oferta</a>
+        <a class="rail-sub" href="componentes.html#pasos">Pasos</a>
         <a class="rail-sub" href="componentes.html#codigo-tecla">Código y tecla</a>
         <span class="rail-group">Navegación</span>
+        <a class="rail-sub" href="componentes.html#marco">Cabecera y pie</a>
+        <a class="rail-sub" href="componentes.html#enlace">Enlace</a>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
         <a class="rail-sub" href="componentes.html#carrusel">Carrusel</a>
@@ -209,12 +215,12 @@
           <h2>Aplicar<a class="anchor" href="#aplicar" aria-label="Enlace a esta sección">#</a></h2>
           <p>Estos dos archivos son el sistema. Enlázalos en este orden.</p>
           <div class="cluster">
-            <a class="ds-button" href="v2.3.0/tokens.css" download>Descargar tokens.css</a>
-            <a class="ds-button ds-button--outline" href="v2.3.0/components.css" download>Descargar components.css</a>
+            <a class="ds-button" href="v3.0.0/tokens.css" download>Descargar tokens.css</a>
+            <a class="ds-button ds-button--outline" href="v3.0.0/components.css" download>Descargar components.css</a>
           </div>
           <p><a href="https://github.com/Alexendros/visualmanual">Ver en GitHub</a></p>
-          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.3.0/tokens.css" integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.3.0/components.css" integrity="sha384-OiwluNOL76v9Hd1TDfkzlUnzigCqvK3v8du1YPUm3sCOGCmQtx70W6xFlbZUJQcm" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
+          <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v3.0.0/tokens.css" integrity="sha384-ylJkoin2OpDulawoeMT3geti9JumKyrzZywWGs3YVdv4oIh44vsoBiga4st3xl1U" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v3.0.0/components.css" integrity="sha384-DxRgkCRCKfs56LHIEsF1MsrMeqtUVEghJ83g9WxccMXhZuqbX63EOK5KxARwPPMs" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           <p><a class="ds-button ds-button--outline" href="https://github.com/Alexendros/visualmanual/releases">Descargar paquete versionado</a></p>
           <p>Sirve <code>starter.html</code> por HTTP desde la carpeta extraída. Incluye un campo, un icono y una tarjeta. Para usar los iconos de las recetas, referencia <code>symbols.svg#ds-icon-info</code> desde <code>&lt;use&gt;</code> con el identificador de cada símbolo.</p>
           <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;!DOCTYPE html&gt;
@@ -293,6 +299,19 @@ export default {
         <section id="cambios">
           <h2>Cambios<a class="anchor" href="#cambios" aria-label="Enlace a esta sección">#</a></h2>
           <!-- cambios:start -->
+          <h3 id="v3-0-0">3.0.0 · 22 dic 2026<a class="anchor" href="#v3-0-0" aria-label="Enlace a 3.0.0 · 22 dic 2026">#</a></h3>
+          <p>Versión mayor. El aspecto pasa del blanco y negro al ámbar con tinta, por decisión del titular. Los nombres de los tokens y las clases de la 2.3.0 se conservan; cambian sus valores.</p>
+          <ul>
+            <li>Rompe el aspecto: los neutros ganan un punto cálido, la acción principal es tinta en claro y ámbar en oscuro, el canto pasa de 8 px a recto (<code>--ds-radius</code> y <code>--ds-radius-sm</code> valen 0) y la ficha pierde la sombra.</li>
+            <li>Rompe la instalación de fuentes: <code>fonts/Archivo-Variable.woff2</code> sustituye a <code>fonts/Geist-Variable.woff2</code>. Quien precargue la fuente tiene que cambiar la ruta. Geist Mono sigue.</li>
+            <li>Tokens nuevos de marca: <code>--ds-brand</code>, <code>--ds-brand-raised</code>, <code>--ds-brand-foreground</code>, <code>--ds-brand-muted</code> y <code>--ds-brand-line</code>, medidos en claro y oscuro.</li>
+            <li>Tokens nuevos de tipografía: <code>--ds-text-4xl</code>, <code>--ds-text-5xl</code>, <code>--ds-text-display</code>, <code>--ds-leading-display</code>, pesos 700 y 800, dos anchos de letra y dos espaciados de titular. <code>--ds-rule-width</code> fija la regla de 3 px.</li>
+            <li>Fichas nuevas en beta: Opción (<code>.ds-option</code>), Banda (<code>.ds-band</code>), Oferta (<code>.ds-offer</code>, <code>.ds-price</code>, <code>.ds-checklist</code>), Pasos (<code>.ds-steps</code>), Marco de página (<code>.ds-header</code>, <code>.ds-nav</code>, <code>.ds-footer</code>) y Enlace y resalte (<code>.ds-link</code>, <code>.ds-mark</code>).</li>
+            <li>Variantes nuevas: <code>.ds-card--open</code>, <code>.ds-card--link</code>, <code>.ds-details--flat</code>, <code>.ds-badge--brand</code> y el botón de alternar con <code>aria-pressed="true"</code>.</li>
+            <li>Efectos y transiciones registrados en DESIGN.md: marcador, regla, paso, despliegue y capa. Una sola curva, dos duraciones, nada al cargar ni al desplazarse, y todo parado con movimiento reducido.</li>
+            <li>La selección de texto es ámbar con tinta. <code>--ds-shadow</code> queda solo para diálogos, popovers y avisos breves.</li>
+            <li>El tono de aviso se acerca al naranja para no confundirse con la marca.</li>
+          </ul>
           <h3 id="v2-3-0">2.3.0 · 19 dic 2026<a class="anchor" href="#v2-3-0" aria-label="Enlace a 2.3.0 · 19 dic 2026">#</a></h3>
           <p>Versión menor. Nace de la ruta formativa de alexendros.dev (<code>/aprende</code>).</p>
           <ul>
@@ -467,17 +486,19 @@ export default {
           <h2>Glosario<a class="anchor" href="#glosario" aria-label="Enlace a esta sección">#</a></h2>
           <dl class="glossary">
             <dt>Banda</dt><dd>Los destinos de la guía. En ancho, una columna al lado del texto. En estrecho, el menú Secciones.</dd>
+            <dt>Banda de marca</dt><dd>Región a todo el ancho con fondo ámbar y texto en tinta.</dd>
             <dt>Cajón</dt><dd>El diálogo pegado al borde, para un detalle largo.</dd>
-            <dt>Croma</dt><dd>La intensidad del color en OKLCH. En el neutro es 0. <button type="button" class="ds-button ds-button--link" popovertarget="glos-croma">Abrir</button><div id="glos-croma" popover class="ds-popover">Croma: intensidad del color en OKLCH. En el neutro es 0.</div></dd>
+            <dt>Croma</dt><dd>La intensidad del color en OKLCH. En el neutro no pasa de 0,02. <button type="button" class="ds-button ds-button--link" popovertarget="glos-croma">Abrir</button><div id="glos-croma" popover class="ds-popover">Croma: intensidad del color en OKLCH. En el neutro no pasa de 0,02.</div></dd>
             <dt>Cromo</dt><dd>El marco neutro de la interfaz: cabecera, banda y bordes. <button type="button" class="ds-button ds-button--link" popovertarget="glos-cromo">Abrir</button><div id="glos-cromo" popover class="ds-popover">Cromo: marco neutro de la interfaz.</div></dd>
             <dt>Estado</dt><dd>Reposo, puntero, foco, desactivado, cargando o error.</dd>
             <dt>Ficha</dt><dd>La tarjeta que resume un registro. Lleva el borde de control.</dd>
             <dt>Filete</dt><dd>La línea que separa regiones, <code>--ds-separator</code>. Puede quedar por debajo de 3:1. <button type="button" class="ds-button ds-button--link" popovertarget="glos-filete">Abrir</button><div id="glos-filete" popover class="ds-popover">Filete: línea que separa regiones, --ds-separator.</div></dd>
             <dt>Lienzo</dt><dd>El fondo de la página, <code>--ds-background</code>.</dd>
+            <dt>Marcador</dt><dd>Fondo ámbar que recorre el texto de un enlace al señalarlo.</dd>
             <dt>Patrón</dt><dd>Varias piezas juntas para un caso: formulario, borrado, lista o resultado.</dd>
             <dt>Pieza</dt><dd>Botón, campo, diálogo y el resto. Cada una trae la misma ficha.</dd>
             <dt>Tema</dt><dd>Claro, oscuro o sistema. El sistema se resuelve a uno de los dos al cargar.</dd>
-            <dt>Tinta invertida</dt><dd>El botón principal pinta el fondo con la tinta y la etiqueta con el lienzo.</dd>
+            <dt>Tinta invertida</dt><dd>El aviso breve pinta el fondo con la tinta y el texto con el lienzo.</dd>
             <dt>Token</dt><dd>Decisión con nombre. <code>--ds-foreground</code> es la tinta. El tema cambia el valor y el nombre se queda.</dd>
             <dt>Variante</dt><dd>Una forma prevista de la pieza: principal, secundario, contorno, fantasma, enlace o destructivo.</dd>
             <dt>Velo</dt><dd>La capa oscura detrás del diálogo, <code>--ds-scrim</code>. <button type="button" class="ds-button ds-button--link" popovertarget="glos-velo">Abrir</button><div id="glos-velo" popover class="ds-popover">Velo: capa detrás del diálogo, --ds-scrim.</div></dd>
@@ -491,7 +512,7 @@ export default {
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-3-0">v2.3.0</a> · 2026-12-19</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v3-0-0">v3.0.0</a> · 2026-12-22</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">
@@ -519,7 +540,7 @@ export default {
         <ul>
           <li><a href="https://github.com/Alexendros/visualmanual/security/policy">Seguridad</a></li>
           <li><a href="https://github.com/Alexendros/visualmanual/blob/main/LICENSE">Licencia MIT</a></li>
-          <li><a href="fonts/OFL.txt">Geist, SIL OFL</a></li>
+          <li><a href="fonts/OFL.txt">Archivo y Geist Mono, SIL OFL</a></li>
         </ul>
       </nav>
     </div>

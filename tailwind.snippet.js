@@ -1,4 +1,4 @@
-/** VisualManual 2.3.0. Generado desde tokens.css. No editar. */
+/** VisualManual 3.0.0. Generado desde tokens.css. No editar. */
 export const theme = {
   colors: {
     "background": "var(--ds-background)",
@@ -22,6 +22,11 @@ export const theme = {
     "primary-hover": "var(--ds-primary-hover)",
     "destructive": "var(--ds-destructive)",
     "destructive-hover": "var(--ds-destructive-hover)",
+    "brand": "var(--ds-brand)",
+    "brand-raised": "var(--ds-brand-raised)",
+    "brand-foreground": "var(--ds-brand-foreground)",
+    "brand-muted": "var(--ds-brand-muted)",
+    "brand-line": "var(--ds-brand-line)",
     "accent": "var(--ds-accent)",
     "accent-foreground": "var(--ds-accent-foreground)",
     "accent-soft": "var(--ds-accent-soft)",
@@ -58,16 +63,21 @@ export const theme = {
     "xs": ["var(--ds-text-xs)", { lineHeight: "var(--ds-leading-body)", fontWeight: "var(--ds-weight-regular)" }],
     "sm": ["var(--ds-text-sm)", { lineHeight: "var(--ds-leading-body)", fontWeight: "var(--ds-weight-regular)" }],
     "base": ["var(--ds-text-base)", { lineHeight: "var(--ds-leading-body)", fontWeight: "var(--ds-weight-regular)" }],
-    "md": ["var(--ds-text-md)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
-    "lg": ["var(--ds-text-lg)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
-    "xl": ["var(--ds-text-xl)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
-    "2xl": ["var(--ds-text-2xl)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
-    "3xl": ["var(--ds-text-3xl)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-semibold)" }],
+    "md": ["var(--ds-text-md)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-bold)" }],
+    "lg": ["var(--ds-text-lg)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-bold)" }],
+    "xl": ["var(--ds-text-xl)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-bold)" }],
+    "2xl": ["var(--ds-text-2xl)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-bold)" }],
+    "3xl": ["var(--ds-text-3xl)", { lineHeight: "var(--ds-leading-heading)", fontWeight: "var(--ds-weight-bold)" }],
+    "4xl": ["var(--ds-text-4xl)", { lineHeight: "var(--ds-leading-display)", fontWeight: "var(--ds-weight-bold)" }],
+    "5xl": ["var(--ds-text-5xl)", { lineHeight: "var(--ds-leading-display)", fontWeight: "var(--ds-weight-bold)" }],
+    "display": ["var(--ds-text-display)", { lineHeight: "var(--ds-leading-display)", fontWeight: "var(--ds-weight-heavy)" }],
   },
   fontWeight: {
     "regular": "var(--ds-weight-regular)",
     "medium": "var(--ds-weight-medium)",
     "semibold": "var(--ds-weight-semibold)",
+    "bold": "var(--ds-weight-bold)",
+    "heavy": "var(--ds-weight-heavy)",
   },
   height: {
     "control": "var(--ds-control-height)",
@@ -86,6 +96,8 @@ export const theme = {
     "out": "var(--ds-ease-out)",
   },
   letterSpacing: {
+    "heading": "var(--ds-tracking-heading)",
+    "display": "var(--ds-tracking-display)",
     "label": "var(--ds-tracking-label)",
   },
 };

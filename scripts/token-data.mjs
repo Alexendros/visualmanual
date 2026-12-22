@@ -21,6 +21,11 @@ const colorRoles = {
   'primary-hover': ['action.primary.background.hover', 'fill'],
   destructive: ['action.destructive.background.default', 'fill'],
   'destructive-hover': ['action.destructive.background.hover', 'fill'],
+  brand: ['brand.background', 'fill'],
+  'brand-raised': ['brand.raised', 'fill'],
+  'brand-foreground': ['brand.text', 'text'],
+  'brand-muted': ['brand.textMuted', 'text'],
+  'brand-line': ['brand.separator', 'border'],
   accent: ['accent.background', 'fill'],
   'accent-foreground': ['accent.text', 'text'],
   'accent-soft': ['accent.soft', 'fill'],
@@ -38,6 +43,9 @@ const colorRoles = {
 
 const fixedRoles = {
   measure: ['web', 'size.text.measure', 'measure', 'max-inline-size'],
+  'stretch-narrow': ['web', 'type.stretch.narrow', 'typography', 'font-stretch'],
+  'stretch-condensed': ['web', 'type.stretch.condensed', 'typography', 'font-stretch'],
+  'rule-width': ['dimension', 'size.rule.width', 'border', 'border-top-width'],
   shadow: ['shadow', 'elevation.shadow', 'shadow', 'box-shadow'],
   'ease-out': ['cubicBezier', 'motion.easing.out', 'easing', 'transition-timing-function'],
   'control-height': ['dimension', 'size.control.height.default', 'control', 'min-height'],

@@ -93,11 +93,14 @@ const fontSizeOptions = {
   xs: ['body', 'regular'],
   sm: ['body', 'regular'],
   base: ['body', 'regular'],
-  md: ['heading', 'semibold'],
-  lg: ['heading', 'semibold'],
-  xl: ['heading', 'semibold'],
-  '2xl': ['heading', 'semibold'],
-  '3xl': ['heading', 'semibold']
+  md: ['heading', 'bold'],
+  lg: ['heading', 'bold'],
+  xl: ['heading', 'bold'],
+  '2xl': ['heading', 'bold'],
+  '3xl': ['heading', 'bold'],
+  '4xl': ['display', 'bold'],
+  '5xl': ['display', 'bold'],
+  display: ['display', 'heavy']
 }
 const tailwind = {
   colors: [],

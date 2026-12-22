@@ -13,12 +13,12 @@
   <meta name="color-scheme" content="light dark">
   <!-- tema-color:start -->
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#110f0c" media="(prefers-color-scheme: dark)">
   <!-- tema-color:end -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- fuentes:start -->
-  <link rel="preload" href="v2.3.0/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  <link rel="preload" href="v2.3.0/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="v3.0.0/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="v3.0.0/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <!-- fuentes:end -->
   <script>
     (function () {
@@ -39,8 +39,8 @@
     })();
   </script>
   <!-- hojas:start -->
-  <link rel="stylesheet" href="v2.3.0/tokens.css">
-  <link rel="stylesheet" href="v2.3.0/components.css">
+  <link rel="stylesheet" href="v3.0.0/tokens.css">
+  <link rel="stylesheet" href="v3.0.0/components.css">
   <link rel="stylesheet" href="docs.css">
   <!-- hojas:end -->
 </head>
@@ -134,7 +134,7 @@
         <button type="button" data-choice="system" aria-pressed="true">Sistema</button>
       </div>
     </div>
-    <a class="ds-badge" href="uso.html#v2-3-0">v2.3.0</a>
+    <a class="ds-badge" href="uso.html#v3-0-0">v3.0.0</a>
   </header>
   <!-- cabecera:end -->
   <p id="tema-aviso" class="ds-sr-only" aria-live="polite"></p>
@@ -163,6 +163,7 @@
         <span class="rail-group">Entradas</span>
         <a class="rail-sub" href="componentes.html#campo">Campo</a>
         <a class="rail-sub" href="componentes.html#eleccion">Elección</a>
+        <a class="rail-sub" href="componentes.html#opcion">Opción</a>
         <span class="rail-group">Estado y retroalimentación</span>
         <a class="rail-sub" href="componentes.html#insignia">Insignia y aviso</a>
         <a class="rail-sub" href="componentes.html#aviso-corto">Aviso breve</a>
@@ -171,8 +172,13 @@
         <span class="rail-group">Datos y contenido</span>
         <a class="rail-sub" href="componentes.html#ficha">Ficha</a>
         <a class="rail-sub" href="componentes.html#revelar">Revelar</a>
+        <a class="rail-sub" href="componentes.html#banda">Banda</a>
+        <a class="rail-sub" href="componentes.html#oferta">Oferta</a>
+        <a class="rail-sub" href="componentes.html#pasos">Pasos</a>
         <a class="rail-sub" href="componentes.html#codigo-tecla">Código y tecla</a>
         <span class="rail-group">Navegación</span>
+        <a class="rail-sub" href="componentes.html#marco">Cabecera y pie</a>
+        <a class="rail-sub" href="componentes.html#enlace">Enlace</a>
         <a class="rail-sub" href="componentes.html#migas">Migas</a>
         <a class="rail-sub" href="componentes.html#paginacion">Paginación</a>
         <a class="rail-sub" href="componentes.html#carrusel">Carrusel</a>
@@ -203,27 +209,29 @@
     <main class="column" id="contenido">
         <section id="empieza" class="chapter">
           <div class="hero hero--lead">
+            <div class="hero-sign ds-band ds-band--brand">
             <!-- edicion:start -->
-            <p class="hero-kicker">Manual de la flota · <a href="uso.html#v2-3-0">v2.3.0</a></p>
+            <p class="hero-kicker">Manual de la flota · <a href="uso.html#v3-0-0">v3.0.0</a></p>
             <!-- edicion:end -->
             <h1 class="hero-brand">VisualManual<a class="anchor" href="#empieza" aria-label="Enlace a esta sección">#</a></h1>
             <p class="lede">Tokens, piezas y reglas para que las interfaces se vean de la misma familia.</p>
             <div class="cluster hero-cta">
-              <a class="ds-button" href="v2.3.0/tokens.css" download>Descargar tokens.css</a>
-              <a class="ds-button ds-button--outline" href="v2.3.0/components.css" download>Descargar components.css</a>
+              <a class="ds-button" href="v3.0.0/tokens.css" download>Descargar tokens.css</a>
+              <a class="ds-button ds-button--outline" href="v3.0.0/components.css" download>Descargar components.css</a>
               <a class="ds-button ds-button--ghost" href="https://github.com/Alexendros/visualmanual">GitHub</a>
+            </div>
             </div>
             <figure class="bench" aria-labelledby="bench-titulo">
               <figcaption class="bench-caption" id="bench-titulo">Banco de pruebas · medido en vivo en este tema</figcaption>
               <div class="bench-row">
                 <div class="bench-stage" inert><button type="button" class="ds-button" data-cota-target>Guardar</button></div>
                 <span class="cota" aria-hidden="true"></span>
-                <p class="cota-texto"><span class="ds-sr-only">Botón principal: alto </span><span data-cota="alto">36 px</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, radio </span><span data-cota="radio">r 8</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, contraste </span><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary">19.05:1</span></p>
+                <p class="cota-texto"><span class="ds-sr-only">Botón principal: alto </span><span data-cota="alto">36 px</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, radio </span><span data-cota="radio">r 0</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, contraste </span><span data-ratio data-fg="--ds-primary-foreground" data-bg="--ds-primary">16.89:1</span></p>
               </div>
               <div class="bench-row">
                 <div class="bench-stage" inert><input class="ds-input" type="text" value="ingesta" aria-label="Origen de ejemplo" data-cota-target></div>
                 <span class="cota" aria-hidden="true"></span>
-                <p class="cota-texto"><span class="ds-sr-only">Campo: alto </span><span data-cota="alto">36 px</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, contraste del </span>borde <span data-ratio data-fg="--ds-input" data-bg="--ds-background">7.78:1</span></p>
+                <p class="cota-texto"><span class="ds-sr-only">Campo: alto </span><span data-cota="alto">36 px</span><span aria-hidden="true"> · </span><span class="ds-sr-only">, contraste del </span>borde <span data-ratio data-fg="--ds-input" data-bg="--ds-background">4.85:1</span></p>
               </div>
               <div class="bench-row">
                 <div class="bench-stage" inert><span class="ds-badge ds-badge--success" data-cota-target>éxito</span></div>
@@ -264,8 +272,8 @@
   })();
 &lt;/script&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-script">Copiar</button></div>
               <p class="code-label" id="snippet-links">Enlaces de hojas, después del script</p>
-              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.3.0/tokens.css" integrity="sha384-P4uaoPCVPHBtGKP0wQK0rHv+sDvJHI+FOaebc+y4fL/mPalks2jeO4W2HABZfpMQ" crossorigin="anonymous"&gt;
-&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v2.3.0/components.css" integrity="sha384-OiwluNOL76v9Hd1TDfkzlUnzigCqvK3v8du1YPUm3sCOGCmQtx70W6xFlbZUJQcm" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-links">Copiar</button></div>
+              <div class="code-block"><pre class="ds-code" tabindex="0"><code>&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v3.0.0/tokens.css" integrity="sha384-ylJkoin2OpDulawoeMT3geti9JumKyrzZywWGs3YVdv4oIh44vsoBiga4st3xl1U" crossorigin="anonymous"&gt;
+&lt;link rel="stylesheet" href="https://visualmanual.alexendros.dev/v3.0.0/components.css" integrity="sha384-DxRgkCRCKfs56LHIEsF1MsrMeqtUVEghJ83g9WxccMXhZuqbX63EOK5KxARwPPMs" crossorigin="anonymous"&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código" aria-describedby="snippet-links">Copiar</button></div>
               <p class="note">Si sirves tu copia, recalcula <code>integrity</code> para esos bytes exactos; no copies el hash de aquí. Si el SRI falla, el navegador bloquea la hoja. Ejemplo: <code>openssl dgst -sha384 -binary tokens.css | openssl base64 -A</code>.</p>
               <p class="note">La clave de consumidor es <code>visualmanual-theme</code> con los valores <code>light</code>, <code>dark</code> o <code>system</code>. Sin JavaScript, el CSS aplica el tema del sistema con <code>@media (prefers-color-scheme: dark)</code>; el script solo evita el destello y respeta la elección guardada. El snippet escribe <code>data-theme</code>; si añades un conmutador, guarda la misma clave y actualiza ese atributo. La guía usa además <code>data-theme-choice</code> para su control interno, pero el snippet de consumo no lo necesita.</p>
             </section>
@@ -281,7 +289,7 @@ npx playwright install --with-deps chromium
 make check-browser</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
             </section>
             <div class="hero-meta">
-              <p id="cifras" data-tokens="72" data-piezas="18" data-clases="40">Incluye 72 tokens, 18 piezas con 40 clases, 2 temas y comprobaciones de contraste.</p>
+              <p id="cifras" data-tokens="88" data-piezas="24" data-clases="51">Incluye 88 tokens, 24 piezas con 51 clases, 2 temas y comprobaciones de contraste.</p>
               <p>Para quien construye o retoca una interfaz y busca el token, la pieza y la regla.</p>
               <article class="ds-card specimen" aria-label="Ficha de ejemplo">
                 <header>
@@ -309,14 +317,14 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
         </section>
         <section id="manifiesto" class="chapter">
           <h2 class="chapter-title">Manifiesto<a class="anchor" href="#manifiesto" aria-label="Enlace a Manifiesto">#</a></h2>
-          <p>VisualManual es una herramienta nocturna para construir interfaces, no una campaña de marca. Se lee como la mesa de trabajo de quien va a tocar una pantalla: tokens, piezas y reglas, sin argumento de venta. El campo oscuro es la referencia porque el trabajo ocurre de noche; el claro se resuelve sobre él.</p>
-          <p>Se niega a ser un escaparate. Cada negativa tiene su principio:</p>
+          <p>VisualManual es el sistema de las interfaces de Alexendros: las herramientas propias y la web que vende sus servicios. Toma del comercio lo que ayuda a decidir —un color que se reconoce, la cifra a la vista, una acción clara— y deja fuera el ruido. Claro y oscuro se miden con la misma exigencia.</p>
+          <p>Vende con hechos, no con decorado. Cada negativa tiene su principio:</p>
           <ul>
             <li>Sin un menú de producto que sustituya al control nativo, sin tooltip decorativo y sin avatar: el control nativo manda (<a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p1">p1</a>).</li>
-            <li>Sin acento de marca por defecto: tinta invertida y croma 0; el acento es una capa opcional con <code>data-accent</code> (<a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p2">p2</a>).</li>
-            <li>Sin versales de escaparate ni lienzo negro puro: el campo es neutro y la tipografía trabaja a su tamaño, no a la escala de un cartel (<a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p2">p2</a>, con la regla de una sola tipografía y la medida de 68 caracteres).</li>
+            <li>Un solo color de marca, el ámbar: banda, resalte y selección. No tiñe textos ni avisos; el acento violeta es una capa opcional con <code>data-accent</code> (<a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p2">p2</a>).</li>
+            <li>Sin versales de escaparate ni lienzo negro puro. La escala de cartel se reserva a una cifra por página, en la banda de marca (<a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p2">p2</a>, con la regla de una sola tipografía y la medida de 68 caracteres).</li>
             <li>Sin fotografía: la profundidad es la tarjeta sobre el lienzo, no una imagen de ambiente (<a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p5">p5</a>).</li>
-            <li>Sin sombra dura de imprenta ni tarjeta fantasma: el borde de 1 px con ≥3:1 es la firma (<a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p5">p5</a>).</li>
+            <li>Sin sombra en las fichas ni tarjeta fantasma: el canto recto, el borde de 1 px con ≥3:1 y la regla de 3 px son la firma (<a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#p5">p5</a>).</li>
           </ul>
           <p>Los principios p1–p8 se citan por referencia y no se repiten aquí. En esta página, <a href="#principios">Principios</a> recoge los cuatro que se prueban con ejemplos; los ocho viven en <a href="https://github.com/Alexendros/visualmanual/blob/main/DESIGN.md#principios">DESIGN.md</a>.</p>
           <p class="next"><a href="#empieza" rel="prev" aria-label="Anterior en esta página: Empieza">Anterior en esta página: Empieza</a> <span aria-hidden="true">·</span> <a href="#principios" rel="next" aria-label="Siguiente en esta página: Principios">Siguiente en esta página: Principios</a></p>
@@ -334,7 +342,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
                   <span class="ds-badge ds-badge--success">Correcto</span>
                 </header>
                 <div class="ejemplo-muestra"><button type="button" class="ds-button">Guardar</button></div>
-                <figcaption>Un principal. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.141 0 0)</code> · oscuro <code>oklch(0.985 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+                <figcaption>Un principal. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.23 0.014 85)</code> · oscuro <code>oklch(0.82 0.155 87)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
               </figure>
             </article>
             <article class="ejemplo ejemplo--no">
@@ -344,7 +352,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
                   <span class="ds-badge ds-badge--danger">Incorrecto</span>
                 </header>
                 <div class="ejemplo-muestra cluster"><button type="button" class="ds-button">Guardar</button><button type="button" class="ds-button">Publicar</button></div>
-                <figcaption>Dos principales. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.141 0 0)</code> · oscuro <code>oklch(0.985 0 0)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
+                <figcaption>Dos principales. <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-primary</code>: claro <code>oklch(0.23 0.014 85)</code> · oscuro <code>oklch(0.82 0.155 87)</code>.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;
 &lt;button type="button" class="ds-button"&gt;Publicar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
               </figure>
             </article>
@@ -407,7 +415,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
                   <span class="ds-badge ds-badge--success">Correcto</span>
                 </header>
                 <div class="ejemplo-muestra"><button type="button" class="ds-button">Guardar</button></div>
-                <figcaption>Tamaño normal (36 px). <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height</code>: <code>2.25rem</code> (36 px) · <code>--ds-radius</code>: <code>0.5rem</code> (8 px) · <code>--ds-shadow</code>: <code>0 1px 2px</code> (alfa por tema).</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
+                <figcaption>Tamaño normal (36 px). <details><summary>Ver código y token</summary><p class="token-value"><code>--ds-control-height</code>: <code>2.25rem</code> (36 px) · <code>--ds-radius</code>: <code>0rem</code> · <code>--ds-shadow</code>: solo en capas flotantes.</p><pre class="ds-code" tabindex="0"><code>&lt;button type="button" class="ds-button"&gt;Guardar&lt;/button&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></details></figcaption>
               </figure>
             </article>
             <article class="ejemplo ejemplo--no">
@@ -445,7 +453,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
 &lt;/table&gt;</code></pre><button type="button" class="ds-button ds-button--outline ds-button--sm" aria-label="Copiar código">Copiar</button></div>
           </details>
           <p>Si dos reglas chocan, ganan el control nativo y el contraste.</p>
-          <p class="note">Requisito de contraste: el borde de la tarjeta (<code>--ds-border</code>) contra el lienzo debe ser ≥3:1 en ambos temas (4.81:1 en claro y 7.78:1 en oscuro). El fondo de la tarjeta puede seguir siendo sutil (1.04:1 y 1.12:1). Cualquier variante de tarjeta sin borde debe cumplir fondo ≥3:1 o no existir. Las tarjetas anidadas conservan su borde propio.</p>
+          <p class="note">Requisito de contraste: el borde de la tarjeta (<code>--ds-border</code>) contra el lienzo debe ser ≥3:1 en ambos temas (4.85:1 en claro y 5.68:1 en oscuro). El fondo de la tarjeta puede seguir siendo sutil (1.00:1 y 1.09:1). Cualquier variante de tarjeta sin borde debe cumplir fondo ≥3:1 o no existir. Las tarjetas anidadas conservan su borde propio.</p>
           <p class="next"><a href="#manifiesto" rel="prev" aria-label="Anterior en esta página: Manifiesto">Anterior en esta página: Manifiesto</a> <span aria-hidden="true">·</span> <a href="fundamentos.html" rel="next" aria-label="Siguiente página: Fundamentos">Siguiente página: Fundamentos</a></p>
         </section>
     </main>
@@ -455,7 +463,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
     <div class="footer-grid">
       <section class="footer-brand" aria-label="Marca">
         <h2>Marca</h2>
-        <p><strong>VisualManual</strong> <a href="uso.html#v2-3-0">v2.3.0</a> · 2026-12-19</p>
+        <p><strong>VisualManual</strong> <a href="uso.html#v3-0-0">v3.0.0</a> · 2026-12-22</p>
         <p>Manual de diseño de la flota de Alexendros.</p>
       </section>
       <nav class="footer-nav" aria-label="Manual">
@@ -483,7 +491,7 @@ make check-browser</code></pre><button type="button" class="ds-button ds-button-
         <ul>
           <li><a href="https://github.com/Alexendros/visualmanual/security/policy">Seguridad</a></li>
           <li><a href="https://github.com/Alexendros/visualmanual/blob/main/LICENSE">Licencia MIT</a></li>
-          <li><a href="fonts/OFL.txt">Geist, SIL OFL</a></li>
+          <li><a href="fonts/OFL.txt">Archivo y Geist Mono, SIL OFL</a></li>
         </ul>
       </nav>
     </div>

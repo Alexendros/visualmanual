@@ -121,7 +121,7 @@ assert.deepEqual(tailwindTheme.fontSize.base, [
 ])
 assert.deepEqual(tailwindTheme.fontSize.xl, [
   'var(--ds-text-xl)',
-  { lineHeight: 'var(--ds-leading-heading)', fontWeight: 'var(--ds-weight-semibold)' }
+  { lineHeight: 'var(--ds-leading-heading)', fontWeight: 'var(--ds-weight-bold)' }
 ])
 for (const [group, entries] of Object.entries(tailwindTheme)) {
   for (const [key, value] of Object.entries(entries)) {

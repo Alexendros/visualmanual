@@ -1,5 +1,19 @@
 # Cambios
 
+## 3.0.0 · 22 dic 2026
+
+Versión mayor. El aspecto pasa del blanco y negro al ámbar con tinta, por decisión del titular. Los nombres de los tokens y las clases de la 2.3.0 se conservan; cambian sus valores.
+
+- Rompe el aspecto: los neutros ganan un punto cálido, la acción principal es tinta en claro y ámbar en oscuro, el canto pasa de 8 px a recto (`--ds-radius` y `--ds-radius-sm` valen 0) y la ficha pierde la sombra.
+- Rompe la instalación de fuentes: `fonts/Archivo-Variable.woff2` sustituye a `fonts/Geist-Variable.woff2`. Quien precargue la fuente tiene que cambiar la ruta. Geist Mono sigue.
+- Tokens nuevos de marca: `--ds-brand`, `--ds-brand-raised`, `--ds-brand-foreground`, `--ds-brand-muted` y `--ds-brand-line`, medidos en claro y oscuro.
+- Tokens nuevos de tipografía: `--ds-text-4xl`, `--ds-text-5xl`, `--ds-text-display`, `--ds-leading-display`, pesos 700 y 800, dos anchos de letra y dos espaciados de titular. `--ds-rule-width` fija la regla de 3 px.
+- Fichas nuevas en beta: Opción (`.ds-option`), Banda (`.ds-band`), Oferta (`.ds-offer`, `.ds-price`, `.ds-checklist`), Pasos (`.ds-steps`), Marco de página (`.ds-header`, `.ds-nav`, `.ds-footer`) y Enlace y resalte (`.ds-link`, `.ds-mark`).
+- Variantes nuevas: `.ds-card--open`, `.ds-card--link`, `.ds-details--flat`, `.ds-badge--brand` y el botón de alternar con `aria-pressed="true"`.
+- Efectos y transiciones registrados en DESIGN.md: marcador, regla, paso, despliegue y capa. Una sola curva, dos duraciones, nada al cargar ni al desplazarse, y todo parado con movimiento reducido.
+- La selección de texto es ámbar con tinta. `--ds-shadow` queda solo para diálogos, popovers y avisos breves.
+- El tono de aviso se acerca al naranja para no confundirse con la marca.
+
 ## 2.3.0 · 19 dic 2026
 
 Versión menor. Nace de la ruta formativa de alexendros.dev (`/aprende`).

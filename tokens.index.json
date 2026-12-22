@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "3.0.0",
   "byCssVar": {
     "--ds-font-sans": {
       "cssVar": "--ds-font-sans",
@@ -18,13 +18,19 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "progreso": "direct",
         "vacio": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "banda": "direct",
+        "oferta": "direct",
+        "pasos": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
+        "enlace": "inherited",
         "migas": "inherited",
         "paginacion": "inherited",
         "carrusel": "direct",
@@ -85,6 +91,7 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "ficha": "direct",
         "codigo-tecla": "direct",
@@ -109,13 +116,18 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "progreso": "direct",
         "vacio": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "banda": "direct",
+        "oferta": "direct",
+        "pasos": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
         "carrusel": "direct",
         "indice": "direct",
         "secuencia": "direct",
@@ -138,7 +150,8 @@
       ],
       "status": "estable",
       "components": {
-        "ficha": "direct"
+        "ficha": "direct",
+        "pasos": "direct"
       }
     },
     "--ds-text-lg": {
@@ -203,13 +216,79 @@
         "ficha": "direct"
       }
     },
+    "--ds-text-4xl": {
+      "cssVar": "--ds-text-4xl",
+      "semanticPath": "type.size.4xl",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "oferta": "direct"
+      }
+    },
+    "--ds-text-5xl": {
+      "cssVar": "--ds-text-5xl",
+      "semanticPath": "type.size.5xl",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "guidance",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {}
+    },
+    "--ds-text-display": {
+      "cssVar": "--ds-text-display",
+      "semanticPath": "type.size.display",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "font-size",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "oferta": "direct"
+      }
+    },
+    "--ds-leading-display": {
+      "cssVar": "--ds-leading-display",
+      "semanticPath": "type.leading.display",
+      "type": "number",
+      "purpose": "typography",
+      "property": "line-height",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "oferta": "direct"
+      }
+    },
     "--ds-leading-heading": {
       "cssVar": "--ds-leading-heading",
       "semanticPath": "type.leading.heading",
       "type": "number",
       "purpose": "typography",
       "property": "line-height",
-      "scope": "guidance",
+      "scope": "component",
       "optional": false,
       "modes": [
         "light",
@@ -252,13 +331,19 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "progreso": "direct",
         "vacio": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "banda": "direct",
+        "oferta": "direct",
+        "pasos": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
+        "enlace": "inherited",
         "migas": "inherited",
         "paginacion": "inherited",
         "carrusel": "direct",
@@ -300,12 +385,11 @@
       ],
       "status": "estable",
       "components": {
-        "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
         "insignia": "direct",
         "ficha": "direct",
-        "revelar": "direct"
+        "marco": "direct"
       }
     },
     "--ds-weight-semibold": {
@@ -322,10 +406,118 @@
       ],
       "status": "estable",
       "components": {
+        "boton": "direct",
         "ficha": "direct",
+        "revelar": "direct",
+        "marco": "direct",
+        "enlace": "direct",
         "paginacion": "direct",
         "indice": "direct",
         "secuencia": "direct"
+      }
+    },
+    "--ds-weight-bold": {
+      "cssVar": "--ds-weight-bold",
+      "semanticPath": "type.weight.bold",
+      "type": "fontWeight",
+      "purpose": "typography",
+      "property": "font-weight",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "ficha": "direct",
+        "pasos": "direct"
+      }
+    },
+    "--ds-weight-heavy": {
+      "cssVar": "--ds-weight-heavy",
+      "semanticPath": "type.weight.heavy",
+      "type": "fontWeight",
+      "purpose": "typography",
+      "property": "font-weight",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "oferta": "direct"
+      }
+    },
+    "--ds-stretch-narrow": {
+      "cssVar": "--ds-stretch-narrow",
+      "semanticPath": "type.stretch.narrow",
+      "type": "web",
+      "purpose": "typography",
+      "property": "font-stretch",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "ficha": "direct",
+        "oferta": "direct"
+      }
+    },
+    "--ds-stretch-condensed": {
+      "cssVar": "--ds-stretch-condensed",
+      "semanticPath": "type.stretch.condensed",
+      "type": "web",
+      "purpose": "typography",
+      "property": "font-stretch",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "oferta": "direct"
+      }
+    },
+    "--ds-tracking-heading": {
+      "cssVar": "--ds-tracking-heading",
+      "semanticPath": "type.tracking.heading",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "letter-spacing",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "oferta": "direct"
+      }
+    },
+    "--ds-tracking-display": {
+      "cssVar": "--ds-tracking-display",
+      "semanticPath": "type.tracking.display",
+      "type": "dimension",
+      "purpose": "typography",
+      "property": "letter-spacing",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "oferta": "direct"
       }
     },
     "--ds-tracking-label": {
@@ -375,11 +567,17 @@
       ],
       "status": "estable",
       "components": {
+        "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "ficha": "direct",
+        "revelar": "direct",
+        "oferta": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
+        "enlace": "direct",
         "indice": "direct",
         "secuencia": "direct"
       }
@@ -401,11 +599,17 @@
         "boton": "direct",
         "campo": "direct",
         "insignia": "direct",
+        "aviso-corto": "direct",
         "vacio": "direct",
+        "oferta": "direct",
+        "pasos": "direct",
         "codigo-tecla": "direct",
+        "enlace": "direct",
         "migas": "direct",
         "paginacion": "direct",
-        "indice": "direct"
+        "indice": "direct",
+        "confirmar": "direct",
+        "glosario-pieza": "direct"
       }
     },
     "--ds-space-3": {
@@ -425,6 +629,7 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "aviso-corto": "direct",
         "progreso": "direct",
         "ficha": "direct",
@@ -452,10 +657,13 @@
       "components": {
         "boton": "direct",
         "campo": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "oferta": "direct",
+        "pasos": "direct",
         "codigo-tecla": "direct",
         "carrusel": "direct",
         "secuencia": "direct",
@@ -476,9 +684,13 @@
       ],
       "status": "estable",
       "components": {
+        "boton": "direct",
         "vacio": "direct",
         "ficha": "direct",
+        "oferta": "direct",
+        "pasos": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
         "confirmar": "direct"
       }
     },
@@ -495,7 +707,11 @@
         "dark"
       ],
       "status": "estable",
-      "components": {}
+      "components": {
+        "revelar": "direct",
+        "pasos": "direct",
+        "confirmar": "direct"
+      }
     },
     "--ds-space-8": {
       "cssVar": "--ds-space-8",
@@ -510,7 +726,11 @@
         "dark"
       ],
       "status": "estable",
-      "components": {}
+      "components": {
+        "banda": "direct",
+        "pasos": "direct",
+        "marco": "direct"
+      }
     },
     "--ds-space-10": {
       "cssVar": "--ds-space-10",
@@ -525,7 +745,9 @@
         "dark"
       ],
       "status": "estable",
-      "components": {}
+      "components": {
+        "banda": "direct"
+      }
     },
     "--ds-radius": {
       "cssVar": "--ds-radius",
@@ -543,8 +765,10 @@
       "components": {
         "boton": "direct",
         "campo": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
+        "progreso": "direct",
         "vacio": "direct",
         "ficha": "direct",
         "revelar": "direct",
@@ -587,10 +811,7 @@
       ],
       "status": "estable",
       "components": {
-        "eleccion": "direct",
-        "insignia": "direct",
-        "progreso": "direct",
-        "vacio": "direct"
+        "eleccion": "direct"
       }
     },
     "--ds-control-height": {
@@ -648,7 +869,9 @@
       "status": "estable",
       "components": {
         "boton": "direct",
-        "campo": "direct"
+        "campo": "direct",
+        "opcion": "direct",
+        "marco": "direct"
       }
     },
     "--ds-target-min": {
@@ -669,7 +892,30 @@
         "insignia": "direct",
         "aviso-corto": "direct",
         "revelar": "direct",
+        "enlace": "direct",
         "indice": "direct",
+        "secuencia": "direct"
+      }
+    },
+    "--ds-rule-width": {
+      "cssVar": "--ds-rule-width",
+      "semanticPath": "size.rule.width",
+      "type": "dimension",
+      "purpose": "border",
+      "property": "border-top-width",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "ficha": "direct",
+        "oferta": "direct",
+        "marco": "direct",
         "secuencia": "direct"
       }
     },
@@ -690,15 +936,20 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "oferta": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
+        "enlace": "direct",
         "migas": "direct",
         "paginacion": "direct",
         "carrusel": "direct",
         "indice": "direct",
+        "secuencia": "direct",
         "glosario-pieza": "direct",
         "utilidades": "direct"
       }
@@ -720,15 +971,20 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "oferta": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
+        "enlace": "direct",
         "migas": "direct",
         "paginacion": "direct",
         "carrusel": "direct",
         "indice": "direct",
+        "secuencia": "direct",
         "glosario-pieza": "direct",
         "utilidades": "direct"
       }
@@ -748,7 +1004,6 @@
       "status": "estable",
       "components": {
         "aviso-corto": "direct",
-        "ficha": "direct",
         "confirmar": "direct",
         "glosario-pieza": "direct"
       }
@@ -768,7 +1023,9 @@
       "status": "estable",
       "components": {
         "boton": "direct",
-        "eleccion": "direct"
+        "eleccion": "direct",
+        "ficha": "direct",
+        "enlace": "direct"
       }
     },
     "--ds-duration-base": {
@@ -788,15 +1045,22 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "progreso": "direct",
         "vacio": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "banda": "direct",
+        "oferta": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
+        "enlace": "direct",
         "migas": "direct",
         "paginacion": "direct",
+        "indice": "direct",
+        "secuencia": "direct",
         "confirmar": "direct",
         "glosario-pieza": "direct"
       }
@@ -818,15 +1082,22 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "progreso": "direct",
         "vacio": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "banda": "direct",
+        "oferta": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
+        "enlace": "direct",
         "migas": "direct",
         "paginacion": "direct",
+        "indice": "direct",
+        "secuencia": "direct",
         "confirmar": "direct",
         "glosario-pieza": "direct"
       }
@@ -847,6 +1118,8 @@
       "components": {
         "campo": "direct",
         "aviso-corto": "direct",
+        "banda": "direct",
+        "marco": "direct",
         "paginacion": "direct",
         "indice": "direct"
       }
@@ -865,6 +1138,7 @@
       ],
       "status": "estable",
       "components": {
+        "opcion": "direct",
         "insignia": "direct",
         "ficha": "direct",
         "revelar": "direct",
@@ -907,7 +1181,9 @@
         "boton": "direct",
         "eleccion": "composed",
         "insignia": "direct",
-        "progreso": "direct"
+        "progreso": "direct",
+        "ficha": "direct",
+        "banda": "direct"
       }
     },
     "--ds-wash": {
@@ -925,6 +1201,7 @@
       "status": "estable",
       "components": {
         "boton": "direct",
+        "paginacion": "direct",
         "indice": "direct"
       }
     },
@@ -1030,13 +1307,18 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "composed",
         "aviso-corto": "direct",
         "progreso": "direct",
         "vacio": "inherited",
         "ficha": "direct",
         "revelar": "composed",
+        "banda": "direct",
+        "oferta": "direct",
         "codigo-tecla": "composed",
+        "marco": "direct",
+        "enlace": "direct",
         "migas": "direct",
         "paginacion": "direct",
         "carrusel": "composed",
@@ -1061,8 +1343,10 @@
       "status": "estable",
       "components": {
         "campo": "direct",
+        "opcion": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "oferta": "direct",
         "codigo-tecla": "direct",
         "migas": "direct",
         "indice": "direct",
@@ -1084,6 +1368,7 @@
       ],
       "status": "estable",
       "components": {
+        "opcion": "direct",
         "ficha": "direct",
         "revelar": "direct",
         "codigo-tecla": "direct",
@@ -1233,6 +1518,110 @@
         "boton": "direct"
       }
     },
+    "--ds-brand": {
+      "cssVar": "--ds-brand",
+      "semanticPath": "color.brand.background",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "campo": "direct",
+        "opcion": "direct",
+        "insignia": "direct",
+        "ficha": "direct",
+        "banda": "direct",
+        "pasos": "direct",
+        "marco": "direct",
+        "enlace": "direct",
+        "indice": "direct",
+        "secuencia": "direct"
+      }
+    },
+    "--ds-brand-raised": {
+      "cssVar": "--ds-brand-raised",
+      "semanticPath": "color.brand.raised",
+      "type": "color",
+      "purpose": "fill",
+      "property": "background-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "banda": "direct"
+      }
+    },
+    "--ds-brand-foreground": {
+      "cssVar": "--ds-brand-foreground",
+      "semanticPath": "color.brand.text",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "boton": "direct",
+        "opcion": "direct",
+        "insignia": "direct",
+        "ficha": "direct",
+        "banda": "direct",
+        "pasos": "direct",
+        "marco": "direct",
+        "enlace": "direct",
+        "indice": "direct"
+      }
+    },
+    "--ds-brand-muted": {
+      "cssVar": "--ds-brand-muted",
+      "semanticPath": "color.brand.textMuted",
+      "type": "color",
+      "purpose": "text",
+      "property": "color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "opcion": "direct",
+        "banda": "direct"
+      }
+    },
+    "--ds-brand-line": {
+      "cssVar": "--ds-brand-line",
+      "semanticPath": "color.brand.separator",
+      "type": "color",
+      "purpose": "border",
+      "property": "border-color",
+      "scope": "component",
+      "optional": false,
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "status": "estable",
+      "components": {
+        "banda": "direct"
+      }
+    },
     "--ds-accent": {
       "cssVar": "--ds-accent",
       "semanticPath": "color.accent.background",
@@ -1373,6 +1762,7 @@
         "boton": "direct",
         "campo": "composed",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "progreso": "direct",
         "vacio": "direct",
@@ -1418,7 +1808,10 @@
       "status": "estable",
       "components": {
         "ficha": "direct",
-        "codigo-tecla": "direct"
+        "revelar": "direct",
+        "pasos": "direct",
+        "codigo-tecla": "direct",
+        "marco": "direct"
       }
     },
     "--ds-muted": {
@@ -1455,15 +1848,20 @@
         "boton": "direct",
         "campo": "direct",
         "eleccion": "direct",
+        "opcion": "direct",
         "insignia": "direct",
         "aviso-corto": "direct",
         "ficha": "direct",
         "revelar": "direct",
+        "oferta": "direct",
         "codigo-tecla": "direct",
+        "marco": "direct",
+        "enlace": "direct",
         "migas": "direct",
         "paginacion": "direct",
         "carrusel": "direct",
         "indice": "direct",
+        "secuencia": "direct",
         "glosario-pieza": "direct",
         "utilidades": "direct"
       }
@@ -1480,12 +1878,22 @@
     "type.size.xl": "--ds-text-xl",
     "type.size.2xl": "--ds-text-2xl",
     "type.size.3xl": "--ds-text-3xl",
+    "type.size.4xl": "--ds-text-4xl",
+    "type.size.5xl": "--ds-text-5xl",
+    "type.size.display": "--ds-text-display",
+    "type.leading.display": "--ds-leading-display",
     "type.leading.heading": "--ds-leading-heading",
     "type.weight.regular": "--ds-weight-regular",
     "type.leading.body": "--ds-leading-body",
     "type.leading.mono": "--ds-leading-mono",
     "type.weight.medium": "--ds-weight-medium",
     "type.weight.semibold": "--ds-weight-semibold",
+    "type.weight.bold": "--ds-weight-bold",
+    "type.weight.heavy": "--ds-weight-heavy",
+    "type.stretch.narrow": "--ds-stretch-narrow",
+    "type.stretch.condensed": "--ds-stretch-condensed",
+    "type.tracking.heading": "--ds-tracking-heading",
+    "type.tracking.display": "--ds-tracking-display",
     "type.tracking.label": "--ds-tracking-label",
     "size.text.measure": "--ds-measure",
     "space.scale.1": "--ds-space-1",
@@ -1503,6 +1911,7 @@
     "size.control.height.small": "--ds-control-height-sm",
     "size.control.height.large": "--ds-control-height-lg",
     "size.target.min": "--ds-target-min",
+    "size.rule.width": "--ds-rule-width",
     "size.focus.width": "--ds-focus-width",
     "size.focus.offset": "--ds-focus-offset",
     "elevation.shadow": "--ds-shadow",
@@ -1530,6 +1939,11 @@
     "color.action.primary.background.hover": "--ds-primary-hover",
     "color.action.destructive.background.default": "--ds-destructive",
     "color.action.destructive.background.hover": "--ds-destructive-hover",
+    "color.brand.background": "--ds-brand",
+    "color.brand.raised": "--ds-brand-raised",
+    "color.brand.text": "--ds-brand-foreground",
+    "color.brand.textMuted": "--ds-brand-muted",
+    "color.brand.separator": "--ds-brand-line",
     "color.accent.background": "--ds-accent",
     "color.accent.text": "--ds-accent-foreground",
     "color.accent.soft": "--ds-accent-soft",
